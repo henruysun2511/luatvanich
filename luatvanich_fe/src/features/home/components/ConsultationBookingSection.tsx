@@ -94,34 +94,37 @@ export function ConsultationBookingSection() {
           </h2>
 
           {/* Hotline chính thức */}
-          <div className="space-y-2 mb-6">
+          <div className="space-y-3 mb-6">
             <div className="flex items-center gap-3">
-              <Phone className="size-5 text-[#c29a45] shrink-0" />
-              <div>
+              <span className="w-[80px] inline-flex items-center justify-center gap-1 font-sans text-xs font-bold text-[#c29a45] py-0.5 border border-[#c29a45]/60 shrink-0">
+                <Phone className="size-3" />
+                <span>{isZh ? "热线" : "HOTLINE"}</span>
+              </span>
+              <div className="flex flex-wrap items-baseline gap-x-2">
                 <a
                   href="tel:+84338875783"
                   className="font-royal font-bold text-2xl sm:text-3xl text-[#f0d28a] hover:underline tracking-wide"
                 >
                   033 8875783
                 </a>
-                <span className="text-xs text-[#9bb0d1] ml-2 font-sans">
-                  {isZh ? "（越南热线）" : "(Hotline VN · 037 504 2370)"}
+                <span className="text-xs text-[#9bb0d1] font-sans">
+                  {isZh ? "（越南热线 · 037 504 2370）" : "(Hotline VN · 037 504 2370)"}
                 </span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="font-hanzi text-xs font-bold text-[#c29a45] px-1.5 py-0.5 border border-[#c29a45]/60 shrink-0">
+              <span className="w-[80px] inline-flex items-center justify-center font-hanzi text-xs font-bold text-[#c29a45] py-0.5 border border-[#c29a45]/60 shrink-0">
                 微信/TEL
               </span>
-              <div>
+              <div className="flex flex-wrap items-baseline gap-x-2">
                 <a
                   href="tel:+8615277020681"
-                  className="font-royal font-bold text-xl sm:text-2xl text-white hover:text-[#f0d28a] hover:underline tracking-wide"
+                  className="font-royal font-bold text-2xl sm:text-3xl text-white hover:text-[#f0d28a] hover:underline tracking-wide"
                 >
                   +86 152 7702 0681
                 </a>
-                <span className="text-xs text-[#9bb0d1] ml-2">
+                <span className="text-xs text-[#9bb0d1] font-sans">
                   {isZh ? "（蒋女贞 律师 · 涉外业务总协调）" : "(LS. Tưởng Nữ Trinh · Điều phối quốc tế)"}
                 </span>
               </div>
