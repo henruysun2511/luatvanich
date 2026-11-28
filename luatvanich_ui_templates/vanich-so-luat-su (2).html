@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luật Vạn Ích – Danh bạ luật sư</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif:wght@400;600;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{--W:600px;--H:760px;--ink:#3a2414;--red:#b5362a;--brown:#8b3422;--paper:#f3e2b4;--navy:#1a2f86;--navy2:#12236a;--cream:#f6ecd2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{font:400 14px/1.6 'Noto Serif',Georgia,serif;color:var(--ink);background:repeating-linear-gradient(90deg,#c9ab80 0 7px,#bf9f72 7px 9px),#c4a477;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.cap{text-align:center;padding:26px 20px 6px}
+.cap b{display:block;font:400 30px/1.1 'Ma Shan Zheng','Noto Serif SC',serif;color:#3a2414;letter-spacing:6px}
+.cap span{font:600 12px 'Noto Serif';letter-spacing:3px;text-transform:uppercase;color:#5a3a22}
+main{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0 24px}
+/* book */
+.fit{--k:1;width:calc(var(--W)*2*var(--k));height:calc(var(--H)*var(--k));position:relative;margin:14px auto 0}
+.sc{position:absolute;left:0;top:0;width:calc(var(--W)*2);height:var(--H);transform:scale(var(--k));transform-origin:0 0;perspective:2800px}
+.shadow{position:absolute;left:5%;right:5%;bottom:-26px;height:40px;background:radial-gradient(ellipse at center,rgba(40,20,5,.45),transparent 70%);filter:blur(6px)}
+.book{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,.1,.2,1)}
+.book.closed{transform:translateX(-25%)}
+.leaf,.bc{position:absolute;left:50%;top:0;width:var(--W);height:var(--H)}
+.leaf{transform-origin:left center;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.55,.05,.25,1)}
+.leaf{transform:translateZ(var(--tz,0px))}
+.leaf.flip{transform:translateZ(var(--tz,0px)) rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.back{transform:rotateY(180deg)}
+.face:not(.cov)::after{content:'';position:absolute;inset:0;pointer-events:none}
+.face.front:not(.cov)::after{background:linear-gradient(90deg,rgba(70,40,10,.34),transparent 10%)}
+.face.back::after{background:linear-gradient(270deg,rgba(70,40,10,.34),transparent 10%)}
+.cloth{background:linear-gradient(135deg,var(--navy),var(--navy2));background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),linear-gradient(135deg,var(--navy),var(--navy2))}
+.cov{border-radius:0 5px 5px 0;box-shadow:6px 8px 24px rgba(30,15,0,.4),inset 0 0 0 1px rgba(255,255,255,.06);cursor:pointer}
+.bc{border-radius:0 5px 5px 0;transform:translateZ(-3px);opacity:1;transition:opacity 0s 0s}
+.bc{display:none}
+.book.ended{transform:translateX(25%)}
+.st{position:absolute;left:0;top:0;width:70px;height:100%;pointer-events:none;filter:drop-shadow(1px 1.5px 0 rgba(0,0,0,.35))}
+.lab{position:absolute;left:240px;top:56px;width:210px;height:600px;background:var(--cream);border:1px solid #1b1b1b;padding:7px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.lab>div{height:100%;border:1.5px solid #1b1b1b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0 16px;background:linear-gradient(180deg,#fbf3dc,#f1e4bf)}
+.ttl{display:flex;flex-direction:column;align-items:center;flex:none;margin-top:6px;font:400 60px/1.12 'Ma Shan Zheng','Noto Serif SC','Noto Serif CJK SC',serif;color:#16227a}
+.ttl>span{display:block}
+.sub{writing-mode:vertical-rl;font:600 10px 'Noto Serif';letter-spacing:3px;color:#444;text-transform:uppercase}
+.seal{width:58px;border:2px solid var(--red);color:var(--red);display:grid;grid-template-columns:1fr 1fr;font:700 17px/1.25 'Noto Serif SC',serif;text-align:center;padding:3px;transform:rotate(-2deg);opacity:.92}
+.cvt{position:absolute;left:0;right:0;bottom:30px;text-align:center;color:rgba(246,236,210,.75);font:600 11px 'Noto Serif';letter-spacing:4px;text-transform:uppercase}
+.tap{position:absolute;right:22px;top:22px;color:rgba(246,236,210,.7);font:600 10px 'Noto Serif';letter-spacing:2px;text-transform:uppercase;animation:bl 2.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.35}}
+/* pages */
+.pg{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#f8e9c2,var(--paper) 55%,#edd5a0);background-image:repeating-linear-gradient(0deg,rgba(150,100,40,.035) 0 1px,transparent 1px 4px),radial-gradient(circle at 30% 20%,#f8e9c2,var(--paper) 55%,#edd5a0);padding:26px}
+.fr{position:absolute;inset:14px;border:2px solid rgba(139,52,34,.75);pointer-events:none}
+.fr::after{content:'';position:absolute;inset:4px;border:1px solid rgba(139,52,34,.5)}
+.hd2{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--brown);margin:12px 10px 0;padding:8px 6px 7px}
+.hd2 b{font:700 20px 'Noto Serif'}.hd2 i{font:700 20px 'Noto Serif SC';color:var(--red);letter-spacing:5px;font-style:normal}
+.gr{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);margin:0 10px;height:calc(100% - 118px)}
+.lw{display:flex;gap:12px;align-items:flex-start;padding:14px 12px 10px;border-bottom:1px solid rgba(139,52,34,.4);transition:background .2s;cursor:default}
+.lw:nth-child(odd){border-right:1px solid rgba(139,52,34,.4)}.lw:nth-last-child(-n+2){border-bottom:0}
+.lw:hover{background:rgba(181,54,42,.08)}
+.ph{position:relative;flex:none;width:96px;height:122px;padding:3px;background:#fbf3dc;border:1.5px solid var(--brown);box-shadow:2px 3px 6px rgba(60,30,10,.3);transform:rotate(-1deg)}
+.lw:nth-child(even) .ph{transform:rotate(1deg)}
+.ph svg{display:block;width:100%;height:100%}
+.sl{position:absolute;right:-8px;bottom:-8px;width:28px;height:28px;background:var(--red);color:#fbeed0;font:700 16px/28px 'Noto Serif SC';text-align:center;transform:rotate(-4deg);box-shadow:0 0 0 1.5px rgba(251,238,208,.8),1px 2px 3px rgba(0,0,0,.3)}
+.inf{flex:1;min-width:0}
+.nm b{display:block;font:700 15.5px/1.25 'Noto Serif'}.nm i{font:600 13.5px 'Noto Serif SC';color:var(--brown);letter-spacing:2px;font-style:normal}
+.rl{margin:8px 0 2px;font-size:12.5px;font-weight:600}.fc{font-size:12.5px;color:#6b4a30;font-style:italic;line-height:1.35}
+.lg{display:flex;gap:4px;margin-top:6px}.lg span{border:1px solid var(--red);color:var(--red);font:600 9.5px 'Noto Serif';padding:0 6px;letter-spacing:1px}
+.pn{position:absolute;bottom:23px;left:0;right:0;text-align:center;font:600 13px 'Noto Serif SC';letter-spacing:3px;color:var(--brown)}
+.corner{position:absolute;bottom:0;width:56px;height:56px;cursor:pointer;z-index:5;transition:width .2s,height .2s}
+.corner.cr{right:0;background:linear-gradient(135deg,transparent 50%,rgba(120,80,30,.35) 50%,#e8cf95 52%,#f7ebc6)}
+.corner.cl{left:0;background:linear-gradient(225deg,transparent 50%,rgba(120,80,30,.35) 50%,#e8cf95 52%,#f7ebc6)}
+.corner:hover{width:80px;height:80px}
+.cp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 24px}
+.cp .big{font:400 96px/1 'Ma Shan Zheng','Noto Serif SC';color:var(--red);margin-top:40px}
+.cp p{font-size:14.5px;margin:0 0 10px}.cp dl{margin:18px 0 0;text-align:left;font-size:14.5px}.cp dt{font:700 10.5px 'Noto Serif';letter-spacing:2px;text-transform:uppercase;color:var(--brown);margin-top:10px}.cp dd{margin:0}
+.cp .seal{margin-top:20px}
+.bcl{position:absolute;left:240px;top:56px;width:210px;height:260px;border:1.5px solid rgba(246,236,210,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(246,236,210,.8);font:400 52px/1.1 'Ma Shan Zheng';writing-mode:vertical-rl;letter-spacing:.1em}
+/* controls */
+.ctl{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.ctl button{background:#f6ecd2;border:1.5px solid var(--brown);color:var(--ink);font:600 13px 'Noto Serif';padding:10px 18px;cursor:pointer;transition:background .2s,color .2s}
+.ctl button:hover:not(:disabled){background:var(--brown);color:#fbeed0}.ctl button:disabled{opacity:.4;cursor:default}
+.ind{min-width:150px;text-align:center;font:600 13px 'Noto Serif';color:#3a2414}
+.tabs{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;font:600 12.5px 'Noto Serif';color:#4a2e18;padding:6px 12px;cursor:pointer;letter-spacing:.5px}
+.tabs button[aria-current=true]{border-color:var(--red);color:var(--red)}
+.note{margin-top:14px;font-size:12px;color:#5a3a22;text-align:center;max-width:560px;padding:0 16px}
+/* plain list for mobile */
+.plain{display:none;width:100%;max-width:520px;padding:0 16px 30px}
+.plain h2{font:700 20px 'Noto Serif';display:flex;justify-content:space-between;border-bottom:2px solid var(--brown);padding:0 0 6px;margin:26px 0 6px}.plain h2 i{font:700 18px 'Noto Serif SC';font-style:normal;color:var(--red);letter-spacing:4px}
+.plain .lw{background:var(--paper);gap:14px;border:1px solid rgba(139,52,34,.35);margin-top:10px;padding:14px}
+@media (max-width:760px){.fit,.ctl,.tabs,.note{display:none}.plain{display:block}.cap b{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.book,.leaf{transition-duration:.01s!important}.tap{animation:none}}
+</style>
+</head>
+<body>
+<div class="cap"><b>万益律师名录</b><span>Danh bạ luật sư · Luật Vạn Ích</span></div>
+<main>
+ <div class="fit" id="fit"><div class="sc">
+  <div class="shadow"></div>
+  <div class="book closed" id="book">
+   <div class="bc cloth face" style="backface-visibility:visible"><svg class="st" viewBox="0 0 70 760" preserveAspectRatio="none" aria-hidden="true"><g stroke="#f2f2ea" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M44 40V720"/><path d="M0 40H44M0 170H44M0 370H44M0 530H44M0 720H44"/></g></svg><div class="bcl" aria-hidden="true">万益</div></div>
+   <div class="leaf" id="l0"><div class="face front cov cloth" id="cover" role="button" tabindex="0" aria-label="Mở sách danh bạ luật sư"><svg class="st" viewBox="0 0 70 760" preserveAspectRatio="none" aria-hidden="true"><g stroke="#f2f2ea" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M44 40V720"/><path d="M0 40H44M0 170H44M0 370H44M0 530H44M0 720H44"/></g></svg>
+     <div class="lab"><div><span class="ttl"><span>万</span><span>益</span><span>律</span><span>师</span><span>名</span><span>录</span></span><span class="seal" aria-hidden="true"><span>万</span><span>益</span><span>律</span><span>所</span></span></div></div><span class="cvt">Luật Vạn Ích</span><span class="tap">Chạm để mở</span></div>
+    <div class="face back" id="b0"></div></div>
+   <div class="leaf" id="l1"><div class="face front" id="f1"></div><div class="face back" id="b1"></div></div>
+   <div class="leaf" id="l2"><div class="face front" id="f2"></div><div class="face back" id="b2"></div></div>
+  </div>
+ </div></div>
+ <div class="ctl"><button id="bcover">⟲ Về bìa</button><button id="bprev">← Trang trước</button><span class="ind" id="ind"></span><button id="bnext">Trang sau →</button></div>
+ <div class="tabs" id="tabs"></div>
+ <p class="note" id="hint">Chạm vào bìa sách để mở, hoặc dùng phím ← →. Bấm vào góc trang để lật.</p>
+ <section class="plain" id="plain" aria-label="Danh sách luật sư"></section>
+</main>
+<script>
+const RAW=`Nguyễn Minh Hoàng|阮明皇|Luật sư điều hành|VCE|Đầu tư, M&A
+Trần Thu Hà|陈秋河|Luật sư thành viên|VC|Hợp đồng song ngữ
+Lê Quốc Bảo|黎国宝|Luật sư thành viên|VE|Tranh tụng, trọng tài
+Phạm Ngọc Lan|范玉兰|Luật sư thành viên|VC|Thu hồi công nợ
+Đỗ Hồng Ngọc|杜红玉|Luật sư thành viên|VC|Sở hữu trí tuệ
+Vũ Đức Anh|武德英|Luật sư thành viên|VCE|M&A, thuế
+Hoàng Thị Mai|黄氏梅|Luật sư|VC|Thành lập doanh nghiệp
+Phan Văn Khải|潘文凯|Luật sư|VCE|Đầu tư nước ngoài
+Bùi Thanh Tùng|裴青松|Luật sư|VC|Cấp phép đầu tư
+Đặng Khánh Linh|邓庆玲|Luật sư|VE|Quản trị doanh nghiệp
+Ngô Gia Huy|吴嘉辉|Chuyên viên pháp lý|VC|Hồ sơ doanh nghiệp
+Lý Thảo Vy|李草薇|Chuyên viên pháp lý|VC|Chủ sở hữu hưởng lợi
+Trương Minh Châu|张明珠|Luật sư|VC|Soạn thảo hợp đồng
+Đinh Quang Vinh|丁光荣|Luật sư|VCE|Hợp đồng thương mại
+Dương Bảo Ngọc|杨宝玉|Luật sư|VC|Đối chiếu song ngữ
+Mai Thu Trang|梅秋庄|Luật sư|VC|Lao động, nhân sự
+Hồ Đức Thịnh|胡德盛|Chuyên viên pháp lý|VC|Giấy phép lao động
+Lương Yến Nhi|梁燕儿|Chuyên viên pháp lý|VC|Nội quy lao động
+Cao Văn Hùng|高文雄|Luật sư tranh tụng|VE|Tòa án, trọng tài
+Võ Thị Hạnh|武氏幸|Luật sư|VC|Thu hồi công nợ
+Chu Minh Đạt|朱明达|Luật sư|VC|Thi hành án
+Tạ Phương Anh|谢芳英|Luật sư|VCE|Tranh chấp thương mại
+Lâm Quốc Việt|林国越|Chuyên viên pháp lý|VC|Chứng cứ, vi bằng
+Kiều Thanh Hà|乔清河|Chuyên viên pháp lý|VC|Hồ sơ tố tụng`.split('\n').map(l=>l.split('|'));
+const GR=[["Ban điều hành","领导团队"],["Đầu tư &amp; Doanh nghiệp","投资企业"],["Hợp đồng &amp; Lao động","合同劳动"],["Tranh tụng &amp; Thu hồi nợ","诉讼债务"]],NUM=['一','二','三','四'],LN={V:'VI',C:'中文',E:'EN'};
+const esc=t=>t.replace(/&/g,'&amp;');
+RAW.forEach((r,i)=>r.i=i);
+const FEM=new Set([1,3,4,6,9,11,12,14,15,17,19,21,23]);
+function portrait(i){
+ const f=FEM.has(i),pk=(a,k)=>a[(i*k+(i>>1))%a.length];
+ const skin=pk(['#f0cfa8','#e8bf94','#f3d6b5','#e2b68a'],3),neck=pk(['#dcb68c','#d4a67a','#e2c19a','#cfa073'],3);
+ const hair=pk(['#1b1410','#2a1a12','#3a2a20','#16161a'],5);
+ const suit=pk(f?['#2b3a6b','#6a2f36','#3b3b44','#2e4a45']:['#1f2a55','#2d2d35','#3a2b2a','#25403c'],7);
+ const bg=pk(['#d9c7a0','#c8d3d6','#dcc5b4','#c9d4c0','#d5cbe0'],11);
+ const tie=pk(['#b5362a','#8b3422','#1a2f86','#7a6a2a'],13),glasses=(i%3===0);
+ const back=f?`<path d="M19 50C13 22 27 9 40 9s27 13 21 41l3 32H16z" fill="${hair}"/>`:'';
+ const top=f?`<path d="M24 45C20 22 31 15 41 15c12 0 19 8 15 30-1-13-8-19-18-19-7 3-11 9-14 19z" fill="${hair}"/>`
+  :`<path d="M24 41C21 22 31 16 41 16c11 0 18 7 15 25-2-9-8-14-16-14s-13 5-16 14z" fill="${hair}"/>`;
+ const body=f?`<path d="M31 73l9 15 9-15z" fill="#f6efe0"/><path d="M31 73l9 15-5 12H20z M49 73l-9 15 5 12h15z" fill="${suit}" opacity=".0"/>`
+  :`<path d="M31 73l9 14 9-14z" fill="#f6efe0"/><path d="M38 80h4l2 18-4 2-4-2z" fill="${tie}"/><path d="M31 73l9 14-4 3-8-12zM49 73l-9 14 4 3 8-12z" fill="#fff" opacity=".85"/>`;
+ const gl=glasses?`<g fill="none" stroke="#3a2414" stroke-width="1.1"><circle cx="33.5" cy="43" r="5"/><circle cx="46.5" cy="43" r="5"/><path d="M38.5 43h3"/></g>`:'';
+ return `<svg viewBox="0 0 80 100" role="img" aria-label="Ảnh chân dung ${RAW[i][0]}"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="#b79a6e"/></linearGradient></defs><rect width="80" height="100" fill="url(#g${i})"/>${back}<path d="M4 100c2-22 18-28 36-28s34 6 36 28z" fill="${suit}"/>${body}<rect x="34" y="57" width="12" height="18" rx="5" fill="${neck}"/><ellipse cx="25.5" cy="44" rx="2.6" ry="4" fill="${skin}"/><ellipse cx="54.5" cy="44" rx="2.6" ry="4" fill="${skin}"/><ellipse cx="40" cy="42" rx="15" ry="18" fill="${skin}"/>${top}<g stroke="${hair}" stroke-width="1.4" stroke-linecap="round"><path d="M31 38.5h5M44 38.5h5"/></g><circle cx="34" cy="43" r="1.5" fill="#2a1a12"/><circle cx="46" cy="43" r="1.5" fill="#2a1a12"/>${gl}<path d="M40 44l-1.5 6h3" fill="none" stroke="#b78760" stroke-width="1"/><path d="M35.5 54.5q4.5 3 9 0" fill="none" stroke="#8a4a3a" stroke-width="1.3" stroke-linecap="round"/></svg>`}
+const cell=r=>`<div class="lw"><div class="ph">${portrait(r.i)}<span class="sl" aria-hidden="true">${r[1][0]}</span></div><div class="inf"><div class="nm"><b>${r[0]}</b><i>${r[1]}</i></div><p class="rl">${r[2]}</p><div class="fc">${esc(r[4])}</div><div class="lg">${[...r[3]].map(c=>`<span>${LN[c]}</span>`).join('')}</div></div></div>`;
+const page=(g,n)=>`<div class="pg"><div class="fr"></div><div class="hd2"><b>${GR[g][0]}</b><i>${GR[g][1]}</i></div><div class="gr">${RAW.slice(g*6,g*6+6).map(cell).join('')}</div><div class="pn">— ${NUM[n]} —</div><span class="corner ${n%2?'cr':'cl'}" role="button" tabindex="0" aria-label="${n%2?'Lật trang sau':'Lật trang trước'}"></span></div>`;
+const colo=`<div class="pg"><div class="fr"></div><div class="cp"><div class="big">跋</div><p>Lời cuối</p><p>Mỗi luật sư trong cuốn danh bạ này đều làm việc trực tiếp bằng tiếng Việt, tiếng Trung hoặc cả hai. Hãy chọn người phù hợp với vụ việc của bạn.</p><dl><dt>Điện thoại</dt><dd>0900 123 456</dd><dt>Email</dt><dd>lienhe@vanichlaw.vn</dd><dt>Văn phòng</dt><dd>Số 1 Đường mẫu, Quận 1, TP. Hồ Chí Minh</dd></dl><span class="seal" aria-hidden="true"><span>万</span><span>益</span><span>律</span><span>所</span></span><p style="font-size:11px;margin-top:16px;opacity:.7">Tên và thông tin trong danh bạ là dữ liệu mẫu.</p></div><div class="pn">— 终 —</div><span class="corner cl" role="button" tabindex="0" aria-label="Lật trang trước"></span></div>`;
+b0.innerHTML=page(0,0);f1.innerHTML=page(1,1);b1.innerHTML=page(2,2);f2.innerHTML=page(3,3);b2.innerHTML=colo;
+const leaves=[l0,l1,l2],N=3,W=600,H=760,LB=['Bìa sách','Trang 一 – 二','Trang 三 – 四','Lời cuối'];let cur=0;
+tabs.innerHTML=LB.map((t,i)=>`<button data-n="${i}">${t}</button>`).join('');
+function z(){leaves.forEach((l,i)=>{l.style.zIndex=i<cur?i+1:N-i;l.style.setProperty('--tz',((i<cur?i+1:N-i)*.6)+'px');l.style.transitionDelay='0ms'})}
+function go(n){n=Math.max(0,Math.min(N,n));if(n===cur)return;const d=n>cur?1:-1,s=Math.min(n,cur),e=Math.max(n,cur);
+ for(let i=s;i<e;i++){const l=leaves[i];l.style.transitionDelay=((d>0?i-s:e-1-i)*140)+'ms';l.style.zIndex=900+(d>0?i:N-i);l.style.setProperty('--tz','8px')}
+ cur=n;leaves.forEach((l,i)=>l.classList.toggle('flip',i<cur));book.classList.toggle('closed',cur===0);book.classList.toggle('ended',cur===N);ui();setTimeout(z,1150+(e-s)*140)}
+function ui(){ind.textContent=LB[cur];bprev.disabled=cur===0;bnext.disabled=cur===N;bcover.disabled=cur===0;hint.style.visibility=cur===0?'visible':'hidden';[...tabs.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur))}
+bnext.onclick=()=>go(cur+1);bprev.onclick=()=>go(cur-1);bcover.onclick=()=>go(0);
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.n)};
+cover.onclick=()=>go(1);cover.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(1)}};
+book.addEventListener('click',e=>{const c=e.target.closest('.corner');if(c)go(c.classList.contains('cr')?cur+1:cur-1)});
+book.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.corner');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(c.classList.contains('cr')?cur+1:cur-1)}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+function fit(){const k=Math.min(1.2,(innerWidth-40)/(2*W),(innerHeight-230)/H);document.getElementById('fit').style.setProperty('--k',Math.max(.3,k))}
+addEventListener('resize',fit);fit();z();ui();
+plain.innerHTML=GR.map((g,i)=>`<h2><span>${g[0]}</span><i>${g[1]}</i></h2>`+RAW.slice(i*6,i*6+6).map(cell).join('')).join('');
+</script>
+</body>
+</html>

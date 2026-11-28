@@ -31,7 +31,6 @@ export function Header() {
   const isAboutActive =
     pathname?.startsWith(`/${lang}/about`) ||
     pathname?.startsWith(`/${lang}/lawyers`) ||
-    pathname?.startsWith(`/${lang}/corridor`) ||
     pathname?.startsWith(`/${lang}/offices`);
   const isServicesActive = pathname?.startsWith(`/${lang}/legal-services`);
   const isPostsActive = pathname?.startsWith(`/${lang}/posts`);
@@ -166,14 +165,6 @@ export function Header() {
                   >
                     <span>Đội ngũ luật sư</span>
                     <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">团队</em>
-                  </Link>
-                  <Link
-                    href={`/${lang}/corridor`}
-                    onClick={() => setOpenDropdown(null)}
-                    className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                  >
-                    <span>Hành lang Việt – Trung</span>
-                    <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">走廊</em>
                   </Link>
                   <Link
                     href={`/${lang}/offices`}
@@ -452,15 +443,6 @@ export function Header() {
                 className={`block p-4 ${pathname?.startsWith(`/${lang}/lawyers`) ? "text-[#a3171e] bg-[#fbf7ee]" : "text-[#0b1d3f]"}`}
               >
                 Đội ngũ luật sư
-              </Link>
-            </li>
-            <li className="border-t border-[#e7dcc3]">
-              <Link
-                href={`/${lang}/corridor`}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block p-4 ${pathname?.startsWith(`/${lang}/corridor`) ? "text-[#a3171e] bg-[#fbf7ee]" : "text-[#0b1d3f]"}`}
-              >
-                Hành lang Việt – Trung
               </Link>
             </li>
             <li className="border-t border-[#e7dcc3]">

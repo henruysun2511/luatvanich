@@ -27,8 +27,6 @@ export function SideRail() {
   let pageTitle = "Luật Vạn Ích";
   if (pathname.includes("/legal-services")) {
     pageTitle = "Dịch vụ pháp lý";
-  } else if (pathname.includes("/corridor")) {
-    pageTitle = "Hành lang Trung – Việt";
   } else if (pathname.includes("/posts")) {
     pageTitle = "Tiêu điểm luật";
   } else if (pathname.includes("/offices")) {

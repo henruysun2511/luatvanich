@@ -136,14 +136,6 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href={`/${lang}/corridor`}
-                  className="hover:text-[#f0d28a] transition-colors block"
-                >
-                  {isZh ? "中越法治走廊" : "Hành lang Việt – Trung"}
-                </Link>
-              </li>
-              <li>
-                <Link
                   href={`/${lang}/offices`}
                   className="hover:text-[#f0d28a] transition-colors block"
                 >
