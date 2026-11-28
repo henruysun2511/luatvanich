@@ -255,10 +255,10 @@ export const PARTNERS_DATA: PartnerLogoItem[] = [
 
 // 7. Thống kê Hoàng gia mặc định
 export const HOME_STATS: StatItem[] = [
-  { num: "30", hz: "年", label: "năm hành nghề (1996 - 2026)" },
-  { num: "4.000", hz: "案", label: "hồ sơ & trợ giúp pháp lý" },
-  { num: "300", hz: "团", label: "luật sư và chuyên viên" },
-  { num: "12", hz: "城", label: "văn phòng trong mạng lưới" },
+  { num: "1996", hz: "年", label: "Năm thành lập trụ sở chính", labelZh: "总所设立年份" },
+  { num: "≈ 300", hz: "团", label: "Luật sư và nhân sự chuyên môn", labelZh: "专业律师与团队成员" },
+  { num: "3", hz: "点", label: "Đầu mối: Nam Ninh, Sùng Tả, Hà Nội", labelZh: "核心枢纽：南宁、崇左、河内" },
+  { num: "5", hz: "业", label: "Lĩnh vực trọng điểm", labelZh: "核心业务领域" },
 ];
 
 // 8. Quy trình 4 bước

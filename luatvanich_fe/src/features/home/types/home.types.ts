@@ -48,6 +48,7 @@ export interface StatItem {
   num: string;
   hz: string;
   label: string;
+  labelZh?: string;
 }
 
 export interface WorkflowStepItem {
