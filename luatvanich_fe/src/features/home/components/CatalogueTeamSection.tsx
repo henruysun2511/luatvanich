@@ -25,13 +25,13 @@ const PORTRAIT_MAP: Record<string, string> = {
   jz: "/images/lawyers/jiang-nvzhen.png",
   la: "/images/lawyers/liu-ai.png",
   qk: "/images/lawyers/qin-kaiyi.png",
-  hc: "/images/lawyers/luat-su-hoang-thuong-quan-portrait.jpeg",
-  lt: "/images/lawyers/luat-su-le-chi-chinh-card.png",
+  hc: "/images/lawyers/huang-changjun.jpeg",
+  lt: "/images/lawyers/le-chi-trinh.png",
   at: "/images/lawyers/tran-anh-tu.jpg",
   th: "/images/lawyers/tran-thi-hang.jpg",
-  ht: "/images/lawyers/luat-su-tuong-nu-trinh-portrait.jpeg",
-  dh: "/images/lawyers/luat-su-lieu-ai-portrait.jpeg",
-  tm: "/images/lawyers/luat-su-dam-khai-dat-portrait.jpeg",
+  ht: "/images/lawyers/hoang-thuong-ha.jpeg",
+  dh: "/images/lawyers/duong-huyen.jpeg",
+  tm: "/images/lawyers/tran-tra-my.jpeg",
 };
 
 function getPortrait(id: string): string {
@@ -168,7 +168,7 @@ export function CatalogueTeamSection() {
       {/* Leader card prominence (.lcp) */}
       <div className="dk lcp">
         <ScrollReveal className="pt" variant="fadeLeft">
-          <img src="/images/lawyers/luat-su-lang-than-portrait.jpeg" alt="Ling Chen" />
+          <img src="/images/lawyers/ling-chen.jpeg" alt="Ling Chen" />
           <b>Người sáng lập</b>
         </ScrollReveal>
         <ScrollReveal variant="fadeRight" delay={0.1}>

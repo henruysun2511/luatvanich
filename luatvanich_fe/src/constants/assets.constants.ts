@@ -5,7 +5,7 @@
 
 export const LAWYER_ASSETS = {
   langThan: {
-    portrait: "/images/lawyers/luat-su-lang-than-portrait.jpeg",
+    portrait: "/images/lawyers/ling-chen.jpeg",
     nameVi: "Lăng Thần",
     nameZh: "凌晨",
     roleVi: "Giám đốc Văn phòng Vạn Ích Hà Nội & Sùng Tả",
@@ -17,7 +17,7 @@ export const LAWYER_ASSETS = {
     ],
   },
   lieuAi: {
-    portrait: "/images/lawyers/luat-su-lieu-ai-portrait.jpeg",
+    portrait: "/images/lawyers/liu-ai.png",
     nameVi: "Liễu Ái",
     nameZh: "柳爱",
     roleVi: "Luật sư chuyên trách Văn phòng Hà Nội (Có giấy phép tại VN)",
@@ -28,7 +28,7 @@ export const LAWYER_ASSETS = {
     ],
   },
   tuongNuTrinh: {
-    portrait: "/images/lawyers/luat-su-tuong-nu-trinh-portrait.jpeg",
+    portrait: "/images/lawyers/jiang-nvzhen.png",
     nameVi: "Tưởng Nữ Trinh",
     nameZh: "蒋女贞",
     roleVi: "Luật sư song ngữ Trung – Việt Văn phòng Bắc Kinh",
@@ -37,7 +37,7 @@ export const LAWYER_ASSETS = {
     licenses: ["/images/licenses/giay-phep-tuong-nu-trinh.png"],
   },
   damKhaiDat: {
-    portrait: "/images/lawyers/luat-su-dam-khai-dat-portrait.jpeg",
+    portrait: "/images/lawyers/qin-kaiyi.png",
     nameVi: "Đàm Khải Dật",
     nameZh: "覃恺逸",
     roleVi: "Thạc sĩ, Luật sư song ngữ Trung – Anh Văn phòng Nam Ninh",
@@ -45,7 +45,7 @@ export const LAWYER_ASSETS = {
     licenses: ["/images/licenses/giay-phep-dam-khai-dat.jpeg"],
   },
   hoangThuongQuan: {
-    portrait: "/images/lawyers/luat-su-hoang-thuong-quan-portrait.jpeg",
+    portrait: "/images/lawyers/huang-changjun.jpeg",
     nameVi: "Hoàng Thường Quân",
     nameZh: "黄嫦君",
     roleVi: "Thạc sĩ, Luật sư tư vấn doanh nghiệp Văn phòng Nam Ninh",
@@ -53,7 +53,7 @@ export const LAWYER_ASSETS = {
     licenses: ["/images/licenses/giay-phep-hoang-thuong-quan.png"],
   },
   leChiChinh: {
-    card: "/images/lawyers/luat-su-le-chi-chinh-card.png",
+    card: "/images/lawyers/le-chi-trinh.png",
     nameVi: "Lê Chí Chinh (Lê Chí Trinh)",
     nameZh: "黎志征",
     roleVi: "Giám đốc Viễn Dương Legal · Trọng tài viên Trọng tài Việt – Trung",
