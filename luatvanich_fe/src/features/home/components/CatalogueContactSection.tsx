@@ -15,7 +15,7 @@ export function CatalogueContactSection() {
       <div className="w">
         <ScrollReveal className="poster" variant="scaleUp">
           <img
-            src="/images/catalogue/contact/contact-poster.jpg"
+            src="/images/contact/contact-poster.jpg"
             alt="Liên hệ Vạn Ích"
           />
           <div className="pt2">
@@ -90,14 +90,14 @@ export function CatalogueContactSection() {
               <div className="qr">
                 <figure>
                   <img
-                    src="/images/catalogue/contact/qr-main.jpg"
+                    src="/images/contact/qr-main.jpg"
                     alt="QR WeChat trụ sở chính"
                   />
                   WeChat trụ sở chính
                 </figure>
                 <figure>
                   <img
-                    src="/images/catalogue/contact/qr-lingchen.jpg"
+                    src="/images/contact/qr-lingchen.jpg"
                     alt="QR WeChat luật sư Ling Chen"
                   />
                   WeChat của luật sư Ling Chen

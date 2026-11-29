@@ -92,7 +92,7 @@ export function CatalogueNetworkSection() {
 
           <ScrollReveal className="evt" variant="fadeRight" delay={0.1}>
             <img
-              src="/images/catalogue/network/network-exchange.jpg"
+              src="/images/network/network-exchange.jpg"
               alt="Hoạt động giao lưu Việt–Trung"
             />
             <div className="cap">

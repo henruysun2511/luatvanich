@@ -18,21 +18,24 @@ interface TeamGroup {
   members: TeamMember[];
 }
 
-// Ưu tiên dùng ảnh từ /public/images/lawyers/ cho các thành viên có ảnh trùng khớp:
-// - lt (Lê Chí Trinh): đúng luật sư Lê Chí Trinh (120KB)
-// - ht (Hoàng Thương Hà): khớp trang 4 PDF
-// - dh (Dương Huyền): khớp trang 5 PDF (281KB)
-// - tm (Trần Trà My): khớp trang 5 PDF (178KB)
-// Các thành viên còn lại dùng /images/catalogue/team/<id>.jpg
+// Toàn bộ ảnh đội ngũ đã được quy hoạch về /public/images/lawyers/
 const PORTRAIT_MAP: Record<string, string> = {
+  lb: "/images/lawyers/ling-bin.jpg",
+  wu: "/images/lawyers/wu-guanghong.jpg",
+  jz: "/images/lawyers/jiang-nvzhen.jpg",
+  la: "/images/lawyers/liu-ai.jpg",
+  qk: "/images/lawyers/qin-kaiyi.jpg",
+  hc: "/images/lawyers/huang-changjun.jpg",
   lt: "/images/lawyers/luat-su-le-chi-chinh-card.png",
+  at: "/images/lawyers/tran-anh-tu.jpg",
+  th: "/images/lawyers/tran-thi-hang.jpg",
   ht: "/images/lawyers/luat-su-hoang-thuong-quan-portrait.jpeg",
   dh: "/images/lawyers/luat-su-lieu-ai-portrait.jpeg",
   tm: "/images/lawyers/luat-su-dam-khai-dat-portrait.jpeg",
 };
 
 function getPortrait(id: string): string {
-  return PORTRAIT_MAP[id] ?? `/images/catalogue/team/${id}.jpg`;
+  return PORTRAIT_MAP[id];
 }
 
 const TEAM_GROUPS: TeamGroup[] = [

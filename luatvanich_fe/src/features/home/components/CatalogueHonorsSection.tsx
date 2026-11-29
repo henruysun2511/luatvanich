@@ -4,12 +4,12 @@ import React, { useRef } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const HONORS_LIST = [
-  { id: "h1", year: "2005", zh: "全国优秀律师事务所", vi: "Xuất sắc toàn quốc" },
-  { id: "h2", year: "2011", zh: "全国优秀律师事务所", vi: "Xuất sắc toàn quốc" },
-  { id: "h3", year: "2008–10", zh: "广西优秀律师事务所", vi: "Xuất sắc tại Quảng Tây" },
-  { id: "h4", year: "2020", zh: "全国文明单位", vi: "Văn minh" },
-  { id: "h5", year: "2019", zh: "先进集体", vi: "Dịch vụ pháp luật công" },
-  { id: "h6", year: "2023", zh: "先进集体", vi: "Dịch vụ pháp luật công" },
+  { id: "h1", year: "2005", zh: "全国优秀律师事务所", vi: "Xuất sắc toàn quốc", src: "/images/awards/bang-khen-pho-bien-phap-luat-toan-khu.jpeg" },
+  { id: "h2", year: "2011", zh: "全国优秀律师事务所", vi: "Xuất sắc toàn quốc", src: "/images/awards/chung-nhan-dang-vien-xuat-sac.jpeg" },
+  { id: "h3", year: "2008–10", zh: "广西优秀律师事务所", vi: "Xuất sắc tại Quảng Tây", src: "/images/awards/danh-hieu-luat-su-xuat-sac-sung-ta.jpeg" },
+  { id: "h4", year: "2020", zh: "全国文明单位", vi: "Văn minh", src: "/images/awards/bang-khen-bo-tu-phap-trung-quoc.jpeg" },
+  { id: "h5", year: "2019", zh: "先进集体", vi: "Dịch vụ pháp luật công", src: "/images/awards/bang-khen-doan-luat-su-quang-tay.jpeg" },
+  { id: "h6", year: "2023", zh: "先进集体", vi: "Dịch vụ pháp luật công", src: "/images/awards/bang-khen-dang-bo-quang-tay.jpeg" },
 ];
 
 export function CatalogueHonorsSection() {
@@ -91,7 +91,7 @@ export function CatalogueHonorsSection() {
                 <figure key={idx} className="pl" style={{ margin: 0 }}>
                   <span className="y">{item.year}</span>
                   <img
-                    src={`/images/catalogue/honors/${item.id}.jpg`}
+                    src={item.src}
                     alt={`${item.vi} ${item.year}`}
                   />
                   <p>

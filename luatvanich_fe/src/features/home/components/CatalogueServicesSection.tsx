@@ -22,7 +22,7 @@ export function CatalogueServicesSection() {
           <figure>
             <span className="k">01</span>
             <img
-              src="/images/catalogue/services/service-1.jpg"
+              src="/images/services/service-1.jpg"
               alt="Đầu tư và M&A"
             />
             <figcaption>
@@ -32,7 +32,7 @@ export function CatalogueServicesSection() {
           <figure>
             <span className="k">02</span>
             <img
-              src="/images/catalogue/services/service-2.jpg"
+              src="/images/services/service-2.jpg"
               alt="Cố vấn và tuân thủ"
             />
             <figcaption>
@@ -42,7 +42,7 @@ export function CatalogueServicesSection() {
           <figure>
             <span className="k">03</span>
             <img
-              src="/images/catalogue/services/service-3.jpg"
+              src="/images/services/service-3.jpg"
               alt="Hỗ trợ doanh nghiệp"
             />
             <figcaption>
@@ -52,7 +52,7 @@ export function CatalogueServicesSection() {
           <figure>
             <span className="k">04</span>
             <img
-              src="/images/catalogue/services/service-4.jpg"
+              src="/images/services/service-4.jpg"
               alt="Giải quyết tranh chấp"
             />
             <figcaption>
