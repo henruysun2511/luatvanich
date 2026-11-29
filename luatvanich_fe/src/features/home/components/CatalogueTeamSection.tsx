@@ -17,6 +17,22 @@ interface TeamGroup {
   members: TeamMember[];
 }
 
+// Map ID → ảnh chất lượng cao từ /public/images/lawyers/
+// Fallback về /images/catalogue/team/<id>.jpg nếu không có ảnh riêng
+const PORTRAIT_MAP: Record<string, string> = {
+  lt: "/images/lawyers/luat-su-le-chi-chinh-card.png",
+  ht: "/images/lawyers/luat-su-hoang-thuong-quan-portrait.jpeg",
+  th: "/images/lawyers/luat-su-tuong-nu-trinh-portrait.jpeg",
+  at: "/images/lawyers/luat-su-lang-than-portrait.jpeg",
+  dh: "/images/lawyers/luat-su-lieu-ai-portrait.jpeg",
+  wu: "/images/lawyers/catalogue_p8_xref376_400x524.png",
+  lb: "/images/lawyers/catalogue_p4_xref351_880x712.png",
+};
+
+function getPortrait(id: string): string {
+  return PORTRAIT_MAP[id] ?? `/images/catalogue/team/${id}.jpg`;
+}
+
 const TEAM_GROUPS: TeamGroup[] = [
   {
     labelVi: "Phía Trung Quốc",
@@ -147,7 +163,7 @@ export function CatalogueTeamSection() {
       {/* Leader card prominence (.lcp) */}
       <div className="dk lcp">
         <div className="pt rv">
-          <img src="/images/catalogue/team/ling-chen.jpg" alt="Ling Chen" />
+          <img src="/images/lawyers/luat-su-dam-khai-dat-portrait.jpeg" alt="Ling Chen" />
           <b>Người sáng lập</b>
         </div>
         <div className="rv">
@@ -210,7 +226,7 @@ export function CatalogueTeamSection() {
               <article key={idx} className="pc">
                 <div className="ph">
                   <img
-                    src={`/images/catalogue/team/${p.id}.jpg`}
+                    src={getPortrait(p.id)}
                     alt={p.name}
                   />
                   <div>

@@ -16,7 +16,7 @@ export function HeroSection() {
     >
       {/* 1. Ảnh kiến trúc Tòa tháp Cửu Châu Quốc Tế (Jiuzhou International) với hiệu ứng Ken Burns */}
       <img
-        src="/images/office/hero-bg-van-ich.jpeg"
+        src="/images/office/catalogue_p1_xref49_1448x1086.jpeg"
         alt={
           isZh
             ? "广西万益律师事务所总部大楼及河内分所"

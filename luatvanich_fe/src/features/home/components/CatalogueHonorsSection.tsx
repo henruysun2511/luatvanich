@@ -39,7 +39,7 @@ export function CatalogueHonorsSection() {
 
         <div className="gp rv">
           <img
-            src="/images/catalogue/team/team-group.jpg"
+            src="/images/office/tap-the-van-ich.png"
             alt="Tập thể luật sư Vạn Ích Quảng Tây"
           />
           <div className="in">
