@@ -2,7 +2,7 @@
 
 import React from "react";
 import { EyebrowBadge } from "@/components/ui/eyebrow-badge";
-import { PARTNERS_DATA } from "../constants/home.constants";
+import { PARTNERS_DATA } from "../../constants/home.constants";
 
 export function HomePartnersSection() {
   return (

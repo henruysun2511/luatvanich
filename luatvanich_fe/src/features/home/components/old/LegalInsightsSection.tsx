@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import { EyebrowBadge } from "@/components/ui/eyebrow-badge";
-import { INSIGHTS_DATA } from "../constants/home.constants";
+import { INSIGHTS_DATA } from "../../constants/home.constants";
 import { scrollToAnchor } from "@/lib/utils";
 
 export function LegalInsightsSection() {

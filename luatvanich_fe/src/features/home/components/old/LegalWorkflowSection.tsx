@@ -2,7 +2,7 @@
 
 import React from "react";
 import { EyebrowBadge } from "@/components/ui/eyebrow-badge";
-import { WORKFLOW_STEPS } from "../constants/home.constants";
+import { WORKFLOW_STEPS } from "../../constants/home.constants";
 
 export function LegalWorkflowSection() {
   return (

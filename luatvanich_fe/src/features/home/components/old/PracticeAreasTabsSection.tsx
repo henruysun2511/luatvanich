@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { EyebrowBadge } from "@/components/ui/eyebrow-badge";
-import { TABS_DATA } from "../constants/home.constants";
+import { TABS_DATA } from "../../constants/home.constants";
 
 interface PracticeAreasTabsSectionProps {
   initialTab?: number;

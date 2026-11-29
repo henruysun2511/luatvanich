@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { EyebrowBadge } from "@/components/ui/eyebrow-badge";
-import { GLOSSARY_TERMS } from "../constants/home.constants";
+import { GLOSSARY_TERMS } from "../../constants/home.constants";
 
 export function LegalGlossarySection() {
   const [searchQuery, setSearchQuery] = useState("");

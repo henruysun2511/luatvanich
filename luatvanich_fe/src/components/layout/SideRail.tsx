@@ -15,6 +15,7 @@ export function SideRail() {
   const params = useParams();
   const pathname = usePathname();
   const lang = (params?.lang as string) || "vi";
+  const isZh = lang === "zh-CN" || lang === "zh";
 
   // Check if on homepage
   const isHome =
@@ -57,7 +58,7 @@ export function SideRail() {
   useEffect(() => {
     if (!isHome) return;
 
-    const sectionIds = ["top", "linhvuc", "thuatngu", "quytrinh", "doingu", "gocnhin", "lienhe"];
+    const sectionIds = ["top", "gioithieu", "nentang", "doingu", "uuthe", "dichvu", "mangluoi", "lienhe"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -117,12 +118,13 @@ export function SideRail() {
           /* Danh sách anchor sections khi ở trang chủ */
           <nav className="flex flex-col gap-5 items-center my-auto">
             {[
-              { id: "linhvuc", num: "01", label: "Lĩnh vực" },
-              { id: "thuatngu", num: "02", label: "Thuật ngữ" },
-              { id: "quytrinh", num: "03", label: "Quy trình" },
-              { id: "doingu", num: "04", label: "Đội ngũ" },
-              { id: "gocnhin", num: "05", label: "Góc nhìn" },
-              { id: "lienhe", num: "06", label: "Liên hệ" },
+              { id: "gioithieu", num: "01", label: isZh ? "简介" : "Giới thiệu" },
+              { id: "nentang", num: "02", label: isZh ? "资质" : "Danh hiệu" },
+              { id: "doingu", num: "03", label: isZh ? "团队" : "Đội ngũ" },
+              { id: "uuthe", num: "04", label: isZh ? "优势" : "Lợi thế" },
+              { id: "dichvu", num: "05", label: isZh ? "业务" : "Dịch vụ" },
+              { id: "mangluoi", num: "06", label: isZh ? "网络" : "Mạng lưới" },
+              { id: "lienhe", num: "07", label: isZh ? "联系" : "Liên hệ" },
             ].map((item) => (
               <Link
                 key={item.id}

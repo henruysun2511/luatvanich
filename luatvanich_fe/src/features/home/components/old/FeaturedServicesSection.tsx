@@ -2,7 +2,7 @@
 
 import React from "react";
 import { EyebrowBadge } from "@/components/ui/eyebrow-badge";
-import { FEATURED_SERVICES } from "../constants/home.constants";
+import { FEATURED_SERVICES } from "../../constants/home.constants";
 
 interface FeaturedServicesSectionProps {
   onServiceClick?: (tabIdx: number) => void;

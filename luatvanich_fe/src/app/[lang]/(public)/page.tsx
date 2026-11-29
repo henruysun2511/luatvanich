@@ -4,52 +4,48 @@ import React from "react";
 import {
   HeroSection,
   HomeStatsSection,
-  FeaturedServicesSection,
-  PracticeAreasTabsSection,
-  LegalGlossarySection,
-  LegalWorkflowSection,
-  LawyersCarouselSection,
-  LegalInsightsSection,
-  HomePartnersSection,
-  ConsultationBookingSection,
+  CatalogueIntroSection,
+  CatalogueHonorsSection,
+  CatalogueTeamSection,
+  CatalogueAdvantagesSection,
+  CatalogueServicesSection,
+  CatalogueNetworkSection,
+  CatalogueContactSection,
 } from "@/features/home";
 import { MarqueeTicker } from "@/components/ui/marquee-ticker";
 
 export default function PublicHomePage() {
   return (
     <div className="relative font-sans text-slate-900 bg-white selection:bg-[#c29a45]/30">
-      {/* 1. Hero Banner chính & Sơ đồ hành lang Radar */}
+      {/* Hero Banner chính Tòa tháp Trụ sở Cửu Châu Quốc Tế */}
       <HeroSection />
 
-      {/* 2. Dải Ticker thuật ngữ vô tận */}
+      {/* Dải Ticker thuật ngữ vô tận */}
       <MarqueeTicker />
 
-      {/* 3. Dãy con số thống kê Hoàng gia */}
+      {/* Dãy con số thống kê Hoàng gia (.nums) */}
       <HomeStatsSection />
 
-      {/* 4. Sáu dịch vụ tiêu biểu */}
-      <FeaturedServicesSection />
+      {/* Section 01: Giới thiệu 简介 (#gioithieu) */}
+      <CatalogueIntroSection />
 
-      {/* 5. Khối lĩnh vực chuyên sâu (Interactive Tabs) */}
-      <PracticeAreasTabsSection />
+      {/* Section 02: Danh hiệu & Chứng chỉ 荣誉资质 (#nentang) */}
+      <CatalogueHonorsSection />
 
-      {/* 6. Từ điển pháp lý Việt – Trung */}
-      <LegalGlossarySection />
+      {/* Section 03: Đội ngũ 核心团队 (#doingu) */}
+      <CatalogueTeamSection />
 
-      {/* 7. Quy trình thụ lý 4 bước */}
-      <LegalWorkflowSection />
+      {/* Section 04: Lợi thế 核心优势 (#uuthe) */}
+      <CatalogueAdvantagesSection />
 
-      {/* 8. Đội ngũ luật sư */}
-      <LawyersCarouselSection />
+      {/* Section 05: Dịch vụ 业务版图 (#dichvu) */}
+      <CatalogueServicesSection />
 
-      {/* 9. Góc nhìn & Tiêu điểm luật */}
-      <LegalInsightsSection />
+      {/* Section 06: Mạng lưới 跨境服务网络 (#mangluoi) */}
+      <CatalogueNetworkSection />
 
-      {/* 10. Đối tác tiêu biểu */}
-      <HomePartnersSection />
-
-      {/* 11. Đặt lịch tư vấn & Mạng lưới văn phòng */}
-      <ConsultationBookingSection />
+      {/* Section 07: Liên hệ 联系我们 (#lienhe) & Dialog đặt lịch tư vấn */}
+      <CatalogueContactSection />
     </div>
   );
 }

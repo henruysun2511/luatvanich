@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import { EyebrowBadge } from "@/components/ui/eyebrow-badge";
-import { LAWYERS_DATA, HAIR_COLORS } from "../constants/home.constants";
+import { LAWYERS_DATA, HAIR_COLORS } from "../../constants/home.constants";
 import { scrollToAnchor } from "@/lib/utils";
 
 export function LawyersCarouselSection() {
