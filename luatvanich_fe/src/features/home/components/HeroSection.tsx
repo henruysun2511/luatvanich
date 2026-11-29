@@ -2,8 +2,6 @@
 
 import React from "react";
 import { useParams } from "next/navigation";
-import { EyebrowBadge } from "@/components/ui/eyebrow-badge";
-import { CorridorRadarMap } from "./CorridorRadarMap";
 import { scrollToAnchor } from "@/lib/utils";
 
 export function HeroSection() {
@@ -12,141 +10,102 @@ export function HeroSection() {
   const isZh = lang === "zh-CN" || lang === "zh";
 
   return (
-    <section className="relative bg-gradient-to-br from-[#08111f] via-[#14243d] to-[#1d3556] text-white overflow-hidden scroll-mt-20" id="top">
-      {/* Vector Kiến trúc Cao ốc Skyline */}
-      <svg
-        className="absolute left-0 right-0 bottom-0 w-full h-[140px] z-[1] opacity-50 pointer-events-none"
-        viewBox="0 0 1400 140"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <g fill="#17387a">
-          <rect x="0" y="90" width="52" height="50" />
-          <rect x="70" y="60" width="60" height="80" />
-          <rect x="140" y="80" width="68" height="60" />
-          <rect x="210" y="30" width="52" height="110" />
-          <rect x="280" y="70" width="60" height="70" />
-          <rect x="350" y="95" width="68" height="45" />
-          <rect x="420" y="45" width="52" height="95" />
-          <rect x="490" y="75" width="60" height="65" />
-          <rect x="560" y="20" width="68" height="120" />
-          <rect x="630" y="85" width="52" height="55" />
-          <rect x="700" y="55" width="60" height="85" />
-          <rect x="770" y="80" width="68" height="60" />
-          <rect x="840" y="40" width="52" height="100" />
-          <rect x="910" y="65" width="60" height="75" />
-          <rect x="980" y="90" width="68" height="50" />
-          <rect x="1050" y="50" width="52" height="90" />
-          <rect x="1120" y="75" width="60" height="65" />
-          <rect x="1190" y="25" width="68" height="115" />
-          <rect x="1260" y="70" width="52" height="70" />
-          <rect x="1330" y="85" width="60" height="55" />
-          <rect x="997" y="14" width="6" height="126" />
-          <circle cx="1000" cy="70" r="17" />
-          <circle cx="1000" cy="36" r="10" />
-          <rect x="990" y="92" width="20" height="48" />
-          <g transform="translate(1240 20)">
-            <path d="M0 40h90l-10 10H10z" />
-            <path d="M12 22h66l-8 10H20z" />
-            <path d="M24 6h42l-6 8H30z" />
-            <rect x="43" y="-14" width="4" height="22" />
-            <rect x="14" y="50" width="62" height="70" />
-          </g>
-        </g>
-      </svg>
+    <section
+      className="hero relative min-h-[700px] text-white flex items-center overflow-hidden bg-[#06122b] scroll-mt-20"
+      id="top"
+    >
+      {/* 1. Ảnh kiến trúc Tòa tháp Cửu Châu Quốc Tế (Jiuzhou International) với hiệu ứng Ken Burns */}
+      <img
+        src="/images/office/hero-bg-van-ich.jpeg"
+        alt={
+          isZh
+            ? "广西万益律师事务所总部大楼及河内分所"
+            : "Sảnh Văn phòng Luật sư Vạn Ích Quảng Tây tại Hà Nội"
+        }
+        className="absolute inset-0 w-full h-full object-cover object-[60%_50%] pointer-events-none animate-ken-burns z-0 select-none"
+      />
 
-      {/* Chữ Hán chìm khổng lồ 万益 */}
+      {/* 2. Lớp phủ Gradient kép (Dual Gradient Overlay) chuẩn vanich-catalogue:
+             - Gradient ngang 100deg: đậm bên trái (96% -> 72%) để chữ H1 đọc cực nét, nhạt bên phải (30%) để lộ kiến trúc & trụ thư pháp
+             - Gradient đứng 0deg: 85% ở đáy để hòa nhập tự nhiên vào dải ticker/stats */}
       <div
-        className="absolute -left-2 -bottom-16 font-hanzi font-bold text-[220px] lg:text-[340px] text-transparent select-none pointer-events-none z-[1] leading-none whitespace-nowrap"
-        style={{ WebkitTextStroke: "1px rgba(194, 154, 69, 0.22)" }}
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(100deg, rgba(6, 18, 43, 0.96) 18%, rgba(6, 18, 43, 0.72) 52%, rgba(6, 18, 43, 0.30) 100%), linear-gradient(0deg, rgba(6, 18, 43, 0.85) 0%, transparent 40%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* 3. Chữ Hán chìm khổng lồ 万益 (.big) */}
+      <div
+        className="big absolute -left-[10px] -bottom-[70px] z-[1] font-hanzi font-bold text-[180px] lg:text-[340px] leading-none text-transparent select-none pointer-events-none whitespace-nowrap"
+        style={{ WebkitTextStroke: "1px rgba(194, 154, 69, 0.25)" }}
         aria-hidden="true"
       >
         万益
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-[2] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[660px] pt-16 pb-28">
-        <div className="lg:col-span-7 space-y-6">
-          <EyebrowBadge
-            hz={isZh ? "链接中越 · 法律护航" : "链接中越 · 法律护航"}
-            text={isZh ? "广西万益（河内）律师事务所" : "Luật Vạn Ích (Hà Nội)"}
-            variant="tag"
-          />
+      {/* 4. Khối nội dung chính (.w) */}
+      <div className="relative z-[2] w-full max-w-[1160px] mx-auto px-6 sm:px-10 pt-[70px] pb-[120px] lg:pb-[150px]">
+        {/* Tag đỏ - vàng kim chuẩn catalog */}
+        <span className="inline-block bg-gradient-to-r from-[#a3171e] to-[#7c1015] text-[#f0d28a] px-5 py-[7px] border border-[#f0d28a]/50 font-sans italic text-[13px] tracking-[2px] shadow-sm mb-6">
+          {isZh ? "广西万益（河内）律师事务所" : "广西万益（河内）律师事务所"}
+        </span>
 
-          <h1 className="font-royal text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight">
-            {isZh ? (
-              <>
-                中越跨境法治走廊 ·{" "}
-                <i className="not-italic bg-gradient-to-r from-[#f6dc98] via-[#c29a45] to-[#f6dc98] bg-clip-text text-transparent">
-                  法律护航
-                </i>
-              </>
-            ) : (
-              <>
-                Hành lang pháp lý giữa{" "}
-                <i className="not-italic bg-gradient-to-r from-[#f6dc98] via-[#c29a45] to-[#f6dc98] bg-clip-text text-transparent">
-                  Việt Nam
-                </i>{" "}
-                và Trung Quốc.
-              </>
-            )}
-          </h1>
+        {/* Tiêu đề H1 chuẩn catalog */}
+        <h1 className="font-royal uppercase text-[36px] sm:text-[44px] lg:text-[76px] leading-[1.06] tracking-[-0.5px] max-w-[760px] mt-2 mb-4 text-white">
+          {isZh ? (
+            <>
+              广西万益律师事务所{" "}
+              <i className="not-italic font-medium font-royal bg-gradient-to-r from-[#f6dc98] via-[#c29a45] to-[#f6dc98] bg-clip-text text-transparent">
+                河内分所
+              </i>
+            </>
+          ) : (
+            <>
+              Văn phòng Luật sư{" "}
+              <i className="not-italic font-medium font-royal bg-gradient-to-r from-[#f6dc98] via-[#c29a45] to-[#f6dc98] bg-clip-text text-transparent">
+                Vạn Ích
+              </i>{" "}
+              Quảng Tây tại Hà Nội
+            </>
+          )}
+        </h1>
 
-          <p className="text-sm sm:text-base text-[#b6c0d6] max-w-lg leading-relaxed">
-            {isZh
-              ? "经越南司法部批准设立的中国境外涉外律师分支机构，汇聚中越双语资深律师与法学博士团队。全周期护航中资企业赴越投资落地、并购重组、合规风控与涉外争议解决。"
-              : "Chi nhánh hãng luật được Bộ Tư pháp cấp phép, quy tụ đội ngũ luật sư và tiến sĩ song ngữ Việt – Trung. Đồng hành toàn diện từ cấp phép đầu tư FDI, M&A, thẩm định pháp lý dự án đến giải quyết tranh chấp xuyên biên giới."}
-          </p>
+        {/* Đoạn mô tả định vị thương hiệu (.hero p) */}
+        <p className="text-[#c9d3e8] max-w-[470px] text-[15px] sm:text-[17px] leading-relaxed mb-8">
+          {isZh
+            ? "立足东盟前沿 · 赋能中越双向投资 · 护航跨境法治走廊。"
+            : "Kết nối Việt–Trung, đồng hành pháp lý vững chắc."}
+        </p>
 
-          <div className="flex flex-wrap items-center gap-6 pt-2">
-            <a
-              className="btn-royal"
-              href="#lienhe"
-              onClick={(e) => scrollToAnchor(e, "lienhe")}
-            >
-              {isZh ? "预约双语咨询 →" : "Đặt lịch tư vấn song ngữ →"}
-            </a>
-            <a
-              className="font-medium text-sm border-b border-white hover:text-[#f0d28a] hover:border-[#f0d28a] transition-colors pb-0.5"
-              href="#linhvuc"
-              onClick={(e) => scrollToAnchor(e, "linhvuc")}
-            >
-              {isZh ? "专业业务领域" : "Lĩnh vực chuyên sâu"}
-            </a>
-          </div>
-
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-4 text-xs text-[#c9d3e8]">
-            {isZh ? (
-              <>
-                <li className="flex items-center gap-2">
-                  <span className="text-[#f0d28a] font-bold">✓</span> 中越双语律师与法学博士团队
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-[#f0d28a] font-bold">✓</span> 贯通中越两国双重法域体系
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-[#f0d28a] font-bold">✓</span> 越南司法部合规备案分支机构
-                </li>
-              </>
-            ) : (
-              <>
-                <li className="flex items-center gap-2">
-                  <span className="text-[#f0d28a] font-bold">✓</span> Đội ngũ Luật sư &amp; Tiến sĩ song ngữ
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-[#f0d28a] font-bold">✓</span> Khép kín hai nền pháp luật Việt – Trung
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-[#f0d28a] font-bold">✓</span> Được Bộ Tư pháp cấp phép hoạt động
-                </li>
-              </>
-            )}
-          </ul>
+        {/* Cụm nút CTA (.cta) */}
+        <div className="flex items-center gap-[30px] flex-wrap">
+          <a
+            href="#lienhe"
+            onClick={(e) => scrollToAnchor(e, "lienhe")}
+            className="inline-flex items-center gap-3 hover:gap-4.5 bg-gradient-to-b from-[#c4252c] to-[#8f1218] text-white font-sans font-semibold text-[13px] tracking-[1.4px] uppercase px-7 py-4 shadow-[0_8px_20px_rgba(163,23,30,0.35)] transition-all duration-200"
+          >
+            {isZh ? "联系咨询 →" : "Liên hệ tư vấn →"}
+          </a>
+          <a
+            href="#gioithieu"
+            onClick={(e) => scrollToAnchor(e, "gioithieu")}
+            className="font-sans font-medium text-[14px] text-white border-b border-current pb-0.5 hover:text-[#f0d28a] transition-colors"
+          >
+            {isZh ? "查看介绍" : "Xem giới thiệu"}
+          </a>
         </div>
+      </div>
 
-        {/* Sơ đồ Bản đồ Hành lang Radar động */}
-        <div className="lg:col-span-5 flex justify-center">
-          <CorridorRadarMap />
-        </div>
+      {/* 5. Trụ thư pháp chữ Hán dọc góc phải (.vz) */}
+      <div
+        className="hidden lg:block absolute right-[max(24px,calc((100vw-var(--rail,0px)-1160px)/2+10px))] bottom-[150px] z-[2] font-hanzi font-bold text-[26px] text-[#f0d28a] tracking-[12px] py-[22px] px-[12px] bg-[#06122b]/75 border border-[#c29a45] backdrop-blur-[6px] select-none pointer-events-none"
+        style={{ writingMode: "vertical-rl" }}
+        aria-hidden="true"
+      >
+        连接中越 · 法律护航
       </div>
     </section>
   );

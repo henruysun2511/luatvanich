@@ -123,4 +123,25 @@
     content: '';
     @apply block w-14 h-[3px] bg-[#a3171e] mt-4;
   }
+
+  /* Animation Ken Burns cho Hero Background */
+  @keyframes heroKenBurns {
+    0% {
+      transform: scale(1.06);
+    }
+    100% {
+      transform: scale(1.0);
+    }
+  }
+
+  .animate-ken-burns {
+    animation: heroKenBurns 22s ease-out forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none !important;
+    transform: scale(1.0) !important;
+  }
 }
