@@ -25,11 +25,11 @@ const PORTRAIT_MAP: Record<string, string> = {
   jz: "/images/lawyers/jiang-nvzhen.jpg",
   la: "/images/lawyers/liu-ai.jpg",
   qk: "/images/lawyers/qin-kaiyi.jpg",
-  hc: "/images/lawyers/huang-changjun.jpg",
+  hc: "/images/lawyers/luat-su-hoang-thuong-quan-portrait.jpeg",
   lt: "/images/lawyers/luat-su-le-chi-chinh-card.png",
   at: "/images/lawyers/tran-anh-tu.jpg",
   th: "/images/lawyers/tran-thi-hang.jpg",
-  ht: "/images/lawyers/luat-su-hoang-thuong-quan-portrait.jpeg",
+  ht: "/images/lawyers/luat-su-tuong-nu-trinh-portrait.jpeg",
   dh: "/images/lawyers/luat-su-lieu-ai-portrait.jpeg",
   tm: "/images/lawyers/luat-su-dam-khai-dat-portrait.jpeg",
 };
