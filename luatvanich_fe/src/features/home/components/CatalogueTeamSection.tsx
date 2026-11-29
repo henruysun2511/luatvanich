@@ -20,11 +20,11 @@ interface TeamGroup {
 
 // Toàn bộ ảnh đội ngũ đã được quy hoạch về /public/images/lawyers/
 const PORTRAIT_MAP: Record<string, string> = {
-  lb: "/images/lawyers/ling-bin.jpg",
+  lb: "/images/lawyers/ling-bin.png",
   wu: "/images/lawyers/wu-guanghong.jpg",
-  jz: "/images/lawyers/jiang-nvzhen.jpg",
-  la: "/images/lawyers/liu-ai.jpg",
-  qk: "/images/lawyers/qin-kaiyi.jpg",
+  jz: "/images/lawyers/jiang-nvzhen.png",
+  la: "/images/lawyers/liu-ai.png",
+  qk: "/images/lawyers/qin-kaiyi.png",
   hc: "/images/lawyers/luat-su-hoang-thuong-quan-portrait.jpeg",
   lt: "/images/lawyers/luat-su-le-chi-chinh-card.png",
   at: "/images/lawyers/tran-anh-tu.jpg",
