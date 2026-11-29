@@ -24,7 +24,8 @@ export function MarqueeTicker() {
         entries.forEach((e) => {
           if (e.isIntersecting) {
             el.classList.add("ticker-visible");
-            observer.unobserve(el);
+          } else {
+            el.classList.remove("ticker-visible");
           }
         });
       },

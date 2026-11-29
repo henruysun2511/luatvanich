@@ -59,8 +59,8 @@ export function ScrollReveal({
   variant = "fadeUp",
   delay = 0,
   duration = 0.65,
-  once = true,
-  amount = 0.15,
+  once = false,
+  amount = 0.12,
   children,
   className,
   style,
@@ -123,7 +123,7 @@ export function ScrollRevealGroup({
   style,
   as: Tag = "div",
   amount = 0.1,
-  once = true,
+  once = false,
 }: GroupProps) {
   const MotionTag = motion[Tag as "div"] as typeof motion.div;
   return (

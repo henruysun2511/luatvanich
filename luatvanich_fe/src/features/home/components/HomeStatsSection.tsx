@@ -21,7 +21,8 @@ export function HomeStatsSection({ stats = HOME_STATS }: HomeStatsSectionProps) 
         entries.forEach((e) => {
           if (e.isIntersecting) {
             e.target.classList.add("stat-visible");
-            observer.unobserve(e.target);
+          } else {
+            e.target.classList.remove("stat-visible");
           }
         });
       },
