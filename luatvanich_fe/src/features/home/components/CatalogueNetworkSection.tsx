@@ -1,26 +1,28 @@
 "use client";
 
 import React from "react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export function CatalogueNetworkSection() {
   return (
     <section className="sec g" id="mangluoi">
       <div className="w">
-        <div className="hd rv">
+        <ScrollReveal className="hd">
           <div className="ey">
             <b>06</b>Mạng lưới 跨境服务网络
           </div>
           <h2>Mạng lưới dịch vụ từ Quảng Tây đến ba miền Việt Nam</h2>
           <p>全域跨境服务网络｜国内枢纽联动越南全境重点省市</p>
-        </div>
+        </ScrollReveal>
 
         <div className="nw">
-          <svg
-            className="map rv"
-            viewBox="0 0 640 400"
-            role="img"
-            aria-label="Sơ đồ Nam Ninh, Sùng Tả, Hà Nội và ba miền Việt Nam"
-          >
+          <ScrollReveal variant="fadeLeft">
+            <svg
+              className="map"
+              viewBox="0 0 640 400"
+              role="img"
+              aria-label="Sơ đồ Nam Ninh, Sùng Tả, Hà Nội và ba miền Việt Nam"
+            >
             <g fill="none" stroke="#c29a45" strokeWidth="1.8" className="dash">
               <path d="M70 200H230" />
               <path d="M230 200H390" />
@@ -85,9 +87,10 @@ export function CatalogueNetworkSection() {
             <text className="z" x="540" y="342">
               越南南部
             </text>
-          </svg>
+            </svg>
+          </ScrollReveal>
 
-          <div className="evt rv">
+          <ScrollReveal className="evt" variant="fadeRight" delay={0.1}>
             <img
               src="/images/catalogue/network/network-exchange.jpg"
               alt="Hoạt động giao lưu Việt–Trung"
@@ -96,7 +99,7 @@ export function CatalogueNetworkSection() {
               <small>中越交流活动</small>
               Hoạt động giao lưu Việt–Trung
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         <p className="note" style={{ marginTop: "50px" }}>
@@ -104,7 +107,7 @@ export function CatalogueNetworkSection() {
           khẩu, còn Hà Nội là trung tâm phục vụ khách hàng tại Việt Nam.
         </p>
 
-        <div className="rgn rv" style={{ marginTop: "36px" }}>
+        <ScrollReveal className="rgn" style={{ marginTop: "36px" }}>
           <div>
             <em>越南北部</em>
             <b>Miền Bắc</b>
@@ -136,7 +139,7 @@ export function CatalogueNetworkSection() {
               <span>Long An</span>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         <p className="note">
           Đội ngũ Việt–Trung phối hợp hỗ trợ các dự án thuộc nhiều ngành, từ

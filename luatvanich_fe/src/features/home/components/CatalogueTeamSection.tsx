@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 interface TeamMember {
   id: string;
@@ -152,21 +153,21 @@ export function CatalogueTeamSection() {
       style={{ paddingBottom: 0, background: "#fffdf8" }}
     >
       <div className="w">
-        <div className="hd rv" style={{ marginBottom: "170px" }}>
+        <ScrollReveal className="hd" style={{ marginBottom: "170px" }}>
           <div className="ey">
             <b>03</b>Đội ngũ 核心团队
           </div>
           <h2>Thành viên nòng cốt của đội ngũ luật sư Trung – Việt</h2>
-        </div>
+        </ScrollReveal>
       </div>
 
       {/* Leader card prominence (.lcp) */}
       <div className="dk lcp">
-        <div className="pt rv">
-          <img src="/images/lawyers/luat-su-dam-khai-dat-portrait.jpeg" alt="Ling Chen" />
+        <ScrollReveal className="pt" variant="fadeLeft">
+          <img src="/images/catalogue/team/ling-chen.jpg" alt="Ling Chen" />
           <b>Người sáng lập</b>
-        </div>
-        <div className="rv">
+        </ScrollReveal>
+        <ScrollReveal variant="fadeRight" delay={0.1}>
           <h3>
             <span>凌晨主任</span>Ling Chen
           </h3>
@@ -201,12 +202,12 @@ export function CatalogueTeamSection() {
               chiều.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
 
       {/* Tabbed team grid */}
       <div className="w" style={{ paddingTop: "80px", paddingBottom: "110px" }}>
-        <div className="seg rv" role="tablist">
+        <ScrollReveal className="seg" role="tablist">
           {TEAM_GROUPS.map((g, idx) => (
             <button
               key={idx}
@@ -218,9 +219,9 @@ export function CatalogueTeamSection() {
               <b>{g.labelZh}</b>
             </button>
           ))}
-        </div>
+        </ScrollReveal>
 
-        <div id="tgrid">
+        <ScrollReveal delay={0.1} id="tgrid">
           <div className={currentGroup.gridClass}>
             {currentGroup.members.map((p, idx) => (
               <article key={idx} className="pc">
@@ -241,7 +242,7 @@ export function CatalogueTeamSection() {
               </article>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

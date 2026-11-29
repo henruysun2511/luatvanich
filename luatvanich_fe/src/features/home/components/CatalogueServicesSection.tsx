@@ -1,12 +1,13 @@
 "use client";
 
 import React from "react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export function CatalogueServicesSection() {
   return (
     <section className="sec" id="dichvu">
       <div className="w">
-        <div className="hd rv">
+        <ScrollReveal className="hd">
           <div className="ey">
             <b>05</b>Dịch vụ 业务版图
           </div>
@@ -15,9 +16,9 @@ export function CatalogueServicesSection() {
             Dịch vụ pháp lý xuyên biên giới trọn gói cho các hoạt động liên quan
             đến Việt Nam. <b>全链条业务版图</b>
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="bn rv">
+        <ScrollReveal className="bn" delay={0.08}>
           <figure>
             <span className="k">01</span>
             <img
@@ -58,9 +59,9 @@ export function CatalogueServicesSection() {
               <small>争议解决</small>Giải quyết tranh chấp
             </figcaption>
           </figure>
-        </div>
+        </ScrollReveal>
 
-        <div className="sc rv">
+        <ScrollReveal className="sc" delay={0.12}>
           <div>
             <div className="ld">
               Văn phòng cung cấp dịch vụ pháp lý xuyên biên giới trọn gói cho
@@ -109,7 +110,7 @@ export function CatalogueServicesSection() {
               định.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const HONORS_LIST = [
   { id: "h1", year: "2005", zh: "全国优秀律师事务所", vi: "Xuất sắc toàn quốc" },
@@ -24,7 +25,7 @@ export function CatalogueHonorsSection() {
     <section className="sec g" id="nentang">
       <div className="fw">
         <div className="w">
-          <div className="hd rv">
+          <ScrollReveal className="hd">
             <div className="ey">
               <b>02</b>Danh hiệu &amp; chứng chỉ 荣誉资质
             </div>
@@ -34,10 +35,10 @@ export function CatalogueHonorsSection() {
               sở chính và hệ thống giấy phép đầy đủ.{" "}
               <b>立足东盟前沿 · 赋能中越双向投资</b>
             </p>
-          </div>
+          </ScrollReveal>
         </div>
 
-        <div className="gp rv">
+        <ScrollReveal className="gp" variant="scaleUp">
           <img
             src="/images/office/tap-the-van-ich.png"
             alt="Tập thể luật sư Vạn Ích Quảng Tây"
@@ -58,10 +59,10 @@ export function CatalogueHonorsSection() {
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         <div className="w">
-          <div className="sub rv">
+          <ScrollReveal className="sub">
             <div>
               <h3>Một số danh hiệu của trụ sở chính</h3>
               <small>总所部分荣誉</small>
@@ -82,35 +83,37 @@ export function CatalogueHonorsSection() {
                 →
               </button>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="wall rv" ref={wallRef}>
-            {HONORS_LIST.map((item, idx) => (
-              <figure key={idx} className="pl" style={{ margin: 0 }}>
-                <span className="y">{item.year}</span>
-                <img
-                  src={`/images/catalogue/honors/${item.id}.jpg`}
-                  alt={`${item.vi} ${item.year}`}
-                />
-                <p>
-                  <em>{item.zh}</em>
-                  {item.vi} · {item.year}
-                </p>
-              </figure>
-            ))}
-          </div>
+          <ScrollReveal>
+            <div className="wall" ref={wallRef}>
+              {HONORS_LIST.map((item, idx) => (
+                <figure key={idx} className="pl" style={{ margin: 0 }}>
+                  <span className="y">{item.year}</span>
+                  <img
+                    src={`/images/catalogue/honors/${item.id}.jpg`}
+                    alt={`${item.vi} ${item.year}`}
+                  />
+                  <p>
+                    <em>{item.zh}</em>
+                    {item.vi} · {item.year}
+                  </p>
+                </figure>
+              ))}
+            </div>
+          </ScrollReveal>
 
-          <div
-            className="sub rv"
+          <ScrollReveal
+            className="sub"
             style={{ marginTop: "70px", marginBottom: 0 }}
           >
             <div>
               <h3>Đăng ký hoạt động và giấy phép hành nghề</h3>
               <small>执业许可与登记</small>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="lic rv" style={{ marginTop: "22px" }}>
+          <ScrollReveal className="lic" delay={0.1} style={{ marginTop: "22px" }}>
             <div>
               <i>登</i>
               <span>
@@ -132,7 +135,7 @@ export function CatalogueHonorsSection() {
                 <b>Giấy phép hành nghề luật sư nước ngoài tại Việt Nam</b>
               </span>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ScrollReveal, ScrollRevealGroup, ScrollRevealItem } from "@/components/ui/scroll-reveal";
 
 const ADVANTAGES_LIST = [
   {
@@ -34,7 +35,7 @@ export function CatalogueAdvantagesSection() {
   return (
     <section className="sec dk" id="uuthe">
       <div className="w">
-        <div className="hd rv">
+        <ScrollReveal className="hd">
           <div className="ey">
             <b>04</b>Lợi thế 核心优势
           </div>
@@ -43,11 +44,11 @@ export function CatalogueAdvantagesSection() {
             Việt Nam
           </h2>
           <p>五大核心优势，降低出海试错成本</p>
-        </div>
+        </ScrollReveal>
 
-        <div className="adv" id="adv">
+        <ScrollRevealGroup className="adv">
           {ADVANTAGES_LIST.map((item, idx) => (
-            <div key={idx} className="av rv">
+            <ScrollRevealItem key={idx} className="av">
               <div className="no" aria-hidden="true">
                 0{idx + 1}
               </div>
@@ -56,9 +57,9 @@ export function CatalogueAdvantagesSection() {
                 <h3>{item.vi}</h3>
                 <p>{item.desc}</p>
               </div>
-            </div>
+            </ScrollRevealItem>
           ))}
-        </div>
+        </ScrollRevealGroup>
       </div>
     </section>
   );

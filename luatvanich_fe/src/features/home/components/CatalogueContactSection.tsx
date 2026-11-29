@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useParams } from "next/navigation";
 import { ConsultationBookingModal } from "./ConsultationBookingModal";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export function CatalogueContactSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -12,7 +13,7 @@ export function CatalogueContactSection() {
   return (
     <section className="sec dk ct" id="lienhe">
       <div className="w">
-        <div className="poster rv">
+        <ScrollReveal className="poster" variant="scaleUp">
           <img
             src="/images/catalogue/contact/contact-poster.jpg"
             alt="Liên hệ Vạn Ích"
@@ -32,9 +33,9 @@ export function CatalogueContactSection() {
               VƯƠN RA QUỐC TẾ
             </p>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div className="rv">
+        <ScrollReveal delay={0.1}>
           <div className="ey">
             <b>07</b>Liên hệ 联系我们
           </div>
@@ -144,7 +145,7 @@ export function CatalogueContactSection() {
               Liên hệ tư vấn →
             </button>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
 
       <ConsultationBookingModal

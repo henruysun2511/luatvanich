@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useParams } from "next/navigation";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const INTRO_TABS = [
   {
@@ -49,7 +49,7 @@ export function CatalogueIntroSection() {
     <section className="sec" id="gioithieu">
       <div className="w">
         <div className="it">
-          <div className="hd rv">
+          <ScrollReveal className="hd" variant="fadeLeft">
             <div className="ey">
               <b>01</b>Giới thiệu 简介
             </div>
@@ -71,8 +71,8 @@ export function CatalogueIntroSection() {
                 </button>
               ))}
             </div>
-          </div>
-          <div className="tp rv" role="tabpanel">
+          </ScrollReveal>
+          <ScrollReveal className="tp" variant="fadeRight" delay={0.1} role="tabpanel">
             <div className="n" aria-hidden="true">
               0{activeTab + 1}
             </div>
@@ -81,7 +81,7 @@ export function CatalogueIntroSection() {
             {currentTab.paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
