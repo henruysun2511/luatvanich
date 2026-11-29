@@ -54,18 +54,18 @@ export function HeroSection() {
         </span>
 
         {/* Tiêu đề H1 chuẩn catalog */}
-        <h1 className="font-royal uppercase text-[36px] sm:text-[44px] lg:text-[76px] leading-[1.06] tracking-[-0.5px] max-w-[760px] mt-2 mb-4 text-white">
+        <h1 className="font-royal font-bold uppercase text-[36px] sm:text-[44px] lg:text-[76px] leading-[1.05] tracking-[-0.5px] max-w-[760px] mt-6 mb-[18px] text-white">
           {isZh ? (
             <>
               广西万益律师事务所{" "}
-              <i className="not-italic font-medium font-royal bg-gradient-to-r from-[#f6dc98] via-[#c29a45] to-[#f6dc98] bg-clip-text text-transparent">
+              <i className="font-royal font-medium italic bg-gradient-to-r from-[#f6dc98] via-[#c29a45] via-[55%] to-[#f6dc98] bg-clip-text text-transparent">
                 河内分所
               </i>
             </>
           ) : (
             <>
               Văn phòng Luật sư{" "}
-              <i className="not-italic font-medium font-royal bg-gradient-to-r from-[#f6dc98] via-[#c29a45] to-[#f6dc98] bg-clip-text text-transparent">
+              <i className="font-royal font-medium italic bg-gradient-to-r from-[#f6dc98] via-[#c29a45] via-[55%] to-[#f6dc98] bg-clip-text text-transparent">
                 Vạn Ích
               </i>{" "}
               Quảng Tây tại Hà Nội
