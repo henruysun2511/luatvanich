@@ -18,13 +18,17 @@ interface TeamGroup {
   members: TeamMember[];
 }
 
-// Chỉ override những ID có ảnh nét hơn trong /public/images/lawyers/ đã đối chiếu khớp 100% với PDF catalogue:
-// - ht (Hoàng Thương Hà): khớp trang 4 PDF (file ht.jpg cũ trong catalogue/team bị nhầm ảnh)
-// - dh (Dương Huyền): khớp trang 5 PDF (281KB, nét hơn dh.jpg)
-// Các thành viên còn lại dùng đúng /images/catalogue/team/<id>.jpg
+// Ưu tiên dùng ảnh từ /public/images/lawyers/ cho các thành viên có ảnh trùng khớp:
+// - lt (Lê Chí Trinh): đúng luật sư Lê Chí Trinh (120KB)
+// - ht (Hoàng Thương Hà): khớp trang 4 PDF
+// - dh (Dương Huyền): khớp trang 5 PDF (281KB)
+// - tm (Trần Trà My): khớp trang 5 PDF (178KB)
+// Các thành viên còn lại dùng /images/catalogue/team/<id>.jpg
 const PORTRAIT_MAP: Record<string, string> = {
+  lt: "/images/lawyers/luat-su-le-chi-chinh-card.png",
   ht: "/images/lawyers/luat-su-hoang-thuong-quan-portrait.jpeg",
   dh: "/images/lawyers/luat-su-lieu-ai-portrait.jpeg",
+  tm: "/images/lawyers/luat-su-dam-khai-dat-portrait.jpeg",
 };
 
 function getPortrait(id: string): string {
@@ -161,7 +165,7 @@ export function CatalogueTeamSection() {
       {/* Leader card prominence (.lcp) */}
       <div className="dk lcp">
         <ScrollReveal className="pt" variant="fadeLeft">
-          <img src="/images/catalogue/team/ling-chen.jpg" alt="Ling Chen" />
+          <img src="/images/lawyers/luat-su-lang-than-portrait.jpeg" alt="Ling Chen" />
           <b>Người sáng lập</b>
         </ScrollReveal>
         <ScrollReveal variant="fadeRight" delay={0.1}>
