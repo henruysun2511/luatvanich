@@ -18,16 +18,13 @@ interface TeamGroup {
   members: TeamMember[];
 }
 
-// Map ID → ảnh chất lượng cao từ /public/images/lawyers/
-// Fallback về /images/catalogue/team/<id>.jpg nếu không có ảnh riêng
+// Chỉ override những ID có ảnh nét hơn trong /public/images/lawyers/ đã đối chiếu khớp 100% với PDF catalogue:
+// - ht (Hoàng Thương Hà): khớp trang 4 PDF (file ht.jpg cũ trong catalogue/team bị nhầm ảnh)
+// - dh (Dương Huyền): khớp trang 5 PDF (281KB, nét hơn dh.jpg)
+// Các thành viên còn lại dùng đúng /images/catalogue/team/<id>.jpg
 const PORTRAIT_MAP: Record<string, string> = {
-  lt: "/images/lawyers/luat-su-le-chi-chinh-card.png",
   ht: "/images/lawyers/luat-su-hoang-thuong-quan-portrait.jpeg",
-  th: "/images/lawyers/luat-su-tuong-nu-trinh-portrait.jpeg",
-  at: "/images/lawyers/luat-su-lang-than-portrait.jpeg",
   dh: "/images/lawyers/luat-su-lieu-ai-portrait.jpeg",
-  wu: "/images/lawyers/catalogue_p8_xref376_400x524.png",
-  lb: "/images/lawyers/catalogue_p4_xref351_880x712.png",
 };
 
 function getPortrait(id: string): string {
