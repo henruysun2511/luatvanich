@@ -369,15 +369,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
               }}
               className="absolute inset-0"
             >
-              {/* Bìa sau cố định (.bc) */}
-              <div
-                style={{
-                  width: `${BOOK_W}px`,
-                  height: `${BOOK_H}px`,
-                  transform: "translateZ(-4px)",
-                }}
-                className="absolute left-1/2 top-0 rounded-r bg-[linear-gradient(135deg,#1a2f86,#12236a)] shadow-2xl"
-              />
+
 
               {/* TỜ 0: Bìa trước (Front Cover) & Trang 1 (Trang 一) */}
               <div

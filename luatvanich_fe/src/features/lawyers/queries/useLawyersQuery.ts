@@ -24,10 +24,10 @@ export const lawyersKeys = {
 };
 
 /** Hook lấy danh sách luật sư công khai (Public API) */
-export const usePublicLawyers = (lang = "vi", group?: string) => {
+export const usePublicLawyers = (lang = "vi", group?: string, limit = 500) => {
   return useQuery({
-    queryKey: lawyersKeys.public(lang, group),
-    queryFn: () => lawyersService.getPublicLawyers(lang, group),
+    queryKey: [...lawyersKeys.public(lang, group), limit],
+    queryFn: () => lawyersService.getPublicLawyers(lang, group, limit),
   });
 };
 

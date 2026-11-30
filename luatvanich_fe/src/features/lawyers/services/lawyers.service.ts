@@ -80,11 +80,12 @@ export const lawyersService = {
   getPublicLawyers: async (
     lang = "vi",
     group?: string,
+    limit = 500,
   ): Promise<LawyerPublicItem[]> => {
     const res = await apiClient.get<{
       data: { items: LawyerPublicItem[] } | LawyerPublicItem[];
     }>(LAWYERS_PUBLIC_URL, {
-      params: { lang, teamGroup: group },
+      params: { lang, teamGroup: group, limit },
     });
     // BE trả về PaginatedResponse { items, pagination } hoặc plain array
     const payload = res.data.data;

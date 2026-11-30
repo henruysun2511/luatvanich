@@ -1,8 +1,20 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Search, Filter, X, Grid, List, PhoneCall, Calendar } from "lucide-react";
+import {
+  Search,
+  Filter,
+  X,
+  Grid,
+  List,
+  PhoneCall,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from "lucide-react";
 import { usePublicLawyers } from "../../queries/useLawyersQuery";
 import type { LawyerPublicItem, LawyerTeamGroup } from "../../types/lawyers.types";
 
@@ -122,6 +134,19 @@ function LawyerDirectoryAvatar({
   return renderLawyerBust(lawyer.id, index);
 }
 
+function getPageNumbers(currentPage: number, totalPages: number): (number | string)[] {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+  if (currentPage <= 4) {
+    return [1, 2, 3, 4, 5, "...", totalPages];
+  }
+  if (currentPage >= totalPages - 3) {
+    return [1, "...", totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+  }
+  return [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages];
+}
+
 export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) {
   const isZh = lang === "zh" || lang === "zh-CN";
   const apiLang = isZh ? "zh-CN" : "vi";
@@ -137,8 +162,24 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
   const [selectedLetter, setSelectedLetter] = useState<string>("");
   const [sortBy, setSortBy] = useState<"az" | "exp">("az");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const [visibleCount, setVisibleCount] = useState(9);
+  const [pageSize, setPageSize] = useState(12);
+  const [currentPage, setCurrentPage] = useState(1);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const directoryRef = useRef<HTMLDivElement>(null);
+
+  // Tự động quay về trang 1 khi đổi bộ lọc hoặc từ khóa tìm kiếm
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [
+    searchQuery,
+    selectedAreas,
+    selectedLangs,
+    selectedOffices,
+    selectedGroups,
+    selectedLetter,
+    sortBy,
+    pageSize,
+  ]);
 
   // Dynamic filter options extracted from API data
   const areaOptions = useMemo(() => {
@@ -271,6 +312,27 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
     sortBy,
     isZh,
   ]);
+
+  const totalItems = filteredLawyers.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+  const paginatedLawyers = useMemo(() => {
+    const startIndex = (safeCurrentPage - 1) * pageSize;
+    return filteredLawyers.slice(startIndex, startIndex + pageSize);
+  }, [filteredLawyers, safeCurrentPage, pageSize]);
+
+  const pageNumbers = useMemo(() => {
+    return getPageNumbers(safeCurrentPage, totalPages);
+  }, [safeCurrentPage, totalPages]);
+
+  const handlePageChange = (newPage: number) => {
+    if (newPage < 1 || newPage > totalPages || newPage === safeCurrentPage) return;
+    setCurrentPage(newPage);
+    if (directoryRef.current) {
+      directoryRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const activeFiltersCount =
     selectedAreas.length +
@@ -488,24 +550,41 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
           </aside>
 
           {/* Result Content */}
-          <div>
+          <div ref={directoryRef} id="danh-sach-luat-su" className="flex-1 min-w-0">
             {/* Top Bar: Counter, Sorting, Layout switch */}
             <div className="flex flex-wrap justify-between items-center gap-4 bg-white p-4 border border-vanich-line-soft mb-4">
               <span className="text-sm text-vanich-mute-mid">
                 {isZh ? (
                   <>
-                    显示 <b>{Math.min(visibleCount, filteredLawyers.length)}</b> / <b>{filteredLawyers.length}</b> 位律师
+                    显示 <b>{totalItems === 0 ? 0 : (safeCurrentPage - 1) * pageSize + 1}–{Math.min(safeCurrentPage * pageSize, totalItems)}</b> / 共 <b>{totalItems}</b> 位律师 (第 <b>{safeCurrentPage}</b>/{totalPages} 页)
                   </>
                 ) : (
                   <>
-                    Hiển thị <b>{Math.min(visibleCount, filteredLawyers.length)}</b> / <b>{filteredLawyers.length}</b> luật sư
+                    Hiển thị <b>{totalItems === 0 ? 0 : (safeCurrentPage - 1) * pageSize + 1}–{Math.min(safeCurrentPage * pageSize, totalItems)}</b> trên <b>{totalItems}</b> luật sư (Trang <b>{safeCurrentPage}</b>/{totalPages})
                   </>
                 )}
               </span>
 
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+                {/* Page Size */}
+                <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-vanich-mute-mid">
+                  <span>{isZh ? "每页" : "Trang"}</span>
+                  <select
+                    value={pageSize}
+                    onChange={(e) => {
+                      setPageSize(Number(e.target.value));
+                      setCurrentPage(1);
+                    }}
+                    className="border border-vanich-line-soft bg-white px-2 py-1.5 text-xs text-[#121c2d] focus:outline-none cursor-pointer"
+                  >
+                    <option value={12}>12</option>
+                    <option value={24}>24</option>
+                    <option value={48}>48</option>
+                  </select>
+                </div>
+
                 {/* Sort */}
-                <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-vanich-mute-mid">
+                <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-vanich-mute-mid">
                   <span>{isZh ? "排序" : "Sắp xếp"}</span>
                   <select
                     value={sortBy}
@@ -594,7 +673,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                     key={idx}
                     className="bg-white border border-vanich-line-soft h-96 animate-pulse"
                   >
-                    <div className="aspect-[4/3] bg-vanich-navy/15" />
+                    <div className="aspect-[3/4] bg-vanich-navy/15" />
                     <div className="p-5 space-y-3">
                       <div className="h-5 bg-gray-200 w-2/3" />
                       <div className="h-3 bg-gray-200 w-1/2" />
@@ -656,7 +735,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                     : "space-y-4"
                 }
               >
-                {filteredLawyers.slice(0, visibleCount).map((lawyer, idx) => {
+                {paginatedLawyers.map((lawyer, idx) => {
                   const detailHref = `/${lang}/lawyers/${lawyer.slug}`;
                   const sealChar = (
                     lawyer.fullName?.trim()?.[0] ||
@@ -763,7 +842,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                     >
                       <Link
                         href={detailHref}
-                        className="relative block aspect-[4/3] overflow-hidden bg-vanich-navy border-b-2 border-b-vanich-gold group"
+                        className="relative block aspect-[3/4] overflow-hidden bg-vanich-navy border-b-2 border-b-vanich-gold group"
                       >
                         <LawyerDirectoryAvatar lawyer={lawyer} index={idx} />
                         <span className="absolute right-3 bottom-3 w-8 h-8 bg-vanich-red text-vanich-gold-wash font-chinese font-bold text-base leading-8 text-center shadow-md">
@@ -847,18 +926,100 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
               </div>
             )}
 
-            {/* Load More Button */}
-            {!isLoading && !isError && visibleCount < filteredLawyers.length && (
-              <div className="text-center mt-10">
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((prev) => prev + 6)}
-                  className="bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white text-xs font-semibold uppercase tracking-widest px-8 py-3.5 shadow-md hover:brightness-110 transition-all"
-                >
-                  {isZh ? "查看更多律师" : "Xem thêm luật sư"} (
-                  {filteredLawyers.length - visibleCount})
-                </button>
-              </div>
+            {/* Pagination Controls */}
+            {!isLoading && !isError && totalPages > 1 && (
+              <nav
+                aria-label="Phân trang danh bạ luật sư"
+                className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-vanich-line-soft font-serif"
+              >
+                <div className="text-xs text-vanich-mute-mid">
+                  {isZh ? (
+                    <>
+                      正在显示第 <b>{safeCurrentPage}</b> / <b>{totalPages}</b> 页 (共 <b>{totalItems}</b> 位律师)
+                    </>
+                  ) : (
+                    <>
+                      Trang <b>{safeCurrentPage}</b> / <b>{totalPages}</b> (Tổng số <b>{totalItems}</b> luật sư)
+                    </>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1.5 flex-wrap justify-center">
+                  {/* First Page */}
+                  <button
+                    type="button"
+                    disabled={safeCurrentPage === 1}
+                    onClick={() => handlePageChange(1)}
+                    title={isZh ? "第一页" : "Trang đầu"}
+                    className="w-9 h-9 flex items-center justify-center border text-xs transition-colors disabled:opacity-30 disabled:cursor-not-allowed bg-white border-vanich-line-soft text-vanich-navy hover:bg-vanich-navy hover:text-vanich-gold-light hover:border-vanich-navy"
+                  >
+                    <ChevronsLeft className="w-4 h-4" />
+                  </button>
+
+                  {/* Previous Page */}
+                  <button
+                    type="button"
+                    disabled={safeCurrentPage === 1}
+                    onClick={() => handlePageChange(safeCurrentPage - 1)}
+                    title={isZh ? "上一页" : "Trang trước"}
+                    className="w-9 h-9 flex items-center justify-center border text-xs transition-colors disabled:opacity-30 disabled:cursor-not-allowed bg-white border-vanich-line-soft text-vanich-navy hover:bg-vanich-navy hover:text-vanich-gold-light hover:border-vanich-navy"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  {/* Page Numbers */}
+                  {pageNumbers.map((p, pIdx) => {
+                    if (p === "...") {
+                      return (
+                        <span
+                          key={`ellipsis-${pIdx}`}
+                          className="w-9 h-9 flex items-center justify-center text-xs text-vanich-mute-mid font-sans select-none"
+                        >
+                          …
+                        </span>
+                      );
+                    }
+                    const pageNum = p as number;
+                    const isActive = pageNum === safeCurrentPage;
+                    return (
+                      <button
+                        key={pageNum}
+                        type="button"
+                        onClick={() => handlePageChange(pageNum)}
+                        className={`w-9 h-9 flex items-center justify-center border text-xs font-semibold transition-all ${
+                          isActive
+                            ? "bg-vanich-navy text-vanich-gold-light border-vanich-navy shadow-sm"
+                            : "bg-white border-vanich-line-soft text-vanich-ink-mid hover:bg-vanich-line-soft/40 hover:text-vanich-navy"
+                        }`}
+                      >
+                        {pageNum}
+                      </button>
+                    );
+                  })}
+
+                  {/* Next Page */}
+                  <button
+                    type="button"
+                    disabled={safeCurrentPage === totalPages}
+                    onClick={() => handlePageChange(safeCurrentPage + 1)}
+                    title={isZh ? "下一页" : "Trang sau"}
+                    className="w-9 h-9 flex items-center justify-center border text-xs transition-colors disabled:opacity-30 disabled:cursor-not-allowed bg-white border-vanich-line-soft text-vanich-navy hover:bg-vanich-navy hover:text-vanich-gold-light hover:border-vanich-navy"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+
+                  {/* Last Page */}
+                  <button
+                    type="button"
+                    disabled={safeCurrentPage === totalPages}
+                    onClick={() => handlePageChange(totalPages)}
+                    title={isZh ? "最后一页" : "Trang cuối"}
+                    className="w-9 h-9 flex items-center justify-center border text-xs transition-colors disabled:opacity-30 disabled:cursor-not-allowed bg-white border-vanich-line-soft text-vanich-navy hover:bg-vanich-navy hover:text-vanich-gold-light hover:border-vanich-navy"
+                  >
+                    <ChevronsRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </nav>
             )}
           </div>
         </div>
