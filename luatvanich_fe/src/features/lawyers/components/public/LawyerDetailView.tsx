@@ -101,9 +101,6 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
   const isZh = lang === "zh-CN" || lang === "zh";
   const apiLang = isZh ? "zh-CN" : "vi";
 
-  // State cho widget đặt lịch hẹn
-  const [selectedDayIndex, setSelectedDayIndex] = useState<number | null>(null);
-  const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [activeSpy, setActiveSpy] = useState<string>("p1");
 
@@ -178,35 +175,6 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
     return defaultSkills;
   }, [lawyer?.practiceAreas, isZh]);
 
-  // Tạo 5 ngày làm việc tiếp theo (bỏ qua T7, CN)
-  const [availableDays, setAvailableDays] = useState<
-    { date: number; month: number; year: string; dayName: string }[]
-  >([]);
-
-  useEffect(() => {
-    const dayNamesVi = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
-    const dayNamesZh = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
-    const days: { date: number; month: number; year: string; dayName: string }[] = [];
-    const now = new Date();
-
-    for (let i = 0; days.length < 5; i++) {
-      const d = new Date(now);
-      d.setDate(now.getDate() + i + 1);
-      if (d.getDay() !== 0 && d.getDay() !== 6) {
-        days.push({
-          date: d.getDate(),
-          month: d.getMonth() + 1,
-          year: String(d.getFullYear()).slice(2),
-          dayName: isZh ? dayNamesZh[d.getDay()] : dayNamesVi[d.getDay()],
-        });
-      }
-    }
-    setAvailableDays(days);
-  }, [isZh]);
-
-  // Khung giờ
-  const timeSlots = ["09:00", "10:30", "14:00", "15:30", "16:30", "17:00"];
-
   // ScrollSpy cho các đề mục #p1 đến #p6
   useEffect(() => {
     const handleScroll = () => {
@@ -230,19 +198,6 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
-  };
-
-  const handleConfirmBooking = () => {
-    if (selectedDayIndex !== null && selectedTime && lawyer) {
-      const day = availableDays[selectedDayIndex];
-      showToast(
-        isZh
-          ? `已成功登记预约：${day.dayName} ${day.date}/${day.month} ${selectedTime} 与 ${lawyer.fullName} 律师面谈。`
-          : `Đã ghi nhận yêu cầu đặt lịch: ${day.dayName} ${day.date}/${day.month} lúc ${selectedTime} với Luật sư ${lawyer.fullName}.`,
-      );
-      setSelectedDayIndex(null);
-      setSelectedTime(null);
-    }
   };
 
   // Text fallback helper
@@ -411,18 +366,12 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
               {/* Nút hành động */}
               <div className="flex gap-3.5 flex-wrap">
                 <a
-                  href="#datlich"
-                  className="inline-flex items-center gap-2.5 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-7 py-4 shadow-[0_8px_20px_rgba(163,23,30,0.3)] hover:brightness-110 hover:gap-4 transition-all"
-                >
-                  {isZh ? "预约律师面谈" : "Đặt lịch với luật sư"}
-                </a>
-                <a
                   href={
                     lawyer.mobilePhone
                       ? `tel:${lawyer.mobilePhone.replace(/\s+/g, "")}`
                       : "tel:0900123456"
                   }
-                  className="inline-flex items-center gap-2.5 bg-transparent text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-7 py-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5)] hover:bg-white/10 transition-all"
+                  className="inline-flex items-center gap-2.5 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-7 py-4 shadow-[0_8px_20px_rgba(163,23,30,0.3)] hover:brightness-110 transition-all"
                 >
                   {isZh
                     ? `致电 ${lawyer.mobilePhone || "0900 123 456"}`
@@ -718,86 +667,6 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
                 </a>
               ))}
             </nav>
-          </div>
-
-          {/* Widget Đặt lịch (.box.bk) */}
-          <div
-            id="datlich"
-            className="bg-white border border-vanich-line border-t-[3px] border-t-vanich-gold p-6 shadow-sm"
-          >
-            <h4 className="font-sans font-semibold text-[11.5px] tracking-[2.5px] uppercase text-vanich-red mb-3.5">
-              {isZh ? "预约律师面谈" : "Đặt lịch với luật sư"}
-            </h4>
-
-            {/* Bộ chọn 5 ngày */}
-            <div className="grid grid-cols-5 gap-1.5 mb-3.5">
-              {availableDays.map((d, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setSelectedDayIndex(idx)}
-                  className={`border p-2 text-center text-xs font-sans transition-colors cursor-pointer ${
-                    selectedDayIndex === idx
-                      ? "bg-vanich-navy text-vanich-gold-light border-vanich-navy"
-                      : "bg-white text-vanich-ink border-vanich-line hover:border-vanich-red"
-                  }`}
-                >
-                  <span className="block text-[10px] text-vanich-mute-ice-dim uppercase">
-                    {d.dayName}
-                  </span>
-                  <b className="block font-royal font-bold text-lg leading-tight my-0.5">
-                    {d.date}
-                  </b>
-                  <span className="block text-[10px] text-vanich-mute-ice-dim">
-                    {d.month}/{d.year}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            {/* Bộ chọn khung giờ */}
-            <div className="grid grid-cols-3 gap-1.5 mb-3.5">
-              {timeSlots.map((t, idx) => {
-                const isBusy =
-                  selectedDayIndex !== null &&
-                  (selectedDayIndex * 3 + idx) % 4 === 2;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    disabled={isBusy}
-                    onClick={() => setSelectedTime(t)}
-                    className={`border py-2 text-center text-xs font-sans font-semibold transition-colors cursor-pointer ${
-                      isBusy
-                        ? "opacity-35 line-through cursor-not-allowed bg-gray-50 border-vanich-line"
-                        : selectedTime === t
-                        ? "bg-vanich-red text-white border-vanich-red"
-                        : "bg-white text-vanich-ink border-vanich-line hover:border-vanich-red hover:text-vanich-red"
-                    }`}
-                  >
-                    {t}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Thông báo slot đã chọn */}
-            <p className="text-xs text-vanich-mute font-sans mb-3.5 min-h-[36px]">
-              {selectedDayIndex !== null && selectedTime
-                ? `Lịch hẹn: ${availableDays[selectedDayIndex].dayName} ${availableDays[selectedDayIndex].date}/${availableDays[selectedDayIndex].month} lúc ${selectedTime} với Luật sư ${lawyer.fullName}.`
-                : isZh
-                ? "请选择面谈日期及时间段。"
-                : "Chọn ngày và giờ để đặt lịch."}
-            </p>
-
-            <button
-              type="button"
-              disabled={selectedDayIndex === null || !selectedTime}
-              onClick={handleConfirmBooking}
-              className="w-full bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white font-sans font-semibold text-xs tracking-wider uppercase py-3 shadow-[0_8px_20px_rgba(163,23,30,0.3)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-            >
-              {isZh ? "确认提交预约" : "Xác nhận đặt lịch"}
-            </button>
           </div>
 
           {/* Liên hệ trực tiếp */}
