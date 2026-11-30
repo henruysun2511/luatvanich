@@ -86,6 +86,7 @@ export class LawyersService {
       wechatId: dto.wechatId || null,
       wechatQrUrl: dto.wechatQrUrl || null,
       practiceStartDate: dto.practiceStartDate || null,
+      casesCount: dto.casesCount || null,
       displayOrder: dto.displayOrder ?? 0,
       isFeatured: dto.isFeatured ?? false,
       status: dto.status ?? ContentStatus.DRAFT,
@@ -194,6 +195,8 @@ export class LawyersService {
       lawyer.wechatQrUrl = dto.wechatQrUrl || null;
     if (dto.practiceStartDate !== undefined)
       lawyer.practiceStartDate = dto.practiceStartDate || null;
+    if (dto.casesCount !== undefined)
+      lawyer.casesCount = dto.casesCount || null;
     if (dto.displayOrder !== undefined) lawyer.displayOrder = dto.displayOrder;
     if (dto.isFeatured !== undefined) lawyer.isFeatured = dto.isFeatured;
     if (dto.status !== undefined) lawyer.status = dto.status;

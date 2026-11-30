@@ -11,7 +11,8 @@ export type CredentialKind =
   | "membership"
   | "award"
   | "notable_case"
-  | "publication";
+  | "publication"
+  | "experience";
 
 export type LawyerStatus = "published" | "draft";
 
@@ -75,6 +76,7 @@ export interface LawyerItem {
   wechatQrUrl?: string | null;
   practiceStartDate?: string | null;
   experienceYears?: number | null;
+  casesCount?: string | null;
   displayOrder: number;
   isFeatured: boolean;
   status: LawyerStatus;
@@ -98,6 +100,7 @@ export interface LawyerPublicItem {
   avatarUrl?: string;
   officeName?: string;
   experienceYears?: number;
+  casesCount?: string;
   isFeatured: boolean;
   displayOrder: number;
   primaryArea?: string;
@@ -105,6 +108,32 @@ export interface LawyerPublicItem {
   languages?: string[];
   fallback?: boolean;
   bio?: string;
+}
+
+export interface LawyerDetailPublicItem extends LawyerPublicItem {
+  licenseNumber?: string;
+  barAssociation?: string;
+  email?: string;
+  mobilePhone?: string;
+  wechatId?: string;
+  wechatQrUrl?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  credentials?: Array<{
+    id: string;
+    kind: CredentialKind;
+    yearStart?: number;
+    yearEnd?: number;
+    title: string;
+    institution?: string;
+    description?: string;
+  }>;
+  practiceAreas?: Array<{
+    id: string;
+    name: string;
+    slug: string;
+    isPrimary: boolean;
+  }>;
 }
 
 export interface PaginatedLawyersResponse {
@@ -158,6 +187,7 @@ export interface CreateLawyerInput {
   wechatId?: string | null;
   wechatQrUrl?: string | null;
   practiceStartDate?: string | null;
+  casesCount?: string | null;
   displayOrder?: number;
   isFeatured?: boolean;
   status?: LawyerStatus;

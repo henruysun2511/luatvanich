@@ -13,6 +13,7 @@ export class LawyerPublicDto {
   @ApiPropertyOptional() avatarUrl?: string;
   @ApiPropertyOptional() officeName?: string;
   @ApiPropertyOptional() experienceYears?: number;
+  @ApiPropertyOptional() casesCount?: string;
   @ApiProperty() isFeatured: boolean;
   @ApiProperty() displayOrder: number;
   @ApiPropertyOptional() primaryArea?: string;
@@ -22,6 +23,7 @@ export class LawyerPublicDto {
 }
 
 export class LawyerDetailPublicDto extends LawyerPublicDto {
+  @ApiPropertyOptional() licenseNumber?: string;
   @ApiPropertyOptional() bio?: string;
   @ApiPropertyOptional() barAssociation?: string;
   @ApiPropertyOptional() email?: string;

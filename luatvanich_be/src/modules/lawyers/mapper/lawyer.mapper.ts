@@ -43,6 +43,7 @@ export class LawyerMapper {
       wechatQrUrl: entity.wechatQrUrl ?? undefined,
       practiceStartDate: entity.practiceStartDate ?? undefined,
       experienceYears: this.calculateExperienceYears(entity.practiceStartDate),
+      casesCount: entity.casesCount ?? undefined,
       displayOrder: entity.displayOrder,
       isFeatured: entity.isFeatured,
       status: entity.status,
@@ -134,6 +135,7 @@ export class LawyerMapper {
       avatarUrl: entity.avatarUrl ?? undefined,
       officeName,
       experienceYears: this.calculateExperienceYears(entity.practiceStartDate),
+      casesCount: entity.casesCount ?? undefined,
       isFeatured: entity.isFeatured,
       displayOrder: entity.displayOrder,
       primaryArea: primaryAreaName,
@@ -182,6 +184,7 @@ export class LawyerMapper {
 
     return {
       ...base,
+      licenseNumber: entity.licenseNumber ?? undefined,
       bio: translation?.bio ?? undefined,
       barAssociation: entity.barAssociation ?? undefined,
       email: entity.email ?? undefined,

@@ -19,6 +19,8 @@ export const lawyersKeys = {
   detail: (id: string) => [...lawyersKeys.details(), id] as const,
   public: (lang?: string, group?: string) =>
     [...lawyersKeys.all, "public", lang, group] as const,
+  publicDetail: (slug: string, lang?: string) =>
+    [...lawyersKeys.all, "publicDetail", slug, lang] as const,
 };
 
 /** Hook lấy danh sách luật sư công khai (Public API) */
@@ -26,6 +28,15 @@ export const usePublicLawyers = (lang = "vi", group?: string) => {
   return useQuery({
     queryKey: lawyersKeys.public(lang, group),
     queryFn: () => lawyersService.getPublicLawyers(lang, group),
+  });
+};
+
+/** Hook lấy chi tiết luật sư công khai theo slug (Public API) */
+export const usePublicLawyerDetail = (slug: string, lang = "vi") => {
+  return useQuery({
+    queryKey: lawyersKeys.publicDetail(slug, lang),
+    queryFn: () => lawyersService.getPublicLawyerDetail(slug, lang),
+    enabled: Boolean(slug),
   });
 };
 

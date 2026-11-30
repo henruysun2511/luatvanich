@@ -3,6 +3,7 @@ import type {
   PaginatedLawyersResponse,
   LawyerItem,
   LawyerPublicItem,
+  LawyerDetailPublicItem,
   LawyerQueryParams,
   CreateLawyerInput,
   UpdateLawyerInput,
@@ -97,8 +98,8 @@ export const lawyersService = {
   getPublicLawyerDetail: async (
     slug: string,
     lang = "vi",
-  ): Promise<LawyerItem> => {
-    const res = await apiClient.get<{ data: LawyerItem }>(
+  ): Promise<LawyerDetailPublicItem> => {
+    const res = await apiClient.get<{ data: LawyerDetailPublicItem }>(
       `${LAWYERS_PUBLIC_URL}/${slug}`,
       {
         params: { lang },

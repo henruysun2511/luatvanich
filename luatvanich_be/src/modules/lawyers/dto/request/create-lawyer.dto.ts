@@ -107,6 +107,12 @@ export class CreateLawyerDto {
   @IsOptional()
   practiceStartDate?: string;
 
+  @ApiPropertyOptional({ example: '400+', description: 'Số vụ việc / hồ sơ đã giải quyết' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(50)
+  casesCount?: string;
+
   @ApiPropertyOptional({ default: 0 })
   @IsInt()
   @IsOptional()

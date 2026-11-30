@@ -5,4 +5,5 @@ export enum CredentialKind {
   AWARD = 'award',
   NOTABLE_CASE = 'notable_case',
   PUBLICATION = 'publication',
+  EXPERIENCE = 'experience',
 }

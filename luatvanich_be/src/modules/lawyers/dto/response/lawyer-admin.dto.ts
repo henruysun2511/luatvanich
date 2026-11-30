@@ -50,6 +50,7 @@ export class LawyerAdminDto {
   @ApiPropertyOptional() wechatQrUrl?: string;
   @ApiPropertyOptional() practiceStartDate?: string;
   @ApiPropertyOptional() experienceYears?: number;
+  @ApiPropertyOptional() casesCount?: string;
   @ApiProperty() displayOrder: number;
   @ApiProperty() isFeatured: boolean;
   @ApiProperty({ enum: ContentStatus }) status: ContentStatus;

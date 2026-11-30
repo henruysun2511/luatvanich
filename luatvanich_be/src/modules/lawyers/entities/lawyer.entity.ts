@@ -80,6 +80,10 @@ export class Lawyer extends BaseEntity {
   @Column({ name: 'practice_start_date', type: 'date', nullable: true })
   practiceStartDate?: string | null;
 
+  /** Số lượng vụ việc / hồ sơ đã giải quyết (VD: '400+', '1000+') */
+  @Column({ name: 'cases_count', type: 'varchar', nullable: true, length: 50 })
+  casesCount?: string | null;
+
   /** Thứ tự sắp xếp hiển thị */
   @Column({ name: 'display_order', type: 'int', default: 0 })
   displayOrder: number;

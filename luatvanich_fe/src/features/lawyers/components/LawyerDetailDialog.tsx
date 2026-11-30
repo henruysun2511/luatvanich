@@ -38,6 +38,7 @@ const CREDENTIAL_LABELS: Record<CredentialKind, { label: string; icon: any }> = 
   award: { label: "Giải thưởng & Danh hiệu", icon: Star },
   notable_case: { label: "Vụ việc tiêu biểu", icon: Scale },
   publication: { label: "Ấn phẩm / Bài viết", icon: BookOpen },
+  experience: { label: "Dấu mốc nghề nghiệp", icon: Layers },
 };
 
 interface LawyerDetailDialogProps {
