@@ -1,4 +1,4 @@
-import { SITE_INFO } from "./site.constants";
+import { SITE_INFO, type BilingualText } from "./site.constants";
 import type { StatItem } from "@/features/home/types/home.types";
 
 export const HERO_CONTENT = {
@@ -51,52 +51,79 @@ export const TICKER_WORDS = [
 ] as const;
 
 export const HOME_STATS: StatItem[] = [
-  { num: "1996", hz: "年", label: "Năm thành lập trụ sở chính", labelZh: "总所设立年份" },
-  { num: "≈ 300", hz: "团", label: "Luật sư và nhân sự chuyên môn", labelZh: "专业律师与团队成员" },
+  { num: "1996", hz: "年", label: "Năm thành lập trụ sở chính", labelZh: "总所成立年份" },
+  { num: "≈ 300", hz: "团", label: "Luật sư và nhân sự chuyên môn", labelZh: "律师及专业人员" },
   { num: "3", hz: "点", label: "Đầu mối: Nam Ninh, Sùng Tả, Hà Nội", labelZh: "核心枢纽：南宁、崇左、河内" },
-  { num: "5", hz: "业", label: "Lĩnh vực trọng điểm", labelZh: "核心业务领域" },
+  { num: "5", hz: "业", label: "Lĩnh vực trọng điểm", labelZh: "深耕业务赛道" },
 ];
 
 export const INTRO_SECTION = {
   eyebrowNum: "01",
-  eyebrowText: "Giới thiệu 简介",
-  title: "Văn phòng Luật sư Vạn Ích Quảng Tây tại Hà Nội",
-  subtitle:
-    "Chi nhánh nước ngoài của văn phòng luật sư xuất sắc toàn quốc, phục vụ đầu tư và giao thương Việt–Trung bằng hai ngôn ngữ.",
+  eyebrowText: {
+    vi: "Giới thiệu 简介",
+    zh: "河内分所简介",
+  },
+  title: {
+    vi: "Văn phòng Luật sư Vạn Ích Quảng Tây tại Hà Nội",
+    zh: "广西万益（河内）律师事务所简介",
+  },
+  subtitle: {
+    vi: "Chi nhánh nước ngoài của văn phòng luật sư xuất sắc toàn quốc, phục vụ đầu tư và giao thương Việt–Trung bằng hai ngôn ngữ.",
+    zh: "全国优秀律师事务所境外分支机构，提供专业中越双语投资与商事法律服务。",
+  },
   tabs: [
     {
       zh: "品牌定位",
       vi: "Vai trò tại ASEAN",
-      paragraphs: [
+      paragraphsVi: [
         "Được Bộ Tư pháp Việt Nam chấp thuận thành lập, chi nhánh Hà Nội là đầu mối dịch vụ pháp lý xuyên biên giới của Vạn Ích tại ASEAN.",
         "Văn phòng hỗ trợ hoạt động đầu tư và thương mại Việt–Trung trong các lĩnh vực hạ tầng, vật liệu xây dựng, bất động sản, khoáng sản, y tế, hạ tầng tính toán AI và nông nghiệp hiện đại.",
         "Kết hợp kinh nghiệm thực tiễn tại hai nước với mạng lưới ASEAN, văn phòng xây dựng giải pháp phù hợp cho từng dự án, từ triển khai đầu tư, quản lý rủi ro vận hành đến xử lý rủi ro và giải quyết tranh chấp.",
       ],
+      paragraphsZh: [
+        "广西万益（河内）律师事务所是经越南司法部正式批准设立的中国律所境外分支机构，作为万益布局东盟的核心跨境法律服务平台。",
+        "深耕中越投资贸易、基建工程、建材地产、矿产资源、医疗健康、AI算力、现代农业重点赛道。",
+        "融合中越双法域实战经验与东盟协同服务网络，为客户提供项目投资落地、经营运营风控、风险处置、争议解决全周期定制化法律解决方案。",
+      ],
     },
     {
-      zh: "机构背景",
+      zh: "机构背景与业务范围",
       vi: "Nền tảng và phạm vi hoạt động",
-      paragraphs: [
+      paragraphsVi: [
         "Văn phòng Luật sư Vạn Ích Quảng Tây tại Hà Nội là chi nhánh ở nước ngoài của Văn phòng Luật sư Vạn Ích Quảng Tây, đơn vị được vinh danh là văn phòng luật sư xuất sắc toàn quốc.",
         "Chi nhánh đã hoàn tất thủ tục lưu hồ sơ tại Bộ Tư pháp Trung Quốc, tuân thủ pháp luật Việt Nam và phối hợp với luật sư được cấp phép hành nghề tại Việt Nam để cung cấp dịch vụ pháp lý bằng tiếng Việt và tiếng Trung.",
+      ],
+      paragraphsZh: [
+        "广西万益（河内）律师事务所，由全国优秀律师事务所——广西万益律师事务所设立的境外涉外法律服务分支机构。",
+        "已在中国司法部完成备案，严格按照越南当地法律合规运营；联合越南本土持证律师，提供专业中、越双语法律服务。",
       ],
     },
     {
       zh: "跨境法律服务",
       vi: "Dịch vụ pháp lý xuyên biên giới",
-      paragraphs: [
+      paragraphsVi: [
         "Dựa trên mạng lưới dịch vụ pháp lý tại ASEAN của trụ sở chính và lợi thế cửa khẩu của chi nhánh Sùng Tả, văn phòng hỗ trợ doanh nghiệp Trung Quốc đầu tư, giao thương, triển khai dự án hạ tầng, khoáng sản và phát triển chuỗi cung ứng tại Việt Nam.",
         "Đội ngũ am hiểu pháp luật hai nước, từ thủ tục đầu tư ra nước ngoài của Trung Quốc (ODI), điều kiện tiếp cận thị trường Việt Nam, quy tắc xuất xứ theo các FTA và RCEP đến trọng tài thương mại.",
         "Dịch vụ bao quát thẩm định dự án, thành lập và triển khai hoạt động, quản lý tuân thủ và rủi ro vận hành, giải quyết tranh chấp, đồng thời kết nối với cơ quan có thẩm quyền và các doanh nghiệp hàng đầu tại Việt Nam.",
+      ],
+      paragraphsZh: [
+        "依托万益总所成熟的东盟法律服务体系，联动万益（崇左）分所沿边口岸区位优势，重点服务中资企业赴越投资贸易、基建矿产、跨境供应链等业务。",
+        "熟稔中越两国法律体系，精通ODI备案、越南外资准入、自贸协定及RCEP原产地规则、商事仲裁等实务。",
+        "业务贯穿项目尽职调查、主体设立落地、运营合规风控、纠纷争议解决全流程；深度对接越南政府主管部门、本土头部企业资源。",
       ],
     },
     {
       zh: "区位布局",
       vi: "Vị trí và mạng lưới",
-      paragraphs: [
+      paragraphsVi: [
         "Văn phòng đặt tại khu vực hành chính trọng điểm của Hà Nội, gần cơ quan quản lý đầu tư nước ngoài, tổ chức trọng tài và công chứng.",
         "Mạng lưới Nam Ninh, Sùng Tả và Hà Nội lấy Hà Nội làm đầu mối tại Việt Nam, kết nối với Nam Ninh và các cửa khẩu tại Sùng Tả.",
         "Mạng lưới phục vụ các vùng công nghiệp trọng điểm ở cả ba miền, bao gồm Hà Nội, Bắc Ninh, Hải Phòng, Lạng Sơn và Cao Bằng, giúp đáp ứng kịp thời nhu cầu pháp lý của các dự án Việt–Trung.",
+      ],
+      paragraphsZh: [
+        "办公场地设立于越南首都河内核心政务片区，毗邻外资主管机关、仲裁机构、公证机构。",
+        "构建南宁-崇左-河内双支点服务体系：以河内为越南区域枢纽，联动国内南宁、崇左口岸。",
+        "辐射越南北部、中部、南部重点产业带；覆盖河内、北宁、海防、谅山、高平核心沿边及产业城市，快速响应各类中越跨境项目法律需求。",
       ],
     },
   ],
@@ -104,23 +131,46 @@ export const INTRO_SECTION = {
 
 export const HONORS_SECTION = {
   eyebrowNum: "02",
-  eyebrowText: "Danh hiệu & chứng chỉ 荣誉资质",
-  title: "Kết nối ASEAN, hỗ trợ đầu tư hai chiều Việt–Trung",
-  subtitlePrefix:
-    "Dịch vụ pháp lý xuyên biên giới hai chiều, dựa trên nền tảng trụ sở chính và hệ thống giấy phép đầy đủ. ",
+  eyebrowText: {
+    vi: "Danh hiệu & chứng chỉ 荣誉资质",
+    zh: "总所荣誉与执业资质",
+  },
+  title: {
+    vi: "Kết nối ASEAN, hỗ trợ đầu tư hai chiều Việt–Trung",
+    zh: "立足东盟前沿 · 赋能中越双向投资",
+  },
+  subtitlePrefix: {
+    vi: "Dịch vụ pháp lý xuyên biên giới hai chiều, dựa trên nền tảng trụ sở chính và hệ thống giấy phép đầy đủ. ",
+    zh: "资质完备的沿边跨境涉外法律服务机构，依托总所实力与完备执业许可，提供中越双向法律服务。",
+  },
   subtitleHighlightZh: "立足东盟前沿 · 赋能中越双向投资",
   groupPhoto: {
     src: SITE_INFO.images.teamGroup,
-    alt: "Tập thể luật sư Vạn Ích Quảng Tây",
+    alt: {
+      vi: "Tập thể luật sư Vạn Ích Quảng Tây",
+      zh: "广西万益律师事务所律师团队",
+    },
     zhLabel: "广西万益律师事务所律师团队",
-    title: "Tập thể luật sư Vạn Ích Quảng Tây",
+    title: {
+      vi: "Tập thể luật sư Vạn Ích Quảng Tây",
+      zh: "广西万益律师事务所律师团队",
+    },
     stats: [
-      { num: "1996", label: "Năm thành lập trụ sở chính" },
-      { num: "≈ 300", label: "Luật sư và nhân sự chuyên môn" },
+      {
+        num: "1996",
+        label: { vi: "Năm thành lập trụ sở chính", zh: "总所成立年份" },
+      },
+      {
+        num: "≈ 300",
+        label: { vi: "Luật sư và nhân sự chuyên môn", zh: "律师及专业人员" },
+      },
     ],
   },
   honorsHeading: {
-    title: "Một số danh hiệu của trụ sở chính",
+    title: {
+      vi: "Một số danh hiệu của trụ sở chính",
+      zh: "总所部分荣誉",
+    },
     zh: "总所部分荣誉",
   },
   honorsList: [
@@ -155,20 +205,23 @@ export const HONORS_SECTION = {
     {
       id: "h5",
       year: "2019",
-      zh: "先进集体",
+      zh: "全国公共法律服务工作先进集体",
       vi: "Dịch vụ pháp luật công",
       src: "/images/awards/bang-khen-doan-luat-su-quang-tay.jpeg",
     },
     {
       id: "h6",
       year: "2023",
-      zh: "先进集体",
+      zh: "全国公共法律服务工作先进集体",
       vi: "Dịch vụ pháp luật công",
       src: "/images/awards/bang-khen-dang-bo-quang-tay.jpeg",
     },
   ],
   licensesHeading: {
-    title: "Đăng ký hoạt động và giấy phép hành nghề",
+    title: {
+      vi: "Đăng ký hoạt động và giấy phép hành nghề",
+      zh: "执业许可与登记",
+    },
     zh: "执业许可与登记",
   },
   licensesList: [
@@ -194,8 +247,8 @@ export interface HomeTeamMember {
   id: string;
   name: string;
   zhName: string;
-  role: string;
-  bio: string;
+  role: BilingualText;
+  bio: BilingualText;
   portrait: string;
 }
 
@@ -208,117 +261,191 @@ export interface HomeTeamGroup {
 
 export const TEAM_SECTION = {
   eyebrowNum: "03",
-  eyebrowText: "Đội ngũ 核心团队",
-  title: "Thành viên nòng cốt của đội ngũ luật sư Trung – Việt",
+  eyebrowText: {
+    vi: "Đội ngũ 核心团队",
+    zh: "核心负责人及中越团队",
+  },
+  title: {
+    vi: "Thành viên nòng cốt của đội ngũ luật sư Trung – Việt",
+    zh: "中越律师团队核心成员",
+  },
   leader: {
     portrait: "/images/lawyers/ling-chen.jpeg",
-    badge: "Người sáng lập",
+    badge: { vi: "Người sáng lập", zh: "创始人" },
     zhTitle: "凌晨主任",
     name: "Ling Chen",
-    role: "Người sáng lập và Trưởng chi nhánh Hà Nội",
+    role: {
+      vi: "Người sáng lập và Trưởng chi nhánh Hà Nội",
+      zh: "广西万益（河内）律师事务所创始人、主任",
+    },
     chips: [
-      "Giám đốc điều hành Chi nhánh Sùng Tả",
-      "Hai giấy phép hành nghề",
-      "Song ngữ Việt – Trung",
-      "Hơn 10 năm kinh nghiệm",
+      { vi: "Giám đốc điều hành Chi nhánh Sùng Tả", zh: "崇左分所执行主任" },
+      { vi: "Hai giấy phép hành nghề", zh: "中越双证执业" },
+      { vi: "Song ngữ Việt – Trung", zh: "中越双语实战" },
+      { vi: "Hơn 10 năm kinh nghiệm", zh: "十余年跨境经验" },
     ],
-    paragraphs: [
+    paragraphsVi: [
       "Đồng thời là Giám đốc điều hành Chi nhánh Sùng Tả. Cử nhân Luật, từng học tại Trường Đại học Hà Nội năm 2010. Ông sử dụng tiếng Việt và tiếng Trung, có hai giấy phép hành nghề và kinh nghiệm xử lý các vụ việc có yếu tố nước ngoài.",
       "Ủy viên Chính hiệp Sùng Tả khóa IV, V, VI; cố vấn lập pháp cho Đại hội Đại biểu Nhân dân Sùng Tả; thành viên Ủy ban Pháp luật ASEAN thuộc Hiệp hội Luật sư Quảng Tây. Danh hiệu gồm cá nhân tiên tiến về phổ biến pháp luật toàn khu, luật sư xuất sắc Sùng Tả và đảng viên xuất sắc ngành luật sư Quảng Tây.",
       "Hơn 10 năm kinh nghiệm pháp lý xuyên biên giới Việt–Trung. Ông tư vấn đầu tư, M&A, đàm phán, thẩm định pháp lý và xử lý vụ việc dân sự, thương mại, hình sự xuyên biên giới. Ông am hiểu RCEP và pháp luật Việt Nam trong các lĩnh vực quốc tế, AI, hạ tầng, khai khoáng, bất động sản và nông nghiệp hiện đại. Ông cũng hỗ trợ các tổ chức, doanh nghiệp Việt Nam tại Trung Quốc và các dự án hai chiều.",
+    ],
+    paragraphsZh: [
+      "广西万益（河内）律师事务所创始人、主任｜广西万益（崇左）律师事务所执行主任。法学学士，2010年留学河内大学，中越双语双证实战涉外律师。",
+      "社会职务：崇左市第四、五、六届政协委员、崇左市人大立法专家顾问、广西律协东盟法律专业委员会委员。所获荣誉：全区普法先进个人、崇左市优秀律师、广西律师行业优秀共产党员。",
+      "拥有十余年中越跨境法律实务经验，擅长企业赴越投资并购、跨境项目谈判、法律尽职调查、跨境民商事及跨境刑事业务；专业覆盖国际贸易、人工智能、基建工程、矿业、地产、现代农业领域，熟练运用RCEP及越南本土法律实务。同时承接越南机构及企业在华法律业务，为双向跨境项目提供务实落地的法律保障。",
     ],
   },
   groups: [
     {
       labelVi: "Phía Trung Quốc",
-      labelZh: "中方",
+      labelZh: "中方律师",
       gridClass: "tg",
       members: [
         {
           id: "lb",
           name: "Ling Bin",
           zhName: "凌斌",
-          role: "Giám đốc trụ sở chính · 广西万益总所主任",
-          bio: "Giám đốc trụ sở chính Vạn Ích Quảng Tây, Bí thư Đảng ủy. Luật sư hạng nhất, tiến sĩ, nghiên cứu sau tiến sĩ về luật tại Đại học Chính pháp Tây Nam. Luật sư xuất sắc toàn quốc do Bộ Tư pháp Trung Quốc công nhận.",
+          role: {
+            vi: "Giám đốc trụ sở chính · 广西万益总所主任",
+            zh: "广西万益总所主任 · 党委书记",
+          },
+          bio: {
+            vi: "Giám đốc trụ sở chính Vạn Ích Quảng Tây, Bí thư Đảng ủy. Luật sư hạng nhất, tiến sĩ, nghiên cứu sau tiến sĩ về luật tại Đại học Chính pháp Tây Nam. Luật sư xuất sắc toàn quốc do Bộ Tư pháp Trung Quốc công nhận.",
+            zh: "广西万益总所主任、党委书记；一级律师、博士、西南政法大学法学博士后；司法部全国优秀律师。",
+          },
           portrait: "/images/lawyers/ling-bin.png",
         },
         {
           id: "wu",
           name: "Wu Guanghong",
           zhName: "伍光红",
-          role: "Giáo sư, luật sư",
-          bio: "Giáo sư, luật sư, Tiến sĩ Luật tại Đại học Quốc gia Hà Nội. Hướng dẫn nghiên cứu sinh tại Học viện Luật, Đại học Dân tộc Quảng Tây, đồng thời hướng dẫn nghiên cứu sinh tại Trường Đại học Luật, Đại học Quốc gia Hà Nội.",
+          role: {
+            vi: "Giáo sư, luật sư",
+            zh: "教授、律师",
+          },
+          bio: {
+            vi: "Giáo sư, luật sư, Tiến sĩ Luật tại Đại học Quốc gia Hà Nội. Hướng dẫn nghiên cứu sinh tại Học viện Luật, Đại học Dân tộc Quảng Tây, đồng thời hướng dẫn nghiên cứu sinh tại Trường Đại học Luật, Đại học Quốc gia Hà Nội.",
+            zh: "教授、律师，越南河内国家大学法学博士；广西民族大学法学院博导，兼任越南河内国家大学法律大学博导。",
+          },
           portrait: "/images/lawyers/wu-guanghong.jpg",
         },
         {
           id: "jz",
           name: "Jiang Nvzhen",
           zhName: "蒋女贞",
-          role: "Tư vấn đầu tư nước ngoài",
-          bio: "Thành thạo tiếng Trung và tiếng Việt.",
+          role: {
+            vi: "Tư vấn đầu tư nước ngoài",
+            zh: "外商投资顾问",
+          },
+          bio: {
+            vi: "Thành thạo tiếng Trung và tiếng Việt.",
+            zh: "研究生，中越双语律师，熟练使用中越双语。",
+          },
           portrait: "/images/lawyers/jiang-nvzhen.png",
         },
         {
           id: "la",
           name: "Liu Ai",
           zhName: "柳爱",
-          role: "Cử nhân ĐH Sư phạm Nam Kinh",
-          bio: "Luật sư Trung Quốc được cấp phép tại Việt Nam.",
+          role: {
+            vi: "Cử nhân ĐH Sư phạm Nam Kinh",
+            zh: "南京师范大学学士",
+          },
+          bio: {
+            vi: "Luật sư Trung Quốc được cấp phép tại Việt Nam.",
+            zh: "学士，中越双语双证律师，获准在越南执业的中国律师。",
+          },
           portrait: "/images/lawyers/liu-ai.png",
         },
         {
           id: "qk",
           name: "Qin Kaiyi",
           zhName: "覃恺逸",
-          role: "Thạc sĩ · Đầu tư xuyên biên giới",
-          bio: "Thương mại quốc tế, đầu tư và thành lập công ty.",
+          role: {
+            vi: "Thạc sĩ · Đầu tư xuyên biên giới",
+            zh: "硕士｜跨境投资",
+          },
+          bio: {
+            vi: "Thương mại quốc tế, đầu tư và thành lập công ty.",
+            zh: "国际贸易、跨境投资及公司设立。",
+          },
           portrait: "/images/lawyers/qin-kaiyi.png",
         },
         {
           id: "hc",
           name: "Huang Changjun",
           zhName: "黄嫦君",
-          role: "Thạc sĩ · Doanh nghiệp, dân thương",
-          bio: "Tư vấn doanh nghiệp, dân sự và thương mại.",
+          role: {
+            vi: "Thạc sĩ · Doanh nghiệp, dân thương",
+            zh: "硕士｜公司与民商事",
+          },
+          bio: {
+            vi: "Tư vấn doanh nghiệp, dân sự và thương mại.",
+            zh: "公司治理、民事及商事法律顾问。",
+          },
           portrait: "/images/lawyers/huang-changjun.jpeg",
         },
       ],
     },
     {
       labelVi: "Phía Việt Nam",
-      labelZh: "越方",
+      labelZh: "越方律师",
       gridClass: "tg f4",
       members: [
         {
           id: "lt",
           name: "Lê Chí Trinh",
           zhName: "黎志贞",
-          role: "Luật sư Việt Nam · Tiến sĩ",
-          bio: "Luật sư Việt Nam. Tiến sĩ, từng được đào tạo bằng tiếng Trung.",
+          role: {
+            vi: "Luật sư Việt Nam · Tiến sĩ",
+            zh: "越南律师 · 博士",
+          },
+          bio: {
+            vi: "Luật sư Việt Nam. Tiến sĩ, từng được đào tạo bằng tiếng Trung.",
+            zh: "越南执业律师，中文博士。",
+          },
           portrait: "/images/lawyers/le-chi-trinh.png",
         },
         {
           id: "at",
           name: "Trần Anh Tú",
           zhName: "陈英秀",
-          role: "Luật sư Việt Nam · Tiến sĩ Luật",
-          bio: "Tư vấn đầu tư Việt–Trung, M&A, tuân thủ và tranh chấp thương mại. Thành thạo tiếng Trung.",
+          role: {
+            vi: "Luật sư Việt Nam · Tiến sĩ Luật",
+            zh: "越南律师 · 法学博士",
+          },
+          bio: {
+            vi: "Tư vấn đầu tư Việt–Trung, M&A, tuân thủ và tranh chấp thương mại. Thành thạo tiếng Trung.",
+            zh: "法学博士，擅长中越投资、跨境并购、企业合规及商事争议解决，精通中文。",
+          },
           portrait: "/images/lawyers/tran-anh-tu.jpg",
         },
         {
           id: "th",
           name: "Trần Thị Hằng",
           zhName: "陈氏恒",
-          role: "Luật sư Việt Nam · Tiến sĩ",
-          bio: "Luật sư hành nghề tại Việt Nam, có bằng tiến sĩ tại Việt Nam.",
+          role: {
+            vi: "Luật sư Việt Nam · Tiến sĩ",
+            zh: "越南律师 · 博士",
+          },
+          bio: {
+            vi: "Luật sư hành nghề tại Việt Nam, có bằng tiến sĩ tại Việt Nam.",
+            zh: "越南执业律师，在越南取得博士学位。",
+          },
           portrait: "/images/lawyers/tran-thi-hang.jpg",
         },
         {
           id: "ht",
           name: "Hoàng Thương Hà",
-          zhName: "",
-          role: "Luật sư Việt Nam · 10+ năm kinh nghiệm",
-          bio: "Luật sư Việt Nam. Tư vấn đầu tư, M&A và tuân thủ pháp luật.",
+          zhName: "黄商河",
+          role: {
+            vi: "Luật sư Việt Nam · 10+ năm kinh nghiệm",
+            zh: "越南律师｜十余年法律经验",
+          },
+          bio: {
+            vi: "Luật sư Việt Nam. Tư vấn đầu tư, M&A và tuân thủ pháp luật.",
+            zh: "越南执业律师，擅长投资并购与企业合规。",
+          },
           portrait: "/images/lawyers/hoang-thuong-ha.jpeg",
         },
       ],
@@ -332,16 +459,28 @@ export const TEAM_SECTION = {
           id: "dh",
           name: "Dương Huyền",
           zhName: "杨玄 · 部长",
-          role: "Trưởng bộ phận",
-          bio: "Phụ trách liên hệ với Bộ Công an, Bộ Nội vụ, Bộ Tài chính, Bộ Khoa học và Công nghệ, Bộ Nông nghiệp và Môi trường, Bộ Giáo dục và Đào tạo, và Bộ Y tế.",
+          role: {
+            vi: "Trưởng bộ phận",
+            zh: "部长",
+          },
+          bio: {
+            vi: "Phụ trách liên hệ với Bộ Công an, Bộ Nội vụ, Bộ Tài chính, Bộ Khoa học và Công nghệ, Bộ Nông nghiệp và Môi trường, Bộ Giáo dục và Đào tạo, và Bộ Y tế.",
+            zh: "负责主要部委：公安部、内务部、财政部、科学技术部、农业与环境部、教育部、卫生部。",
+          },
           portrait: "/images/lawyers/duong-huyen.jpeg",
         },
         {
           id: "tm",
           name: "Trần Trà My",
           zhName: "陈茶媚 · 副部长",
-          role: "Phó trưởng bộ phận",
-          bio: "Tiến sĩ Kinh tế tại Đại học Kinh tế và Thương mại Đối ngoại ở Bắc Kinh. Thành thạo tiếng Việt, tiếng Trung và tiếng Anh. Phụ trách liên hệ với Bộ Công Thương, Bộ Xây dựng và Ngân hàng Nhà nước Việt Nam.",
+          role: {
+            vi: "Phó trưởng bộ phận",
+            zh: "副部长",
+          },
+          bio: {
+            vi: "Tiến sĩ Kinh tế tại Đại học Kinh tế và Thương mại Đối ngoại ở Bắc Kinh. Thành thạo tiếng Việt, tiếng Trung và tiếng Anh. Phụ trách liên hệ với Bộ Công Thương, Bộ Xây dựng và Ngân hàng Nhà nước Việt Nam.",
+            zh: "经济学博士；精通中、越、英三国语言，北京对外经济贸易大学博士。负责主要部委：工贸部、建设部、越南国家银行。",
+          },
           portrait: "/images/lawyers/tran-tra-my.jpeg",
         },
       ],
@@ -351,78 +490,143 @@ export const TEAM_SECTION = {
 
 export const ADVANTAGES_SECTION = {
   eyebrowNum: "04",
-  eyebrowText: "Lợi thế 核心优势",
-  title: "Năm lợi thế giúp doanh nghiệp giảm rủi ro và chi phí khi đầu tư vào Việt Nam",
+  eyebrowText: {
+    vi: "Lợi thế 核心优势",
+    zh: "五大核心优势",
+  },
+  title: {
+    vi: "Năm lợi thế giúp doanh nghiệp giảm rủi ro và chi phí khi đầu tư vào Việt Nam",
+    zh: "五大核心优势，降低出海试错成本",
+  },
   subtitleZh: "五大核心优势，降低出海试错成本",
   items: [
     {
       zh: "双支点联动优势",
       vi: "Phối hợp giữa các đầu mối",
-      desc: "Nam Ninh, nơi tổ chức thường trực Hội chợ Trung Quốc–ASEAN, phối hợp với chi nhánh Sùng Tả tại cửa khẩu và văn phòng Hà Nội để đồng thời rà soát tuân thủ tại Trung Quốc, thực hiện thủ tục phê duyệt và làm việc với cơ quan nhà nước tại Việt Nam.",
+      descVi:
+        "Nam Ninh, nơi tổ chức thường trực Hội chợ Trung Quốc–ASEAN, phối hợp với chi nhánh Sùng Tả tại cửa khẩu và văn phòng Hà Nội để đồng thời rà soát tuân thủ tại Trung Quốc, thực hiện thủ tục phê duyệt và làm việc với cơ quan nhà nước tại Việt Nam.",
+      descZh:
+        "以南宁（东博会永久举办地）、万益（崇左）分所（口岸前沿）+河内办公室（越南首都）协同作业，实现国内合规审查与越南本地审批、政府部门对接高效同步。",
     },
     {
       zh: "双法域闭环研判",
       vi: "Tư vấn theo pháp luật hai nước",
-      desc: "Đối chiếu quy định của Trung Quốc và Việt Nam để tư vấn thủ tục đầu tư ra nước ngoài (ODI), điều kiện tiếp cận thị trường, chuyển vốn góp qua biên giới và quy tắc xuất xứ RCEP.",
+      descVi:
+        "Đối chiếu quy định của Trung Quốc và Việt Nam để tư vấn thủ tục đầu tư ra nước ngoài (ODI), điều kiện tiếp cận thị trường, chuyển vốn góp qua biên giới và quy tắc xuất xứ RCEP.",
+      descZh:
+        "中国法+越南法双向协同研判，精通ODI对外投资备案、外资准入、资本金跨境汇入、RCEP原产地规则等跨境合规核心要点。",
     },
     {
       zh: "实体赛道深度深耕",
       vi: "Am hiểu các ngành trọng điểm",
-      desc: "Tập trung vào công trình hạ tầng, phát triển đất đai, khai khoáng, sản xuất vật liệu xây dựng, thương mại nông sản và khu hạ tầng tính toán AI. Đội ngũ am hiểu tập quán kinh doanh và chính sách ngành tại Việt Nam.",
+      descVi:
+        "Tập trung vào công trình hạ tầng, phát triển đất đai, khai khoáng, sản xuất vật liệu xây dựng, thương mại nông sản và khu hạ tầng tính toán AI. Đội ngũ am hiểu tập quán kinh doanh và chính sách ngành tại Việt Nam.",
+      descZh:
+        "专注基建工程、土地开发、矿山资源、建材制造、农产品贸易、AI算力园区等实体项目，深谙越南本土商业惯例与产业政策。",
     },
     {
       zh: "中越双语全周期服务",
       vi: "Hỗ trợ song ngữ trong suốt quá trình",
-      desc: "Luật sư sử dụng tiếng Việt và tiếng Trung hỗ trợ từ đàm phán, thành lập và triển khai hoạt động đến kiểm soát rủi ro hằng ngày, xử lý tranh chấp và soạn văn bản pháp lý chính thức bằng hai ngôn ngữ.",
+      descVi:
+        "Luật sư sử dụng tiếng Việt và tiếng Trung hỗ trợ từ đàm phán, thành lập và triển khai hoạt động đến kiểm soát rủi ro hằng ngày, xử lý tranh chấp và soạn văn bản pháp lý chính thức bằng hai ngôn ngữ.",
+      descZh:
+        "专业中越双语律师团队，贯穿商务谈判、主体设立落地、日常运营风控、争议处置全流程，可直接出具双语正式法律文书。",
     },
     {
       zh: "前置式风险防控",
       vi: "Nhận diện rủi ro từ sớm",
-      desc: "Phối hợp với cơ quan có thẩm quyền, khu công nghiệp và tổ chức trọng tài tại Việt Nam để sớm nhận diện rủi ro về đầu tư, thuế và xuất xứ, giúp doanh nghiệp tránh sai sót và hạn chế chi phí phát sinh.",
+      descVi:
+        "Phối hợp với cơ quan có thẩm quyền, khu công nghiệp và tổ chức trọng tài tại Việt Nam để sớm nhận diện rủi ro về đầu tư, thuế và xuất xứ, giúp doanh nghiệp tránh sai sót và hạn chế chi phí phát sinh.",
+      descZh:
+        "对接越南各级主管机关、产业园区、仲裁机构，提前识别投资、税务、原产地等关键风险，帮助企业减少出海试错成本。",
     },
   ],
 } as const;
 
 export const SERVICES_SECTION = {
   eyebrowNum: "05",
-  eyebrowText: "Dịch vụ 核心业务",
-  title: "Bốn nhóm dịch vụ và năm lĩnh vực trọng điểm",
-  subtitle: "四大业务板块与五大深耕赛道",
+  eyebrowText: {
+    vi: "Dịch vụ 业务版图",
+    zh: "全链条业务版图",
+  },
+  title: {
+    vi: "Dịch vụ pháp lý trọn gói",
+    zh: "全链条业务版图",
+  },
+  subtitle: {
+    vi: "Dịch vụ pháp lý xuyên biên giới trọn gói cho các hoạt động liên quan đến Việt Nam.",
+    zh: "专注涉越南一站式跨境法律服务，护航中越双向投资行稳致远。",
+  },
+  subtitleBadge: {
+    vi: "全链条业务版图",
+    zh: "一站式涉越跨境法律服务",
+  },
+  tracksHeading: {
+    eyebrow: { vi: "Ngành trọng điểm", zh: "五大深耕赛道" },
+    title: { vi: "Năm lĩnh vực trọng tâm", zh: "聚焦五大重点行业赛道" },
+    hint: {
+      vi: "Chọn một lĩnh vực trên sơ đồ hoặc dùng nút mũi tên",
+      zh: "点击图示节点或使用箭头切换行业赛道",
+    },
+    centerTop: { vi: "Trọng tâm", zh: "核心聚焦" },
+    centerMain: { vi: "Việt Nam", zh: "越南全境" },
+    centerSub: "越南赛道",
+  },
+  scopeHeading: {
+    eyebrow: { vi: "Phạm vi công việc", zh: "业务与重点行业" },
+    title: { vi: "Hạng mục dịch vụ chi tiết", zh: "一站式跨境服务清单" },
+    description: {
+      vi: "Giải pháp phù hợp với nhu cầu của từng khách hàng và thực tiễn tại Việt Nam, góp phần hỗ trợ hoạt động đầu tư hai chiều Việt–Trung lâu dài và ổn định.",
+      zh: "依托万益平台与中越双语双证专业团队，以客户实际业务需求为导向，输出贴合越南本土实操的法律方案，护航中越双向投资行稳致远。",
+    },
+  },
   cards: [
     {
       no: "01",
       img: "/images/services/service-1.jpg",
-      alt: "Đầu tư và M&A",
+      alt: { vi: "Đầu tư và M&A", zh: "投资并购" },
       zh: "投资并购",
-      title: "Đầu tư và M&A",
-      tags: ["Thẩm định pháp lý", "Đàm phán triển khai dự án", "Thủ tục đầu tư ra nước ngoài (ODI)"],
+      title: { vi: "Đầu tư và M&A", zh: "投资并购" },
+      tags: {
+        vi: ["Thẩm định pháp lý", "Đàm phán triển khai dự án", "Thủ tục đầu tư ra nước ngoài (ODI)"],
+        zh: ["项目尽职调查", "跨境项目落地谈判", "ODI备案"],
+      },
       cell: "lg:col-span-7 lg:row-span-2 min-h-[360px] lg:min-h-0",
     },
     {
       no: "02",
       img: "/images/services/service-2.jpg",
-      alt: "Cố vấn và tuân thủ",
+      alt: { vi: "Cố vấn và tuân thủ", zh: "法律顾问与合规" },
       zh: "法律顾问与合规",
-      title: "Cố vấn và tuân thủ",
-      tags: ["Tư vấn pháp lý thường xuyên", "Rà soát hồ sơ hằng năm"],
+      title: { vi: "Cố vấn và tuân thủ", zh: "法律顾问与合规" },
+      tags: {
+        vi: ["Tư vấn pháp lý thường xuyên", "Rà soát hồ sơ hằng năm"],
+        zh: ["常年法律顾问", "境外公司年审审计"],
+      },
       cell: "lg:col-span-5 min-h-[260px]",
     },
     {
       no: "03",
       img: "/images/services/service-3.jpg",
-      alt: "Hỗ trợ doanh nghiệp",
+      alt: { vi: "Hỗ trợ doanh nghiệp", zh: "商事配套" },
       zh: "商事配套",
-      title: "Hỗ trợ doanh nghiệp",
-      tags: ["Đăng ký doanh nghiệp", "Thuê địa điểm", "Nhãn hiệu", "Tài khoản ngân hàng"],
+      title: { vi: "Hỗ trợ doanh nghiệp", zh: "商事配套" },
+      tags: {
+        vi: ["Đăng ký doanh nghiệp", "Thuê địa điểm", "Nhãn hiệu", "Tài khoản ngân hàng"],
+        zh: ["越南公司注册", "实体地址租赁", "商标注册与转让", "银行及电子账户开户"],
+      },
       cell: "lg:col-span-5 min-h-[260px]",
     },
     {
       no: "04",
       img: "/images/services/service-4.jpg",
-      alt: "Giải quyết tranh chấp",
+      alt: { vi: "Giải quyết tranh chấp", zh: "争议解决" },
       zh: "争议解决",
-      title: "Giải quyết tranh chấp",
-      tags: ["Tranh chấp dân sự", "Tranh chấp thương mại", "Vụ việc hình sự xuyên biên giới"],
+      title: { vi: "Giải quyết tranh chấp", zh: "争议解决" },
+      tags: {
+        vi: ["Tranh chấp dân sự", "Tranh chấp thương mại", "Vụ việc hình sự xuyên biên giới"],
+        zh: ["跨境民商事争议处理", "商事仲裁与诉讼", "跨境刑事法律业务"],
+      },
       cell: "lg:col-span-12 min-h-[240px]",
     },
   ],
@@ -431,92 +635,161 @@ export const SERVICES_SECTION = {
       no: "01",
       hz: "智",
       zh: "AI算力",
-      title: "Hạ tầng tính toán AI",
-      desc: "Tư vấn đầu tư, cấp phép và triển khai khu hạ tầng tính toán AI tại Việt Nam.",
-      tags: ["Tư vấn đầu tư", "Cấp phép", "Triển khai hạ tầng AI"],
+      title: { vi: "Hạ tầng tính toán AI", zh: "AI算力" },
+      desc: {
+        vi: "Tư vấn đầu tư, cấp phép và triển khai khu hạ tầng tính toán AI tại Việt Nam.",
+        zh: "聚焦AI算力园区投资准入、合规审批与项目落地全流程法律服务。",
+      },
+      tags: {
+        vi: ["Tư vấn đầu tư", "Cấp phép", "Triển khai hạ tầng AI"],
+        zh: ["投资咨询", "合规审批", "AI算力园区落地"],
+      },
     },
     {
       no: "02",
       hz: "建",
       zh: "基建工程",
-      title: "Xây dựng hạ tầng",
-      desc: "Thẩm định dự án, hợp đồng tổng thầu và quản lý rủi ro vận hành công trình.",
-      tags: ["Thẩm định dự án", "Hợp đồng tổng thầu", "Rủi ro vận hành"],
+      title: { vi: "Xây dựng hạ tầng", zh: "基建工程" },
+      desc: {
+        vi: "Thẩm định dự án, hợp đồng tổng thầu và quản lý rủi ro vận hành công trình.",
+        zh: "提供基建工程项目尽职调查、总承包合同审查及运营风控服务。",
+      },
+      tags: {
+        vi: ["Thẩm định dự án", "Hợp đồng tổng thầu", "Rủi ro vận hành"],
+        zh: ["项目尽职调查", "总承包合同", "工程运营风控"],
+      },
     },
     {
       no: "03",
       hz: "地",
       zh: "地产开发",
-      title: "Phát triển bất động sản",
-      desc: "Pháp lý đất đai, thuê địa điểm khu công nghiệp, M&A và chuyển nhượng dự án.",
-      tags: ["Pháp lý đất đai", "Thuê địa điểm KCN", "M&A và chuyển nhượng dự án"],
+      title: { vi: "Phát triển bất động sản", zh: "地产开发" },
+      desc: {
+        vi: "Pháp lý đất đai, thuê địa điểm khu công nghiệp, M&A và chuyển nhượng dự án.",
+        zh: "深耕土地开发法规、工业园区选址租赁、地产并购及项目转让。",
+      },
+      tags: {
+        vi: ["Pháp lý đất đai", "Thuê địa điểm KCN", "M&A và chuyển nhượng dự án"],
+        zh: ["土地法律尽调", "工业园地址租赁", "地产并购转让"],
+      },
     },
     {
       no: "04",
       hz: "矿",
       zh: "矿产资源",
-      title: "Tài nguyên khoáng sản",
-      desc: "Thủ tục tiếp cận thị trường, cấp phép khai thác và tuân thủ chuyên ngành.",
-      tags: ["Tiếp cận thị trường", "Cấp phép khai thác", "Tuân thủ chuyên ngành"],
+      title: { vi: "Tài nguyên khoáng sản", zh: "矿产资源" },
+      desc: {
+        vi: "Thủ tục tiếp cận thị trường, cấp phép khai thác và tuân thủ chuyên ngành.",
+        zh: "涵盖矿产资源外资准入、开采许可审批及行业合规管控。",
+      },
+      tags: {
+        vi: ["Tiếp cận thị trường", "Cấp phép khai thác", "Tuân thủ chuyên ngành"],
+        zh: ["外资准入", "开采许可", "行业合规运营"],
+      },
     },
     {
       no: "05",
       hz: "农",
       zh: "现代农业",
-      title: "Nông nghiệp hiện đại",
-      desc: "Chuỗi cung ứng nông sản xuyên biên giới, quy tắc xuất xứ FTA và RCEP.",
-      tags: ["Chuỗi cung ứng nông sản", "Quy tắc xuất xứ FTA", "RCEP"],
+      title: { vi: "Nông nghiệp hiện đại", zh: "现代农业" },
+      desc: {
+        vi: "Chuỗi cung ứng nông sản xuyên biên giới, quy tắc xuất xứ FTA và RCEP.",
+        zh: "服务农产品跨境供应链贸易、自贸协定及RCEP原产地规则合规。",
+      },
+      tags: {
+        vi: ["Chuỗi cung ứng nông sản", "Quy tắc xuất xứ FTA", "RCEP"],
+        zh: ["农产品跨境供应链", "FTA原产地规则", "RCEP合规"],
+      },
     },
   ],
-  scope: [
-    "M&A xuyên biên giới",
-    "Thẩm định pháp lý",
-    "Đàm phán triển khai dự án",
-    "Tư vấn pháp lý thường xuyên",
-    "Tranh chấp dân sự, thương mại",
-    "Vụ việc hình sự xuyên biên giới",
-    "Thủ tục đầu tư ra nước ngoài (ODI)",
-    "Đăng ký doanh nghiệp tại Việt Nam",
-    "Thuê địa điểm hoạt động",
-    "Thủ tục đăng ký kinh doanh",
-    "Đăng ký và chuyển nhượng nhãn hiệu",
-    "Rà soát hồ sơ hằng năm",
-    "Kiểm toán doanh nghiệp ở nước ngoài",
-    "Mở tài khoản ngân hàng và tài khoản điện tử",
-  ],
+  scope: {
+    vi: [
+      "M&A xuyên biên giới",
+      "Thẩm định pháp lý",
+      "Đàm phán triển khai dự án",
+      "Tư vấn pháp lý thường xuyên",
+      "Tranh chấp dân sự, thương mại",
+      "Vụ việc hình sự xuyên biên giới",
+      "Thủ tục đầu tư ra nước ngoài (ODI)",
+      "Đăng ký doanh nghiệp tại Việt Nam",
+      "Thuê địa điểm hoạt động",
+      "Thủ tục đăng ký kinh doanh",
+      "Đăng ký và chuyển nhượng nhãn hiệu",
+      "Rà soát hồ sơ hằng năm",
+      "Kiểm toán doanh nghiệp ở nước ngoài",
+      "Mở tài khoản ngân hàng và tài khoản điện tử",
+    ],
+    zh: [
+      "跨境投资并购",
+      "项目尽职调查",
+      "跨境项目落地谈判",
+      "常年法律顾问",
+      "跨境民商事争议处理",
+      "跨境刑事法律业务",
+      "ODI对外投资备案",
+      "越南公司注册",
+      "实体地址租赁",
+      "工商代办",
+      "商标注册与转让",
+      "境外公司年审审计",
+      "银行及电子账户开户",
+    ],
+  },
 } as const;
 
 export type RegionKey = "bac" | "trung" | "nam";
 
 export const NETWORK_SECTION = {
   eyebrowNum: "06",
-  eyebrowText: "Mạng lưới 跨境服务网络",
-  title: "Mạng lưới dịch vụ từ Quảng Tây đến ba miền Việt Nam",
-  subtitle: "全域跨境服务网络｜国内枢纽联动越南全境重点省市",
+  eyebrowText: {
+    vi: "Mạng lưới 跨境服务网络",
+    zh: "全域跨境服务网络",
+  },
+  title: {
+    vi: "Mạng lưới dịch vụ từ Quảng Tây đến ba miền Việt Nam",
+    zh: "国内枢纽联动越南全境重点省市",
+  },
+  subtitle: {
+    vi: "全域跨境服务网络｜国内枢纽联动越南全境重点省市",
+    zh: "以南宁为国内总枢纽，崇左为沿边前沿支点，河内为越南区域中心。",
+  },
+  hubsEyebrow: {
+    vi: "Sơ đồ đầu mối phối hợp Việt–Trung",
+    zh: "中越服务节点示意",
+  },
   hubs: [
     {
       key: "nn",
       vi: "Nam Ninh",
       zh: "南宁",
-      role: "Đầu mối chính",
-      country: "Trung Quốc",
-      desc: "Đầu mối chính của mạng lưới tại Trung Quốc.",
+      role: { vi: "Đầu mối chính", zh: "国内总枢纽" },
+      country: { vi: "Trung Quốc", zh: "中国" },
+      desc: {
+        vi: "Đầu mối chính của mạng lưới tại Trung Quốc.",
+        zh: "万益在华服务网络核心总枢纽。",
+      },
     },
     {
       key: "st",
       vi: "Sùng Tả",
       zh: "崇左",
-      role: "Cửa khẩu",
-      country: "Trung Quốc",
-      desc: "Kết nối khu vực cửa khẩu giữa hai nước.",
+      role: { vi: "Cửa khẩu", zh: "沿边前沿支点" },
+      country: { vi: "Trung Quốc", zh: "中国" },
+      desc: {
+        vi: "Kết nối khu vực cửa khẩu giữa hai nước.",
+        zh: "联动中越沿边口岸区域。",
+      },
     },
     {
       key: "hn",
       vi: "Hà Nội",
       zh: "河内",
-      role: "Trung tâm Việt Nam",
-      country: "Việt Nam",
-      desc: "Trung tâm phục vụ khách hàng tại Việt Nam.",
+      role: { vi: "Trung tâm Việt Nam", zh: "越南区域中心" },
+      country: { vi: "Việt Nam", zh: "越南" },
+      desc: {
+        vi: "Trung tâm phục vụ khách hàng tại Việt Nam.",
+        zh: "万益服务越南全境客户的核心枢纽。",
+      },
     },
   ],
   regions: [
@@ -526,6 +799,7 @@ export const NETWORK_SECTION = {
       zh: "越南北部",
       hz: "北",
       places: ["Hà Nội", "Bắc Ninh", "Cao Bằng", "Lạng Sơn", "Quảng Ninh", "Hải Phòng"],
+      placesZh: ["河内", "北宁", "高平", "谅山", "广宁", "海防"],
     },
     {
       key: "trung" as RegionKey,
@@ -533,6 +807,7 @@ export const NETWORK_SECTION = {
       zh: "越南中部",
       hz: "中",
       places: ["Thanh Hóa", "Nghệ An", "Đà Nẵng"],
+      placesZh: ["清化", "乂安", "岘港"],
     },
     {
       key: "nam" as RegionKey,
@@ -540,47 +815,68 @@ export const NETWORK_SECTION = {
       zh: "越南南部",
       hz: "南",
       places: ["TP. Hồ Chí Minh", "Bình Dương", "Đồng Nai", "Long An"],
+      placesZh: ["胡志明市", "平阳", "同奈", "隆安"],
     },
   ],
   spine: [
-    { region: "bac" as RegionKey, name: "Cao Bằng" },
-    { region: "bac" as RegionKey, name: "Lạng Sơn" },
-    { region: "bac" as RegionKey, name: "Quảng Ninh" },
-    { region: "bac" as RegionKey, name: "Hải Phòng" },
-    { region: "bac" as RegionKey, name: "Bắc Ninh" },
-    { region: "bac" as RegionKey, name: "Hà Nội" },
-    { region: "trung" as RegionKey, name: "Thanh Hóa" },
-    { region: "trung" as RegionKey, name: "Nghệ An" },
-    { region: "trung" as RegionKey, name: "Đà Nẵng" },
-    { region: "nam" as RegionKey, name: "Đồng Nai" },
-    { region: "nam" as RegionKey, name: "Bình Dương" },
-    { region: "nam" as RegionKey, name: "TP. Hồ Chí Minh" },
-    { region: "nam" as RegionKey, name: "Long An" },
+    { region: "bac" as RegionKey, name: "Cao Bằng", nameZh: "高平" },
+    { region: "bac" as RegionKey, name: "Lạng Sơn", nameZh: "谅山" },
+    { region: "bac" as RegionKey, name: "Quảng Ninh", nameZh: "广宁" },
+    { region: "bac" as RegionKey, name: "Hải Phòng", nameZh: "海防" },
+    { region: "bac" as RegionKey, name: "Bắc Ninh", nameZh: "北宁" },
+    { region: "bac" as RegionKey, name: "Hà Nội", nameZh: "河内" },
+    { region: "trung" as RegionKey, name: "Thanh Hóa", nameZh: "清化" },
+    { region: "trung" as RegionKey, name: "Nghệ An", nameZh: "乂安" },
+    { region: "trung" as RegionKey, name: "Đà Nẵng", nameZh: "岘港" },
+    { region: "nam" as RegionKey, name: "Đồng Nai", nameZh: "同奈" },
+    { region: "nam" as RegionKey, name: "Bình Dương", nameZh: "平阳" },
+    { region: "nam" as RegionKey, name: "TP. Hồ Chí Minh", nameZh: "胡志明市" },
+    { region: "nam" as RegionKey, name: "Long An", nameZh: "隆安" },
   ],
   banner: {
     image: SITE_INFO.images.networkExchange,
-    alt: "Hoạt động giao lưu Việt–Trung",
+    alt: {
+      vi: "Hoạt động giao lưu Việt–Trung",
+      zh: "中越交流活动",
+    },
     zhLabel: "中越交流活动",
-    title: "Hoạt động giao lưu Việt–Trung",
-    quote:
-      "Đội ngũ Việt–Trung phối hợp hỗ trợ các dự án thuộc nhiều ngành, từ Trung Quốc đến các vùng công nghiệp trọng điểm ở cả ba miền Việt Nam.",
+    title: {
+      vi: "Hoạt động giao lưu Việt–Trung",
+      zh: "中越交流活动",
+    },
+    quote: {
+      vi: "Đội ngũ Việt–Trung phối hợp hỗ trợ các dự án thuộc nhiều ngành, từ Trung Quốc đến các vùng công nghiệp trọng điểm ở cả ba miền Việt Nam.",
+      zh: "中越团队全域协同响应，实现国内到越南北-中-南全产业区域项目同步服务。",
+    },
   },
 } as const;
 
 export const CONTACT_SECTION_DATA = {
   eyebrowNum: "07",
-  eyebrowText: "Liên hệ 联系我们",
+  eyebrowText: {
+    vi: "Liên hệ 联系我们",
+    zh: "联系我们",
+  },
   poster: {
     src: SITE_INFO.images.contactPoster,
-    alt: "Liên hệ Vạn Ích",
+    alt: { vi: "Liên hệ Vạn Ích", zh: "联系万益河内分所" },
     seal: "万",
     zhLines: ["连接中越", "助力中资出海"],
     viLines: ["KẾT NỐI VIỆT–TRUNG", "HỖ TRỢ DOANH NGHIỆP TRUNG QUỐC", "VƯƠN RA QUỐC TẾ"],
   },
-  headingPrefix: "Kết nối Việt–Trung, ",
-  headingItalic: "hỗ trợ doanh nghiệp Trung Quốc vươn ra quốc tế",
+  headingPrefix: {
+    vi: "Kết nối Việt–Trung, ",
+    zh: "连接中越，",
+  },
+  headingItalic: {
+    vi: "hỗ trợ doanh nghiệp Trung Quốc vươn ra quốc tế",
+    zh: "助力中资出海",
+  },
   headingZh: "连接中越，助力中资出海",
-  hanoiOfficeTitle: "Văn phòng Hà Nội · 河内",
+  hanoiOfficeTitle: {
+    vi: "Văn phòng Hà Nội · 河内",
+    zh: "河内办公室 · Hà Nội",
+  },
   hanoiAddressVi: `${SITE_INFO.contact.addressHanoi.vi}.`,
   hanoiAddressZh: SITE_INFO.contact.addressHanoi.zh,
   phones: SITE_INFO.contact.hanoiHotlines.map((p) => p.label),
@@ -588,7 +884,10 @@ export const CONTACT_SECTION_DATA = {
   fanpage: `Fanpage: ${SITE_INFO.contact.fanpage}`,
   director: {
     nameTitle: "Ling Chen · 凌晨",
-    role: "Trưởng chi nhánh Hà Nội",
+    role: {
+      vi: "Trưởng chi nhánh Hà Nội",
+      zh: "河内分所主任",
+    },
     phone: SITE_INFO.contact.branchDirector.phone,
     wechatLine: `WeChat ID ${SITE_INFO.contact.branchDirector.wechat}`,
     email: SITE_INFO.contact.branchDirector.email,
@@ -596,13 +895,13 @@ export const CONTACT_SECTION_DATA = {
   qrCodes: [
     {
       src: SITE_INFO.images.qrMain,
-      alt: "QR WeChat trụ sở chính",
-      caption: "WeChat trụ sở chính",
+      alt: { vi: "QR WeChat trụ sở chính", zh: "总所微信二维码" },
+      caption: { vi: "WeChat trụ sở chính", zh: "总所微信" },
     },
     {
       src: SITE_INFO.images.qrLingChen,
-      alt: "QR WeChat luật sư Ling Chen",
-      caption: "WeChat của luật sư Ling Chen",
+      alt: { vi: "QR WeChat luật sư Ling Chen", zh: "凌晨主任微信二维码" },
+      caption: { vi: "WeChat của luật sư Ling Chen", zh: "凌晨主任微信" },
     },
   ],
   serviceBullets: [

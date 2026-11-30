@@ -1,26 +1,34 @@
 "use client";
 
 import React, { useState } from "react";
+import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { TEAM_SECTION } from "@/constants";
 
 export function CatalogueTeamSection() {
   const [activeGroup, setActiveGroup] = useState(0);
+  const params = useParams();
+  const lang = (params?.lang as string) || "vi";
+  const isZh = lang === "zh-CN" || lang === "zh";
+
   const currentGroup = TEAM_SECTION.groups[activeGroup];
+  const leaderParagraphs = isZh
+    ? TEAM_SECTION.leader.paragraphsZh
+    : TEAM_SECTION.leader.paragraphsVi;
 
   return (
     <section
-      className="sec"
+      className="sec bg-vanich-paper-warm"
       id="doingu"
-      style={{ paddingBottom: 0, background: "#fffdf8" }}
+      style={{ paddingBottom: 0 }}
     >
       <div className="w">
         <ScrollReveal className="hd" style={{ marginBottom: "170px" }}>
           <div className="ey">
             <b>{TEAM_SECTION.eyebrowNum}</b>
-            {TEAM_SECTION.eyebrowText}
+            {isZh ? TEAM_SECTION.eyebrowText.zh : TEAM_SECTION.eyebrowText.vi}
           </div>
-          <h2>{TEAM_SECTION.title}</h2>
+          <h2>{isZh ? TEAM_SECTION.title.zh : TEAM_SECTION.title.vi}</h2>
         </ScrollReveal>
       </div>
 
@@ -31,21 +39,29 @@ export function CatalogueTeamSection() {
             src={TEAM_SECTION.leader.portrait}
             alt={TEAM_SECTION.leader.name}
           />
-          <b>{TEAM_SECTION.leader.badge}</b>
+          <b>
+            {isZh
+              ? TEAM_SECTION.leader.badge.zh
+              : TEAM_SECTION.leader.badge.vi}
+          </b>
         </ScrollReveal>
         <ScrollReveal variant="fadeRight" delay={0.1}>
           <h3>
             <span>{TEAM_SECTION.leader.zhTitle}</span>
             {TEAM_SECTION.leader.name}
           </h3>
-          <div className="rl">{TEAM_SECTION.leader.role}</div>
+          <div className="rl">
+            {isZh
+              ? TEAM_SECTION.leader.role.zh
+              : TEAM_SECTION.leader.role.vi}
+          </div>
           <div className="chips">
             {TEAM_SECTION.leader.chips.map((chip, idx) => (
-              <span key={idx}>{chip}</span>
+              <span key={idx}>{isZh ? chip.zh : chip.vi}</span>
             ))}
           </div>
           <div className="cols">
-            {TEAM_SECTION.leader.paragraphs.map((p, idx) => (
+            {leaderParagraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
           </div>
@@ -62,8 +78,8 @@ export function CatalogueTeamSection() {
               aria-selected={activeGroup === idx}
               onClick={() => setActiveGroup(idx)}
             >
-              {g.labelVi}
-              <b>{g.labelZh}</b>
+              {isZh ? g.labelZh : g.labelVi}
+              <b>{isZh ? g.labelVi : g.labelZh}</b>
             </button>
           ))}
         </ScrollReveal>
@@ -75,13 +91,13 @@ export function CatalogueTeamSection() {
                 <div className="ph">
                   <img src={p.portrait} alt={p.name} />
                   <div>
-                    <b>{p.name}</b>
-                    <em>{p.zhName}</em>
+                    <b>{isZh && p.zhName ? p.zhName : p.name}</b>
+                    <em>{isZh ? p.name : p.zhName}</em>
                   </div>
                 </div>
                 <div className="bd">
-                  <small>{p.role}</small>
-                  <p>{p.bio}</p>
+                  <small>{isZh ? p.role.zh : p.role.vi}</small>
+                  <p>{isZh ? p.bio.zh : p.bio.vi}</p>
                 </div>
               </article>
             ))}

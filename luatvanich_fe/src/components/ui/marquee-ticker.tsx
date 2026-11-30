@@ -1,10 +1,14 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
+import { useParams } from "next/navigation";
 import { TICKER_WORDS } from "@/constants";
 
 export function MarqueeTicker() {
   const ref = useRef<HTMLDivElement>(null);
+  const params = useParams();
+  const lang = (params?.lang as string) || "vi";
+  const isZh = lang === "zh-CN" || lang === "zh";
 
   useEffect(() => {
     const el = ref.current;
@@ -36,9 +40,12 @@ export function MarqueeTicker() {
       <div className="inline-block animate-marquee font-sans font-semibold text-xs sm:text-sm tracking-[1.5px] uppercase">
         {combined.map((item, idx) => (
           <span key={idx} className="mx-6 sm:mx-8">
-            {item.vi}
-            <b className="font-bold ml-2 text-vanich-gold-light" style={{ fontFamily: "'Noto Serif SC', serif" }}>
-              {item.zh}
+            {isZh ? item.zh : item.vi}
+            <b
+              className="font-bold ml-2 text-vanich-gold-light"
+              style={{ fontFamily: "'Noto Serif SC', serif" }}
+            >
+              {isZh ? item.vi : item.zh}
             </b>
           </span>
         ))}

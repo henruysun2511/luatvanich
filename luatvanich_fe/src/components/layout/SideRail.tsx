@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { SealStamp } from "@/components/ui/seal-stamp";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { scrollToAnchor } from "@/lib/utils";
 import { useSideRail } from "@/components/layout/SideRailContext";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
@@ -12,6 +13,7 @@ import {
   SIDERAIL_SECTIONS,
   SIDERAIL_ANCHOR_IDS,
   SIDERAIL_PAGE_TITLES,
+  SIDERAIL_CONTROLS,
 } from "@/constants";
 
 export function SideRail() {
@@ -23,30 +25,28 @@ export function SideRail() {
   const lang = (params?.lang as string) || "vi";
   const isZh = lang === "zh-CN" || lang === "zh";
 
-  // Check if on homepage
   const isHome =
     pathname === `/${lang}` ||
     pathname === `/${lang}/` ||
     pathname === "/" ||
     pathname === "";
 
-  // Page title mapping for subpages
-  let pageTitle: string = SIDERAIL_PAGE_TITLES.default;
+  let pageTitleObj: { vi: string; zh: string } = SIDERAIL_PAGE_TITLES.default;
   if (pathname.includes("/legal-services")) {
-    pageTitle = SIDERAIL_PAGE_TITLES.legalServices;
+    pageTitleObj = SIDERAIL_PAGE_TITLES.legalServices;
   } else if (pathname.includes("/posts")) {
-    pageTitle = SIDERAIL_PAGE_TITLES.posts;
+    pageTitleObj = SIDERAIL_PAGE_TITLES.posts;
   } else if (pathname.includes("/offices")) {
-    pageTitle = SIDERAIL_PAGE_TITLES.offices;
+    pageTitleObj = SIDERAIL_PAGE_TITLES.offices;
   } else if (pathname.includes("/about")) {
-    pageTitle = SIDERAIL_PAGE_TITLES.about;
+    pageTitleObj = SIDERAIL_PAGE_TITLES.about;
   } else if (pathname.includes("/lawyers")) {
-    pageTitle = pathname.split("/lawyers/")[1]
+    pageTitleObj = pathname.split("/lawyers/")[1]
       ? SIDERAIL_PAGE_TITLES.lawyerDetail
       : SIDERAIL_PAGE_TITLES.lawyers;
   }
+  const pageTitle = isZh ? pageTitleObj.zh : pageTitleObj.vi;
 
-  // Scroll progress handler
   useEffect(() => {
     const handleScroll = () => {
       const h = document.documentElement;
@@ -62,7 +62,6 @@ export function SideRail() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
 
-  // Observer for homepage anchors
   useEffect(() => {
     if (!isHome) return;
 
@@ -74,7 +73,7 @@ export function SideRail() {
           }
         });
       },
-      { rootMargin: "-40% 0px -55% 0px" },
+      { rootMargin: "-40% 0px -55% 0px" }
     );
 
     SIDERAIL_ANCHOR_IDS.forEach((id) => {
@@ -85,7 +84,10 @@ export function SideRail() {
     return () => observer.disconnect();
   }, [isHome]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string
+  ) => {
     if (scrollToAnchor(e, targetId)) {
       setActiveSection(targetId);
     }
@@ -93,7 +95,7 @@ export function SideRail() {
 
   return (
     <>
-      {/* Thanh đo tiến trình cuộn trên đỉnh (Progress Bar .pb) */}
+      {/* Thanh đo tiến trình cuộn trên đỉnh */}
       <div
         className={`fixed top-0 right-0 h-[3px] z-[90] pointer-events-none transition-[left] duration-300 ease-in-out ${
           isOpen ? "left-0 lg:left-[84px]" : "left-0"
@@ -105,7 +107,7 @@ export function SideRail() {
         />
       </div>
 
-      {/* Thanh Rail bên trái (.rail) - hỗ trợ trượt ẩn/hiện */}
+      {/* Thanh Rail bên trái */}
       <aside
         className={`fixed left-0 top-0 bottom-0 w-[84px] bg-vanich-navy-deep hidden lg:flex flex-col items-center justify-between py-[22px] z-40 border-r border-vanich-gold/35 select-none transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full"
@@ -115,7 +117,11 @@ export function SideRail() {
         <Link
           href={`/${lang}#top`}
           onClick={(e) => isHome && handleNavClick(e, "top")}
-          aria-label="Về trang chủ"
+          aria-label={
+            isZh
+              ? SIDERAIL_CONTROLS.homeAria.zh
+              : SIDERAIL_CONTROLS.homeAria.vi
+          }
           className="transition-transform hover:scale-105"
         >
           <SealStamp
@@ -127,7 +133,6 @@ export function SideRail() {
         </Link>
 
         {isHome ? (
-          /* Danh sách anchor sections khi ở trang chủ */
           <nav className="flex flex-col gap-5 items-center my-auto">
             {SIDERAIL_SECTIONS.map((item) => (
               <Link
@@ -135,12 +140,16 @@ export function SideRail() {
                 href={`/${lang}#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
                 className={`flex flex-col items-center gap-1.5 text-[10.5px] font-sans font-medium tracking-wider transition-colors ${
-                  activeSection === item.id ? "text-vanich-gold-light" : "text-vanich-mute-ice-dim hover:text-vanich-gold-light"
+                  activeSection === item.id
+                    ? "text-vanich-gold-light"
+                    : "text-vanich-mute-ice-dim hover:text-vanich-gold-light"
                 }`}
               >
                 <i
                   className={`font-royal font-bold text-[15px] not-italic ${
-                    activeSection === item.id ? "border-b-2 border-vanich-gold pb-0.5" : ""
+                    activeSection === item.id
+                      ? "border-b-2 border-vanich-gold pb-0.5"
+                      : ""
                   }`}
                 >
                   {item.num}
@@ -152,7 +161,6 @@ export function SideRail() {
             ))}
           </nav>
         ) : (
-          /* Nhãn trang dạng đứng và vạch cuộn dọc khi ở trang con (.rm) */
           <div className="flex-1 flex flex-col items-center justify-center gap-[18px] py-[26px]">
             <span className="[writing-mode:vertical-rl] text-vanich-gold-light font-semibold text-[11px] font-sans tracking-[4px] uppercase select-none">
               {pageTitle}
@@ -166,16 +174,28 @@ export function SideRail() {
           </div>
         )}
 
-        {/* Nút Toggle thu gọn thanh rail ở chân rail */}
-        <button
-          type="button"
-          onClick={toggleRail}
-          aria-label="Thu gọn thanh rail"
-          title="Thu gọn thanh rail"
-          className="w-[42px] h-[42px] flex items-center justify-center text-vanich-gold hover:text-vanich-gold-light transition-colors cursor-pointer group"
-        >
-          <PanelLeftClose className="size-6 group-hover:-translate-x-0.5 transition-transform" />
-        </button>
+        <div className="flex flex-col items-center gap-3">
+          <LanguageSwitcher variant="rail" />
+
+          {/* Nút Toggle thu gọn thanh rail ở chân rail */}
+          <button
+            type="button"
+            onClick={toggleRail}
+            aria-label={
+              isZh
+                ? SIDERAIL_CONTROLS.collapse.zh
+                : SIDERAIL_CONTROLS.collapse.vi
+            }
+            title={
+              isZh
+                ? SIDERAIL_CONTROLS.collapse.zh
+                : SIDERAIL_CONTROLS.collapse.vi
+            }
+            className="w-[42px] h-[42px] flex items-center justify-center text-vanich-gold hover:text-vanich-gold-light transition-colors cursor-pointer group"
+          >
+            <PanelLeftClose className="size-6 group-hover:-translate-x-0.5 transition-transform" />
+          </button>
+        </div>
       </aside>
 
       {/* Nút Toggle mở lại thanh rail khi rail đang bị ẩn */}
@@ -183,8 +203,12 @@ export function SideRail() {
         <button
           type="button"
           onClick={toggleRail}
-          aria-label="Mở rộng thanh rail"
-          title="Mở rộng thanh rail"
+          aria-label={
+            isZh ? SIDERAIL_CONTROLS.expand.zh : SIDERAIL_CONTROLS.expand.vi
+          }
+          title={
+            isZh ? SIDERAIL_CONTROLS.expand.zh : SIDERAIL_CONTROLS.expand.vi
+          }
           className="fixed left-2 bottom-6 w-10 h-10 text-vanich-gold hover:text-vanich-gold-light hidden lg:flex items-center justify-center z-50 transition-all cursor-pointer group hover:scale-110 drop-shadow-md"
         >
           <PanelLeftOpen className="size-7 group-hover:translate-x-0.5 transition-transform" />

@@ -1,20 +1,29 @@
 "use client";
 
 import React from "react";
+import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ADVANTAGES_SECTION } from "@/constants";
 
 export function CatalogueAdvantagesSection() {
+  const params = useParams();
+  const lang = (params?.lang as string) || "vi";
+  const isZh = lang === "zh-CN" || lang === "zh";
+
   return (
     <section className="sec dk" id="uuthe">
       <div className="w">
         <ScrollReveal className="hd">
           <div className="ey">
             <b>{ADVANTAGES_SECTION.eyebrowNum}</b>
-            {ADVANTAGES_SECTION.eyebrowText}
+            {isZh
+              ? ADVANTAGES_SECTION.eyebrowText.zh
+              : ADVANTAGES_SECTION.eyebrowText.vi}
           </div>
-          <h2>{ADVANTAGES_SECTION.title}</h2>
-          <p>{ADVANTAGES_SECTION.subtitleZh}</p>
+          <h2>
+            {isZh ? ADVANTAGES_SECTION.title.zh : ADVANTAGES_SECTION.title.vi}
+          </h2>
+          {!isZh && <p>{ADVANTAGES_SECTION.subtitleZh}</p>}
         </ScrollReveal>
 
         <div className="adv" id="adv">
@@ -30,9 +39,9 @@ export function CatalogueAdvantagesSection() {
                 0{idx + 1}
               </div>
               <div className="tx">
-                <em>{item.zh}</em>
-                <h3>{item.vi}</h3>
-                <p>{item.desc}</p>
+                <em>{isZh ? item.vi : item.zh}</em>
+                <h3>{isZh ? item.zh : item.vi}</h3>
+                <p>{isZh ? item.descZh : item.descVi}</p>
               </div>
             </ScrollReveal>
           ))}

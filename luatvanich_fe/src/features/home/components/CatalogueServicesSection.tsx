@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { SERVICES_SECTION } from "@/constants";
 
@@ -27,6 +28,10 @@ export function CatalogueServicesSection() {
   const [shown, setShown] = useState(true); // dùng cho hiệu ứng mờ khi đổi nội dung
   const [auto, setAuto] = useState(true);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const params = useParams();
+  const lang = (params?.lang as string) || "vi";
+  const isZh = lang === "zh-CN" || lang === "zh";
+  const scopeList = isZh ? SCOPE.zh : SCOPE.vi;
 
   const go = (i: number) => {
     const next = (i + TRACKS.length) % TRACKS.length;
@@ -76,20 +81,26 @@ export function CatalogueServicesSection() {
             <div>
               <div className="flex items-center text-xs font-medium uppercase tracking-[3px] text-vanich-red">
                 <b className="mr-3 text-[15px] font-bold tracking-[4px]" style={HANZI}>
-                  05
+                  {SERVICES_SECTION.eyebrowNum}
                 </b>
-                Dịch vụ 业务版图
+                {isZh
+                  ? SERVICES_SECTION.eyebrowText.zh
+                  : SERVICES_SECTION.eyebrowText.vi}
               </div>
               <h2
                 className="mt-3 text-[40px] font-bold leading-[1.08] text-vanich-navy sm:text-[52px] after:mt-4 after:block after:h-[3px] after:w-14 after:bg-vanich-red after:content-['']"
                 style={SERIF}
               >
-                Dịch vụ pháp lý trọn gói
+                {isZh ? SERVICES_SECTION.title.zh : SERVICES_SECTION.title.vi}
               </h2>
             </div>
             <p className="m-0 text-[15px] leading-relaxed text-vanich-mute">
-              Dịch vụ pháp lý xuyên biên giới trọn gói cho các hoạt động liên quan đến Việt Nam.{" "}
-              <b className="text-vanich-navy">全链条业务版图</b>
+              {isZh ? SERVICES_SECTION.subtitle.zh : SERVICES_SECTION.subtitle.vi}{" "}
+              <b className="text-vanich-navy">
+                {isZh
+                  ? SERVICES_SECTION.subtitleBadge.zh
+                  : SERVICES_SECTION.subtitleBadge.vi}
+              </b>
             </p>
           </div>
         </ScrollReveal>
@@ -104,7 +115,7 @@ export function CatalogueServicesSection() {
               >
                 <img
                   src={s.img}
-                  alt={s.alt}
+                  alt={isZh ? s.alt.zh : s.alt.vi}
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]"
                 />
@@ -121,19 +132,18 @@ export function CatalogueServicesSection() {
                   className="absolute right-5 top-4 text-xs font-semibold tracking-[4px] text-vanich-gold-light/80"
                   style={HANZI}
                 >
-                  {s.zh}
+                  {isZh ? s.title.vi : s.zh}
                 </span>
 
                 <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-7">
                   <small className="mb-1 block text-xs font-semibold tracking-[4px] text-vanich-gold-light" style={HANZI}>
-                    {s.zh}
+                    {isZh ? s.title.vi : s.zh}
                   </small>
                   <span className="block text-[30px] font-bold leading-tight sm:text-[36px]" style={SERIF}>
-                    {s.title}
+                    {isZh ? s.title.zh : s.title.vi}
                   </span>
-                  {/* Từ khóa dịch vụ: luôn hiện trên mobile, trượt lên khi rê chuột trên desktop */}
                   <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0 transition-all duration-500 lg:max-h-0 lg:translate-y-3 lg:opacity-0 lg:group-hover:max-h-32 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-                    {s.tags.map((t) => (
+                    {(isZh ? s.tags.zh : s.tags.vi).map((t) => (
                       <li
                         key={t}
                         className="border border-vanich-gold-light/50 bg-vanich-navy-deep/50 px-3 py-1 text-[12px] text-[#f4e6c0] backdrop-blur-sm"
@@ -153,24 +163,34 @@ export function CatalogueServicesSection() {
           <div className="mb-6 mt-20 flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="block text-xs font-semibold uppercase tracking-[2.5px] text-vanich-red">
-                五大赛道 · Lĩnh vực trọng điểm
+                {isZh
+                  ? SERVICES_SECTION.tracksHeading.eyebrow.zh
+                  : `五大赛道 · ${SERVICES_SECTION.tracksHeading.eyebrow.vi}`}
               </span>
               <h3 className="mt-1 text-3xl font-bold text-vanich-navy sm:text-4xl" style={SERIF}>
-                Năm lĩnh vực đầu tư trọng tâm tại Việt Nam
+                {isZh
+                  ? SERVICES_SECTION.tracksHeading.title.zh
+                  : SERVICES_SECTION.tracksHeading.title.vi}
               </h3>
             </div>
             <p className="m-0 max-w-md text-sm text-vanich-mute">
-              Văn phòng cung cấp dịch vụ pháp lý xuyên biên giới trọn gói cho các hoạt động liên quan đến Việt Nam.
+              {isZh
+                ? SERVICES_SECTION.tracksHeading.hint.zh
+                : SERVICES_SECTION.tracksHeading.hint.vi}
             </p>
           </div>
 
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-            {/* Sơ đồ tỏa tròn (ẩn trên mobile, thay bằng dải chọn nhanh) */}
+            {/* Sơ đồ tỏa tròn */}
             <div className="hidden lg:col-span-7 lg:block">
               <div
                 className="relative mx-auto aspect-square w-full max-w-[600px]"
                 role="tablist"
-                aria-label="Năm lĩnh vực trọng điểm"
+                aria-label={
+                  isZh
+                    ? SERVICES_SECTION.tracksHeading.title.zh
+                    : SERVICES_SECTION.tracksHeading.title.vi
+                }
               >
                 <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden>
                   <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="#c29a45" strokeOpacity="0.45" strokeWidth="0.25" strokeDasharray="1 1.6" />
@@ -191,14 +211,20 @@ export function CatalogueServicesSection() {
                   ))}
                 </svg>
 
-                {/* Tâm: Việt Nam */}
+                {/* Tâm */}
                 <div className="absolute left-1/2 top-1/2 flex h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-vanich-gold bg-gradient-to-br from-vanich-navy-dark to-vanich-navy-light text-center text-white shadow-[0_0_0_10px_rgba(194,154,69,0.12),0_20px_44px_rgba(11,29,63,0.35)]">
-                  <span className="text-[11px] font-semibold uppercase tracking-[3px] text-vanich-gold-light">Đầu tư tại</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[3px] text-vanich-gold-light">
+                    {isZh
+                      ? SERVICES_SECTION.tracksHeading.centerTop.zh
+                      : SERVICES_SECTION.tracksHeading.centerTop.vi}
+                  </span>
                   <span className="text-3xl font-bold leading-none sm:text-4xl" style={SERIF}>
-                    Việt Nam
+                    {isZh
+                      ? SERVICES_SECTION.tracksHeading.centerMain.zh
+                      : SERVICES_SECTION.tracksHeading.centerMain.vi}
                   </span>
                   <span className="mt-1 text-sm tracking-[6px] text-vanich-gold-light" style={HANZI}>
-                    越南
+                    {SERVICES_SECTION.tracksHeading.centerSub}
                   </span>
                 </div>
 
@@ -235,7 +261,7 @@ export function CatalogueServicesSection() {
                         className={`absolute left-1/2 top-full mt-2 w-[140px] -translate-x-1/2 text-center text-[13px] font-semibold leading-tight transition-colors ${isActive ? "text-vanich-red" : "text-vanich-navy"
                           }`}
                       >
-                        {t.title}
+                        {isZh ? t.title.zh : t.title.vi}
                       </span>
                     </button>
                   );
@@ -244,7 +270,7 @@ export function CatalogueServicesSection() {
             </div>
 
             {/* Dải chọn nhanh cho mobile */}
-            <div className="flex gap-2 overflow-x-auto pb-1 lg:hidden" role="tablist" aria-label="Năm lĩnh vực trọng điểm">
+            <div className="flex gap-2 overflow-x-auto pb-1 lg:hidden" role="tablist">
               {TRACKS.map((t, i) => (
                 <button
                   key={t.no}
@@ -288,15 +314,17 @@ export function CatalogueServicesSection() {
                       {track.no} <span className="text-vanich-gold-light/50">/ 05</span>
                     </span>
                     <span className="text-sm tracking-[4px] text-vanich-gold-light/80" style={HANZI}>
-                      {track.zh}
+                      {isZh ? track.title.vi : track.zh}
                     </span>
                   </div>
                   <h4 className="m-0 text-[36px] font-bold leading-[1.1] sm:text-[42px]" style={SERIF}>
-                    {track.title}
+                    {isZh ? track.title.zh : track.title.vi}
                   </h4>
-                  <p className="mb-6 mt-4 text-[15px] leading-relaxed text-vanich-mute-frost">{track.desc}</p>
+                  <p className="mb-6 mt-4 text-[15px] leading-relaxed text-vanich-mute-frost">
+                    {isZh ? track.desc.zh : track.desc.vi}
+                  </p>
                   <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-                    {track.tags.map((t) => (
+                    {(isZh ? track.tags.zh : track.tags.vi).map((t) => (
                       <li key={t} className="border border-vanich-gold-light/50 bg-white/5 px-3 py-1.5 text-[12.5px] text-[#f4e6c0]">
                         {t}
                       </li>
@@ -306,11 +334,11 @@ export function CatalogueServicesSection() {
 
                 {/* Điều khiển */}
                 <div className="relative mt-8 flex items-center justify-between gap-4 border-t border-vanich-gold/40 pt-5">
-                  <div className="flex gap-2" role="group" aria-label="Chuyển lĩnh vực">
+                  <div className="flex gap-2" role="group" aria-label={isZh ? "切换赛道" : "Chuyển lĩnh vực"}>
                     <button
                       type="button"
                       onClick={() => pick(active - 1)}
-                      aria-label="Lĩnh vực trước"
+                      aria-label={isZh ? "上一个赛道" : "Lĩnh vực trước"}
                       className="grid h-11 w-11 place-items-center border border-vanich-gold/60 text-lg text-vanich-gold-light transition-colors hover:bg-vanich-red hover:text-white"
                     >
                       ←
@@ -318,7 +346,7 @@ export function CatalogueServicesSection() {
                     <button
                       type="button"
                       onClick={() => pick(active + 1)}
-                      aria-label="Lĩnh vực sau"
+                      aria-label={isZh ? "下一个赛道" : "Lĩnh vực sau"}
                       className="grid h-11 w-11 place-items-center border border-vanich-gold/60 text-lg text-vanich-gold-light transition-colors hover:bg-vanich-red hover:text-white"
                     >
                       →
@@ -340,7 +368,7 @@ export function CatalogueServicesSection() {
                       aria-pressed={auto}
                       className="border border-vanich-gold/50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[1.5px] text-vanich-gold-light transition-colors hover:bg-white/10"
                     >
-                      {auto ? "Tạm dừng" : "Tự chạy"}
+                      {auto ? (isZh ? "暂停" : "Tạm dừng") : isZh ? "自动" : "Tự chạy"}
                     </button>
                   </div>
                 </div>
@@ -354,13 +382,17 @@ export function CatalogueServicesSection() {
           <div className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="border border-vanich-line border-t-[3px] border-t-vanich-gold bg-white p-7 shadow-[0_14px_34px_rgba(11,29,63,0.07)] sm:p-9 lg:col-span-7">
               <span className="block text-xs font-semibold uppercase tracking-[2.5px] text-vanich-red">
-                服务范围 · Phạm vi công việc
+                {isZh
+                  ? SERVICES_SECTION.scopeHeading.eyebrow.zh
+                  : `服务范围 · ${SERVICES_SECTION.scopeHeading.eyebrow.vi}`}
               </span>
               <h3 className="mb-5 mt-1 text-3xl font-bold text-vanich-navy" style={SERIF}>
-                Những việc văn phòng đảm nhận
+                {isZh
+                  ? SERVICES_SECTION.scopeHeading.title.zh
+                  : SERVICES_SECTION.scopeHeading.title.vi}
               </h3>
               <ul className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-2.5 p-0 sm:grid-cols-2">
-                {SCOPE.map((item, i) => (
+                {scopeList.map((item, i) => (
                   <li key={item} className="flex items-start gap-3 border-b border-[#f0ebd9] pb-2.5 text-[14px] text-vanich-ink-soft">
                     <span className="mt-[3px] shrink-0 text-[11px] font-bold tracking-[1px] text-vanich-red">
                       {String(i + 1).padStart(2, "0")}
@@ -372,16 +404,13 @@ export function CatalogueServicesSection() {
 
               <details className="group/d mt-5 border-t border-vanich-line pt-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-vanich-red">
-                  Đọc mô tả đầy đủ
+                  {isZh ? "查看完整说明" : "Đọc mô tả đầy đủ"}
                   <span className="text-xl leading-none transition-transform group-open/d:rotate-45">+</span>
                 </summary>
                 <p className="mb-0 mt-3 text-[14px] leading-relaxed text-vanich-mute">
-                  Văn phòng tư vấn đầu tư và mua bán, sáp nhập (M&amp;A) xuyên biên giới, thẩm định pháp lý và đàm phán
-                  triển khai dự án, tư vấn pháp lý thường xuyên, xử lý tranh chấp dân sự, thương mại và các vụ việc hình
-                  sự xuyên biên giới. Văn phòng còn hỗ trợ thủ tục đầu tư ra nước ngoài (ODI), đăng ký doanh nghiệp tại
-                  Việt Nam, thuê địa điểm hoạt động, thực hiện thủ tục đăng ký kinh doanh, đăng ký và chuyển nhượng nhãn
-                  hiệu, rà soát hồ sơ hằng năm và kiểm toán doanh nghiệp ở nước ngoài, mở tài khoản ngân hàng và tài
-                  khoản điện tử.
+                  {isZh
+                    ? "业务涵盖：跨境投资并购、项目尽职调查、跨境项目落地谈判、常年法律顾问、跨境民商事争议处理、跨境刑事法律业务；配套ODI备案、越南公司注册、实体地址租赁、工商代办、商标注册与转让、境外公司年审审计、银行及电子账户开户等商事配套服务。"
+                    : "Văn phòng tư vấn đầu tư và mua bán, sáp nhập (M&A) xuyên biên giới, thẩm định pháp lý và đàm phán triển khai dự án, tư vấn pháp lý thường xuyên, xử lý tranh chấp dân sự, thương mại và các vụ việc hình sự xuyên biên giới. Văn phòng còn hỗ trợ thủ tục đầu tư ra nước ngoài (ODI), đăng ký doanh nghiệp tại Việt Nam, thuê địa điểm hoạt động, thực hiện thủ tục đăng ký kinh doanh, đăng ký và chuyển nhượng nhãn hiệu, rà soát hồ sơ hằng năm và kiểm toán doanh nghiệp ở nước ngoài, mở tài khoản ngân hàng và tài khoản điện tử."}
                 </p>
               </details>
             </div>
@@ -395,16 +424,16 @@ export function CatalogueServicesSection() {
                 “
               </span>
               <p className="relative m-0 text-[22px] font-medium italic leading-[1.5] sm:text-[26px]" style={SERIF}>
-                Với mạng lưới Vạn Ích và đội ngũ sử dụng tiếng Việt, tiếng Trung, có hai giấy phép hành nghề, văn phòng
-                xây dựng giải pháp phù hợp với nhu cầu của từng khách hàng và thực tiễn tại Việt Nam, góp phần hỗ trợ
-                hoạt động đầu tư hai chiều Việt–Trung lâu dài và ổn định.
+                {isZh
+                  ? SERVICES_SECTION.scopeHeading.description.zh
+                  : SERVICES_SECTION.scopeHeading.description.vi}
               </p>
               <footer className="relative mt-8 flex items-center gap-3 border-t border-vanich-gold/40 pt-4">
                 <span className="grid h-10 w-10 place-items-center border border-vanich-gold-light text-lg font-bold text-vanich-gold-light" style={HANZI}>
                   万
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[2px] text-vanich-gold-light">
-                  Vạn Ích · Việt – Trung
+                  {isZh ? "广西万益 · 河内分所" : "Vạn Ích · Việt – Trung"}
                 </span>
               </footer>
             </blockquote>

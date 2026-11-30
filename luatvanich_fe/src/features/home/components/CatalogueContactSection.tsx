@@ -10,6 +10,7 @@ export function CatalogueContactSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const params = useParams();
   const lang = (params?.lang as string) || "vi";
+  const isZh = lang === "zh-CN" || lang === "zh";
 
   return (
     <section className="sec dk ct" id="lienhe">
@@ -17,7 +18,11 @@ export function CatalogueContactSection() {
         <ScrollReveal className="poster" variant="scaleUp">
           <img
             src={CONTACT_SECTION_DATA.poster.src}
-            alt={CONTACT_SECTION_DATA.poster.alt}
+            alt={
+              isZh
+                ? CONTACT_SECTION_DATA.poster.alt.zh
+                : CONTACT_SECTION_DATA.poster.alt.vi
+            }
           />
           <div className="pt2">
             <span className="seal">{CONTACT_SECTION_DATA.poster.seal}</span>
@@ -40,20 +45,38 @@ export function CatalogueContactSection() {
         <ScrollReveal delay={0.1}>
           <div className="ey">
             <b>{CONTACT_SECTION_DATA.eyebrowNum}</b>
-            {CONTACT_SECTION_DATA.eyebrowText}
+            {isZh
+              ? CONTACT_SECTION_DATA.eyebrowText.zh
+              : CONTACT_SECTION_DATA.eyebrowText.vi}
           </div>
           <h2>
-            {CONTACT_SECTION_DATA.headingPrefix}
-            <i>{CONTACT_SECTION_DATA.headingItalic}</i>
+            {isZh
+              ? CONTACT_SECTION_DATA.headingPrefix.zh
+              : CONTACT_SECTION_DATA.headingPrefix.vi}
+            <i>
+              {isZh
+                ? CONTACT_SECTION_DATA.headingItalic.zh
+                : CONTACT_SECTION_DATA.headingItalic.vi}
+            </i>
           </h2>
-          <p className="zh">{CONTACT_SECTION_DATA.headingZh}</p>
+          {!isZh && <p className="zh">{CONTACT_SECTION_DATA.headingZh}</p>}
 
           <div className="cg">
             <div>
-              <b>{CONTACT_SECTION_DATA.hanoiOfficeTitle}</b>
-              {CONTACT_SECTION_DATA.hanoiAddressVi}
+              <b>
+                {isZh
+                  ? CONTACT_SECTION_DATA.hanoiOfficeTitle.zh
+                  : CONTACT_SECTION_DATA.hanoiOfficeTitle.vi}
+              </b>
+              {isZh
+                ? CONTACT_SECTION_DATA.hanoiAddressZh
+                : CONTACT_SECTION_DATA.hanoiAddressVi}
               <br />
-              <em>{CONTACT_SECTION_DATA.hanoiAddressZh}</em>
+              <em>
+                {isZh
+                  ? CONTACT_SECTION_DATA.hanoiAddressVi
+                  : CONTACT_SECTION_DATA.hanoiAddressZh}
+              </em>
             </div>
             <div>
               <span className="big2">
@@ -74,7 +97,9 @@ export function CatalogueContactSection() {
             <div>
               <h3>{CONTACT_SECTION_DATA.director.nameTitle}</h3>
               <div className="text-vanich-mute-ice">
-                {CONTACT_SECTION_DATA.director.role}
+                {isZh
+                  ? CONTACT_SECTION_DATA.director.role.zh
+                  : CONTACT_SECTION_DATA.director.role.vi}
               </div>
               <div
                 className="big2 text-vanich-gold-light"
@@ -96,8 +121,11 @@ export function CatalogueContactSection() {
               <div className="qr">
                 {CONTACT_SECTION_DATA.qrCodes.map((qr) => (
                   <figure key={qr.src}>
-                    <img src={qr.src} alt={qr.alt} />
-                    {qr.caption}
+                    <img
+                      src={qr.src}
+                      alt={isZh ? qr.alt.zh : qr.alt.vi}
+                    />
+                    {isZh ? qr.caption.zh : qr.caption.vi}
                   </figure>
                 ))}
               </div>
@@ -107,8 +135,8 @@ export function CatalogueContactSection() {
               <ul>
                 {CONTACT_SECTION_DATA.serviceBullets.map((item, idx) => (
                   <li key={idx}>
-                    {item.vi}
-                    <em>{item.zh}</em>
+                    {isZh ? item.zh : item.vi}
+                    <em>{isZh ? item.vi : item.zh}</em>
                   </li>
                 ))}
               </ul>
@@ -123,7 +151,10 @@ export function CatalogueContactSection() {
               onClick={() => setIsModalOpen(true)}
               style={{ cursor: "pointer", border: 0 }}
             >
-              {CONTACT_SECTION_DATA.ctaButton.vi} →
+              {isZh
+                ? CONTACT_SECTION_DATA.ctaButton.zh
+                : CONTACT_SECTION_DATA.ctaButton.vi}{" "}
+              →
             </button>
           </div>
         </ScrollReveal>

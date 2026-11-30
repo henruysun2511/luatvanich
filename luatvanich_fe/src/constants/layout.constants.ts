@@ -1,74 +1,132 @@
 import { SITE_INFO, type BilingualText } from "./site.constants";
 
 export interface HeaderDropdownItem {
-  label: string;
-  zhLabel: string;
+  label: BilingualText;
+  subLabel: BilingualText;
   hrefSuffix: string;
   anchorId?: string;
 }
 
 export interface HeaderServiceMenuItem {
-  label: string;
-  zhLabel: string;
+  label: BilingualText;
+  subLabel: BilingualText;
   tabIndex: number;
 }
 
 export const HEADER_NAV = {
   topLevel: {
-    home: "Trang chủ",
-    about: "Giới thiệu",
-    services: "Dịch vụ pháp lý",
-    handbook: "Cẩm nang",
-    cta: "Đặt lịch tư vấn",
-    mobileMenuOpen: "Đóng",
-    mobileMenuClosed: "Menu",
-    mobileCta: "Đặt lịch tư vấn →",
+    home: { vi: "Trang chủ", zh: "首页" },
+    about: { vi: "Giới thiệu", zh: "关于我们" },
+    services: { vi: "Dịch vụ pháp lý", zh: "法律服务" },
+    handbook: { vi: "Cẩm nang", zh: "实务指南" },
+    cta: { vi: "Đặt lịch tư vấn", zh: "预约咨询" },
+    mobileMenuOpen: { vi: "Đóng", zh: "关闭" },
+    mobileMenuClosed: { vi: "Menu", zh: "菜单" },
+    mobileCta: { vi: "Đặt lịch tư vấn →", zh: "预约咨询 →" },
+  },
+  aria: {
+    openAbout: { vi: "Mở menu Giới thiệu", zh: "展开关于我们菜单" },
+    openServices: { vi: "Mở menu Dịch vụ pháp lý", zh: "展开法律服务菜单" },
+    openHandbook: { vi: "Mở menu Cẩm nang", zh: "展开实务指南菜单" },
   },
   aboutDropdown: [
-    { label: "Về Luật Vạn Ích", zhLabel: "万益", hrefSuffix: "/about" },
-    { label: "Đội ngũ luật sư", zhLabel: "团队", hrefSuffix: "/lawyers" },
-    { label: "Mạng lưới văn phòng", zhLabel: "网络", hrefSuffix: "/offices" },
+    {
+      label: { vi: "Về Luật Vạn Ích", zh: "关于万益" },
+      subLabel: { vi: "万益", zh: "About" },
+      hrefSuffix: "/about",
+    },
+    {
+      label: { vi: "Đội ngũ luật sư", zh: "律师团队" },
+      subLabel: { vi: "团队", zh: "Team" },
+      hrefSuffix: "/lawyers",
+    },
+    {
+      label: { vi: "Mạng lưới văn phòng", zh: "办公网络" },
+      subLabel: { vi: "网络", zh: "Offices" },
+      hrefSuffix: "/offices",
+    },
   ] as HeaderDropdownItem[],
   servicesMegaMenu: {
     columns: [
       {
-        title: "Doanh nghiệp & đầu tư",
-        allLabel: "Tất cả →",
+        title: { vi: "Doanh nghiệp & đầu tư", zh: "企业与投资" },
+        allLabel: { vi: "Tất cả →", zh: "查看全部 →" },
         items: [
-          { label: "Đầu tư nước ngoài", zhLabel: "外商投资", tabIndex: 0 },
-          { label: "Hợp đồng song ngữ", zhLabel: "双语合同", tabIndex: 1 },
-          { label: "Lao động & nhân sự", zhLabel: "劳动用工", tabIndex: 4 },
+          {
+            label: { vi: "Đầu tư nước ngoài", zh: "外商投资" },
+            subLabel: { vi: "外商投资", zh: "FDI" },
+            tabIndex: 0,
+          },
+          {
+            label: { vi: "Hợp đồng song ngữ", zh: "双语合同" },
+            subLabel: { vi: "双语合同", zh: "Contracts" },
+            tabIndex: 1,
+          },
+          {
+            label: { vi: "Lao động & nhân sự", zh: "劳动用工" },
+            subLabel: { vi: "劳动用工", zh: "Labor" },
+            tabIndex: 4,
+          },
         ] as HeaderServiceMenuItem[],
       },
       {
-        title: "Tranh chấp & giao dịch",
-        allLabel: "Tất cả →",
+        title: { vi: "Tranh chấp & giao dịch", zh: "争议与交易" },
+        allLabel: { vi: "Tất cả →", zh: "查看全部 →" },
         items: [
-          { label: "Tranh tụng & trọng tài", zhLabel: "诉讼仲裁", tabIndex: 2 },
-          { label: "Thu hồi nợ", zhLabel: "债务追收", tabIndex: 3 },
-          { label: "Mua bán & sáp nhập", zhLabel: "并购重组", tabIndex: 5 },
+          {
+            label: { vi: "Tranh tụng & trọng tài", zh: "诉讼仲裁" },
+            subLabel: { vi: "诉讼仲裁", zh: "Disputes" },
+            tabIndex: 2,
+          },
+          {
+            label: { vi: "Thu hồi nợ", zh: "债务追收" },
+            subLabel: { vi: "债务追收", zh: "Recovery" },
+            tabIndex: 3,
+          },
+          {
+            label: { vi: "Mua bán & sáp nhập", zh: "并购重组" },
+            subLabel: { vi: "并购重组", zh: "M&A" },
+            tabIndex: 5,
+          },
         ] as HeaderServiceMenuItem[],
       },
     ],
     urgentBox: {
-      title: "Cần tư vấn gấp?",
+      title: { vi: "Cần tư vấn gấp?", zh: "需要紧急咨询？" },
       phone: SITE_INFO.contact.urgentHotline.display,
-      description: "Luật sư phản hồi trong 24 giờ làm việc.",
-      cta: "Đặt lịch",
+      description: {
+        vi: "Luật sư phản hồi trong 24 giờ làm việc.",
+        zh: "律师将在24个工作小时内回复。",
+      },
+      cta: { vi: "Đặt lịch", zh: "立即预约" },
     },
   },
   handbookDropdown: [
-    { label: "Góc nhìn pháp lý", zhLabel: "观点", hrefSuffix: "/posts" },
-    { label: "Từ điển Việt – Trung", zhLabel: "词典", hrefSuffix: "#thuatngu", anchorId: "thuatngu" },
-    { label: "Quy trình làm việc", zhLabel: "流程", hrefSuffix: "#quytrinh", anchorId: "quytrinh" },
+    {
+      label: { vi: "Góc nhìn pháp lý", zh: "法律视角" },
+      subLabel: { vi: "观点", zh: "Insights" },
+      hrefSuffix: "/posts",
+    },
+    {
+      label: { vi: "Từ điển Việt – Trung", zh: "越中词典" },
+      subLabel: { vi: "词典", zh: "Glossary" },
+      hrefSuffix: "#thuatngu",
+      anchorId: "thuatngu",
+    },
+    {
+      label: { vi: "Quy trình làm việc", zh: "工作流程" },
+      subLabel: { vi: "流程", zh: "Workflow" },
+      hrefSuffix: "#quytrinh",
+      anchorId: "quytrinh",
+    },
   ] as HeaderDropdownItem[],
   mobileItems: [
-    { label: "Trang chủ", hrefSuffix: "", matchKey: "home" },
-    { label: "Về Luật Vạn Ích", hrefSuffix: "/about", matchKey: "about" },
-    { label: "Dịch vụ pháp lý", hrefSuffix: "/legal-services", matchKey: "services" },
-    { label: "Đội ngũ luật sư", hrefSuffix: "/lawyers", matchKey: "lawyers" },
-    { label: "Cẩm nang pháp lý", hrefSuffix: "/posts", matchKey: "posts" },
-    { label: "Mạng lưới văn phòng", hrefSuffix: "/offices", matchKey: "offices" },
+    { label: { vi: "Trang chủ", zh: "首页" }, hrefSuffix: "", matchKey: "home" },
+    { label: { vi: "Về Luật Vạn Ích", zh: "关于万益" }, hrefSuffix: "/about", matchKey: "about" },
+    { label: { vi: "Dịch vụ pháp lý", zh: "法律服务" }, hrefSuffix: "/legal-services", matchKey: "services" },
+    { label: { vi: "Đội ngũ luật sư", zh: "律师团队" }, hrefSuffix: "/lawyers", matchKey: "lawyers" },
+    { label: { vi: "Cẩm nang pháp lý", zh: "实务指南" }, hrefSuffix: "/posts", matchKey: "posts" },
+    { label: { vi: "Mạng lưới văn phòng", zh: "办公网络" }, hrefSuffix: "/offices", matchKey: "offices" },
   ],
 } as const;
 
@@ -144,23 +202,40 @@ export const SIDERAIL_ANCHOR_IDS = [
 ] as const;
 
 export const SIDERAIL_PAGE_TITLES = {
-  default: "Luật Vạn Ích",
-  legalServices: "Dịch vụ pháp lý",
-  posts: "Tiêu điểm luật",
-  offices: "Văn phòng đại diện",
-  about: "Về Vạn Ích",
-  lawyerDetail: "Hồ sơ luật sư",
-  lawyers: "Danh sách luật sư",
+  default: { vi: "Luật Vạn Ích", zh: "万益律所" },
+  legalServices: { vi: "Dịch vụ pháp lý", zh: "法律服务" },
+  posts: { vi: "Tiêu điểm luật", zh: "法治动态" },
+  offices: { vi: "Văn phòng đại diện", zh: "代表处网络" },
+  about: { vi: "Về Vạn Ích", zh: "关于万益" },
+  lawyerDetail: { vi: "Hồ sơ luật sư", zh: "律师档案" },
+  lawyers: { vi: "Danh sách luật sư", zh: "律师名录" },
+} as const;
+
+export const SIDERAIL_CONTROLS = {
+  homeAria: { vi: "Về trang chủ", zh: "返回首页" },
+  collapse: { vi: "Thu gọn thanh rail", zh: "收起侧边栏" },
+  expand: { vi: "Mở rộng thanh rail", zh: "展开侧边栏" },
 } as const;
 
 export const FLOATING_CONTACT_CONFIG = {
+  asideAria: { vi: "Kênh liên hệ nhanh", zh: "快速联系方式" },
+  wechatTitle: { vi: "Liên hệ WeChat (微信)", zh: "微信咨询" },
+  zaloTitle: { vi: "Chat qua Zalo", zh: "Zalo 咨询" },
   zaloHref: SITE_INFO.contact.zaloUrl,
   hotlineHref: SITE_INFO.contact.hanoiHotlines[0].href,
-  hotlineTitle: `Gọi Hotline tư vấn ${SITE_INFO.contact.hanoiHotlines[0].label}`,
+  hotlineTitle: {
+    vi: `Gọi Hotline tư vấn ${SITE_INFO.contact.hanoiHotlines[0].label}`,
+    zh: `拨打咨询热线 ${SITE_INFO.contact.hanoiHotlines[0].label}`,
+  },
+  hotlineAria: { vi: "Gọi điện thoại Hotline", zh: "拨打咨询热线" },
+  scrollTopTitle: { vi: "Cuộn lên đầu trang", zh: "返回顶部" },
   wechatId: SITE_INFO.contact.branchDirector.wechat,
   wechatQrImage: SITE_INFO.images.qrLingChen,
-  wechatModalTitle: "Quét mã WeChat (微信咨询)",
-  wechatModalDesc:
-    "Mở ứng dụng WeChat và quét mã QR dưới đây để kết nối trực tiếp với Luật sư thụ lý hồ sơ.",
-  wechatModalClose: "Đã hiểu",
+  wechatModalTitle: { vi: "Quét mã WeChat (微信咨询)", zh: "微信扫码咨询" },
+  wechatModalDesc: {
+    vi: "Mở ứng dụng WeChat và quét mã QR dưới đây để kết nối trực tiếp với Luật sư thụ lý hồ sơ.",
+    zh: "打开微信扫一扫下方二维码，即可直接联系主办律师。",
+  },
+  wechatModalClose: { vi: "Đã hiểu", zh: "我知道了" },
+  closeAria: { vi: "Đóng", zh: "关闭" },
 } as const;

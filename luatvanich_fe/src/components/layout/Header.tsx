@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useParams } from "next/navigation";
 import { SealStamp } from "@/components/ui/seal-stamp";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { scrollToAnchor } from "@/lib/utils";
 import { SITE_INFO, HEADER_NAV } from "@/constants";
 
@@ -28,7 +29,11 @@ export function Header() {
   }, []);
 
   const isHomeActive =
-    pathname === "/" || pathname === `/${lang}` || pathname === `/${lang}/` || pathname === "/vi" || pathname === "/zh-CN";
+    pathname === "/" ||
+    pathname === `/${lang}` ||
+    pathname === `/${lang}/` ||
+    pathname === "/vi" ||
+    pathname === "/zh-CN";
   const isAboutActive =
     pathname?.startsWith(`/${lang}/about`) ||
     pathname?.startsWith(`/${lang}/lawyers`) ||
@@ -36,7 +41,10 @@ export function Header() {
   const isServicesActive = pathname?.startsWith(`/${lang}/legal-services`);
   const isPostsActive = pathname?.startsWith(`/${lang}/posts`);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId?: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetId?: string
+  ) => {
     setOpenDropdown(null);
     setMobileMenuOpen(false);
     if (targetId) {
@@ -45,31 +53,39 @@ export function Header() {
   };
 
   // Xử lý chuyển tab dịch vụ khi click từ Mega Menu
-  const handleServiceSelect = (e: React.MouseEvent<HTMLAnchorElement>, tabIndex: number) => {
+  const handleServiceSelect = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    tabIndex: number
+  ) => {
     setOpenDropdown(null);
     setMobileMenuOpen(false);
     if (isHomeActive) {
       if (scrollToAnchor(e, "linhvuc")) {
-        window.dispatchEvent(new CustomEvent("vanich-select-tab", { detail: { tabIndex } }));
+        window.dispatchEvent(
+          new CustomEvent("vanich-select-tab", { detail: { tabIndex } })
+        );
       }
     }
   };
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-vanich-line shadow-[0_1px_0_rgba(201,162,74,0.55)] header-nav-wrap">
-      {/* 1. Dải viền 4px gradient đỉnh (Đỏ thẫm - Đỏ chu sa 60% - Vàng kim) */}
+      {/* 1. Dải viền 4px gradient đỉnh */}
       <div className="h-1 w-full bg-gradient-to-r from-vanich-red-dark via-vanich-red via-60% to-vanich-gold" />
 
       {/* 2. Khung điều hướng chính (Chiều cao chuẩn 78px) */}
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-[78px] flex items-center justify-between gap-6">
-        {/* Logo thương hiệu chuẩn Catalogue: LUẬT VẠN ÍCH • 广西万益（河内）律师事务所 */}
+      <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-[78px] flex items-center justify-between gap-4 lg:gap-6">
+        {/* Logo thương hiệu chuẩn Catalogue */}
         <Link
           href={`/${lang}#top`}
           onClick={(e) => handleNavClick(e, "top")}
           className="flex items-center gap-3 shrink-0"
-          title={isZh ? SITE_INFO.brand.headerTitle.zh : SITE_INFO.brand.headerTitle.vi}
+          title={
+            isZh
+              ? SITE_INFO.brand.headerTitle.zh
+              : SITE_INFO.brand.headerTitle.vi
+          }
         >
-          {/* Con dấu ấn triện chữ W hoàng gia */}
           <SealStamp
             char={SITE_INFO.brand.sealChar}
             size="md"
@@ -84,7 +100,9 @@ export function Header() {
                   : "font-royal font-bold text-[20px] lg:text-[22px] tracking-[1.2px]"
               }`}
             >
-              {isZh ? SITE_INFO.brand.shortName.zh : SITE_INFO.brand.shortName.vi}
+              {isZh
+                ? SITE_INFO.brand.shortName.zh
+                : SITE_INFO.brand.shortName.vi}
             </b>
             <small
               className={`block font-semibold text-vanich-gold mt-0.5 whitespace-nowrap ${
@@ -93,14 +111,16 @@ export function Header() {
                   : "font-hanzi text-[10px] lg:text-[11px] tracking-[1.5px] lg:tracking-[2px]"
               }`}
             >
-              {isZh ? SITE_INFO.brand.subNameHeaderZh : SITE_INFO.brand.subName.vi}
+              {isZh
+                ? SITE_INFO.brand.subNameHeaderZh
+                : SITE_INFO.brand.subName.vi}
             </small>
           </div>
         </Link>
 
         {/* Menu Desktop */}
-        <nav className="hidden xl:flex items-center gap-7 h-full text-[13.5px] font-sans font-semibold uppercase tracking-[0.7px] text-vanich-navy">
-          <ul className="flex items-center gap-7 h-full m-0 p-0 list-none">
+        <nav className="hidden xl:flex items-center gap-6 h-full text-[13.5px] font-sans font-semibold uppercase tracking-[0.7px] text-vanich-navy">
+          <ul className="flex items-center gap-6 h-full m-0 p-0 list-none">
             {/* 1. Trang chủ */}
             <li className="h-full flex items-center">
               <Link
@@ -112,7 +132,9 @@ export function Header() {
                     : "border-transparent hover:text-vanich-red"
                 }`}
               >
-                {HEADER_NAV.topLevel.home}
+                {isZh
+                  ? HEADER_NAV.topLevel.home.zh
+                  : HEADER_NAV.topLevel.home.vi}
               </Link>
             </li>
 
@@ -131,21 +153,31 @@ export function Header() {
                     : "border-transparent hover:text-vanich-red"
                 }`}
               >
-                {HEADER_NAV.topLevel.about}
+                {isZh
+                  ? HEADER_NAV.topLevel.about.zh
+                  : HEADER_NAV.topLevel.about.vi}
               </Link>
               <button
                 type="button"
                 className="w-5 h-full bg-none border-0 cursor-pointer text-vanich-navy grid place-items-center p-0 hover:text-vanich-red"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setOpenDropdown(openDropdown === "gioithieu" ? null : "gioithieu");
+                  setOpenDropdown(
+                    openDropdown === "gioithieu" ? null : "gioithieu"
+                  );
                 }}
                 aria-expanded={openDropdown === "gioithieu"}
-                aria-label="Mở menu Giới thiệu"
+                aria-label={
+                  isZh
+                    ? HEADER_NAV.aria.openAbout.zh
+                    : HEADER_NAV.aria.openAbout.vi
+                }
               >
                 <span
                   className={`inline-block w-[7px] h-[7px] border-r-[1.5px] border-b-[1.5px] border-current transition-transform ${
-                    openDropdown === "gioithieu" ? "-rotate-[135deg] -translate-y-0.5" : "rotate-45 -translate-y-0.5"
+                    openDropdown === "gioithieu"
+                      ? "-rotate-[135deg] -translate-y-0.5"
+                      : "rotate-45 -translate-y-0.5"
                   }`}
                 />
               </button>
@@ -159,15 +191,17 @@ export function Header() {
                       onClick={() => setOpenDropdown(null)}
                       className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors"
                     >
-                      <span>{item.label}</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold">{item.zhLabel}</em>
+                      <span>{isZh ? item.label.zh : item.label.vi}</span>
+                      <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold">
+                        {isZh ? item.subLabel.zh : item.subLabel.vi}
+                      </em>
                     </Link>
                   ))}
                 </div>
               )}
             </li>
 
-            {/* 3. Dịch vụ pháp lý (MEGA MENU 3 CỘT CHUẨN MẪU) */}
+            {/* 3. Dịch vụ pháp lý (MEGA MENU 3 CỘT) */}
             <li
               className="h-full flex items-center relative"
               onMouseEnter={() => setOpenDropdown("dichvu")}
@@ -182,7 +216,9 @@ export function Header() {
                     : "border-transparent hover:text-vanich-red"
                 }`}
               >
-                {HEADER_NAV.topLevel.services}
+                {isZh
+                  ? HEADER_NAV.topLevel.services.zh
+                  : HEADER_NAV.topLevel.services.vi}
               </Link>
               <button
                 type="button"
@@ -192,40 +228,55 @@ export function Header() {
                   setOpenDropdown(openDropdown === "dichvu" ? null : "dichvu");
                 }}
                 aria-expanded={openDropdown === "dichvu"}
-                aria-label="Mở menu Dịch vụ pháp lý"
+                aria-label={
+                  isZh
+                    ? HEADER_NAV.aria.openServices.zh
+                    : HEADER_NAV.aria.openServices.vi
+                }
               >
                 <span
                   className={`inline-block w-[7px] h-[7px] border-r-[1.5px] border-b-[1.5px] border-current transition-transform ${
-                    openDropdown === "dichvu" ? "-rotate-[135deg] -translate-y-0.5" : "rotate-45 -translate-y-0.5"
+                    openDropdown === "dichvu"
+                      ? "-rotate-[135deg] -translate-y-0.5"
+                      : "rotate-45 -translate-y-0.5"
                   }`}
                 />
               </button>
 
               {openDropdown === "dichvu" && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 w-[780px] bg-white border border-vanich-line border-t-[3px] border-t-vanich-gold shadow-[0_22px_44px_rgba(10,26,58,0.2)] grid grid-cols-[1fr_1fr_250px] z-50 normal-case animate-in fade-in slide-in-from-top-2">
-                  {HEADER_NAV.servicesMegaMenu.columns.map((col) => (
-                    <div key={col.title} className="py-5 px-0 border-r border-vanich-line">
+                  {HEADER_NAV.servicesMegaMenu.columns.map((col, colIdx) => (
+                    <div
+                      key={colIdx}
+                      className="py-5 px-0 border-r border-vanich-line"
+                    >
                       <div className="flex justify-between items-center px-6 pb-2">
                         <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-vanich-gold">
-                          {col.title}
+                          {isZh ? col.title.zh : col.title.vi}
                         </small>
                         <Link
                           href={`/${lang}/legal-services`}
                           onClick={() => setOpenDropdown(null)}
                           className="text-[11px] text-vanich-red-deep hover:underline"
                         >
-                          {col.allLabel}
+                          {isZh ? col.allLabel.zh : col.allLabel.vi}
                         </Link>
                       </div>
                       {col.items.map((item) => (
                         <Link
                           key={item.tabIndex}
-                          href={isHomeActive ? `/${lang}#linhvuc` : `/${lang}/legal-services`}
+                          href={
+                            isHomeActive
+                              ? `/${lang}#linhvuc`
+                              : `/${lang}/legal-services`
+                          }
                           onClick={(e) => handleServiceSelect(e, item.tabIndex)}
                           className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors"
                         >
-                          <span>{item.label}</span>
-                          <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold">{item.zhLabel}</em>
+                          <span>{isZh ? item.label.zh : item.label.vi}</span>
+                          <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold">
+                            {isZh ? item.subLabel.zh : item.subLabel.vi}
+                          </em>
                         </Link>
                       ))}
                     </div>
@@ -234,20 +285,28 @@ export function Header() {
                   {/* Cột 3: Hộp tư vấn nhanh (.pm Navy Card) */}
                   <div className="bg-vanich-navy text-white p-6 flex flex-col justify-center gap-2">
                     <b className="font-royal font-bold text-[22px] leading-tight text-white">
-                      {HEADER_NAV.servicesMegaMenu.urgentBox.title}
+                      {isZh
+                        ? HEADER_NAV.servicesMegaMenu.urgentBox.title.zh
+                        : HEADER_NAV.servicesMegaMenu.urgentBox.title.vi}
                     </b>
                     <span className="font-royal font-bold text-[22px] text-vanich-gold-light">
                       {HEADER_NAV.servicesMegaMenu.urgentBox.phone}
                     </span>
                     <p className="m-0 text-xs text-vanich-mute-ice leading-relaxed">
-                      {HEADER_NAV.servicesMegaMenu.urgentBox.description}
+                      {isZh
+                        ? HEADER_NAV.servicesMegaMenu.urgentBox.description.zh
+                        : HEADER_NAV.servicesMegaMenu.urgentBox.description.vi}
                     </p>
                     <Link
                       href={isHomeActive ? `/${lang}#lienhe` : `/${lang}/offices`}
-                      onClick={(e) => isHomeActive && handleNavClick(e, "lienhe")}
+                      onClick={(e) =>
+                        isHomeActive && handleNavClick(e, "lienhe")
+                      }
                       className="btn-royal !px-4 !py-2.5 !text-xs !mt-2 justify-center"
                     >
-                      {HEADER_NAV.servicesMegaMenu.urgentBox.cta}
+                      {isZh
+                        ? HEADER_NAV.servicesMegaMenu.urgentBox.cta.zh
+                        : HEADER_NAV.servicesMegaMenu.urgentBox.cta.vi}
                     </Link>
                   </div>
                 </div>
@@ -269,21 +328,31 @@ export function Header() {
                     : "border-transparent hover:text-vanich-red"
                 }`}
               >
-                {HEADER_NAV.topLevel.handbook}
+                {isZh
+                  ? HEADER_NAV.topLevel.handbook.zh
+                  : HEADER_NAV.topLevel.handbook.vi}
               </Link>
               <button
                 type="button"
                 className="w-5 h-full bg-none border-0 cursor-pointer text-vanich-navy grid place-items-center p-0 hover:text-vanich-red"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setOpenDropdown(openDropdown === "camnang" ? null : "camnang");
+                  setOpenDropdown(
+                    openDropdown === "camnang" ? null : "camnang"
+                  );
                 }}
                 aria-expanded={openDropdown === "camnang"}
-                aria-label="Mở menu Cẩm nang"
+                aria-label={
+                  isZh
+                    ? HEADER_NAV.aria.openHandbook.zh
+                    : HEADER_NAV.aria.openHandbook.vi
+                }
               >
                 <span
                   className={`inline-block w-[7px] h-[7px] border-r-[1.5px] border-b-[1.5px] border-current transition-transform ${
-                    openDropdown === "camnang" ? "-rotate-[135deg] -translate-y-0.5" : "rotate-45 -translate-y-0.5"
+                    openDropdown === "camnang"
+                      ? "-rotate-[135deg] -translate-y-0.5"
+                      : "rotate-45 -translate-y-0.5"
                   }`}
                 />
               </button>
@@ -295,12 +364,16 @@ export function Header() {
                       key={item.hrefSuffix}
                       href={`/${lang}${item.hrefSuffix}`}
                       onClick={(e) =>
-                        item.anchorId ? handleNavClick(e, item.anchorId) : setOpenDropdown(null)
+                        item.anchorId
+                          ? handleNavClick(e, item.anchorId)
+                          : setOpenDropdown(null)
                       }
                       className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors"
                     >
-                      <span>{item.label}</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold">{item.zhLabel}</em>
+                      <span>{isZh ? item.label.zh : item.label.vi}</span>
+                      <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold">
+                        {isZh ? item.subLabel.zh : item.subLabel.vi}
+                      </em>
                     </Link>
                   ))}
                 </div>
@@ -309,24 +382,32 @@ export function Header() {
           </ul>
         </nav>
 
-        {/* Nút Đặt lịch tư vấn bên phải */}
-        <div className="flex items-center gap-3">
+        {/* Nút chuyển ngôn ngữ + Đặt lịch tư vấn bên phải */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <LanguageSwitcher variant="header" />
+
           <Link
             href={isHomeActive ? `/${lang}#lienhe` : `/${lang}/offices`}
             onClick={(e) => isHomeActive && handleNavClick(e, "lienhe")}
-            className="btn-royal !py-3 !px-6 !text-xs shrink-0 hidden sm:inline-flex"
+            className="btn-royal !py-3 !px-5 !text-xs shrink-0 hidden sm:inline-flex"
           >
-            {HEADER_NAV.topLevel.cta}
+            {isZh ? HEADER_NAV.topLevel.cta.zh : HEADER_NAV.topLevel.cta.vi}
           </Link>
 
           {/* Nút Hamburger cho Mobile / Tablet */}
           <button
             type="button"
-            className="xl:hidden bg-none border border-vanich-line px-4 py-2 font-sans font-semibold text-xs text-vanich-navy cursor-pointer"
+            className="xl:hidden bg-none border border-vanich-line px-3.5 py-2 font-sans font-semibold text-xs text-vanich-navy cursor-pointer"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? HEADER_NAV.topLevel.mobileMenuOpen : HEADER_NAV.topLevel.mobileMenuClosed}
+            {mobileMenuOpen
+              ? isZh
+                ? HEADER_NAV.topLevel.mobileMenuOpen.zh
+                : HEADER_NAV.topLevel.mobileMenuOpen.vi
+              : isZh
+              ? HEADER_NAV.topLevel.mobileMenuClosed.zh
+              : HEADER_NAV.topLevel.mobileMenuClosed.vi}
           </button>
         </div>
       </div>
@@ -349,14 +430,22 @@ export function Header() {
                   <Link
                     href={`/${lang}${item.hrefSuffix}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block p-4 ${isActive ? "text-vanich-red bg-vanich-paper" : "text-vanich-navy"}`}
+                    className={`block p-4 ${
+                      isActive
+                        ? "text-vanich-red bg-vanich-paper"
+                        : "text-vanich-navy"
+                    }`}
                   >
-                    {item.label}
+                    {isZh ? item.label.zh : item.label.vi}
                   </Link>
                 </li>
               );
             })}
-            <li className="border-t border-vanich-line p-4 bg-vanich-paper">
+            <li className="border-t border-vanich-line p-4 bg-vanich-paper space-y-3">
+              <LanguageSwitcher
+                variant="mobile"
+                onSelect={() => setMobileMenuOpen(false)}
+              />
               <Link
                 href={isHomeActive ? `/${lang}#lienhe` : `/${lang}/offices`}
                 onClick={(e) => {
@@ -365,7 +454,9 @@ export function Header() {
                 }}
                 className="btn-royal w-full justify-center !py-3 text-center"
               >
-                {HEADER_NAV.topLevel.mobileCta}
+                {isZh
+                  ? HEADER_NAV.topLevel.mobileCta.zh
+                  : HEADER_NAV.topLevel.mobileCta.vi}
               </Link>
             </li>
           </ul>

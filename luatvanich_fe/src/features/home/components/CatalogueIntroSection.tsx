@@ -1,12 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
+import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { INTRO_SECTION } from "@/constants";
 
 export function CatalogueIntroSection() {
   const [activeTab, setActiveTab] = useState(0);
+  const params = useParams();
+  const lang = (params?.lang as string) || "vi";
+  const isZh = lang === "zh-CN" || lang === "zh";
+
   const currentTab = INTRO_SECTION.tabs[activeTab];
+  const paragraphs = isZh ? currentTab.paragraphsZh : currentTab.paragraphsVi;
 
   return (
     <section className="sec" id="gioithieu">
@@ -15,10 +21,10 @@ export function CatalogueIntroSection() {
           <ScrollReveal className="hd" variant="fadeLeft">
             <div className="ey">
               <b>{INTRO_SECTION.eyebrowNum}</b>
-              {INTRO_SECTION.eyebrowText}
+              {isZh ? INTRO_SECTION.eyebrowText.zh : INTRO_SECTION.eyebrowText.vi}
             </div>
-            <h2>{INTRO_SECTION.title}</h2>
-            <p>{INTRO_SECTION.subtitle}</p>
+            <h2>{isZh ? INTRO_SECTION.title.zh : INTRO_SECTION.title.vi}</h2>
+            <p>{isZh ? INTRO_SECTION.subtitle.zh : INTRO_SECTION.subtitle.vi}</p>
             <div className="tl" role="tablist">
               {INTRO_SECTION.tabs.map((tab, idx) => (
                 <button
@@ -27,8 +33,8 @@ export function CatalogueIntroSection() {
                   aria-selected={activeTab === idx}
                   onClick={() => setActiveTab(idx)}
                 >
-                  {tab.vi}
-                  <span>{tab.zh}</span>
+                  {isZh ? tab.zh : tab.vi}
+                  <span>{isZh ? tab.vi : tab.zh}</span>
                 </button>
               ))}
             </div>
@@ -37,9 +43,9 @@ export function CatalogueIntroSection() {
             <div className="n" aria-hidden="true">
               0{activeTab + 1}
             </div>
-            <div className="z">{currentTab.zh}</div>
-            <h3>{currentTab.vi}</h3>
-            {currentTab.paragraphs.map((p, idx) => (
+            <div className="z">{isZh ? currentTab.vi : currentTab.zh}</div>
+            <h3>{isZh ? currentTab.zh : currentTab.vi}</h3>
+            {paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
           </ScrollReveal>

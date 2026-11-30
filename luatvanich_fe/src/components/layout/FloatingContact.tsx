@@ -1,12 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
+import { useParams } from "next/navigation";
 import { Phone, MessageCircle, ArrowUp, X, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FLOATING_CONTACT_CONFIG } from "@/constants";
 
 export function FloatingContact() {
   const [wechatModalOpen, setWechatModalOpen] = useState(false);
+  const params = useParams();
+  const lang = (params?.lang as string) || "vi";
+  const isZh = lang === "zh-CN" || lang === "zh";
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -16,15 +20,27 @@ export function FloatingContact() {
     <>
       {/* Cụm nút nổi góc dưới bên phải */}
       <aside
-        aria-label="Kênh liên hệ nhanh"
+        aria-label={
+          isZh
+            ? FLOATING_CONTACT_CONFIG.asideAria.zh
+            : FLOATING_CONTACT_CONFIG.asideAria.vi
+        }
         className="fixed bottom-6 right-5 z-40 flex flex-col items-center gap-2.5"
       >
-        {/* Nút WeChat (hiện mã QR cho khách Trung Quốc) */}
+        {/* Nút WeChat */}
         <button
           onClick={() => setWechatModalOpen(true)}
           className="size-11 rounded-full bg-[#07C160] text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
-          title="Liên hệ WeChat (微信)"
-          aria-label="Liên hệ qua WeChat"
+          title={
+            isZh
+              ? FLOATING_CONTACT_CONFIG.wechatTitle.zh
+              : FLOATING_CONTACT_CONFIG.wechatTitle.vi
+          }
+          aria-label={
+            isZh
+              ? FLOATING_CONTACT_CONFIG.wechatTitle.zh
+              : FLOATING_CONTACT_CONFIG.wechatTitle.vi
+          }
         >
           <QrCode className="size-5" />
         </button>
@@ -35,8 +51,16 @@ export function FloatingContact() {
           target="_blank"
           rel="noopener noreferrer"
           className="size-11 rounded-full bg-[#0068FF] text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
-          title="Chat qua Zalo"
-          aria-label="Chat qua Zalo"
+          title={
+            isZh
+              ? FLOATING_CONTACT_CONFIG.zaloTitle.zh
+              : FLOATING_CONTACT_CONFIG.zaloTitle.vi
+          }
+          aria-label={
+            isZh
+              ? FLOATING_CONTACT_CONFIG.zaloTitle.zh
+              : FLOATING_CONTACT_CONFIG.zaloTitle.vi
+          }
         >
           <MessageCircle className="size-5" />
         </a>
@@ -45,8 +69,16 @@ export function FloatingContact() {
         <a
           href={FLOATING_CONTACT_CONFIG.hotlineHref}
           className="size-11 rounded-full bg-vanich-red text-white border-2 border-vanich-gold-light shadow-[0_6px_20px_rgba(163,23,30,0.45)] flex items-center justify-center hover:scale-110 transition-transform animate-pulse"
-          title={FLOATING_CONTACT_CONFIG.hotlineTitle}
-          aria-label="Gọi điện thoại Hotline"
+          title={
+            isZh
+              ? FLOATING_CONTACT_CONFIG.hotlineTitle.zh
+              : FLOATING_CONTACT_CONFIG.hotlineTitle.vi
+          }
+          aria-label={
+            isZh
+              ? FLOATING_CONTACT_CONFIG.hotlineAria.zh
+              : FLOATING_CONTACT_CONFIG.hotlineAria.vi
+          }
         >
           <Phone className="size-5" />
         </a>
@@ -55,8 +87,16 @@ export function FloatingContact() {
         <button
           onClick={scrollToTop}
           className="size-9 rounded-full bg-white/90 text-vanich-navy border border-vanich-line shadow hover:bg-vanich-paper transition-colors flex items-center justify-center mt-1"
-          title="Cuộn lên đầu trang"
-          aria-label="Cuộn lên đầu trang"
+          title={
+            isZh
+              ? FLOATING_CONTACT_CONFIG.scrollTopTitle.zh
+              : FLOATING_CONTACT_CONFIG.scrollTopTitle.vi
+          }
+          aria-label={
+            isZh
+              ? FLOATING_CONTACT_CONFIG.scrollTopTitle.zh
+              : FLOATING_CONTACT_CONFIG.scrollTopTitle.vi
+          }
         >
           <ArrowUp className="size-4" />
         </button>
@@ -73,15 +113,23 @@ export function FloatingContact() {
             <button
               onClick={() => setWechatModalOpen(false)}
               className="absolute top-3 right-3 text-gray-400 hover:text-gray-700 p-1"
-              aria-label="Đóng"
+              aria-label={
+                isZh
+                  ? FLOATING_CONTACT_CONFIG.closeAria.zh
+                  : FLOATING_CONTACT_CONFIG.closeAria.vi
+              }
             >
               <X className="size-5" />
             </button>
             <div className="font-serif font-bold text-lg text-vanich-navy">
-              {FLOATING_CONTACT_CONFIG.wechatModalTitle}
+              {isZh
+                ? FLOATING_CONTACT_CONFIG.wechatModalTitle.zh
+                : FLOATING_CONTACT_CONFIG.wechatModalTitle.vi}
             </div>
             <p className="text-xs text-vanich-mute">
-              {FLOATING_CONTACT_CONFIG.wechatModalDesc}
+              {isZh
+                ? FLOATING_CONTACT_CONFIG.wechatModalDesc.zh
+                : FLOATING_CONTACT_CONFIG.wechatModalDesc.vi}
             </p>
             <div className="border border-vanich-line rounded-md p-4 bg-vanich-paper inline-block shadow-inner">
               <div className="size-48 bg-white border border-gray-200 flex flex-col items-center justify-center text-xs text-gray-500 gap-2 mx-auto p-2">
@@ -102,7 +150,9 @@ export function FloatingContact() {
                 className="w-full"
                 onClick={() => setWechatModalOpen(false)}
               >
-                {FLOATING_CONTACT_CONFIG.wechatModalClose}
+                {isZh
+                  ? FLOATING_CONTACT_CONFIG.wechatModalClose.zh
+                  : FLOATING_CONTACT_CONFIG.wechatModalClose.vi}
               </Button>
             </div>
           </div>
