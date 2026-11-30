@@ -30,7 +30,7 @@ export class LawyersAdminController {
   constructor(private readonly lawyersService: LawyersService) {}
 
   @Get()
-  @RequirePermission(PERMISSIONS.SERVICES_READ)
+  @RequirePermission(PERMISSIONS.LAWYERS_READ)
   @SwaggerDoc({
     summary: 'Admin: Danh sách quản trị hồ sơ luật sư phân trang',
     responseType: LawyerAdminDto,
@@ -43,7 +43,7 @@ export class LawyersAdminController {
   }
 
   @Post()
-  @RequirePermission(PERMISSIONS.SERVICES_WRITE)
+  @RequirePermission(PERMISSIONS.LAWYERS_WRITE)
   @SwaggerDoc({
     summary: 'Admin: Tạo mới hồ sơ luật sư',
     responseType: LawyerAdminDto,
@@ -55,7 +55,7 @@ export class LawyersAdminController {
   }
 
   @Patch('reorder')
-  @RequirePermission(PERMISSIONS.SERVICES_WRITE)
+  @RequirePermission(PERMISSIONS.LAWYERS_WRITE)
   @HttpCode(HttpStatus.NO_CONTENT)
   @SwaggerDoc({
     summary: 'Admin: Đổi thứ tự sắp xếp hiển thị',
@@ -66,7 +66,7 @@ export class LawyersAdminController {
   }
 
   @Get(':id')
-  @RequirePermission(PERMISSIONS.SERVICES_READ)
+  @RequirePermission(PERMISSIONS.LAWYERS_READ)
   @SwaggerDoc({
     summary: 'Admin: Chi tiết hồ sơ luật sư theo ID',
     responseType: LawyerAdminDto,
@@ -78,7 +78,7 @@ export class LawyersAdminController {
   }
 
   @Patch(':id/status')
-  @RequirePermission(PERMISSIONS.SERVICES_WRITE)
+  @RequirePermission(PERMISSIONS.LAWYERS_PUBLISH)
   @SwaggerDoc({
     summary: 'Admin: Cập nhật nhanh trạng thái hiển thị',
     responseType: LawyerAdminDto,
@@ -93,7 +93,7 @@ export class LawyersAdminController {
   }
 
   @Patch(':id')
-  @RequirePermission(PERMISSIONS.SERVICES_WRITE)
+  @RequirePermission(PERMISSIONS.LAWYERS_WRITE)
   @SwaggerDoc({
     summary: 'Admin: Cập nhật hồ sơ luật sư',
     responseType: LawyerAdminDto,
@@ -108,7 +108,7 @@ export class LawyersAdminController {
   }
 
   @Delete(':id')
-  @RequirePermission(PERMISSIONS.SERVICES_DELETE)
+  @RequirePermission(PERMISSIONS.LAWYERS_DELETE)
   @HttpCode(HttpStatus.NO_CONTENT)
   @SwaggerDoc({
     summary: 'Admin: Xóa mềm hồ sơ luật sư',

@@ -45,13 +45,7 @@ export class LawyerRepository {
       .createQueryBuilder('l')
       .leftJoinAndSelect('l.translations', 't')
       .leftJoinAndSelect('l.office', 'o')
-      .leftJoinAndSelect('o.translations', 'ot')
-      .leftJoinAndSelect('l.practiceAreas', 'lpa')
-      .leftJoinAndSelect('lpa.practiceArea', 'pa')
-      .leftJoinAndSelect('pa.translations', 'pat')
-      .leftJoinAndSelect('l.languages', 'lang')
-      .leftJoinAndSelect('l.credentials', 'c')
-      .leftJoinAndSelect('c.translations', 'ct');
+      .leftJoinAndSelect('o.translations', 'ot');
 
     if (query.status) {
       qb.andWhere('l.status = :status', { status: query.status });
@@ -63,7 +57,7 @@ export class LawyerRepository {
       qb.andWhere('l.officeId = :officeId', { officeId: query.officeId });
     }
     if (query.practiceAreaId) {
-      qb.andWhere('lpa.practiceAreaId = :practiceAreaId', {
+      qb.innerJoin('l.practiceAreas', 'lpa', 'lpa.practiceAreaId = :practiceAreaId', {
         practiceAreaId: query.practiceAreaId,
       });
     }
