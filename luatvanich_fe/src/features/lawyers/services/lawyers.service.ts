@@ -80,13 +80,17 @@ export const lawyersService = {
     lang = "vi",
     group?: string,
   ): Promise<LawyerPublicItem[]> => {
-    const res = await apiClient.get<{ data: LawyerPublicItem[] }>(
-      LAWYERS_PUBLIC_URL,
-      {
-        params: { lang, teamGroup: group },
-      },
-    );
-    return res.data.data;
+    const res = await apiClient.get<{
+      data: { items: LawyerPublicItem[] } | LawyerPublicItem[];
+    }>(LAWYERS_PUBLIC_URL, {
+      params: { lang, teamGroup: group },
+    });
+    // BE trả về PaginatedResponse { items, pagination } hoặc plain array
+    const payload = res.data.data;
+    if (Array.isArray(payload)) return payload;
+    if (payload && "items" in payload && Array.isArray(payload.items))
+      return payload.items;
+    return [];
   },
 
   /** Public: Chi tiết luật sư theo slug */
