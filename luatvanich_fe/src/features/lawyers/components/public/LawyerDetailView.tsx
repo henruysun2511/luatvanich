@@ -7,6 +7,24 @@ import {
   usePublicLawyers,
 } from "../../queries/useLawyersQuery";
 import type { LawyerDetailPublicItem } from "../../types/lawyers.types";
+import { useCreatePublicConsultation } from "@/features/consultations";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  Loader2,
+  CheckCircle2,
+  Calendar,
+  Clock,
+  User,
+  Phone,
+  Mail,
+  FileText,
+} from "lucide-react";
 
 interface LawyerDetailViewProps {
   lang: string;
@@ -174,6 +192,106 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
 
     return defaultSkills;
   }, [lawyer?.practiceAreas, isZh]);
+
+  // State cho widget đặt lịch hẹn
+  const [selectedDayIndex, setSelectedDayIndex] = useState<number | null>(null);
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState<boolean>(false);
+  const [bookingSubmitted, setBookingSubmitted] = useState<boolean>(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
+  const [clientForm, setClientForm] = useState({
+    fullName: "",
+    phone: "",
+    email: "",
+    content: "",
+  });
+
+  const createConsultation = useCreatePublicConsultation();
+
+  // Tạo 5 ngày làm việc tiếp theo (bỏ qua T7, CN)
+  const [availableDays, setAvailableDays] = useState<
+    { date: number; month: number; year: string; dayName: string }[]
+  >([]);
+
+  useEffect(() => {
+    const dayNamesVi = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+    const dayNamesZh = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+    const days: { date: number; month: number; year: string; dayName: string }[] = [];
+    const now = new Date();
+
+    for (let i = 0; days.length < 5; i++) {
+      const d = new Date(now);
+      d.setDate(now.getDate() + i + 1);
+      if (d.getDay() !== 0 && d.getDay() !== 6) {
+        days.push({
+          date: d.getDate(),
+          month: d.getMonth() + 1,
+          year: String(d.getFullYear()).slice(2),
+          dayName: isZh ? dayNamesZh[d.getDay()] : dayNamesVi[d.getDay()],
+        });
+      }
+    }
+    setAvailableDays(days);
+  }, [isZh]);
+
+  // Khung giờ
+  const timeSlots = ["09:00", "10:30", "14:00", "15:30", "16:30", "17:00"];
+
+  const handleOpenBookingModal = () => {
+    if (selectedDayIndex !== null && selectedTime && lawyer) {
+      setIsBookingModalOpen(true);
+      setBookingSubmitted(false);
+      setBookingError(null);
+    }
+  };
+
+  const handleBookingSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!clientForm.fullName.trim() || !clientForm.phone.trim() || !lawyer) return;
+
+    const day = selectedDayIndex !== null ? availableDays[selectedDayIndex] : null;
+    const timeStr = day
+      ? `${day.dayName} ${day.date}/${day.month} lúc ${selectedTime}`
+      : selectedTime || "";
+
+    try {
+      setBookingError(null);
+      const isWeChat =
+        clientForm.phone.toLowerCase().startsWith("wx_") ||
+        clientForm.phone.startsWith("+86") ||
+        /[a-zA-Z]/.test(clientForm.phone);
+
+      await createConsultation.mutateAsync({
+        fullName: clientForm.fullName.trim(),
+        phone: clientForm.phone.trim(),
+        email: clientForm.email.trim() || undefined,
+        contactChannel: isWeChat ? "wechat" : "phone",
+        contactChannelId: clientForm.phone.trim(),
+        lawyerId: lawyer.id,
+        preferredContactTime: timeStr,
+        title: isZh
+          ? `与 ${lawyer.fullName} 律师面谈预约 (${timeStr})`
+          : `Đặt lịch hẹn với Luật sư ${lawyer.fullName} (${timeStr})`,
+        content:
+          clientForm.content.trim() ||
+          (isZh
+            ? `客户在网站律师主页预约面谈时间：${timeStr}。`
+            : `Khách hàng đặt lịch làm việc trực tiếp với Luật sư ${lawyer.fullName} vào khung giờ: ${timeStr}.`),
+        languageCode: isZh ? "zh" : "vi",
+        consent: true,
+      });
+
+      setBookingSubmitted(true);
+      showToast(isZh ? "预约申请已提交成功！" : "Đặt lịch hẹn thành công!");
+    } catch (err: any) {
+      console.error("Booking error:", err);
+      setBookingError(
+        isZh
+          ? "提交预约申请失败，请稍后重试或直接拨打电话。"
+          : "Không thể gửi yêu cầu đặt lịch. Vui lòng kiểm tra lại hoặc liên hệ hotline.",
+      );
+    }
+  };
 
   // ScrollSpy cho các đề mục #p1 đến #p6
   useEffect(() => {
@@ -366,12 +484,18 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
               {/* Nút hành động */}
               <div className="flex gap-3.5 flex-wrap">
                 <a
+                  href="#datlich"
+                  className="inline-flex items-center gap-2.5 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-7 py-4 shadow-[0_8px_20px_rgba(163,23,30,0.3)] hover:brightness-110 hover:gap-4 transition-all"
+                >
+                  {isZh ? "预约律师面谈" : "Đặt lịch với luật sư"}
+                </a>
+                <a
                   href={
                     lawyer.mobilePhone
                       ? `tel:${lawyer.mobilePhone.replace(/\s+/g, "")}`
                       : "tel:0900123456"
                   }
-                  className="inline-flex items-center gap-2.5 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-7 py-4 shadow-[0_8px_20px_rgba(163,23,30,0.3)] hover:brightness-110 transition-all"
+                  className="inline-flex items-center gap-2.5 bg-transparent text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-7 py-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5)] hover:bg-white/10 transition-all"
                 >
                   {isZh
                     ? `致电 ${lawyer.mobilePhone || "0900 123 456"}`
@@ -669,6 +793,86 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
             </nav>
           </div>
 
+          {/* Widget Đặt lịch (.box.bk) */}
+          <div
+            id="datlich"
+            className="bg-white border border-vanich-line border-t-[3px] border-t-vanich-gold p-6 shadow-sm scroll-mt-28"
+          >
+            <h4 className="font-sans font-semibold text-[11.5px] tracking-[2.5px] uppercase text-vanich-red mb-3.5">
+              {isZh ? "预约律师面谈" : "Đặt lịch với luật sư"}
+            </h4>
+
+            {/* Bộ chọn 5 ngày */}
+            <div className="grid grid-cols-5 gap-1.5 mb-3.5">
+              {availableDays.map((d, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSelectedDayIndex(idx)}
+                  className={`border p-2 text-center text-xs font-sans transition-colors cursor-pointer ${
+                    selectedDayIndex === idx
+                      ? "bg-vanich-navy text-vanich-gold-light border-vanich-navy"
+                      : "bg-white text-vanich-ink border-vanich-line hover:border-vanich-red"
+                  }`}
+                >
+                  <span className="block text-[10px] text-vanich-mute-ice-dim uppercase">
+                    {d.dayName}
+                  </span>
+                  <b className="block font-royal font-bold text-lg leading-tight my-0.5">
+                    {d.date}
+                  </b>
+                  <span className="block text-[10px] text-vanich-mute-ice-dim">
+                    {d.month}/{d.year}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Bộ chọn khung giờ */}
+            <div className="grid grid-cols-3 gap-1.5 mb-3.5">
+              {timeSlots.map((t, idx) => {
+                const isBusy =
+                  selectedDayIndex !== null &&
+                  (selectedDayIndex * 3 + idx) % 4 === 2;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    disabled={isBusy}
+                    onClick={() => setSelectedTime(t)}
+                    className={`border py-2 text-center text-xs font-sans font-semibold transition-colors cursor-pointer ${
+                      isBusy
+                        ? "opacity-35 line-through cursor-not-allowed bg-gray-50 border-vanich-line"
+                        : selectedTime === t
+                        ? "bg-vanich-red text-white border-vanich-red"
+                        : "bg-white text-vanich-ink border-vanich-line hover:border-vanich-red hover:text-vanich-red"
+                    }`}
+                  >
+                    {t}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Thông báo slot đã chọn */}
+            <p className="text-xs text-vanich-mute font-sans mb-3.5 min-h-[36px]">
+              {selectedDayIndex !== null && selectedTime
+                ? `${isZh ? "已选时间" : "Lịch hẹn"}: ${availableDays[selectedDayIndex].dayName} ${availableDays[selectedDayIndex].date}/${availableDays[selectedDayIndex].month} lúc ${selectedTime} với Luật sư ${lawyer.fullName}.`
+                : isZh
+                ? "请选择面谈日期及时间段。"
+                : "Chọn ngày và giờ để đặt lịch hẹn."}
+            </p>
+
+            <button
+              type="button"
+              disabled={selectedDayIndex === null || !selectedTime}
+              onClick={handleOpenBookingModal}
+              className="w-full bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white font-sans font-semibold text-xs tracking-wider uppercase py-3 shadow-[0_8px_20px_rgba(163,23,30,0.3)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+            >
+              {isZh ? "确认预约并填写信息" : "Xác nhận đặt lịch"}
+            </button>
+          </div>
+
           {/* Liên hệ trực tiếp */}
           <div className="bg-white border border-vanich-line p-6 shadow-sm text-sm font-sans space-y-2">
             <h4 className="font-semibold text-[11.5px] tracking-[2.5px] uppercase text-vanich-red mb-3">
@@ -867,6 +1071,177 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
           </div>
         </div>
       </section>
+
+      {/* Modal Dialog: Hoàn tất thông tin đặt lịch hẹn với Luật sư */}
+      <Dialog open={isBookingModalOpen} onOpenChange={setIsBookingModalOpen}>
+        <DialogContent className="max-w-md bg-white border border-vanich-line p-6 shadow-2xl rounded-none">
+          <DialogHeader>
+            <DialogTitle className="font-royal font-bold text-2xl text-vanich-navy">
+              {isZh ? "预约律师面谈申请" : "Đặt lịch hẹn với Luật sư"}
+            </DialogTitle>
+            <DialogDescription className="font-sans text-xs text-vanich-mute">
+              {isZh
+                ? `您正在向 ${lawyer.fullName} 律师预约面对面或线上法律咨询。`
+                : `Quý khách đang đăng ký lịch làm việc trực tiếp với Luật sư ${lawyer.fullName}.`}
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Slot info badge */}
+          {selectedDayIndex !== null && selectedTime && (
+            <div className="bg-vanich-paper border border-vanich-line p-3 text-xs font-sans text-vanich-navy flex items-center justify-between">
+              <span className="flex items-center gap-1.5 font-medium">
+                <Calendar className="w-3.5 h-3.5 text-vanich-red" />
+                {availableDays[selectedDayIndex].dayName}{" "}
+                {availableDays[selectedDayIndex].date}/
+                {availableDays[selectedDayIndex].month}/20
+                {availableDays[selectedDayIndex].year}
+              </span>
+              <span className="flex items-center gap-1.5 font-semibold text-vanich-red">
+                <Clock className="w-3.5 h-3.5" />
+                {selectedTime}
+              </span>
+            </div>
+          )}
+
+          {bookingSubmitted ? (
+            <div className="py-6 text-center space-y-4">
+              <div className="w-14 h-14 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+              <h4 className="font-royal font-bold text-xl text-vanich-navy">
+                {isZh ? "预约申请提交成功！" : "Đặt lịch hẹn thành công!"}
+              </h4>
+              <p className="text-xs text-vanich-mute font-sans max-w-sm mx-auto leading-relaxed">
+                {isZh
+                  ? `我们已将您的预约信息转交给 ${lawyer.fullName} 律师及万益秘书处。我们将在15分钟内致电 ${clientForm.phone} 与您确认。`
+                  : `Yêu cầu của bạn đã được chuyển tới Luật sư ${lawyer.fullName} và Ban thư ký Hãng luật Vạn Ích. Chúng tôi sẽ liên hệ qua số ${clientForm.phone} trong vòng 15 phút để xác nhận.`}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsBookingModalOpen(false);
+                  setBookingSubmitted(false);
+                  setSelectedDayIndex(null);
+                  setSelectedTime(null);
+                  setClientForm({ fullName: "", phone: "", email: "", content: "" });
+                }}
+                className="mt-4 px-6 py-2.5 bg-vanich-navy text-white text-xs font-sans uppercase tracking-wider hover:bg-vanich-navy/90 transition-all cursor-pointer"
+              >
+                {isZh ? "关闭" : "Đóng"}
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleBookingSubmit} className="space-y-4 font-sans mt-2">
+              {bookingError && (
+                <div className="bg-red-50 border border-red-200 text-red-600 text-xs p-3">
+                  {bookingError}
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-medium text-vanich-navy mb-1">
+                  {isZh ? "您的姓名 *" : "Họ và tên của bạn *"}
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-vanich-mute absolute left-3 top-2.5" />
+                  <input
+                    type="text"
+                    required
+                    value={clientForm.fullName}
+                    onChange={(e) =>
+                      setClientForm((prev) => ({ ...prev, fullName: e.target.value }))
+                    }
+                    placeholder={isZh ? "例如：张先生 / 李女士" : "Ví dụ: Nguyễn Văn An"}
+                    className="w-full text-xs pl-9 pr-3 py-2 border border-vanich-line focus:border-vanich-red focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-vanich-navy mb-1">
+                  {isZh ? "联系电话 / 微信 *" : "Số điện thoại / WeChat *"}
+                </label>
+                <div className="relative">
+                  <Phone className="w-4 h-4 text-vanich-mute absolute left-3 top-2.5" />
+                  <input
+                    type="text"
+                    required
+                    value={clientForm.phone}
+                    onChange={(e) =>
+                      setClientForm((prev) => ({ ...prev, phone: e.target.value }))
+                    }
+                    placeholder={isZh ? "手机号或微信号 (支持 +86 / +84)" : "Số điện thoại di động hoặc ID WeChat"}
+                    className="w-full text-xs pl-9 pr-3 py-2 border border-vanich-line focus:border-vanich-red focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-vanich-navy mb-1">
+                  Email
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-vanich-mute absolute left-3 top-2.5" />
+                  <input
+                    type="email"
+                    value={clientForm.email}
+                    onChange={(e) =>
+                      setClientForm((prev) => ({ ...prev, email: e.target.value }))
+                    }
+                    placeholder="email@example.com"
+                    className="w-full text-xs pl-9 pr-3 py-2 border border-vanich-line focus:border-vanich-red focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-vanich-navy mb-1">
+                  {isZh ? "咨询诉求 / 案件简要概述" : "Nội dung cần tư vấn / Tóm tắt vụ việc"}
+                </label>
+                <div className="relative">
+                  <textarea
+                    rows={3}
+                    value={clientForm.content}
+                    onChange={(e) =>
+                      setClientForm((prev) => ({ ...prev, content: e.target.value }))
+                    }
+                    placeholder={
+                      isZh
+                        ? "请简述您需要咨询的法律事项（如投资并购、合同纠纷、涉外诉讼等）..."
+                        : "Tóm tắt ngắn gọn vấn đề pháp lý cần tư vấn (đầu tư, hợp đồng, tranh chấp...)..."
+                    }
+                    className="w-full text-xs p-3 border border-vanich-line focus:border-vanich-red focus:outline-none resize-none"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsBookingModalOpen(false)}
+                  className="px-4 py-2 border border-vanich-line text-xs font-sans text-vanich-mute hover:text-vanich-navy cursor-pointer transition-colors"
+                >
+                  {isZh ? "取消" : "Hủy"}
+                </button>
+                <button
+                  type="submit"
+                  disabled={createConsultation.isPending}
+                  className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white text-xs font-sans font-semibold uppercase tracking-wider shadow-[0_4px_12px_rgba(163,23,30,0.3)] hover:brightness-110 disabled:opacity-50 cursor-pointer transition-all"
+                >
+                  {createConsultation.isPending ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>{isZh ? "正在提交..." : "Đang gửi..."}</span>
+                    </>
+                  ) : (
+                    <span>{isZh ? "确认提交预约" : "Gửi yêu cầu đặt lịch"}</span>
+                  )}
+                </button>
+              </div>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Toast thông báo */}
       {toastMessage && (
