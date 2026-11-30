@@ -300,23 +300,6 @@ export function AboutOverviewSection({ lang }: AboutOverviewSectionProps) {
   return (
     <div className="font-sans text-[#0f1b33] bg-[#fffdf8]">
 
-      {/* 1. Slogan chính thức & Nhận diện cốt lõi */}
-      <section className="pt-16 pb-12 bg-gradient-to-b from-[#fbf7ee] to-[#fffdf8] border-b border-[#e7dcc3]">
-        <div className="max-w-[1180px] mx-auto px-6 sm:px-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#a3171e]/10 border border-[#a3171e]/30 text-[#a3171e] text-xs font-semibold uppercase tracking-[3px] mb-4">
-            <span className="font-chinese font-bold text-sm tracking-[4px]">使命</span>
-            <span>{isZh ? "官方执业口号" : "Khẩu hiệu hành nghề chính thức"}</span>
-          </div>
-
-          <h2 className="font-royal font-bold text-[34px] sm:text-[46px] lg:text-[52px] text-[#0b1d3f] leading-[1.2] mb-3">
-            {isZh ? "链接中越 · 法律护航" : "Kết nối Việt‑Trung, đồng hành pháp lý vững chắc"}
-          </h2>
-          <p className="font-chinese text-[18px] sm:text-[22px] text-[#c29a45] font-medium tracking-[3px]">
-            {isZh ? "为跨境经贸投资构筑坚不可摧的合规防线" : "链接中越 · 法律护航"}
-          </p>
-        </div>
-      </section>
-
       {/* 2. Ý nghĩa tên gọi Vạn Ích (.nm3) */}
       <section id="ten-goi" className="py-20 lg:py-24">
         <div className="max-w-[1180px] mx-auto px-6 sm:px-10">
