@@ -1,2 +1,2 @@
 export { AboutHeroSection } from "./components/AboutHeroSection";
-export { AboutOverviewSection } from "./components/AboutOverviewSection";
+export { AboutNameMeaningSection } from "./components/AboutNameMeaningSection";

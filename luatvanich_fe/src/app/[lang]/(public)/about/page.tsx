@@ -1,5 +1,5 @@
 import React from "react";
-import { AboutHeroSection, AboutOverviewSection } from "@/features/about";
+import { AboutHeroSection, AboutNameMeaningSection } from "@/features/about";
 
 interface Props {
   params: Promise<{ lang: string }>;
@@ -10,7 +10,7 @@ export default async function AboutPage({ params }: Props) {
   return (
     <>
       <AboutHeroSection lang={lang} />
-      <AboutOverviewSection lang={lang} />
+      <AboutNameMeaningSection lang={lang} />
     </>
   );
 }
