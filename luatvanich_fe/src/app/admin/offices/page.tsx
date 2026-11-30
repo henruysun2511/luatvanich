@@ -75,7 +75,7 @@ export default function OfficesManagementPage() {
         description={
           <>
             Danh sách trụ sở chính, chi nhánh và văn phòng liên lạc tại Việt Nam & Trung Quốc{" "}
-            <span className="font-hanzi text-[#c29a45] font-semibold hidden md:inline">
+            <span className="font-hanzi text-vanich-gold font-semibold hidden md:inline">
               &bull; 办事处网络
             </span>
           </>
@@ -92,7 +92,7 @@ export default function OfficesManagementPage() {
       />
 
       {/* Filter Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white p-3 border border-[#e7dcc3] shadow-xs">
+      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white p-3 border border-vanich-line shadow-xs">
         <div className="flex flex-1 flex-col sm:flex-row gap-3 items-stretch sm:items-center">
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />

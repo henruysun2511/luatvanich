@@ -325,7 +325,7 @@ export function PracticeAreaFormDialog({
         </DialogHeader>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-[#e7dcc3] my-2">
+        <div className="flex border-b border-vanich-line my-2">
           <button
             type="button"
             onClick={() => setActiveTab("vi")}
@@ -469,7 +469,7 @@ export function PracticeAreaFormDialog({
                 </div>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-[#e7dcc3]">
+              <div className="space-y-2 pt-2 border-t border-vanich-line">
                 <div className="flex justify-between items-center">
                   <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
                     Phạm vi công việc (Gạch đầu dòng hiển thị trên tab)
@@ -479,14 +479,14 @@ export function PracticeAreaFormDialog({
                     variant="outline"
                     size="sm"
                     onClick={() => setViScopePoints([...viScopePoints, ""])}
-                    className="text-xs h-7 border-[#c29a45] text-[#85151b] hover:bg-[#fbf7ee]"
+                    className="text-xs h-7 border-vanich-gold text-vanich-red-deep hover:bg-vanich-paper"
                   >
                     <Plus className="size-3 mr-1" /> Thêm gạch đầu dòng
                   </Button>
                 </div>
                 {viScopePoints.map((point, pIdx) => (
                   <div key={pIdx} className="flex items-center gap-2">
-                    <span className="text-xs text-[#c29a45] font-bold">✦</span>
+                    <span className="text-xs text-vanich-gold font-bold">✦</span>
                     <Input
                       value={point}
                       onChange={(e) => {
@@ -626,7 +626,7 @@ export function PracticeAreaFormDialog({
                 </div>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-[#e7dcc3]">
+              <div className="space-y-2 pt-2 border-t border-vanich-line">
                 <div className="flex justify-between items-center">
                   <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
                     Phạm vi công việc tiếng Trung (工作范围列表)
@@ -636,14 +636,14 @@ export function PracticeAreaFormDialog({
                     variant="outline"
                     size="sm"
                     onClick={() => setZhScopePoints([...zhScopePoints, ""])}
-                    className="text-xs h-7 border-[#c29a45] text-[#85151b] hover:bg-[#fbf7ee]"
+                    className="text-xs h-7 border-vanich-gold text-vanich-red-deep hover:bg-vanich-paper"
                   >
                     <Plus className="size-3 mr-1" /> Thêm gạch đầu dòng (中文)
                   </Button>
                 </div>
                 {zhScopePoints.map((point, pIdx) => (
                   <div key={pIdx} className="flex items-center gap-2">
-                    <span className="text-xs text-[#c29a45] font-bold">✦</span>
+                    <span className="text-xs text-vanich-gold font-bold">✦</span>
                     <Input
                       value={point}
                       onChange={(e) => {
@@ -712,7 +712,7 @@ export function PracticeAreaFormDialog({
           {activeTab === "general" && (
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex items-center justify-between p-3 rounded-none border border-[#e7dcc3] bg-[#fbf7ee]">
+                <div className="flex items-center justify-between p-3 rounded-none border border-vanich-line bg-vanich-paper">
                   <div>
                     <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
                       Trạng thái công khai
@@ -758,7 +758,7 @@ export function PracticeAreaFormDialog({
                     placeholder="VD: 投, 约, 诉, 债, 劳, 并"
                     value={hanziBadge}
                     onChange={(e) => setHanziBadge(e.target.value)}
-                    className="mt-1 font-hanzi font-bold text-base text-[#85151b]"
+                    className="mt-1 font-hanzi font-bold text-base text-vanich-red-deep"
                   />
                   <p className="text-[11px] text-muted-foreground mt-0.5">
                     Hiển thị làm watermark mờ nền sau nội dung tab trên trang chủ.
@@ -776,7 +776,7 @@ export function PracticeAreaFormDialog({
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-none border border-[#e7dcc3] bg-[#fbf7ee]">
+              <div className="flex items-center justify-between p-3 rounded-none border border-vanich-line bg-vanich-paper">
                 <div className="space-y-0.5">
                   <span className="text-xs font-semibold text-foreground uppercase tracking-wider">
                     Ghim nổi bật trang chủ
@@ -794,7 +794,7 @@ export function PracticeAreaFormDialog({
             </div>
           )}
 
-          <DialogFooter className="pt-4 border-t border-[#e7dcc3] flex items-center justify-between">
+          <DialogFooter className="pt-4 border-t border-vanich-line flex items-center justify-between">
             <Button
               type="button"
               variant="outline"

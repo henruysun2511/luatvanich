@@ -176,13 +176,13 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
       <Link
         key={index}
         href={detailUrl}
-        className="flex gap-3 items-start p-3 border-b border-[#8b3422]/35 odd:border-r hover:bg-[#b5362a]/10 transition-colors cursor-pointer group"
+        className="flex gap-3 items-start p-3 border-b border-vanich-red-rust/35 odd:border-r hover:bg-vanich-red-warm/10 transition-colors cursor-pointer group"
       >
         {/* Khung ảnh chân dung nghiêng cổ điển (.ph) */}
-        <div className="relative shrink-0 w-[96px] h-[122px] p-1 bg-[#fbf3dc] border-[1.5px] border-[#8b3422] shadow-[2px_3px_6px_rgba(60,30,10,0.3)] group-hover:rotate-0 transition-transform">
+        <div className="relative shrink-0 w-[96px] h-[122px] p-1 bg-[#fbf3dc] border-[1.5px] border-vanich-red-rust shadow-[2px_3px_6px_rgba(60,30,10,0.3)] group-hover:rotate-0 transition-transform">
           {renderPortrait(index, item.name)}
           {/* Con dấu triện đỏ vuông góc dưới (.sl) */}
-          <span className="absolute -right-2 -bottom-2 w-7 h-7 bg-[#b5362a] text-[#fbeed0] font-chinese font-bold text-sm leading-7 text-center -rotate-4 shadow-[0_0_0_1.5px_rgba(251,238,208,0.8),1px_2px_3px_rgba(0,0,0,0.3)]">
+          <span className="absolute -right-2 -bottom-2 w-7 h-7 bg-vanich-red-warm text-vanich-gold-wash font-chinese font-bold text-sm leading-7 text-center -rotate-4 shadow-[0_0_0_1.5px_rgba(251,238,208,0.8),1px_2px_3px_rgba(0,0,0,0.3)]">
             {item.zh[0]}
           </span>
         </div>
@@ -190,20 +190,20 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
         {/* Thông tin (.inf) */}
         <div className="flex-1 min-w-0 font-serif">
           <div className="mb-1 leading-tight">
-            <b className="block font-bold text-[15px] text-[#3a2414] group-hover:text-[#b5362a] transition-colors truncate">
+            <b className="block font-bold text-[15px] text-vanich-ink-brown group-hover:text-vanich-red-warm transition-colors truncate">
               {item.name}
             </b>
-            <i className="font-chinese font-semibold text-xs text-[#8b3422] tracking-wider not-italic">
+            <i className="font-chinese font-semibold text-xs text-vanich-red-rust tracking-wider not-italic">
               {item.zh}
             </i>
           </div>
-          <p className="m-0 mb-1 text-xs font-semibold text-[#3a2414] leading-normal">{item.role}</p>
+          <p className="m-0 mb-1 text-xs font-semibold text-vanich-ink-brown leading-normal">{item.role}</p>
           <div className="text-xs text-[#6b4a30] italic leading-tight line-clamp-2">{item.focus}</div>
           <div className="flex gap-1 mt-2">
             {[...item.langs].map((c, i) => (
               <span
                 key={i}
-                className="border border-[#b5362a] text-[#b5362a] font-semibold text-[9px] px-1.5 py-0.2 tracking-wider"
+                className="border border-vanich-red-warm text-vanich-red-warm font-semibold text-[9px] px-1.5 py-0.2 tracking-wider"
               >
                 {LANG_MAP[c]}
               </span>
@@ -222,14 +222,14 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
     return (
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#f8e9c2,#f3e2b4_55%,#edd5a0)] p-6 select-none overflow-hidden font-serif">
         {/* Khung viền đỏ son đôi (.fr) */}
-        <div className="absolute inset-3 border-2 border-[#8b3422]/75 pointer-events-none">
-          <div className="absolute inset-1 border border-[#8b3422]/50" />
+        <div className="absolute inset-3 border-2 border-vanich-red-rust/75 pointer-events-none">
+          <div className="absolute inset-1 border border-vanich-red-rust/50" />
         </div>
 
         {/* Header trang (.hd2) */}
-        <div className="flex justify-between items-baseline border-b-2 border-[#8b3422] mx-2 pt-2 pb-1.5 mb-2">
-          <b className="font-bold text-lg text-[#3a2414]">{group.vi}</b>
-          <i className="font-chinese font-bold text-lg text-[#b5362a] tracking-[4px] not-italic">
+        <div className="flex justify-between items-baseline border-b-2 border-vanich-red-rust mx-2 pt-2 pb-1.5 mb-2">
+          <b className="font-bold text-lg text-vanich-ink-brown">{group.vi}</b>
+          <i className="font-chinese font-bold text-lg text-vanich-red-warm tracking-[4px] not-italic">
             {group.zh}
           </i>
         </div>
@@ -240,7 +240,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
         </div>
 
         {/* Số trang Hán tự ở chân trang (.pn) */}
-        <div className="absolute bottom-5 left-0 right-0 text-center font-chinese font-semibold text-sm tracking-[3px] text-[#8b3422]">
+        <div className="absolute bottom-5 left-0 right-0 text-center font-chinese font-semibold text-sm tracking-[3px] text-vanich-red-rust">
           — {NUMERALS[pageNum]} —
         </div>
 
@@ -266,34 +266,34 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
   // Trang Lời cuối (Colophon / 跋)
   const renderColophonPage = () => (
     <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#f8e9c2,#f3e2b4_55%,#edd5a0)] p-6 select-none font-serif">
-      <div className="absolute inset-3 border-2 border-[#8b3422]/75 pointer-events-none">
-        <div className="absolute inset-1 border border-[#8b3422]/50" />
+      <div className="absolute inset-3 border-2 border-vanich-red-rust/75 pointer-events-none">
+        <div className="absolute inset-1 border border-vanich-red-rust/50" />
       </div>
 
       <div className="flex flex-col items-center text-center px-6 pt-6">
-        <div className="font-chinese text-8xl text-[#b5362a] mt-6 select-none leading-none">跋</div>
-        <p className="font-bold text-lg text-[#3a2414] mt-2 mb-2 font-serif">Lời cuối</p>
+        <div className="font-chinese text-8xl text-vanich-red-warm mt-6 select-none leading-none">跋</div>
+        <p className="font-bold text-lg text-vanich-ink-brown mt-2 mb-2 font-serif">Lời cuối</p>
         <p className="text-[14.5px] text-[#5a3a22] max-w-[420px] leading-relaxed mb-4">
           Mỗi luật sư trong cuốn danh bạ này đều làm việc trực tiếp bằng tiếng Việt, tiếng Trung hoặc cả hai. Hãy chọn người phù hợp nhất với vụ việc của bạn.
         </p>
 
-        <dl className="text-left text-sm max-w-[380px] w-full border-t border-[#8b3422]/30 pt-3 space-y-2 text-[#3a2414]">
+        <dl className="text-left text-sm max-w-[380px] w-full border-t border-vanich-red-rust/30 pt-3 space-y-2 text-vanich-ink-brown">
           <div>
-            <dt className="font-bold text-xs uppercase tracking-wider text-[#8b3422]">Điện thoại hotline</dt>
+            <dt className="font-bold text-xs uppercase tracking-wider text-vanich-red-rust">Điện thoại hotline</dt>
             <dd className="font-semibold text-base mt-0.5">0900 123 456</dd>
           </div>
           <div>
-            <dt className="font-bold text-xs uppercase tracking-wider text-[#8b3422]">Thư điện tử</dt>
+            <dt className="font-bold text-xs uppercase tracking-wider text-vanich-red-rust">Thư điện tử</dt>
             <dd className="font-semibold text-base mt-0.5">lienhe@vanichlaw.vn</dd>
           </div>
           <div>
-            <dt className="font-bold text-xs uppercase tracking-wider text-[#8b3422]">Trụ sở chính</dt>
+            <dt className="font-bold text-xs uppercase tracking-wider text-vanich-red-rust">Trụ sở chính</dt>
             <dd className="font-semibold text-sm mt-0.5">Tầng 12, Tòa nhà Landmark, Quận 1, TP. Hồ Chí Minh</dd>
           </div>
         </dl>
 
         {/* Con dấu đỏ Vạn Ích Luật Sở */}
-        <div className="w-16 border-2 border-[#b5362a] text-[#b5362a] grid grid-cols-2 font-chinese font-bold text-base leading-tight text-center p-1 mt-6 -rotate-2 select-none opacity-90 shadow-sm">
+        <div className="w-16 border-2 border-vanich-red-warm text-vanich-red-warm grid grid-cols-2 font-chinese font-bold text-base leading-tight text-center p-1 mt-6 -rotate-2 select-none opacity-90 shadow-sm">
           <span>万</span>
           <span>益</span>
           <span>律</span>
@@ -303,7 +303,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
         <p className="text-[11px] text-[#5a3a22]/70 mt-4">© 2026 Luật Vạn Ích · 万益律师事务所</p>
       </div>
 
-      <div className="absolute bottom-5 left-0 right-0 text-center font-chinese font-semibold text-sm tracking-[3px] text-[#8b3422]">
+      <div className="absolute bottom-5 left-0 right-0 text-center font-chinese font-semibold text-sm tracking-[3px] text-vanich-red-rust">
         — 终 —
       </div>
 
@@ -319,10 +319,10 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
   );
 
   return (
-    <section className="relative py-16 lg:py-24 bg-[repeating-linear-gradient(90deg,#c9ab80_0_7px,#bf9f72_7px_9px),#c4a477] overflow-hidden border-t-4 border-t-[#8b3422] shadow-inner">
+    <section className="relative py-16 lg:py-24 bg-[repeating-linear-gradient(90deg,#c9ab80_0_7px,#bf9f72_7px_9px),#c4a477] overflow-hidden border-t-4 border-t-vanich-red-rust shadow-inner">
       {/* Tiêu đề mục cuốn vở cổ trang */}
       <div className="text-center px-4 mb-4">
-        <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#3a2414] tracking-[2px] mb-2 uppercase">
+        <h2 className="font-serif font-bold text-3xl sm:text-4xl text-vanich-ink-brown tracking-[2px] mb-2 uppercase">
           {isZh ? "万益律师团队" : "Đội ngũ luật sư"}
         </h2>
         <span className="font-serif font-semibold text-xs tracking-[3px] uppercase text-[#5a3a22]">
@@ -410,7 +410,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
                   </svg>
 
                   {/* Nhãn thẻ tên dán trên bìa (.lab) */}
-                  <div className="absolute left-[240px] top-14 w-[210px] h-[600px] bg-[#f6ecd2] border border-[#1b1b1b] p-2 shadow-lg">
+                  <div className="absolute left-[240px] top-14 w-[210px] h-[600px] bg-vanich-gold-warm border border-[#1b1b1b] p-2 shadow-lg">
                     <div className="h-full border-[1.5px] border-[#1b1b1b] flex flex-col items-center justify-between py-6 bg-gradient-to-b from-[#fbf3dc] to-[#f1e4bf]">
                       <div className="flex flex-col items-center text-[#16227a] font-chinese font-bold text-5xl tracking-[10px] space-y-3 mt-4">
                         <span>万</span>
@@ -420,7 +420,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
                         <span>名</span>
                         <span>录</span>
                       </div>
-                      <span className="w-14 border-2 border-[#b5362a] text-[#b5362a] grid grid-cols-2 font-chinese font-bold text-base leading-tight text-center p-1 -rotate-2">
+                      <span className="w-14 border-2 border-vanich-red-warm text-vanich-red-warm grid grid-cols-2 font-chinese font-bold text-base leading-tight text-center p-1 -rotate-2">
                         <span>万</span>
                         <span>益</span>
                         <span>律</span>
@@ -429,10 +429,10 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
                     </div>
                   </div>
 
-                  <span className="absolute left-0 right-0 bottom-8 text-center text-[#f6ecd2]/80 font-serif font-semibold text-xs tracking-[4px] uppercase">
+                  <span className="absolute left-0 right-0 bottom-8 text-center text-vanich-gold-warm/80 font-serif font-semibold text-xs tracking-[4px] uppercase">
                     Luật Vạn Ích
                   </span>
-                  <span className="absolute right-6 top-6 text-[#f6ecd2]/80 font-serif font-semibold text-[11px] tracking-widest uppercase animate-pulse">
+                  <span className="absolute right-6 top-6 text-vanich-gold-warm/80 font-serif font-semibold text-[11px] tracking-widest uppercase animate-pulse">
                     {isZh ? "轻触翻开名录" : "Chạm để mở"}
                   </span>
                 </div>
@@ -533,7 +533,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
             type="button"
             disabled={currentStep === 0}
             onClick={() => goToStep(0)}
-            className="bg-[#f6ecd2] border-[1.5px] border-[#8b3422] text-[#3a2414] font-semibold text-xs sm:text-sm px-4 py-2 hover:bg-[#8b3422] hover:text-[#fbeed0] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="bg-vanich-gold-warm border-[1.5px] border-vanich-red-rust text-vanich-ink-brown font-semibold text-xs sm:text-sm px-4 py-2 hover:bg-vanich-red-rust hover:text-vanich-gold-wash disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             ⟲ {isZh ? "返回封面" : "Về bìa"}
           </button>
@@ -541,18 +541,18 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
             type="button"
             disabled={currentStep === 0}
             onClick={() => goToStep(currentStep - 1)}
-            className="bg-[#f6ecd2] border-[1.5px] border-[#8b3422] text-[#3a2414] font-semibold text-xs sm:text-sm px-4 py-2 hover:bg-[#8b3422] hover:text-[#fbeed0] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="bg-vanich-gold-warm border-[1.5px] border-vanich-red-rust text-vanich-ink-brown font-semibold text-xs sm:text-sm px-4 py-2 hover:bg-vanich-red-rust hover:text-vanich-gold-wash disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             &larr; {isZh ? "上一页" : "Trang trước"}
           </button>
-          <span className="min-w-[130px] text-center font-bold text-sm text-[#3a2414] px-2">
+          <span className="min-w-[130px] text-center font-bold text-sm text-vanich-ink-brown px-2">
             {TAB_LABELS[currentStep]}
           </span>
           <button
             type="button"
             disabled={currentStep === TOTAL_LEAVES}
             onClick={() => goToStep(currentStep + 1)}
-            className="bg-[#f6ecd2] border-[1.5px] border-[#8b3422] text-[#3a2414] font-semibold text-xs sm:text-sm px-4 py-2 hover:bg-[#8b3422] hover:text-[#fbeed0] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="bg-vanich-gold-warm border-[1.5px] border-vanich-red-rust text-vanich-ink-brown font-semibold text-xs sm:text-sm px-4 py-2 hover:bg-vanich-red-rust hover:text-vanich-gold-wash disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             {isZh ? "下一页" : "Trang sau"} &rarr;
           </button>
@@ -567,8 +567,8 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
               onClick={() => goToStep(idx)}
               className={`border-b-2 font-semibold text-xs sm:text-[13px] px-3 py-1 cursor-pointer transition-colors ${
                 currentStep === idx
-                  ? "border-[#b5362a] text-[#b5362a]"
-                  : "border-transparent text-[#4a2e18] hover:text-[#b5362a]"
+                  ? "border-vanich-red-warm text-vanich-red-warm"
+                  : "border-transparent text-[#4a2e18] hover:text-vanich-red-warm"
               }`}
             >
               {label}
@@ -582,22 +582,22 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
       {/* Giao diện sổ phẳng cổ trang cho màn hình điện thoại (Mobile Responsive) */}
       <div className="block lg:hidden max-w-lg mx-auto px-4 mt-8 font-serif">
         <div className="text-center mb-6">
-          <span className="inline-block bg-[#8b3422] text-[#fbeed0] font-chinese text-xs tracking-widest px-3 py-1">
+          <span className="inline-block bg-vanich-red-rust text-vanich-gold-wash font-chinese text-xs tracking-widest px-3 py-1">
             名录卷轴 · 24位涉外律师
           </span>
         </div>
 
         <div className="space-y-8">
           {GROUPS.map((grp, gIdx) => (
-            <div key={gIdx} className="bg-[#fbf3dc] border-2 border-[#8b3422] p-4 shadow-md">
-              <div className="flex justify-between items-baseline border-b-2 border-[#8b3422] pb-2 mb-3">
-                <b className="font-bold text-lg text-[#3a2414]">{grp.vi}</b>
-                <i className="font-chinese font-bold text-base text-[#b5362a] tracking-wider not-italic">
+            <div key={gIdx} className="bg-[#fbf3dc] border-2 border-vanich-red-rust p-4 shadow-md">
+              <div className="flex justify-between items-baseline border-b-2 border-vanich-red-rust pb-2 mb-3">
+                <b className="font-bold text-lg text-vanich-ink-brown">{grp.vi}</b>
+                <i className="font-chinese font-bold text-base text-vanich-red-warm tracking-wider not-italic">
                   {grp.zh}
                 </i>
               </div>
 
-              <div className="divide-y divide-[#8b3422]/30">
+              <div className="divide-y divide-vanich-red-rust/30">
                 {LAWYERS_DATA.slice(gIdx * 6, gIdx * 6 + 6).map((item, idx) => {
                   const realIdx = gIdx * 6 + idx;
                   return (
@@ -606,15 +606,15 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
                       href={`/${lang}/lawyers/${slugify(item.name)}`}
                       className="flex gap-3 items-center py-3 group"
                     >
-                      <div className="w-16 h-20 shrink-0 border border-[#8b3422] p-0.5 bg-white shadow-sm relative">
+                      <div className="w-16 h-20 shrink-0 border border-vanich-red-rust p-0.5 bg-white shadow-sm relative">
                         {renderPortrait(realIdx, item.name)}
-                        <span className="absolute -right-1 -bottom-1 w-5 h-5 bg-[#b5362a] text-[#fbeed0] font-chinese text-[11px] leading-5 text-center">
+                        <span className="absolute -right-1 -bottom-1 w-5 h-5 bg-vanich-red-warm text-vanich-gold-wash font-chinese text-[11px] leading-5 text-center">
                           {item.zh[0]}
                         </span>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <b className="block text-sm text-[#3a2414] group-hover:text-[#b5362a] transition-colors truncate">
-                          {item.name} <span className="font-chinese text-xs text-[#8b3422] ml-1">{item.zh}</span>
+                        <b className="block text-sm text-vanich-ink-brown group-hover:text-vanich-red-warm transition-colors truncate">
+                          {item.name} <span className="font-chinese text-xs text-vanich-red-rust ml-1">{item.zh}</span>
                         </b>
                         <p className="text-xs text-[#5a3a22] m-0 mb-1">{item.role}</p>
                         <p className="text-[11px] text-[#7a4e2f] italic line-clamp-1 m-0">{item.focus}</p>

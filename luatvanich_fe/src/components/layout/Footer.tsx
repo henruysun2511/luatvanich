@@ -18,7 +18,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#050e20] text-[#9ba8c2] font-sans border-t border-[#c29a45]/40 mt-auto">
+    <footer className="bg-vanich-navy-midnight text-[#9ba8c2] font-sans border-t border-vanich-gold/40 mt-auto">
       {/* 1. Khung nội dung chính - Giãn cách rộng rãi, 4 cột tiêu chuẩn */}
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
@@ -36,34 +36,34 @@ export function Footer() {
                 className="w-12 h-12 shrink-0"
               />
               <div>
-                <span className="block font-royal font-bold text-2xl text-white tracking-wider group-hover:text-[#f0d28a] transition-colors">
+                <span className="block font-royal font-bold text-2xl text-white tracking-wider group-hover:text-vanich-gold-light transition-colors">
                   {isZh ? SITE_INFO.brand.shortName.zh : SITE_INFO.brand.shortName.vi}
                 </span>
-                <span className="block text-xs text-[#c29a45] font-hanzi font-semibold tracking-[2px] mt-1">
+                <span className="block text-xs text-vanich-gold font-hanzi font-semibold tracking-[2px] mt-1">
                   {isZh ? SITE_INFO.brand.subName.zh : SITE_INFO.brand.subName.vi}
                 </span>
               </div>
             </Link>
 
             {/* Thông tin pháp nhân đầy đủ */}
-            <div className="space-y-1.5 text-xs border-l-2 border-[#c29a45] pl-3.5 py-1.5 bg-[#0b1d3f]/50">
-              <p className="font-semibold text-[#f0d28a] tracking-wide leading-snug">
+            <div className="space-y-1.5 text-xs border-l-2 border-vanich-gold pl-3.5 py-1.5 bg-vanich-navy/50">
+              <p className="font-semibold text-vanich-gold-light tracking-wide leading-snug">
                 {isZh ? SITE_INFO.brand.fullName.zh : SITE_INFO.brand.fullName.vi}
               </p>
-              <p className="text-[#8d9bb5] leading-relaxed">
+              <p className="text-vanich-mute-steel leading-relaxed">
                 {isZh ? SITE_INFO.legal.licenseText.zh : SITE_INFO.legal.licenseText.vi}
               </p>
             </div>
 
-            <p className="text-xs sm:text-sm leading-relaxed text-[#8d9bb5]">
+            <p className="text-xs sm:text-sm leading-relaxed text-vanich-mute-steel">
               {isZh ? SITE_INFO.legal.footerIntro.zh : SITE_INFO.legal.footerIntro.vi}
             </p>
           </div>
 
           {/* Cột 2: Dịch vụ pháp lý trọng tâm (lg:col-span-3) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-semibold text-[#f0d28a] uppercase tracking-[2px] flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#c29a45]" />
+            <h4 className="text-xs font-semibold text-vanich-gold-light uppercase tracking-[2px] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-vanich-gold" />
               {isZh
                 ? FOOTER_LINKS.servicesColumnTitle.zh
                 : FOOTER_LINKS.servicesColumnTitle.vi}
@@ -73,7 +73,7 @@ export function Footer() {
                 <li key={idx}>
                   <Link
                     href={`/${lang}${item.hrefSuffix}`}
-                    className="hover:text-[#f0d28a] transition-colors block leading-relaxed"
+                    className="hover:text-vanich-gold-light transition-colors block leading-relaxed"
                   >
                     {isZh ? item.label.zh : item.label.vi}
                   </Link>
@@ -84,8 +84,8 @@ export function Footer() {
 
           {/* Cột 3: Khám phá & Hồ sơ năng lực (lg:col-span-2) */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xs font-semibold text-[#f0d28a] uppercase tracking-[2px] flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#c29a45]" />
+            <h4 className="text-xs font-semibold text-vanich-gold-light uppercase tracking-[2px] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-vanich-gold" />
               {isZh
                 ? FOOTER_LINKS.exploreColumnTitle.zh
                 : FOOTER_LINKS.exploreColumnTitle.vi}
@@ -100,7 +100,7 @@ export function Footer() {
                         ? (e) => handleNavClick(e, item.anchorId!)
                         : undefined
                     }
-                    className="hover:text-[#f0d28a] transition-colors block"
+                    className="hover:text-vanich-gold-light transition-colors block"
                   >
                     {isZh ? item.label.zh : item.label.vi}
                   </Link>
@@ -111,8 +111,8 @@ export function Footer() {
 
           {/* Cột 4: Mạng lưới 3 Trụ sở & Đầu mối tư vấn (lg:col-span-3) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-semibold text-[#f0d28a] uppercase tracking-[2px] flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#c29a45]" />
+            <h4 className="text-xs font-semibold text-vanich-gold-light uppercase tracking-[2px] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-vanich-gold" />
               {isZh
                 ? FOOTER_LINKS.officesColumnTitle.zh
                 : FOOTER_LINKS.officesColumnTitle.vi}
@@ -121,18 +121,18 @@ export function Footer() {
               {SITE_INFO.offices.map((office) => (
                 <div key={office.id} className="space-y-1">
                   <div className="flex items-center gap-2 text-white font-medium text-[13px]">
-                    <MapPin className="size-3.5 text-[#c29a45] shrink-0" />
+                    <MapPin className="size-3.5 text-vanich-gold shrink-0" />
                     <span>{isZh ? office.title.zh : office.title.vi}</span>
                   </div>
-                  <p className="text-xs text-[#8d9bb5] pl-5 leading-relaxed">
+                  <p className="text-xs text-vanich-mute-steel pl-5 leading-relaxed">
                     {isZh ? office.address.zh : office.address.vi}
                   </p>
                   {office.phones && (
-                    <p className="text-xs text-[#aab6d0] pl-5 leading-relaxed">
+                    <p className="text-xs text-vanich-mute-ice-soft pl-5 leading-relaxed">
                       {office.phones.map((phone, idx) => (
                         <React.Fragment key={phone.href}>
                           {idx > 0 && " / "}
-                          <a href={phone.href} className="hover:text-[#f0d28a] transition-colors">
+                          <a href={phone.href} className="hover:text-vanich-gold-light transition-colors">
                             {phone.label}
                           </a>
                         </React.Fragment>
@@ -142,7 +142,7 @@ export function Footer() {
                           {" · "}
                           <a
                             href={`mailto:${office.email}`}
-                            className="hover:text-[#f0d28a] transition-colors"
+                            className="hover:text-vanich-gold-light transition-colors"
                           >
                             {office.email}
                           </a>
@@ -159,25 +159,25 @@ export function Footer() {
               ))}
 
               <div className="pt-2 border-t border-white/10 space-y-1">
-                <span className="block text-[11px] uppercase tracking-wider text-[#c29a45] font-semibold">
+                <span className="block text-[11px] uppercase tracking-wider text-vanich-gold font-semibold">
                   {isZh
                     ? SITE_INFO.contact.branchDirector.role.zh
                     : SITE_INFO.contact.branchDirector.role.vi}
                 </span>
                 <div className="flex items-center gap-2.5 text-white">
-                  <Phone className="size-4 text-[#c29a45] shrink-0" />
+                  <Phone className="size-4 text-vanich-gold shrink-0" />
                   <a
                     href={SITE_INFO.contact.branchDirector.phoneHref}
-                    className="font-royal font-bold text-base text-[#f0d28a] tracking-wide hover:underline"
+                    className="font-royal font-bold text-base text-vanich-gold-light tracking-wide hover:underline"
                   >
                     {SITE_INFO.contact.branchDirector.phone}
                   </a>
                 </div>
-                <p className="text-[11px] text-[#8d9bb5] pl-6 leading-relaxed">
+                <p className="text-[11px] text-vanich-mute-steel pl-6 leading-relaxed">
                   WeChat: {SITE_INFO.contact.branchDirector.wechat} ·{" "}
                   <a
                     href={`mailto:${SITE_INFO.contact.branchDirector.email}`}
-                    className="hover:text-[#f0d28a] transition-colors"
+                    className="hover:text-vanich-gold-light transition-colors"
                   >
                     {SITE_INFO.contact.branchDirector.email}
                   </a>
@@ -199,7 +199,7 @@ export function Footer() {
               ? SITE_INFO.brand.copyrightSuffix.zh
               : SITE_INFO.brand.copyrightSuffix.vi}
           </span>
-          <span className="flex items-center gap-2 text-[#c29a45]">
+          <span className="flex items-center gap-2 text-vanich-gold">
             <Scale className="size-3.5" />
             <span>
               {isZh ? SITE_INFO.brand.slogan.zh : SITE_INFO.brand.slogan.vi}

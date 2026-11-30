@@ -8,25 +8,25 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-[#06122b] bg-[#06122b] text-white shadow-xs",
+          "border-vanich-navy-deep bg-vanich-navy-deep text-white shadow-xs",
         secondary:
-          "border-[#e7dcc3] bg-[#fbf7ee] text-[#06122b]",
+          "border-vanich-line bg-vanich-paper text-vanich-navy-deep",
         destructive:
-          "border-[#b3201b]/40 bg-[#b3201b]/10 text-[#b3201b] shadow-xs",
+          "border-vanich-red-outline/40 bg-vanich-red-outline/10 text-vanich-red-outline shadow-xs",
         outline:
-          "border-[#e7dcc3] bg-white text-[#06122b]",
+          "border-vanich-line bg-white text-vanich-navy-deep",
         accent:
           "border-transparent bg-accent text-accent-foreground font-bold",
         royal:
-          "border-[#c29a45]/40 bg-[#06122b] text-[#f0d28a] shadow-xs",
+          "border-vanich-gold/40 bg-vanich-navy-deep text-vanich-gold-light shadow-xs",
         gold:
-          "border-[#c29a45]/50 bg-[#fbf7ee] text-[#855e14]",
+          "border-vanich-gold/50 bg-vanich-paper text-vanich-gold-dark",
         emerald:
           "border-emerald-600/30 bg-emerald-50 text-emerald-800",
         amber:
           "border-amber-600/30 bg-amber-50 text-amber-800",
         vermilion:
-          "border-[#b3201b]/40 bg-[#b3201b]/10 text-[#b3201b] font-semibold",
+          "border-vanich-red-outline/40 bg-vanich-red-outline/10 text-vanich-red-outline font-semibold",
       },
     },
     defaultVariants: {

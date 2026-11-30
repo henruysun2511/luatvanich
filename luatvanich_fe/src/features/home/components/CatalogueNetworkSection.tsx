@@ -43,20 +43,10 @@ export function CatalogueNetworkSection() {
   const [range0, range1] = RANGE[region];
 
   return (
-    <section id="mangluoi" className="relative overflow-hidden bg-[#fbf7ee] py-20 lg:py-28">
-      {/* Keyframes cục bộ, tự tắt khi người dùng chọn "giảm chuyển động" */}
-      <style>{`
-        @keyframes netRun{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
-        @keyframes netRunV{0%{top:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
-        @keyframes netFlow{to{stroke-dashoffset:-60}}
-        @keyframes netPulse{0%{r:6;opacity:.8}100%{r:15;opacity:0}}
-        @media (prefers-reduced-motion:reduce){.net-anim{animation:none!important}}
-      `}</style>
-
+    <section id="mangluoi" className="relative overflow-hidden bg-vanich-paper py-20 lg:py-28">
       <span
         aria-hidden
-        className="pointer-events-none absolute -left-8 bottom-0 select-none text-[420px] font-bold leading-none text-transparent"
-        style={{ ...HANZI, WebkitTextStroke: "1px rgba(194,154,69,0.25)" }}
+        className="pointer-events-none absolute -left-8 bottom-0 select-none text-[420px] font-bold leading-none text-transparent font-hanzi text-stroke-gold"
       >
         网
       </span>
@@ -66,20 +56,20 @@ export function CatalogueNetworkSection() {
         <ScrollReveal>
           <div className="mb-14 grid grid-cols-1 items-end gap-6 md:grid-cols-2 md:gap-12">
             <div>
-              <div className="flex items-center text-xs font-medium uppercase tracking-[3px] text-[#a3171e]">
+              <div className="flex items-center text-xs font-medium uppercase tracking-[3px] text-vanich-red">
                 <b className="mr-3 text-[15px] font-bold tracking-[4px]" style={HANZI}>
                   06
                 </b>
                 Mạng lưới 跨境服务网络
               </div>
               <h2
-                className="mt-3 text-[38px] font-bold leading-[1.1] text-[#0b1d3f] sm:text-[50px] after:mt-4 after:block after:h-[3px] after:w-14 after:bg-[#a3171e] after:content-['']"
+                className="mt-3 text-[38px] font-bold leading-[1.1] text-vanich-navy sm:text-[50px] after:mt-4 after:block after:h-[3px] after:w-14 after:bg-vanich-red after:content-['']"
                 style={SERIF}
               >
                 Mạng lưới dịch vụ từ Quảng Tây đến ba miền Việt Nam
               </h2>
             </div>
-            <p className="m-0 text-[15px] leading-relaxed text-[#5b6174]">
+            <p className="m-0 text-[15px] leading-relaxed text-vanich-mute">
               全域跨境服务网络｜国内枢纽联动越南全境重点省市
             </p>
           </div>
@@ -87,20 +77,20 @@ export function CatalogueNetworkSection() {
 
         {/* ---------------- Tuyến đầu mối (metro) ---------------- */}
         <ScrollReveal delay={0.05}>
-          <p className="mx-auto mb-12 max-w-[780px] text-center text-[22px] italic leading-[1.5] text-[#0b1d3f] sm:text-[26px]" style={SERIF}>
+          <p className="mx-auto mb-12 max-w-[780px] text-center text-[22px] italic leading-[1.5] text-vanich-navy sm:text-[26px]" style={SERIF}>
             Nam Ninh là đầu mối chính tại Trung Quốc, Sùng Tả kết nối khu vực cửa khẩu, còn Hà Nội là trung tâm phục vụ
             khách hàng tại Việt Nam.
           </p>
 
           <div className="relative">
             {/* Đường ray: ngang trên desktop, dọc trên mobile */}
-            <div aria-hidden className="absolute bottom-10 left-[19px] top-10 w-[3px] bg-[#c29a45]/50 md:hidden" />
+            <div aria-hidden className="absolute bottom-10 left-[19px] top-10 w-[3px] bg-vanich-gold/50 md:hidden" />
             <div
               aria-hidden
               className="absolute left-[16.66%] right-[16.66%] top-[22px] hidden h-[3px] md:block"
             >
               {/* đoạn trong nước Trung Quốc: nét liền */}
-              <span className="absolute left-0 top-0 h-full w-1/2 bg-[#c29a45]" />
+              <span className="absolute left-0 top-0 h-full w-1/2 bg-vanich-gold" />
               {/* đoạn qua biên giới: nét đứt đỏ */}
               <span
                 className="absolute right-0 top-0 h-full w-1/2"
@@ -108,11 +98,11 @@ export function CatalogueNetworkSection() {
                   backgroundImage: "repeating-linear-gradient(90deg,#a3171e 0 10px,transparent 10px 18px)",
                 }}
               />
-              <span className="absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap bg-[#fbf7ee] px-2 text-[11px] font-semibold uppercase tracking-[2px] text-[#a3171e]">
+              <span className="absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap bg-vanich-paper px-2 text-[11px] font-semibold uppercase tracking-[2px] text-vanich-red">
                 Qua biên giới 跨境
               </span>
               {/* Điểm sáng chạy dọc tuyến */}
-              <i className="net-anim absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#f0d28a] shadow-[0_0_0_4px_rgba(240,210,138,0.35)]" style={{ animation: "netRun 7s linear infinite" }} />
+              <i className="net-anim absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-vanich-gold-light shadow-[0_0_0_4px_rgba(240,210,138,0.35)]" style={{ animation: "netRun 7s linear infinite" }} />
             </div>
 
             <ol className="relative m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-3 md:gap-8">
@@ -120,7 +110,7 @@ export function CatalogueNetworkSection() {
                 <li key={h.key} className="relative pl-14 md:pl-0 md:pt-[68px] md:text-center">
                   {/* Nút ga */}
                   <span
-                    className={`absolute left-0 top-2 grid h-10 w-10 place-items-center rounded-full border-[3px] border-[#fbf7ee] text-sm font-bold text-white shadow-[0_0_0_2px_#c29a45] md:left-1/2 md:top-0 md:-translate-x-1/2 ${i === 2 ? "bg-[#a3171e]" : "bg-[#0b1d3f]"
+                    className={`absolute left-0 top-2 grid h-10 w-10 place-items-center rounded-full border-[3px] border-vanich-paper text-sm font-bold text-white shadow-[0_0_0_2px_#c29a45] md:left-1/2 md:top-0 md:-translate-x-1/2 ${i === 2 ? "bg-vanich-red" : "bg-vanich-navy"
                       }`}
                     style={SERIF}
                   >
@@ -128,21 +118,21 @@ export function CatalogueNetworkSection() {
                   </span>
 
                   <article
-                    className={`group relative h-full overflow-hidden border border-[#e7dcc3] border-b-4 p-7 text-left transition-all duration-300 hover:-translate-y-1.5 md:text-center ${i === 2
-                        ? "border-b-[#a3171e] bg-gradient-to-br from-[#0b1d3f] to-[#16336a] text-white shadow-[0_22px_44px_rgba(11,29,63,0.28)]"
-                        : "border-b-[#c29a45] bg-white text-[#0f1b33] shadow-[0_12px_28px_rgba(11,29,63,0.08)] hover:border-b-[#a3171e]"
+                    className={`group relative h-full overflow-hidden border border-vanich-line border-b-4 p-7 text-left transition-all duration-300 hover:-translate-y-1.5 md:text-center ${i === 2
+                        ? "border-b-vanich-red bg-gradient-to-br from-vanich-navy to-vanich-navy-light text-white shadow-[0_22px_44px_rgba(11,29,63,0.28)]"
+                        : "border-b-vanich-gold bg-white text-vanich-ink shadow-[0_12px_28px_rgba(11,29,63,0.08)] hover:border-b-vanich-red"
                       }`}
                   >
                     <i
                       aria-hidden
-                      className={`absolute -right-2 -top-3 select-none text-[120px] font-bold not-italic leading-none ${i === 2 ? "text-[#f0d28a]/15" : "text-[#0b1d3f]/[0.06]"
+                      className={`absolute -right-2 -top-3 select-none text-[120px] font-bold not-italic leading-none ${i === 2 ? "text-vanich-gold-light/15" : "text-vanich-navy/[0.06]"
                         }`}
                       style={HANZI}
                     >
                       {h.zh[0]}
                     </i>
                     <span
-                      className={`relative inline-block border px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[2px] ${i === 2 ? "border-[#f0d28a]/60 text-[#f0d28a]" : "border-[#c29a45] text-[#a3171e]"
+                      className={`relative inline-block border px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[2px] ${i === 2 ? "border-vanich-gold-light/60 text-vanich-gold-light" : "border-vanich-gold text-vanich-red"
                         }`}
                     >
                       {h.country}
@@ -150,16 +140,16 @@ export function CatalogueNetworkSection() {
                     <h3 className="relative mt-3 text-[40px] font-bold leading-none" style={SERIF}>
                       {h.vi}
                       <span
-                        className={`ml-3 text-lg tracking-[5px] ${i === 2 ? "text-[#f0d28a]" : "text-[#a3171e]"}`}
+                        className={`ml-3 text-lg tracking-[5px] ${i === 2 ? "text-vanich-gold-light" : "text-vanich-red"}`}
                         style={HANZI}
                       >
                         {h.zh}
                       </span>
                     </h3>
-                    <p className={`relative m-0 mt-3 text-[11.5px] font-semibold uppercase tracking-[2px] ${i === 2 ? "text-[#f0d28a]" : "text-[#c29a45]"}`}>
+                    <p className={`relative m-0 mt-3 text-[11.5px] font-semibold uppercase tracking-[2px] ${i === 2 ? "text-vanich-gold-light" : "text-vanich-gold"}`}>
                       {h.role}
                     </p>
-                    <p className={`relative m-0 mt-2 text-[14px] leading-relaxed ${i === 2 ? "text-[#dbe3f5]" : "text-[#5b6174]"}`}>
+                    <p className={`relative m-0 mt-2 text-[14px] leading-relaxed ${i === 2 ? "text-vanich-mute-frost" : "text-vanich-mute"}`}>
                       {h.desc}
                     </p>
                   </article>
@@ -173,10 +163,10 @@ export function CatalogueNetworkSection() {
         <div className="mt-24 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
           {/* Dải đất hình chữ S */}
           <ScrollReveal className="lg:col-span-5" variant="fadeLeft">
-            <div className="relative h-full overflow-hidden border border-[#0b1d3f] bg-[radial-gradient(500px_300px_at_80%_0%,rgba(194,154,69,0.22),transparent_60%),linear-gradient(135deg,#071530,#10295a)] p-6 shadow-[0_22px_48px_rgba(11,29,63,0.25)] sm:p-8">
+            <div className="relative h-full overflow-hidden border border-vanich-navy bg-[radial-gradient(500px_300px_at_80%_0%,rgba(194,154,69,0.22),transparent_60%),linear-gradient(135deg,#071530,#10295a)] p-6 shadow-[0_22px_48px_rgba(11,29,63,0.25)] sm:p-8">
               <div className="mb-2 flex items-end justify-between gap-4">
                 <div>
-                  <span className="block text-[11px] font-semibold uppercase tracking-[2.5px] text-[#f0d28a]">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[2.5px] text-vanich-gold-light">
                     越南全境 · Ba miền Việt Nam
                   </span>
                   <h3 className="m-0 mt-1 text-[28px] font-bold leading-tight text-white" style={SERIF}>
@@ -277,13 +267,13 @@ export function CatalogueNetworkSection() {
                   <div
                     key={r.key}
                     className={`relative overflow-hidden border transition-all duration-500 ${on
-                        ? "border-[#0b1d3f] bg-gradient-to-br from-[#0b1d3f] to-[#16336a] text-white shadow-[0_22px_44px_rgba(11,29,63,0.26)]"
-                        : "border-[#e7dcc3] bg-white text-[#0f1b33] shadow-[0_10px_24px_rgba(11,29,63,0.06)] hover:border-[#c29a45]"
+                        ? "border-vanich-navy bg-gradient-to-br from-vanich-navy to-vanich-navy-light text-white shadow-[0_22px_44px_rgba(11,29,63,0.26)]"
+                        : "border-vanich-line bg-white text-vanich-ink shadow-[0_10px_24px_rgba(11,29,63,0.06)] hover:border-vanich-gold"
                       }`}
                   >
                     <span
                       aria-hidden
-                      className={`pointer-events-none absolute -right-3 -top-6 select-none text-[170px] font-bold leading-none ${on ? "text-[#f0d28a]/12" : "text-[#0b1d3f]/[0.05]"
+                      className={`pointer-events-none absolute -right-3 -top-6 select-none text-[170px] font-bold leading-none ${on ? "text-vanich-gold-light/12" : "text-vanich-navy/[0.05]"
                         }`}
                       style={HANZI}
                     >
@@ -299,21 +289,21 @@ export function CatalogueNetworkSection() {
                       className="relative flex w-full items-center gap-5 p-6 text-left"
                     >
                       <span
-                        className={`grid h-14 w-14 shrink-0 place-items-center border text-3xl font-bold ${on ? "border-[#f0d28a] text-[#f0d28a]" : "border-[#c29a45] text-[#0b1d3f]"
+                        className={`grid h-14 w-14 shrink-0 place-items-center border text-3xl font-bold ${on ? "border-vanich-gold-light text-vanich-gold-light" : "border-vanich-gold text-vanich-navy"
                           }`}
                         style={HANZI}
                       >
                         {r.hz}
                       </span>
                       <span className="flex-1">
-                        <small className={`block text-xs font-semibold tracking-[4px] ${on ? "text-[#f0d28a]" : "text-[#a3171e]"}`} style={HANZI}>
+                        <small className={`block text-xs font-semibold tracking-[4px] ${on ? "text-vanich-gold-light" : "text-vanich-red"}`} style={HANZI}>
                           {r.zh}
                         </small>
                         <b className="block text-[32px] font-bold leading-none" style={SERIF}>
                           {r.vi}
                         </b>
                       </span>
-                      <span className={`text-right text-[11px] font-semibold uppercase tracking-[2px] ${on ? "text-[#f0d28a]" : "text-[#5b6174]"}`}>
+                      <span className={`text-right text-[11px] font-semibold uppercase tracking-[2px] ${on ? "text-vanich-gold-light" : "text-vanich-mute"}`}>
                         <span className="block text-[28px] leading-none tracking-normal" style={SERIF}>
                           {r.places.length}
                         </span>
@@ -333,7 +323,7 @@ export function CatalogueNetworkSection() {
                                 onMouseLeave={() => setHot(null)}
                                 onFocus={() => setHot(p)}
                                 onBlur={() => setHot(null)}
-                                className="border border-[#f0d28a]/55 bg-white/10 px-4 py-2 text-[14px] text-[#f4e6c0] transition-colors hover:bg-[#a3171e] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f0d28a]"
+                                className="border border-vanich-gold-light/55 bg-white/10 px-4 py-2 text-[14px] text-[#f4e6c0] transition-colors hover:bg-vanich-red hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-vanich-gold-light"
                               >
                                 {p}
                               </button>
@@ -351,19 +341,19 @@ export function CatalogueNetworkSection() {
 
         {/* ---------------- Ảnh hoạt động + lời kết (banner điện ảnh) ---------------- */}
         <ScrollReveal className="mt-20" delay={0.08}>
-          <figure className="group relative m-0 min-h-[460px] overflow-hidden bg-[#06122b] shadow-[0_28px_60px_rgba(11,29,63,0.3)]">
+          <figure className="group relative m-0 min-h-[460px] overflow-hidden bg-vanich-navy-deep shadow-[0_28px_60px_rgba(11,29,63,0.3)]">
                 <img
                   src={NETWORK_SECTION.banner.image}
                   alt={NETWORK_SECTION.banner.alt}
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1400ms] group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#06122b] via-[#06122b]/55 to-[#06122b]/10" />
-                <span aria-hidden className="pointer-events-none absolute inset-4 border border-[#f0d28a]/30 sm:inset-6" />
+                <div className="absolute inset-0 bg-gradient-to-t from-vanich-navy-deep via-vanich-navy-deep/55 to-vanich-navy-deep/10" />
+                <span aria-hidden className="pointer-events-none absolute inset-4 border border-vanich-gold-light/30 sm:inset-6" />
 
                 <figcaption className="relative z-10 flex min-h-[460px] flex-col justify-end gap-8 p-8 text-white sm:p-12 lg:flex-row lg:items-end lg:justify-between">
                   <div className="max-w-md">
-                    <small className="mb-2 block text-sm font-semibold tracking-[6px] text-[#f0d28a]" style={HANZI}>
+                    <small className="mb-2 block text-sm font-semibold tracking-[6px] text-vanich-gold-light" style={HANZI}>
                       {NETWORK_SECTION.banner.zhLabel}
                     </small>
                     <span className="block text-[38px] font-bold leading-[1.1] sm:text-[46px]" style={SERIF}>
@@ -371,8 +361,8 @@ export function CatalogueNetworkSection() {
                     </span>
                   </div>
 
-                  <blockquote className="relative m-0 max-w-[520px] border-l-4 border-l-[#a3171e] bg-[#06122b]/65 p-6 backdrop-blur-md sm:p-7">
-                    <span aria-hidden className="absolute -top-5 left-4 select-none text-[80px] font-bold leading-none text-[#f0d28a]" style={SERIF}>
+                  <blockquote className="relative m-0 max-w-[520px] border-l-4 border-l-vanich-red bg-vanich-navy-deep/65 p-6 backdrop-blur-md sm:p-7">
+                    <span aria-hidden className="absolute -top-5 left-4 select-none text-[80px] font-bold leading-none text-vanich-gold-light" style={SERIF}>
                       “
                     </span>
                     <p className="m-0 pt-3 text-[16px] italic leading-relaxed text-[#eef2fb] sm:text-[17px]">

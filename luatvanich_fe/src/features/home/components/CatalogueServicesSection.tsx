@@ -60,12 +60,11 @@ export function CatalogueServicesSection() {
   const track = TRACKS[active];
 
   return (
-    <section id="dichvu" className="relative overflow-hidden bg-[#fffdf8] py-20 lg:py-28">
+    <section id="dichvu" className="relative overflow-hidden bg-vanich-paper-warm py-20 lg:py-28">
       {/* Chữ Hán khổng lồ làm nền */}
       <span
         aria-hidden
-        className="pointer-events-none select-none absolute -right-6 top-4 text-[420px] leading-none font-bold text-transparent"
-        style={{ ...HANZI, WebkitTextStroke: "1px rgba(11,29,63,0.07)" }}
+        className="pointer-events-none select-none absolute -right-6 top-4 text-[420px] leading-none font-bold text-transparent font-hanzi text-stroke-navy"
       >
         业
       </span>
@@ -75,22 +74,22 @@ export function CatalogueServicesSection() {
         <ScrollReveal>
           <div className="mb-12 grid grid-cols-1 items-end gap-6 md:grid-cols-2 md:gap-12">
             <div>
-              <div className="flex items-center text-xs font-medium uppercase tracking-[3px] text-[#a3171e]">
+              <div className="flex items-center text-xs font-medium uppercase tracking-[3px] text-vanich-red">
                 <b className="mr-3 text-[15px] font-bold tracking-[4px]" style={HANZI}>
                   05
                 </b>
                 Dịch vụ 业务版图
               </div>
               <h2
-                className="mt-3 text-[40px] font-bold leading-[1.08] text-[#0b1d3f] sm:text-[52px] after:mt-4 after:block after:h-[3px] after:w-14 after:bg-[#a3171e] after:content-['']"
+                className="mt-3 text-[40px] font-bold leading-[1.08] text-vanich-navy sm:text-[52px] after:mt-4 after:block after:h-[3px] after:w-14 after:bg-vanich-red after:content-['']"
                 style={SERIF}
               >
                 Dịch vụ pháp lý trọn gói
               </h2>
             </div>
-            <p className="m-0 text-[15px] leading-relaxed text-[#5b6174]">
+            <p className="m-0 text-[15px] leading-relaxed text-vanich-mute">
               Dịch vụ pháp lý xuyên biên giới trọn gói cho các hoạt động liên quan đến Việt Nam.{" "}
-              <b className="text-[#0b1d3f]">全链条业务版图</b>
+              <b className="text-vanich-navy">全链条业务版图</b>
             </p>
           </div>
         </ScrollReveal>
@@ -101,7 +100,7 @@ export function CatalogueServicesSection() {
             {SERVICES.map((s) => (
               <figure
                 key={s.no}
-                className={`group relative m-0 overflow-hidden bg-[#0b1d3f] shadow-[0_18px_40px_rgba(11,29,63,0.16)] ${s.cell}`}
+                className={`group relative m-0 overflow-hidden bg-vanich-navy shadow-[0_18px_40px_rgba(11,29,63,0.16)] ${s.cell}`}
               >
                 <img
                   src={s.img}
@@ -109,24 +108,24 @@ export function CatalogueServicesSection() {
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#06122b]/95 via-[#06122b]/35 to-[#06122b]/10 transition-colors duration-500 group-hover:from-[#06122b]/98 group-hover:via-[#06122b]/60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-vanich-navy-deep/95 via-vanich-navy-deep/35 to-vanich-navy-deep/10 transition-colors duration-500 group-hover:from-vanich-navy-deep/98 group-hover:via-vanich-navy-deep/60" />
 
                 {/* Khung vàng 4 góc khi rê chuột */}
-                <span aria-hidden className="pointer-events-none absolute inset-3 border border-[#f0d28a]/0 transition-colors duration-500 group-hover:border-[#f0d28a]/70" />
+                <span aria-hidden className="pointer-events-none absolute inset-3 border border-vanich-gold-light/0 transition-colors duration-500 group-hover:border-vanich-gold-light/70" />
 
-                <span className="absolute left-0 top-5 bg-[#a3171e] px-4 py-1 text-sm font-bold tracking-[3px] text-white" style={SERIF}>
+                <span className="absolute left-0 top-5 bg-vanich-red px-4 py-1 text-sm font-bold tracking-[3px] text-white" style={SERIF}>
                   {s.no}
                 </span>
                 <span
                   aria-hidden
-                  className="absolute right-5 top-4 text-xs font-semibold tracking-[4px] text-[#f0d28a]/80"
+                  className="absolute right-5 top-4 text-xs font-semibold tracking-[4px] text-vanich-gold-light/80"
                   style={HANZI}
                 >
                   {s.zh}
                 </span>
 
                 <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-7">
-                  <small className="mb-1 block text-xs font-semibold tracking-[4px] text-[#f0d28a]" style={HANZI}>
+                  <small className="mb-1 block text-xs font-semibold tracking-[4px] text-vanich-gold-light" style={HANZI}>
                     {s.zh}
                   </small>
                   <span className="block text-[30px] font-bold leading-tight sm:text-[36px]" style={SERIF}>
@@ -137,7 +136,7 @@ export function CatalogueServicesSection() {
                     {s.tags.map((t) => (
                       <li
                         key={t}
-                        className="border border-[#f0d28a]/50 bg-[#06122b]/50 px-3 py-1 text-[12px] text-[#f4e6c0] backdrop-blur-sm"
+                        className="border border-vanich-gold-light/50 bg-vanich-navy-deep/50 px-3 py-1 text-[12px] text-[#f4e6c0] backdrop-blur-sm"
                       >
                         {t}
                       </li>
@@ -153,14 +152,14 @@ export function CatalogueServicesSection() {
         <ScrollReveal delay={0.12}>
           <div className="mb-6 mt-20 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="block text-xs font-semibold uppercase tracking-[2.5px] text-[#a3171e]">
+              <span className="block text-xs font-semibold uppercase tracking-[2.5px] text-vanich-red">
                 五大赛道 · Lĩnh vực trọng điểm
               </span>
-              <h3 className="mt-1 text-3xl font-bold text-[#0b1d3f] sm:text-4xl" style={SERIF}>
+              <h3 className="mt-1 text-3xl font-bold text-vanich-navy sm:text-4xl" style={SERIF}>
                 Năm lĩnh vực đầu tư trọng tâm tại Việt Nam
               </h3>
             </div>
-            <p className="m-0 max-w-md text-sm text-[#5b6174]">
+            <p className="m-0 max-w-md text-sm text-vanich-mute">
               Văn phòng cung cấp dịch vụ pháp lý xuyên biên giới trọn gói cho các hoạt động liên quan đến Việt Nam.
             </p>
           </div>
@@ -193,12 +192,12 @@ export function CatalogueServicesSection() {
                 </svg>
 
                 {/* Tâm: Việt Nam */}
-                <div className="absolute left-1/2 top-1/2 flex h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-[#c29a45] bg-gradient-to-br from-[#071530] to-[#16336a] text-center text-white shadow-[0_0_0_10px_rgba(194,154,69,0.12),0_20px_44px_rgba(11,29,63,0.35)]">
-                  <span className="text-[11px] font-semibold uppercase tracking-[3px] text-[#f0d28a]">Đầu tư tại</span>
+                <div className="absolute left-1/2 top-1/2 flex h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-vanich-gold bg-gradient-to-br from-vanich-navy-dark to-vanich-navy-light text-center text-white shadow-[0_0_0_10px_rgba(194,154,69,0.12),0_20px_44px_rgba(11,29,63,0.35)]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[3px] text-vanich-gold-light">Đầu tư tại</span>
                   <span className="text-3xl font-bold leading-none sm:text-4xl" style={SERIF}>
                     Việt Nam
                   </span>
-                  <span className="mt-1 text-sm tracking-[6px] text-[#f0d28a]" style={HANZI}>
+                  <span className="mt-1 text-sm tracking-[6px] text-vanich-gold-light" style={HANZI}>
                     越南
                   </span>
                 </div>
@@ -217,15 +216,15 @@ export function CatalogueServicesSection() {
                       style={{ left: `${NODES[i].x}%`, top: `${NODES[i].y}%` }}
                     >
                       <span
-                        className={`relative grid h-[88px] w-[88px] place-items-center rounded-full border-2 text-[40px] font-bold leading-none transition-all duration-300 group-focus-visible/n:ring-2 group-focus-visible/n:ring-[#c29a45] group-focus-visible/n:ring-offset-2 ${isActive
-                            ? "scale-110 border-[#c29a45] bg-[#a3171e] text-white shadow-[0_0_0_8px_rgba(163,23,30,0.18),0_16px_32px_rgba(163,23,30,0.35)]"
-                            : "border-[#c29a45] bg-white text-[#0b1d3f] shadow-[0_10px_24px_rgba(11,29,63,0.12)] group-hover/n:-translate-y-1 group-hover/n:border-[#a3171e]"
+                        className={`relative grid h-[88px] w-[88px] place-items-center rounded-full border-2 text-[40px] font-bold leading-none transition-all duration-300 group-focus-visible/n:ring-2 group-focus-visible/n:ring-vanich-gold group-focus-visible/n:ring-offset-2 ${isActive
+                          ? "scale-110 border-vanich-gold bg-vanich-red text-white shadow-[0_0_0_8px_rgba(163,23,30,0.18),0_16px_32px_rgba(163,23,30,0.35)]"
+                          : "border-vanich-gold bg-white text-vanich-navy shadow-[0_10px_24px_rgba(11,29,63,0.12)] group-hover/n:-translate-y-1 group-hover/n:border-vanich-red"
                           }`}
                         style={HANZI}
                       >
                         {t.hz}
                         <i
-                          className={`absolute -right-1 -top-1 grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold not-italic ${isActive ? "bg-[#f0d28a] text-[#06122b]" : "bg-[#0b1d3f] text-[#f0d28a]"
+                          className={`absolute -right-1 -top-1 grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold not-italic ${isActive ? "bg-vanich-gold-light text-vanich-navy-deep" : "bg-vanich-navy text-vanich-gold-light"
                             }`}
                           style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}
                         >
@@ -233,7 +232,7 @@ export function CatalogueServicesSection() {
                         </i>
                       </span>
                       <span
-                        className={`absolute left-1/2 top-full mt-2 w-[140px] -translate-x-1/2 text-center text-[13px] font-semibold leading-tight transition-colors ${isActive ? "text-[#a3171e]" : "text-[#0b1d3f]"
+                        className={`absolute left-1/2 top-full mt-2 w-[140px] -translate-x-1/2 text-center text-[13px] font-semibold leading-tight transition-colors ${isActive ? "text-vanich-red" : "text-vanich-navy"
                           }`}
                       >
                         {t.title}
@@ -254,8 +253,8 @@ export function CatalogueServicesSection() {
                   aria-selected={i === active}
                   onClick={() => pick(i)}
                   className={`flex shrink-0 items-center gap-2 border px-4 py-2.5 text-sm font-semibold transition-colors ${i === active
-                      ? "border-[#0b1d3f] bg-[#0b1d3f] text-[#f0d28a]"
-                      : "border-[#e7dcc3] bg-white text-[#5b6174]"
+                    ? "border-vanich-navy bg-vanich-navy text-vanich-gold-light"
+                    : "border-vanich-line bg-white text-vanich-mute"
                     }`}
                 >
                   <span className="text-xl leading-none" style={HANZI}>
@@ -270,7 +269,7 @@ export function CatalogueServicesSection() {
             <div className="lg:col-span-5">
               <article
                 aria-live="polite"
-                className="relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden border-t-4 border-t-[#a3171e] bg-gradient-to-br from-[#071530] via-[#0b1d3f] to-[#16336a] p-8 text-white shadow-[0_24px_54px_rgba(11,29,63,0.3)] sm:p-10"
+                className="relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden border-t-4 border-t-vanich-red bg-gradient-to-br from-vanich-navy-dark via-vanich-navy to-vanich-navy-light p-8 text-white shadow-[0_24px_54px_rgba(11,29,63,0.3)] sm:p-10"
               >
                 <span
                   aria-hidden
@@ -285,20 +284,20 @@ export function CatalogueServicesSection() {
                     }`}
                 >
                   <div className="mb-5 flex items-center justify-between">
-                    <span className="text-lg font-bold tracking-[4px] text-[#f0d28a]" style={SERIF}>
-                      {track.no} <span className="text-[#f0d28a]/50">/ 05</span>
+                    <span className="text-lg font-bold tracking-[4px] text-vanich-gold-light" style={SERIF}>
+                      {track.no} <span className="text-vanich-gold-light/50">/ 05</span>
                     </span>
-                    <span className="text-sm tracking-[4px] text-[#f0d28a]/80" style={HANZI}>
+                    <span className="text-sm tracking-[4px] text-vanich-gold-light/80" style={HANZI}>
                       {track.zh}
                     </span>
                   </div>
                   <h4 className="m-0 text-[36px] font-bold leading-[1.1] sm:text-[42px]" style={SERIF}>
                     {track.title}
                   </h4>
-                  <p className="mb-6 mt-4 text-[15px] leading-relaxed text-[#dbe3f5]">{track.desc}</p>
+                  <p className="mb-6 mt-4 text-[15px] leading-relaxed text-vanich-mute-frost">{track.desc}</p>
                   <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                     {track.tags.map((t) => (
-                      <li key={t} className="border border-[#f0d28a]/50 bg-white/5 px-3 py-1.5 text-[12.5px] text-[#f4e6c0]">
+                      <li key={t} className="border border-vanich-gold-light/50 bg-white/5 px-3 py-1.5 text-[12.5px] text-[#f4e6c0]">
                         {t}
                       </li>
                     ))}
@@ -306,13 +305,13 @@ export function CatalogueServicesSection() {
                 </div>
 
                 {/* Điều khiển */}
-                <div className="relative mt-8 flex items-center justify-between gap-4 border-t border-[#c29a45]/40 pt-5">
+                <div className="relative mt-8 flex items-center justify-between gap-4 border-t border-vanich-gold/40 pt-5">
                   <div className="flex gap-2" role="group" aria-label="Chuyển lĩnh vực">
                     <button
                       type="button"
                       onClick={() => pick(active - 1)}
                       aria-label="Lĩnh vực trước"
-                      className="grid h-11 w-11 place-items-center border border-[#c29a45]/60 text-lg text-[#f0d28a] transition-colors hover:bg-[#a3171e] hover:text-white"
+                      className="grid h-11 w-11 place-items-center border border-vanich-gold/60 text-lg text-vanich-gold-light transition-colors hover:bg-vanich-red hover:text-white"
                     >
                       ←
                     </button>
@@ -320,7 +319,7 @@ export function CatalogueServicesSection() {
                       type="button"
                       onClick={() => pick(active + 1)}
                       aria-label="Lĩnh vực sau"
-                      className="grid h-11 w-11 place-items-center border border-[#c29a45]/60 text-lg text-[#f0d28a] transition-colors hover:bg-[#a3171e] hover:text-white"
+                      className="grid h-11 w-11 place-items-center border border-vanich-gold/60 text-lg text-vanich-gold-light transition-colors hover:bg-vanich-red hover:text-white"
                     >
                       →
                     </button>
@@ -330,7 +329,7 @@ export function CatalogueServicesSection() {
                       {TRACKS.map((t, i) => (
                         <span
                           key={t.no}
-                          className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-7 bg-[#f0d28a]" : "w-1.5 bg-[#f0d28a]/35"
+                          className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-7 bg-vanich-gold-light" : "w-1.5 bg-vanich-gold-light/35"
                             }`}
                         />
                       ))}
@@ -339,7 +338,7 @@ export function CatalogueServicesSection() {
                       type="button"
                       onClick={() => setAuto((v) => !v)}
                       aria-pressed={auto}
-                      className="border border-[#c29a45]/50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[1.5px] text-[#f0d28a] transition-colors hover:bg-white/10"
+                      className="border border-vanich-gold/50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[1.5px] text-vanich-gold-light transition-colors hover:bg-white/10"
                     >
                       {auto ? "Tạm dừng" : "Tự chạy"}
                     </button>
@@ -353,17 +352,17 @@ export function CatalogueServicesSection() {
         {/* ---------------- Phạm vi công việc ---------------- */}
         <ScrollReveal delay={0.16}>
           <div className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="border border-[#e7dcc3] border-t-[3px] border-t-[#c29a45] bg-white p-7 shadow-[0_14px_34px_rgba(11,29,63,0.07)] sm:p-9 lg:col-span-7">
-              <span className="block text-xs font-semibold uppercase tracking-[2.5px] text-[#a3171e]">
+            <div className="border border-vanich-line border-t-[3px] border-t-vanich-gold bg-white p-7 shadow-[0_14px_34px_rgba(11,29,63,0.07)] sm:p-9 lg:col-span-7">
+              <span className="block text-xs font-semibold uppercase tracking-[2.5px] text-vanich-red">
                 服务范围 · Phạm vi công việc
               </span>
-              <h3 className="mb-5 mt-1 text-3xl font-bold text-[#0b1d3f]" style={SERIF}>
+              <h3 className="mb-5 mt-1 text-3xl font-bold text-vanich-navy" style={SERIF}>
                 Những việc văn phòng đảm nhận
               </h3>
               <ul className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-2.5 p-0 sm:grid-cols-2">
                 {SCOPE.map((item, i) => (
-                  <li key={item} className="flex items-start gap-3 border-b border-[#f0ebd9] pb-2.5 text-[14px] text-[#27324a]">
-                    <span className="mt-[3px] shrink-0 text-[11px] font-bold tracking-[1px] text-[#a3171e]">
+                  <li key={item} className="flex items-start gap-3 border-b border-[#f0ebd9] pb-2.5 text-[14px] text-vanich-ink-soft">
+                    <span className="mt-[3px] shrink-0 text-[11px] font-bold tracking-[1px] text-vanich-red">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {item}
@@ -371,12 +370,12 @@ export function CatalogueServicesSection() {
                 ))}
               </ul>
 
-              <details className="group/d mt-5 border-t border-[#e7dcc3] pt-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-[#a3171e]">
+              <details className="group/d mt-5 border-t border-vanich-line pt-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-vanich-red">
                   Đọc mô tả đầy đủ
                   <span className="text-xl leading-none transition-transform group-open/d:rotate-45">+</span>
                 </summary>
-                <p className="mb-0 mt-3 text-[14px] leading-relaxed text-[#5b6174]">
+                <p className="mb-0 mt-3 text-[14px] leading-relaxed text-vanich-mute">
                   Văn phòng tư vấn đầu tư và mua bán, sáp nhập (M&amp;A) xuyên biên giới, thẩm định pháp lý và đàm phán
                   triển khai dự án, tư vấn pháp lý thường xuyên, xử lý tranh chấp dân sự, thương mại và các vụ việc hình
                   sự xuyên biên giới. Văn phòng còn hỗ trợ thủ tục đầu tư ra nước ngoài (ODI), đăng ký doanh nghiệp tại
@@ -387,10 +386,10 @@ export function CatalogueServicesSection() {
               </details>
             </div>
 
-            <blockquote className="relative m-0 flex flex-col justify-between overflow-hidden border-t-4 border-t-[#a3171e] bg-gradient-to-br from-[#0b1d3f] to-[#16336a] p-8 text-white shadow-[0_20px_44px_rgba(11,29,63,0.25)] sm:p-10 lg:col-span-5">
+            <blockquote className="relative m-0 flex flex-col justify-between overflow-hidden border-t-4 border-t-vanich-red bg-gradient-to-br from-vanich-navy to-vanich-navy-light p-8 text-white shadow-[0_20px_44px_rgba(11,29,63,0.25)] sm:p-10 lg:col-span-5">
               <span
                 aria-hidden
-                className="pointer-events-none absolute -right-2 -top-8 select-none text-[160px] font-bold leading-none text-[#f0d28a]/25"
+                className="pointer-events-none absolute -right-2 -top-8 select-none text-[160px] font-bold leading-none text-vanich-gold-light/25"
                 style={SERIF}
               >
                 “
@@ -400,11 +399,11 @@ export function CatalogueServicesSection() {
                 xây dựng giải pháp phù hợp với nhu cầu của từng khách hàng và thực tiễn tại Việt Nam, góp phần hỗ trợ
                 hoạt động đầu tư hai chiều Việt–Trung lâu dài và ổn định.
               </p>
-              <footer className="relative mt-8 flex items-center gap-3 border-t border-[#c29a45]/40 pt-4">
-                <span className="grid h-10 w-10 place-items-center border border-[#f0d28a] text-lg font-bold text-[#f0d28a]" style={HANZI}>
+              <footer className="relative mt-8 flex items-center gap-3 border-t border-vanich-gold/40 pt-4">
+                <span className="grid h-10 w-10 place-items-center border border-vanich-gold-light text-lg font-bold text-vanich-gold-light" style={HANZI}>
                   万
                 </span>
-                <span className="text-xs font-semibold uppercase tracking-[2px] text-[#f0d28a]">
+                <span className="text-xs font-semibold uppercase tracking-[2px] text-vanich-gold-light">
                   Vạn Ích · Việt – Trung
                 </span>
               </footer>

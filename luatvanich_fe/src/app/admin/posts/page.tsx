@@ -129,7 +129,7 @@ export default function PostsManagementPage() {
         description={
           <>
             Quản lý kho bài viết kiến thức, cẩm nang pháp lý và danh mục phân loại bài viết{" "}
-            <span className="font-hanzi text-[#c29a45] font-semibold hidden md:inline">
+            <span className="font-hanzi text-vanich-gold font-semibold hidden md:inline">
               &bull; 文章资讯
             </span>
           </>
@@ -158,17 +158,17 @@ export default function PostsManagementPage() {
       />
 
       {/* TAB BAR ĐIỀU HƯỚNG */}
-      <div className="flex border-b border-[#e7dcc3]">
+      <div className="flex border-b border-vanich-line">
         <button
           type="button"
           onClick={() => setActiveTab("posts")}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors -mb-px cursor-pointer ${
             activeTab === "posts"
-              ? "border-[#c29a45] text-[#06122b] font-bold"
-              : "border-transparent text-muted-foreground hover:text-[#06122b]"
+              ? "border-vanich-gold text-vanich-navy-deep font-bold"
+              : "border-transparent text-muted-foreground hover:text-vanich-navy-deep"
           }`}
         >
-          <FileText className={`size-4 ${activeTab === "posts" ? "text-[#c29a45]" : ""}`} />
+          <FileText className={`size-4 ${activeTab === "posts" ? "text-vanich-gold" : ""}`} />
           Bài viết
         </button>
         <button
@@ -176,11 +176,11 @@ export default function PostsManagementPage() {
           onClick={() => setActiveTab("categories")}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors -mb-px cursor-pointer ${
             activeTab === "categories"
-              ? "border-[#c29a45] text-[#06122b] font-bold"
-              : "border-transparent text-muted-foreground hover:text-[#06122b]"
+              ? "border-vanich-gold text-vanich-navy-deep font-bold"
+              : "border-transparent text-muted-foreground hover:text-vanich-navy-deep"
           }`}
         >
-          <FolderTree className={`size-4 ${activeTab === "categories" ? "text-[#c29a45]" : ""}`} />
+          <FolderTree className={`size-4 ${activeTab === "categories" ? "text-vanich-gold" : ""}`} />
           Cây Chuyên mục
         </button>
       </div>

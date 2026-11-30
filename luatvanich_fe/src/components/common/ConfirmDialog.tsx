@@ -59,7 +59,7 @@ export function ConfirmDialog({
     <AlertDialog open={open} onOpenChange={(val) => !isLoading && onOpenChange(val)}>
       <AlertDialogContent className="sm:max-w-[440px]">
         <AlertDialogHeader>
-          <AlertDialogTitle className="flex items-center gap-2 text-base font-royal font-bold text-[#06122b]">
+          <AlertDialogTitle className="flex items-center gap-2 text-base font-royal font-bold text-vanich-navy-deep">
             {icon}
             <span>{title}</span>
           </AlertDialogTitle>
@@ -76,7 +76,7 @@ export function ConfirmDialog({
           <AlertDialogCancel
             disabled={isLoading}
             onClick={handleCancel}
-            className="text-xs h-9 px-4 border-[#e7dcc3] hover:bg-[#fbf7ee] text-[#06122b]"
+            className="text-xs h-9 px-4 border-vanich-line hover:bg-vanich-paper text-vanich-navy-deep"
           >
             {cancelText}
           </AlertDialogCancel>
@@ -87,8 +87,8 @@ export function ConfirmDialog({
             className={cn(
               "text-xs h-9 px-4 min-w-[90px] font-semibold gap-1.5 transition-all shadow-sm",
               variant === "destructive"
-                ? "bg-[#a3171e] hover:bg-[#85151b] text-white border border-[#a3171e]"
-                : "bg-[#06122b] hover:bg-[#11244d] text-[#f0d28a] border border-[#c29a45]/40",
+                ? "bg-vanich-red hover:bg-vanich-red-deep text-white border border-vanich-red"
+                : "bg-vanich-navy-deep hover:bg-[#11244d] text-vanich-gold-light border border-vanich-gold/40",
             )}
           >
             {isLoading ? (

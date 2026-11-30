@@ -83,7 +83,7 @@ export default function ServicesManagementPage() {
         description={
           <>
             Danh mục các gói tư vấn chuyên sâu của Hãng luật Vạn Ích (Việt Nam & Trung Quốc){" "}
-            <span className="font-hanzi text-[#c29a45] font-semibold hidden md:inline">
+            <span className="font-hanzi text-vanich-gold font-semibold hidden md:inline">
               &bull; 法律服务
             </span>
           </>
@@ -100,7 +100,7 @@ export default function ServicesManagementPage() {
       />
 
       {/* Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-3 border border-[#e7dcc3] shadow-xs flex-wrap">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-3 border border-vanich-line shadow-xs flex-wrap">
         {/* Search */}
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />

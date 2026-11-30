@@ -388,14 +388,14 @@ export function PostEditorForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Top Action Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#e7dcc3]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-vanich-line">
         <div className="flex items-center gap-3">
           <Button
             type="button"
             variant="ghost"
             size="icon"
             onClick={handleCancel}
-            className="size-10 rounded-none bg-[#06122b] text-[#f0d28a] flex items-center justify-center shrink-0 border border-[#c29a45]/40 shadow-xs hover:bg-[#0a1e46] hover:text-[#f0d28a] transition-colors"
+            className="size-10 rounded-none bg-vanich-navy-deep text-vanich-gold-light flex items-center justify-center shrink-0 border border-vanich-gold/40 shadow-xs hover:bg-[#0a1e46] hover:text-vanich-gold-light transition-colors"
             title="Quay lại danh sách bài viết"
           >
             <ArrowLeft className="size-5" />
@@ -403,16 +403,16 @@ export function PostEditorForm({
 
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-bold font-royal text-[#06122b] tracking-wide leading-tight">
+              <h1 className="text-xl sm:text-2xl font-bold font-royal text-vanich-navy-deep tracking-wide leading-tight">
                 {isEdit ? "Chỉnh sửa bài viết" : "Tạo bài viết mới"}
               </h1>
               {isEdit && postDetail && (
-                <Badge variant="outline" className="text-[11px] font-mono border-[#c29a45]/40 text-[#06122b] bg-[#fbf7ee]">
+                <Badge variant="outline" className="text-[11px] font-mono border-vanich-gold/40 text-vanich-navy-deep bg-vanich-paper">
                   ID: {postDetail.id.slice(0, 8)}...
                 </Badge>
               )}
             </div>
-            <p className="text-xs text-[#718096] mt-0.5 font-sans">
+            <p className="text-xs text-vanich-mute-slate mt-0.5 font-sans">
               Soạn thảo nội dung cẩm nang pháp luật, liên kết chuyên mục, tác giả luật sư và dịch vụ.
             </p>
           </div>
@@ -450,8 +450,8 @@ export function PostEditorForm({
         {/* CỘT TRÁI: NỘI DUNG SOẠN THẢO (lg:col-span-8) */}
         <div className="lg:col-span-8 space-y-6">
           {/* TABS SONG NGỮ NỘI DUNG */}
-          <div className="bg-white border border-[#e7dcc3] rounded-none p-5 shadow-xs space-y-4">
-            <div className="flex border-b border-[#e7dcc3] pb-1">
+          <div className="bg-white border border-vanich-line rounded-none p-5 shadow-xs space-y-4">
+            <div className="flex border-b border-vanich-line pb-1">
               <button
                 type="button"
                 onClick={() => setActiveTab("vi")}
@@ -572,7 +572,7 @@ export function PostEditorForm({
                 </div>
 
                 {/* Cấu hình SEO */}
-                <div className="p-4 rounded-none border border-[#e7dcc3] bg-[#fcfbf9] space-y-3">
+                <div className="p-4 rounded-none border border-vanich-line bg-vanich-paper-bright space-y-3">
                   <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                     <Sparkles className="size-3.5 text-amber-500" />
                     Tối ưu hóa SEO (Tiếng Việt)
@@ -664,7 +664,7 @@ export function PostEditorForm({
                 </div>
 
                 {/* Cấu hình SEO */}
-                <div className="p-4 rounded-none border border-[#e7dcc3] bg-[#fcfbf9] space-y-3 font-sans">
+                <div className="p-4 rounded-none border border-vanich-line bg-vanich-paper-bright space-y-3 font-sans">
                   <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                     <Sparkles className="size-3.5 text-amber-500" />
                     Tối ưu hóa SEO (Tiếng Trung)
@@ -698,7 +698,7 @@ export function PostEditorForm({
         {/* CỘT PHẢI: THUỘC TÍNH & CÀI ĐẶT SIDEBAR (lg:col-span-4) */}
         <div className="lg:col-span-4 space-y-5">
           {/* 1. Trạng thái xuất bản & Lên lịch */}
-          <div className="bg-white border border-[#e7dcc3] rounded-none p-4 shadow-xs space-y-3">
+          <div className="bg-white border border-vanich-line rounded-none p-4 shadow-xs space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <CalendarClock className="size-3.5 text-primary" />
               Xuất bản & Lên lịch
@@ -758,7 +758,7 @@ export function PostEditorForm({
             )}
 
             {/* Ghim tiêu điểm */}
-            <div className="flex items-center gap-2 pt-2 border-t border-[#e7dcc3]">
+            <div className="flex items-center gap-2 pt-2 border-t border-vanich-line">
               <Switch checked={isFeatured} onCheckedChange={setIsFeatured} id="isFeatured" />
               <label
                 htmlFor="isFeatured"
@@ -771,7 +771,7 @@ export function PostEditorForm({
           </div>
 
           {/* 2. Ảnh bìa đại diện */}
-          <div className="bg-white border border-[#e7dcc3] rounded-none p-4 shadow-xs space-y-2">
+          <div className="bg-white border border-vanich-line rounded-none p-4 shadow-xs space-y-2">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Ảnh bìa bài viết
             </h3>
@@ -785,7 +785,7 @@ export function PostEditorForm({
           </div>
 
           {/* 3. Phân loại & Tác giả */}
-          <div className="bg-white border border-[#e7dcc3] rounded-none p-4 shadow-xs space-y-3">
+          <div className="bg-white border border-vanich-line rounded-none p-4 shadow-xs space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Phân loại & Tác giả
             </h3>
@@ -860,13 +860,13 @@ export function PostEditorForm({
                   {tags.map((t) => (
                     <span
                       key={t}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] bg-[#fbf7ee] text-[#06122b] border border-[#e7dcc3]"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] bg-vanich-paper text-vanich-navy-deep border border-vanich-line"
                     >
                       #{t}
                       <button
                         type="button"
                         onClick={() => handleRemoveTag(t)}
-                        className="size-3.5 rounded-none hover:bg-[#a3171e] hover:text-white flex items-center justify-center cursor-pointer"
+                        className="size-3.5 rounded-none hover:bg-vanich-red hover:text-white flex items-center justify-center cursor-pointer"
                       >
                         <X className="size-2.5" />
                       </button>
@@ -879,7 +879,7 @@ export function PostEditorForm({
 
           {/* 4. Dịch vụ pháp lý liên quan */}
           {legalServices.length > 0 && (
-            <div className="bg-white border border-[#e7dcc3] rounded-none p-4 shadow-xs space-y-2">
+            <div className="bg-white border border-vanich-line rounded-none p-4 shadow-xs space-y-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Dịch vụ pháp lý liên kết
               </h3>
@@ -901,7 +901,7 @@ export function PostEditorForm({
                       className={`text-[11px] px-2.5 py-1 rounded-none border transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-primary text-primary-foreground border-primary font-medium"
-                          : "bg-[#fbf7ee] text-[#06122b] border-[#e7dcc3] hover:bg-[#f6f1e8]"
+                          : "bg-vanich-paper text-vanich-navy-deep border-vanich-line hover:bg-[#f6f1e8]"
                       }`}
                     >
                       {isSelected && "✓ "}

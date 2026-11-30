@@ -49,7 +49,7 @@ export function PracticeAreaDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[95vw] sm:max-w-3xl lg:max-w-4xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden">
         {/* Header */}
-        <DialogHeader className="p-6 pb-4 border-b border-[#e7dcc3] bg-[#fbf7ee] shrink-0">
+        <DialogHeader className="p-6 pb-4 border-b border-vanich-line bg-vanich-paper shrink-0">
           <div className="flex items-center justify-between gap-3 mr-6">
             <div className="flex items-center gap-2 flex-wrap">
               <DialogTitle className="text-base font-semibold">
@@ -73,7 +73,7 @@ export function PracticeAreaDetailDialog({
                 </Badge>
               )}
               {area?.hanziBadge && (
-                <Badge variant="outline" className="border-[#c29a45] text-[#8a1c14] bg-[#fbf7ee] font-serif text-xs font-bold px-2">
+                <Badge variant="outline" className="border-vanich-gold text-[#8a1c14] bg-vanich-paper font-serif text-xs font-bold px-2">
                   Chữ Hán: {area.hanziBadge}
                 </Badge>
               )}
@@ -107,7 +107,7 @@ export function PracticeAreaDetailDialog({
             <>
               {/* Icon / Ảnh minh họa */}
               {area.iconUrl ? (
-                <div className="relative aspect-video w-full rounded-none overflow-hidden border border-[#e7dcc3] bg-[#fbf7ee] max-h-48">
+                <div className="relative aspect-video w-full rounded-none overflow-hidden border border-vanich-line bg-vanich-paper max-h-48">
                   <Image
                     src={area.iconUrl}
                     alt={vi?.name || "Icon"}
@@ -117,7 +117,7 @@ export function PracticeAreaDetailDialog({
                   />
                 </div>
               ) : (
-                <div className="aspect-video w-full max-h-28 rounded-none border border-dashed border-[#e7dcc3] flex flex-col items-center justify-center text-muted-foreground/60 gap-1 bg-[#fbf7ee]">
+                <div className="aspect-video w-full max-h-28 rounded-none border border-dashed border-vanich-line flex flex-col items-center justify-center text-muted-foreground/60 gap-1 bg-vanich-paper">
                   <Scale className="size-6" />
                   <span className="text-xs">Chưa có hình ảnh minh họa</span>
                 </div>
@@ -129,7 +129,7 @@ export function PracticeAreaDetailDialog({
                 onValueChange={(val) => setActiveTab(val as "vi" | "zh-CN")}
                 className="w-full"
               >
-                <div className="flex items-center justify-between border-b border-[#e7dcc3] pb-2 mb-4">
+                <div className="flex items-center justify-between border-b border-vanich-line pb-2 mb-4">
                   <TabsList className="h-8">
                     <TabsTrigger value="vi" className="text-xs gap-1.5 px-3">
                       <Globe className="size-3.5 text-blue-500" /> Tiếng Việt
@@ -161,7 +161,7 @@ export function PracticeAreaDetailDialog({
                           {currentTrans.name}
                         </h2>
                         {area.hanziBadge && (
-                          <div className="shrink-0 size-9 rounded-none border border-[#c29a45]/50 bg-[#fbf7ee] flex items-center justify-center font-serif text-lg font-bold text-[#8a1c14] shadow-sm">
+                          <div className="shrink-0 size-9 rounded-none border border-vanich-gold/50 bg-vanich-paper flex items-center justify-center font-serif text-lg font-bold text-[#8a1c14] shadow-sm">
                             {area.hanziBadge}
                           </div>
                         )}
@@ -169,9 +169,9 @@ export function PracticeAreaDetailDialog({
 
                       {/* Các điểm phạm vi dịch vụ nổi bật (Scope Points) */}
                       {currentTrans.scopePoints && currentTrans.scopePoints.length > 0 && (
-                        <div className="border border-[#c29a45]/30 bg-[#fbf7ee]/60 rounded-none p-4 space-y-2.5">
+                        <div className="border border-vanich-gold/30 bg-vanich-paper/60 rounded-none p-4 space-y-2.5">
                           <h4 className="text-xs font-semibold text-[#8a1c14] uppercase tracking-wider flex items-center gap-1.5">
-                            <CheckCircle2 className="size-3.5 text-[#c29a45]" /> Phạm vi công việc chi tiết (Scope Points)
+                            <CheckCircle2 className="size-3.5 text-vanich-gold" /> Phạm vi công việc chi tiết (Scope Points)
                           </h4>
                           <ul className="space-y-1.5">
                             {currentTrans.scopePoints.map((point, idx) => (
@@ -188,9 +188,9 @@ export function PracticeAreaDetailDialog({
                       {(currentTrans.estimatedTime || currentTrans.feeStructure) && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {currentTrans.estimatedTime && (
-                            <div className="border border-[#e7dcc3] bg-[#fcfbf9] p-3 rounded-none">
+                            <div className="border border-vanich-line bg-vanich-paper-bright p-3 rounded-none">
                               <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1">
-                                <Clock className="size-3 text-[#c29a45]" /> Thời gian ước tính
+                                <Clock className="size-3 text-vanich-gold" /> Thời gian ước tính
                               </span>
                               <p className="text-xs font-semibold text-foreground mt-0.5">
                                 {currentTrans.estimatedTime}
@@ -198,9 +198,9 @@ export function PracticeAreaDetailDialog({
                             </div>
                           )}
                           {currentTrans.feeStructure && (
-                            <div className="border border-[#e7dcc3] bg-[#fcfbf9] p-3 rounded-none">
+                            <div className="border border-vanich-line bg-vanich-paper-bright p-3 rounded-none">
                               <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1">
-                                <DollarSign className="size-3 text-[#c29a45]" /> Hình thức phí
+                                <DollarSign className="size-3 text-vanich-gold" /> Hình thức phí
                               </span>
                               <p className="text-xs font-semibold text-foreground mt-0.5">
                                 {currentTrans.feeStructure}
@@ -212,7 +212,7 @@ export function PracticeAreaDetailDialog({
 
                       {/* Mô tả phạm vi chuyên môn */}
                       {currentTrans.description ? (
-                        <div className="border border-[#e7dcc3]/80 rounded-none p-4 bg-[#fcfbf9]">
+                        <div className="border border-vanich-line/80 rounded-none p-4 bg-vanich-paper-bright">
                           <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
                             Phạm vi tư vấn chuyên môn
                           </h4>
@@ -228,7 +228,7 @@ export function PracticeAreaDetailDialog({
 
                       {/* Hộp SEO Meta */}
                       {(currentTrans.metaTitle || currentTrans.metaDescription) && (
-                        <div className="rounded-none border border-[#e7dcc3] p-4 bg-[#fbf7ee] space-y-2">
+                        <div className="rounded-none border border-vanich-line p-4 bg-vanich-paper space-y-2">
                           <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
                             <ExternalLink className="size-3.5" /> Thẻ SEO Meta
                           </h4>
@@ -259,7 +259,7 @@ export function PracticeAreaDetailDialog({
         </div>
 
         {/* Footer */}
-        <DialogFooter className="p-4 border-t border-[#e7dcc3] bg-muted/10 shrink-0 flex items-center justify-between sm:justify-between">
+        <DialogFooter className="p-4 border-t border-vanich-line bg-muted/10 shrink-0 flex items-center justify-between sm:justify-between">
           <Button
             type="button"
             variant="outline"

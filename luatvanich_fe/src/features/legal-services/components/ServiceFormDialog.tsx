@@ -254,7 +254,7 @@ export function ServiceFormDialog({
         </DialogHeader>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-[#e7dcc3] my-2">
+        <div className="flex border-b border-vanich-line my-2">
           <button
             type="button"
             onClick={() => setActiveTab("vi")}
@@ -450,7 +450,7 @@ export function ServiceFormDialog({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex items-center justify-between p-3 rounded-none border border-[#e7dcc3] bg-[#fbf7ee]">
+                <div className="flex items-center justify-between p-3 rounded-none border border-vanich-line bg-vanich-paper">
                   <div>
                     <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
                       Trạng thái công khai
@@ -493,7 +493,7 @@ export function ServiceFormDialog({
                     placeholder="VD: 投, 约, 诉, 债, 劳, 并"
                     value={hanziBadge}
                     onChange={(e) => setHanziBadge(e.target.value)}
-                    className="mt-1 font-hanzi font-bold text-base text-[#85151b]"
+                    className="mt-1 font-hanzi font-bold text-base text-vanich-red-deep"
                   />
                   <p className="text-[11px] text-muted-foreground mt-0.5">
                     Hiển thị ở góc trên bên phải của Card trên trang chủ.
@@ -511,7 +511,7 @@ export function ServiceFormDialog({
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-none border border-[#e7dcc3] bg-[#fbf7ee]">
+              <div className="flex items-center justify-between p-3 rounded-none border border-vanich-line bg-vanich-paper">
                 <div className="space-y-0.5">
                   <span className="text-xs font-semibold text-foreground uppercase tracking-wider">
                     Dịch vụ nổi bật trang chủ
@@ -528,7 +528,7 @@ export function ServiceFormDialog({
             </div>
           )}
 
-          <DialogFooter className="pt-4 border-t border-[#e7dcc3] flex items-center justify-between">
+          <DialogFooter className="pt-4 border-t border-vanich-line flex items-center justify-between">
             <Button
               type="button"
               variant="outline"

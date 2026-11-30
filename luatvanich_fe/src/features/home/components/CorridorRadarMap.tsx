@@ -52,34 +52,34 @@ export function CorridorRadarMap() {
       </g>
 
       {/* Nhãn tên 5 địa điểm song ngữ chuẩn template, tinh gọn và tuyệt đối không đè dấu chấm */}
-      <g className="font-sans text-[11.5px] fill-[#dbe3f5] font-medium">
+      <g className="font-sans text-[11.5px] fill-vanich-mute-frost font-medium">
         {/* 1. Nam Ninh (thay Thượng Hải) - Đặt bên trái điểm (410, 110) */}
         <text x="338" y="98">{isZh ? "南宁" : "Nam Ninh"}</text>
-        <text x="338" y="116" className="font-hanzi font-bold text-xs fill-[#f0d28a]">
+        <text x="338" y="116" className="font-hanzi font-bold text-xs fill-vanich-gold-light">
           南宁
         </text>
 
         {/* 2. Sùng Tả (thay Quảng Châu) - Đặt bên trái điểm (285, 250) */}
         <text x="214" y="238">{isZh ? "崇左" : "Sùng Tả"}</text>
-        <text x="214" y="256" className="font-hanzi font-bold text-xs fill-[#f0d28a]">
+        <text x="214" y="256" className="font-hanzi font-bold text-xs fill-vanich-gold-light">
           崇左
         </text>
 
         {/* 3. Bắc Ninh · Hải Phòng (thay Thâm Quyến) - Đặt bên phải điểm (312, 292) */}
         <text x="326" y="316">{isZh ? "北宁 · 海防" : "Bắc Ninh · Hải Phòng"}</text>
-        <text x="326" y="334" className="font-hanzi font-bold text-xs fill-[#f0d28a]">
+        <text x="326" y="334" className="font-hanzi font-bold text-xs fill-vanich-gold-light">
           北宁 · 海防
         </text>
 
         {/* 4. Hà Nội - Đặt bên trái điểm (160, 370) */}
         <text x="64" y="362">{isZh ? "河内" : "Hà Nội"}</text>
-        <text x="64" y="380" className="font-hanzi font-bold text-xs fill-[#f0d28a]">
+        <text x="64" y="380" className="font-hanzi font-bold text-xs fill-vanich-gold-light">
           河内
         </text>
 
         {/* 5. TP. Hồ Chí Minh - Đặt bên phải điểm (170, 470) */}
         <text x="186" y="476">{isZh ? "胡志明市" : "TP. Hồ Chí Minh"}</text>
-        <text x="186" y="494" className="font-hanzi font-bold text-xs fill-[#f0d28a]">
+        <text x="186" y="494" className="font-hanzi font-bold text-xs fill-vanich-gold-light">
           胡志明市
         </text>
       </g>

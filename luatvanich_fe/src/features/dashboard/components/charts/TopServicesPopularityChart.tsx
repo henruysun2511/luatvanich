@@ -28,13 +28,13 @@ export function TopServicesPopularityChart({
   }));
 
   return (
-    <div className="relative bg-white border border-[#c29a45]/35 p-5 md:p-6 shadow-[0_4px_16px_rgba(11,29,63,0.04)] hover:shadow-[0_12px_28px_rgba(10,26,58,0.08)] hover:border-[#c29a45] transition-all duration-300 flex flex-col h-[360px] overflow-hidden">
+    <div className="relative bg-white border border-vanich-gold/35 p-5 md:p-6 shadow-[0_4px_16px_rgba(11,29,63,0.04)] hover:shadow-[0_12px_28px_rgba(10,26,58,0.08)] hover:border-vanich-gold transition-all duration-300 flex flex-col h-[360px] overflow-hidden">
       {/* Viền đỉnh gradient hoàng gia */}
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#c29a45] to-[#f0d28a]" />
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-vanich-gold to-vanich-gold-light" />
 
-      <div className="pb-3.5 border-b border-[#e7dcc3]">
-        <h3 className="font-royal text-lg font-bold text-[#06122b] flex items-center gap-2 leading-tight">
-          <Briefcase className="size-4.5 text-[#c29a45]" />
+      <div className="pb-3.5 border-b border-vanich-line">
+        <h3 className="font-royal text-lg font-bold text-vanich-navy-deep flex items-center gap-2 leading-tight">
+          <Briefcase className="size-4.5 text-vanich-gold" />
           Top lĩnh vực pháp lý được quan tâm nhất
         </h3>
         <p className="text-[11px] text-muted-foreground font-sans mt-0.5">
@@ -73,8 +73,8 @@ export function TopServicesPopularityChart({
                   if (active && payload && payload.length) {
                     const item = payload[0].payload as { fullName: string; count: number };
                     return (
-                      <div className="bg-[#06122b] border border-[#c29a45]/40 p-2.5 shadow-xl text-xs space-y-1 text-white">
-                        <span className="font-royal font-bold text-sm text-[#f0d28a]">{item.fullName}</span>
+                      <div className="bg-vanich-navy-deep border border-vanich-gold/40 p-2.5 shadow-xl text-xs space-y-1 text-white">
+                        <span className="font-royal font-bold text-sm text-vanich-gold-light">{item.fullName}</span>
                         <div className="text-[#a0aec0] font-mono">
                           {item.count} yêu cầu quan tâm
                         </div>

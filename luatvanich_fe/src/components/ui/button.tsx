@@ -22,13 +22,13 @@ const buttonVariants = cva(
           "bg-accent text-accent-foreground font-semibold shadow hover:bg-accent/90",
         // BIẾN THỂ HOÀNG GIA VẠN ÍCH (ĐỎ CHU SA CHUẨN TRANG CHỦ & ĐỐI TÁC)
         royal:
-          "bg-gradient-to-b from-[#c4252c] to-[#8f1218] hover:from-[#d12d34] hover:to-[#a3171e] text-white font-sans font-semibold uppercase tracking-[1.2px] border-0 transition-all cursor-pointer shadow-[0_6px_16px_rgba(163,23,30,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none",
+          "bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson hover:from-vanich-red-hover hover:to-vanich-red text-white font-sans font-semibold uppercase tracking-[1.2px] border-0 transition-all cursor-pointer shadow-[0_6px_16px_rgba(163,23,30,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none",
         gold:
-          "bg-gradient-to-b from-[#f0d28a] via-[#c29a45] to-[#b08736] text-[#06122b] font-sans font-semibold shadow-xs hover:opacity-95 transition-all",
+          "bg-gradient-to-b from-vanich-gold-light via-vanich-gold to-vanich-gold-hover text-vanich-navy-deep font-sans font-semibold shadow-xs hover:opacity-95 transition-all",
         "royal-outline":
-          "border border-[#b3201b] text-[#b3201b] font-sans font-semibold hover:bg-[#b3201b] hover:text-white transition-all shadow-xs",
+          "border border-vanich-red-outline text-vanich-red-outline font-sans font-semibold hover:bg-vanich-red-outline hover:text-white transition-all shadow-xs",
         "gold-outline":
-          "border border-[#c29a45] text-[#c29a45] font-sans font-semibold hover:bg-[#c29a45]/10 transition-all shadow-xs",
+          "border border-vanich-gold text-vanich-gold font-sans font-semibold hover:bg-vanich-gold/10 transition-all shadow-xs",
       },
       size: {
         default: "h-9 px-4 py-2",

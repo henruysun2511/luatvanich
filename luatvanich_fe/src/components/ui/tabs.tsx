@@ -61,7 +61,7 @@ export function TabsList({ className, children, ...props }: TabsListProps) {
   return (
     <div
       className={cn(
-        "inline-flex h-9 items-center justify-center rounded-none bg-[#fbf7ee] p-1 border border-[#e7dcc3] text-[#7f8aa6]",
+        "inline-flex h-9 items-center justify-center rounded-none bg-vanich-paper p-1 border border-vanich-line text-vanich-mute-ice-dim",
         className
       )}
       {...props}
@@ -94,8 +94,8 @@ export function TabsTrigger({
       className={cn(
         "inline-flex items-center justify-center whitespace-nowrap rounded-none px-3.5 py-1 text-xs font-medium transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
         isActive
-          ? "bg-white text-[#06122b] shadow-xs font-semibold border-b-2 border-[#c29a45]"
-          : "hover:text-[#06122b] text-[#5b6883]",
+          ? "bg-white text-vanich-navy-deep shadow-xs font-semibold border-b-2 border-vanich-gold"
+          : "hover:text-vanich-navy-deep text-[#5b6883]",
         className
       )}
       {...props}

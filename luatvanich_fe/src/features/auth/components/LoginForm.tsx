@@ -58,7 +58,7 @@ export function LoginForm() {
         {loginMutation.isError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 border border-[#a3171e]/30 bg-[#a3171e]/10 p-3 text-xs text-[#a3171e]"
+            className="flex items-start gap-2.5 border border-vanich-red/30 bg-vanich-red/10 p-3 text-xs text-vanich-red"
           >
             <AlertCircle className="size-4 shrink-0 mt-0.5" />
             <span className="font-medium">{extractErrorMessage(loginMutation.error, "Tên đăng nhập hoặc mật khẩu không đúng.")}</span>
@@ -67,7 +67,7 @@ export function LoginForm() {
 
         {/* Username / Email */}
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-[#06122b]">
+          <label className="text-xs font-semibold text-vanich-navy-deep">
             Tên đăng nhập hoặc Email
           </label>
           <div className="relative">
@@ -76,18 +76,18 @@ export function LoginForm() {
               type="text"
               autoComplete="username"
               placeholder="admin hoặc admin@luatvanich.vn"
-              className="pl-9 text-sm h-10 border-[#e0d6be] focus:border-[#c29a45] focus:ring-[#c29a45]/20 bg-white rounded-none"
+              className="pl-9 text-sm h-10 border-[#e0d6be] focus:border-vanich-gold focus:ring-vanich-gold/20 bg-white rounded-none"
               {...register("username")}
             />
           </div>
           {errors.username && (
-            <p className="text-[11px] text-[#a3171e] font-medium">{errors.username.message}</p>
+            <p className="text-[11px] text-vanich-red font-medium">{errors.username.message}</p>
           )}
         </div>
 
         {/* Password */}
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-[#06122b]">
+          <label className="text-xs font-semibold text-vanich-navy-deep">
             Mật khẩu
           </label>
           <div className="relative">
@@ -96,12 +96,12 @@ export function LoginForm() {
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
               placeholder="Nhập mật khẩu"
-              className="pl-9 pr-10 text-sm h-10 border-[#e0d6be] focus:border-[#c29a45] focus:ring-[#c29a45]/20 bg-white rounded-none"
+              className="pl-9 pr-10 text-sm h-10 border-[#e0d6be] focus:border-vanich-gold focus:ring-vanich-gold/20 bg-white rounded-none"
               {...register("password")}
             />
             <button
               type="button"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-[#06122b]"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-vanich-navy-deep"
               onClick={() => setShowPassword((prev) => !prev)}
               tabIndex={-1}
             >
@@ -109,19 +109,19 @@ export function LoginForm() {
             </button>
           </div>
           {errors.password && (
-            <p className="text-[11px] text-[#a3171e] font-medium">{errors.password.message}</p>
+            <p className="text-[11px] text-vanich-red font-medium">{errors.password.message}</p>
           )}
         </div>
 
         {/* Submit Button */}
         <Button
           type="submit"
-          className="w-full h-11 font-sans font-semibold bg-gradient-to-r from-[#06122b] via-[#11244d] to-[#06122b] border border-[#c29a45]/50 hover:border-[#f0d28a] text-[#f0d28a] hover:text-white shadow-lg shadow-[#06122b]/25 transition-all rounded-none"
+          className="w-full h-11 font-sans font-semibold bg-gradient-to-r from-vanich-navy-deep via-[#11244d] to-vanich-navy-deep border border-vanich-gold/50 hover:border-vanich-gold-light text-vanich-gold-light hover:text-white shadow-lg shadow-vanich-navy-deep/25 transition-all rounded-none"
           disabled={loginMutation.isPending}
         >
           {loginMutation.isPending ? (
             <>
-              <Loader2 className="size-4 animate-spin text-[#f0d28a]" />
+              <Loader2 className="size-4 animate-spin text-vanich-gold-light" />
               <span>Đang kiểm tra...</span>
             </>
           ) : (

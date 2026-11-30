@@ -53,7 +53,7 @@ export function PostDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[95vw] sm:max-w-4xl lg:max-w-5xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden">
         {/* Header */}
-        <DialogHeader className="p-6 pb-4 border-b border-[#e7dcc3] bg-[#fbf7ee] shrink-0">
+        <DialogHeader className="p-6 pb-4 border-b border-vanich-line bg-vanich-paper shrink-0">
           <div className="flex items-center justify-between gap-3 mr-6">
             <div className="flex items-center gap-2 flex-wrap">
               <DialogTitle className="text-base font-semibold">
@@ -121,7 +121,7 @@ export function PostDetailDialog({
 
               {/* Ảnh bìa */}
               {post.thumbnailUrl ? (
-                <div className="relative aspect-video w-full rounded-none overflow-hidden border border-[#e7dcc3] bg-[#fbf7ee]">
+                <div className="relative aspect-video w-full rounded-none overflow-hidden border border-vanich-line bg-vanich-paper">
                   <Image
                     src={post.thumbnailUrl}
                     alt={vi?.title || "Thumbnail"}
@@ -131,7 +131,7 @@ export function PostDetailDialog({
                   />
                 </div>
               ) : (
-                <div className="aspect-video w-full rounded-none border border-dashed border-[#e7dcc3] flex flex-col items-center justify-center text-muted-foreground/60 gap-1 bg-[#fbf7ee]">
+                <div className="aspect-video w-full rounded-none border border-dashed border-vanich-line flex flex-col items-center justify-center text-muted-foreground/60 gap-1 bg-vanich-paper">
                   <ImageIcon className="size-8" />
                   <span className="text-xs">Chưa có ảnh bìa</span>
                 </div>
@@ -143,7 +143,7 @@ export function PostDetailDialog({
                 onValueChange={(val) => setActiveTab(val as "vi" | "zh-CN")}
                 className="w-full"
               >
-                <div className="flex items-center justify-between border-b border-[#e7dcc3] pb-2 mb-4">
+                <div className="flex items-center justify-between border-b border-vanich-line pb-2 mb-4">
                   <TabsList className="h-8">
                     <TabsTrigger value="vi" className="text-xs gap-1.5 px-3">
                       <Globe className="size-3.5 text-blue-500" /> Tiếng Việt
@@ -178,14 +178,14 @@ export function PostDetailDialog({
 
                       {/* Tóm tắt */}
                       {currentTrans.summary && (
-                        <div className="p-3.5 rounded-none bg-[#fbf7ee] border-l-4 border-primary text-xs text-foreground/90 italic leading-relaxed">
+                        <div className="p-3.5 rounded-none bg-vanich-paper border-l-4 border-primary text-xs text-foreground/90 italic leading-relaxed">
                           {currentTrans.summary}
                         </div>
                       )}
 
                       {/* Toàn bộ nội dung Rich HTML */}
                       {currentTrans.contentHtml ? (
-                        <div className="border border-[#e7dcc3]/80 rounded-none p-5 bg-[#fcfbf9]">
+                        <div className="border border-vanich-line/80 rounded-none p-5 bg-vanich-paper-bright">
                           <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
                             Nội dung chi tiết
                           </h4>
@@ -202,7 +202,7 @@ export function PostDetailDialog({
 
                       {/* Hộp SEO Meta */}
                       {(currentTrans.metaTitle || currentTrans.metaDescription) && (
-                        <div className="rounded-none border border-[#e7dcc3] p-4 bg-[#fbf7ee] space-y-2">
+                        <div className="rounded-none border border-vanich-line p-4 bg-vanich-paper space-y-2">
                           <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
                             <ExternalLink className="size-3.5" /> Thẻ SEO Meta
                           </h4>
@@ -231,7 +231,7 @@ export function PostDetailDialog({
 
               {/* Danh sách Thẻ Tags */}
               {post.tags && post.tags.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-[#e7dcc3]">
+                <div className="space-y-2 pt-2 border-t border-vanich-line">
                   <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1">
                     <TagIcon className="size-3" /> Thẻ từ khóa (Tags):
                   </span>
@@ -258,7 +258,7 @@ export function PostDetailDialog({
         </div>
 
         {/* Footer */}
-        <DialogFooter className="p-4 border-t border-[#e7dcc3] bg-muted/10 shrink-0 flex items-center justify-between sm:justify-between">
+        <DialogFooter className="p-4 border-t border-vanich-line bg-muted/10 shrink-0 flex items-center justify-between sm:justify-between">
           <Button
             type="button"
             variant="outline"

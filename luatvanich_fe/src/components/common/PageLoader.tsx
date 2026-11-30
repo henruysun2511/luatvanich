@@ -24,7 +24,7 @@ export function PageLoader({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex flex-col items-center justify-center gap-4 bg-[#f8f6f0]/80 select-none",
+        "flex flex-col items-center justify-center gap-4 bg-vanich-paper-cream/80 select-none",
         fullscreen ? "min-h-screen" : "min-h-[300px] w-full flex-1",
         className,
       )}
@@ -34,15 +34,15 @@ export function PageLoader({
           char="W"
           size="md"
           variant="gold"
-          className="w-14 h-14 text-2xl shadow-lg shadow-[#c29a45]/25 animate-pulse"
+          className="w-14 h-14 text-2xl shadow-lg shadow-vanich-gold/25 animate-pulse"
         />
       </div>
 
       <div className="flex flex-col items-center gap-1 text-center">
-        <span className="font-royal text-base font-bold text-[#06122b] tracking-wide">
+        <span className="font-royal text-base font-bold text-vanich-navy-deep tracking-wide">
           {message}
         </span>
-        <span className="font-hanzi text-[11px] text-[#c29a45] tracking-widest font-semibold">
+        <span className="font-hanzi text-[11px] text-vanich-gold tracking-widest font-semibold">
           万益律师事务所
         </span>
       </div>

@@ -192,21 +192,21 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
     selectedAreas.length + selectedLangs.length + selectedOffices.length + selectedRoles.length;
 
   return (
-    <section className="bg-[#fbf9f4] text-[#121c2d] py-16 lg:py-24 border-t border-[#e2dbce]">
+    <section className="bg-[#fbf9f4] text-[#121c2d] py-16 lg:py-24 border-t border-vanich-line-soft">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-8">
         
         {/* Section Header & Search bar */}
         <div className="mb-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#e2dbce]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-vanich-line-soft">
             <div>
-              <div className="inline-flex items-center gap-2 text-[#a3171e] text-xs font-bold tracking-[3px] uppercase mb-2">
+              <div className="inline-flex items-center gap-2 text-vanich-red text-xs font-bold tracking-[3px] uppercase mb-2">
                 <span className="font-chinese text-sm">律所人才</span>
                 <span>{isZh ? "高级律师团队" : "Hồ sơ & Tra cứu"}</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#0b1d3f]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-vanich-navy">
                 {isZh ? "全方位律师名录检索" : "Tra cứu danh bạ luật sư"}
               </h2>
-              <p className="text-[#62708d] text-sm sm:text-base mt-2 max-w-2xl">
+              <p className="text-vanich-mute-mid text-sm sm:text-base mt-2 max-w-2xl">
                 {isZh
                   ? "支持按执业领域、中英越语言能力、所属分所与职务筛选，快速预约适合您事务的专业律师。"
                   : "Lọc theo lĩnh vực chuyên môn, ngôn ngữ làm việc, văn phòng và số năm kinh nghiệm để tìm luật sư phù hợp nhất."}
@@ -220,9 +220,9 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={isZh ? "搜索姓名、汉字、专业领域..." : "Tìm tên, chữ Hán, lĩnh vực..."}
-                className="w-full pl-10 pr-4 py-3 bg-white border border-[#d6cdbd] focus:border-[#a3171e] focus:outline-none text-sm text-[#121c2d] shadow-sm rounded-none"
+                className="w-full pl-10 pr-4 py-3 bg-white border border-[#d6cdbd] focus:border-vanich-red focus:outline-none text-sm text-[#121c2d] shadow-sm rounded-none"
               />
-              <Search className="w-4 h-4 text-[#8a96a3] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-vanich-mute-light absolute left-3.5 top-1/2 -translate-y-1/2" />
               {searchQuery && (
                 <button
                   type="button"
@@ -240,14 +240,14 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
         <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 items-start">
           
           {/* Mobile Filter Toggle Button */}
-          <div className="lg:hidden flex justify-between items-center bg-white p-4 border border-[#e2dbce]">
-            <span className="text-sm font-semibold text-[#0b1d3f]">
+          <div className="lg:hidden flex justify-between items-center bg-white p-4 border border-vanich-line-soft">
+            <span className="text-sm font-semibold text-vanich-navy">
               {isZh ? `找到 ${filteredLawyers.length} 位律师` : `Tìm thấy ${filteredLawyers.length} luật sư`}
             </span>
             <button
               type="button"
               onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-              className="inline-flex items-center gap-2 bg-[#0b1d3f] text-[#f0d28a] px-4 py-2 text-xs font-semibold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 bg-vanich-navy text-vanich-gold-light px-4 py-2 text-xs font-semibold uppercase tracking-wider"
             >
               <Filter className="w-4 h-4" />
               {isZh ? "筛选条件" : "Bộ lọc"} {activeFiltersCount > 0 && `(${activeFiltersCount})`}
@@ -256,19 +256,19 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
 
           {/* Sidebar Filter Component */}
           <aside
-            className={`bg-white border border-[#e2dbce] border-t-4 border-t-[#a3171e] p-6 shadow-sm sticky top-24 ${
+            className={`bg-white border border-vanich-line-soft border-t-4 border-t-vanich-red p-6 shadow-sm sticky top-24 ${
               mobileFilterOpen ? "block" : "hidden lg:block"
             }`}
           >
-            <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#e2dbce]">
-              <h3 className="font-serif font-bold text-xl text-[#0b1d3f]">
+            <div className="flex justify-between items-center mb-4 pb-3 border-b border-vanich-line-soft">
+              <h3 className="font-serif font-bold text-xl text-vanich-navy">
                 {isZh ? "筛选条件" : "Bộ lọc"}
               </h3>
               {activeFiltersCount > 0 && (
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="text-xs text-[#a3171e] hover:underline font-semibold"
+                  className="text-xs text-vanich-red hover:underline font-semibold"
                 >
                   {isZh ? "清空全部" : "Xóa lọc"}
                 </button>
@@ -276,8 +276,8 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
             </div>
 
             {/* Filter Group: Lĩnh vực */}
-            <div className="py-4 border-b border-[#e2dbce]">
-              <h4 className="text-[11px] font-bold text-[#a3171e] uppercase tracking-[2px] mb-3">
+            <div className="py-4 border-b border-vanich-line-soft">
+              <h4 className="text-[11px] font-bold text-vanich-red uppercase tracking-[2px] mb-3">
                 {isZh ? "执业领域" : "Lĩnh vực chuyên môn"}
               </h4>
               <div className="space-y-2">
@@ -285,17 +285,17 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                   const count = RAW_LAWYERS.filter((x) => x.a === key).length;
                   const isChecked = selectedAreas.includes(key);
                   return (
-                    <label key={key} className="flex items-center justify-between text-sm text-[#27324a] cursor-pointer hover:text-[#a3171e]">
+                    <label key={key} className="flex items-center justify-between text-sm text-vanich-ink-soft cursor-pointer hover:text-vanich-red">
                       <div className="flex items-center gap-2.5">
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleItem(selectedAreas, key, setSelectedAreas)}
-                          className="w-4 h-4 accent-[#a3171e] rounded-none cursor-pointer"
+                          className="w-4 h-4 accent-vanich-red rounded-none cursor-pointer"
                         />
                         <span>{isZh ? val.zh : val.vi}</span>
                       </div>
-                      <span className="text-xs text-[#8a96a3]">({count})</span>
+                      <span className="text-xs text-vanich-mute-light">({count})</span>
                     </label>
                   );
                 })}
@@ -303,8 +303,8 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
             </div>
 
             {/* Filter Group: Ngôn ngữ */}
-            <div className="py-4 border-b border-[#e2dbce]">
-              <h4 className="text-[11px] font-bold text-[#a3171e] uppercase tracking-[2px] mb-3">
+            <div className="py-4 border-b border-vanich-line-soft">
+              <h4 className="text-[11px] font-bold text-vanich-red uppercase tracking-[2px] mb-3">
                 {isZh ? "工作语言" : "Ngôn ngữ làm việc"}
               </h4>
               <div className="space-y-2">
@@ -312,17 +312,17 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                   const count = RAW_LAWYERS.filter((x) => x.l.includes(key)).length;
                   const isChecked = selectedLangs.includes(key);
                   return (
-                    <label key={key} className="flex items-center justify-between text-sm text-[#27324a] cursor-pointer hover:text-[#a3171e]">
+                    <label key={key} className="flex items-center justify-between text-sm text-vanich-ink-soft cursor-pointer hover:text-vanich-red">
                       <div className="flex items-center gap-2.5">
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleItem(selectedLangs, key, setSelectedLangs)}
-                          className="w-4 h-4 accent-[#a3171e] rounded-none cursor-pointer"
+                          className="w-4 h-4 accent-vanich-red rounded-none cursor-pointer"
                         />
                         <span>{isZh ? val.zh : val.vi}</span>
                       </div>
-                      <span className="text-xs text-[#8a96a3]">({count})</span>
+                      <span className="text-xs text-vanich-mute-light">({count})</span>
                     </label>
                   );
                 })}
@@ -330,8 +330,8 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
             </div>
 
             {/* Filter Group: Văn phòng */}
-            <div className="py-4 border-b border-[#e2dbce]">
-              <h4 className="text-[11px] font-bold text-[#a3171e] uppercase tracking-[2px] mb-3">
+            <div className="py-4 border-b border-vanich-line-soft">
+              <h4 className="text-[11px] font-bold text-vanich-red uppercase tracking-[2px] mb-3">
                 {isZh ? "所属分所" : "Văn phòng làm việc"}
               </h4>
               <div className="space-y-2">
@@ -339,17 +339,17 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                   const count = RAW_LAWYERS.filter((x) => x.o === key).length;
                   const isChecked = selectedOffices.includes(key);
                   return (
-                    <label key={key} className="flex items-center justify-between text-sm text-[#27324a] cursor-pointer hover:text-[#a3171e]">
+                    <label key={key} className="flex items-center justify-between text-sm text-vanich-ink-soft cursor-pointer hover:text-vanich-red">
                       <div className="flex items-center gap-2.5">
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleItem(selectedOffices, key, setSelectedOffices)}
-                          className="w-4 h-4 accent-[#a3171e] rounded-none cursor-pointer"
+                          className="w-4 h-4 accent-vanich-red rounded-none cursor-pointer"
                         />
                         <span>{isZh ? val.zh : val.vi}</span>
                       </div>
-                      <span className="text-xs text-[#8a96a3]">({count})</span>
+                      <span className="text-xs text-vanich-mute-light">({count})</span>
                     </label>
                   );
                 })}
@@ -358,7 +358,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
 
             {/* Filter Group: Chức danh */}
             <div className="pt-4">
-              <h4 className="text-[11px] font-bold text-[#a3171e] uppercase tracking-[2px] mb-3">
+              <h4 className="text-[11px] font-bold text-vanich-red uppercase tracking-[2px] mb-3">
                 {isZh ? "职务职称" : "Chức danh luật sư"}
               </h4>
               <div className="space-y-2">
@@ -366,17 +366,17 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                   const count = RAW_LAWYERS.filter((x) => x.r === role).length;
                   const isChecked = selectedRoles.includes(role);
                   return (
-                    <label key={role} className="flex items-center justify-between text-sm text-[#27324a] cursor-pointer hover:text-[#a3171e]">
+                    <label key={role} className="flex items-center justify-between text-sm text-vanich-ink-soft cursor-pointer hover:text-vanich-red">
                       <div className="flex items-center gap-2.5">
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleItem(selectedRoles, role, setSelectedRoles)}
-                          className="w-4 h-4 accent-[#a3171e] rounded-none cursor-pointer"
+                          className="w-4 h-4 accent-vanich-red rounded-none cursor-pointer"
                         />
                         <span>{role}</span>
                       </div>
-                      <span className="text-xs text-[#8a96a3]">({count})</span>
+                      <span className="text-xs text-vanich-mute-light">({count})</span>
                     </label>
                   );
                 })}
@@ -387,8 +387,8 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
           {/* Result Content */}
           <div>
             {/* Top Bar: Counter, Sorting, Layout switch */}
-            <div className="flex flex-wrap justify-between items-center gap-4 bg-white p-4 border border-[#e2dbce] mb-6">
-              <span className="text-sm text-[#62708d]">
+            <div className="flex flex-wrap justify-between items-center gap-4 bg-white p-4 border border-vanich-line-soft mb-6">
+              <span className="text-sm text-vanich-mute-mid">
                 {isZh ? (
                   <>显示 <b>{Math.min(visibleCount, filteredLawyers.length)}</b> / <b>{filteredLawyers.length}</b> 位律师</>
                 ) : (
@@ -398,12 +398,12 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
 
               <div className="flex items-center gap-4">
                 {/* Sort */}
-                <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-[#62708d]">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-vanich-mute-mid">
                   <span>{isZh ? "排序" : "Sắp xếp"}</span>
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as "az" | "exp")}
-                    className="border border-[#e2dbce] bg-white px-2.5 py-1.5 text-xs text-[#121c2d] focus:outline-none cursor-pointer"
+                    className="border border-vanich-line-soft bg-white px-2.5 py-1.5 text-xs text-[#121c2d] focus:outline-none cursor-pointer"
                   >
                     <option value="az">{isZh ? "姓名 A–Z" : "Tên A–Z"}</option>
                     <option value="exp">{isZh ? "从业经验" : "Số năm kinh nghiệm"}</option>
@@ -411,12 +411,12 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                 </div>
 
                 {/* View Mode */}
-                <div className="flex border border-[#e2dbce]">
+                <div className="flex border border-vanich-line-soft">
                   <button
                     type="button"
                     aria-label="Dạng lưới"
                     onClick={() => setViewMode("grid")}
-                    className={`p-1.5 ${viewMode === "grid" ? "bg-[#0b1d3f] text-[#f0d28a]" : "bg-white text-gray-500 hover:text-gray-800"}`}
+                    className={`p-1.5 ${viewMode === "grid" ? "bg-vanich-navy text-vanich-gold-light" : "bg-white text-gray-500 hover:text-gray-800"}`}
                   >
                     <Grid className="w-4 h-4" />
                   </button>
@@ -424,7 +424,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                     type="button"
                     aria-label="Dạng danh sách"
                     onClick={() => setViewMode("list")}
-                    className={`p-1.5 ${viewMode === "list" ? "bg-[#0b1d3f] text-[#f0d28a]" : "bg-white text-gray-500 hover:text-gray-800"}`}
+                    className={`p-1.5 ${viewMode === "list" ? "bg-vanich-navy text-vanich-gold-light" : "bg-white text-gray-500 hover:text-gray-800"}`}
                   >
                     <List className="w-4 h-4" />
                   </button>
@@ -434,8 +434,8 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
 
             {/* Empty State */}
             {filteredLawyers.length === 0 && (
-              <div className="bg-white border border-[#e2dbce] text-center py-16 px-4">
-                <p className="text-lg text-[#62708d] font-serif">
+              <div className="bg-white border border-vanich-line-soft text-center py-16 px-4">
+                <p className="text-lg text-vanich-mute-mid font-serif">
                   {isZh
                     ? "未找到匹配条件的律师。请尝试清除或放宽筛选条件。"
                     : "Không tìm thấy luật sư phù hợp với bộ lọc. Vui lòng bỏ bớt điều kiện hoặc tìm kiếm khác."}
@@ -443,7 +443,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-4 inline-block bg-[#0b1d3f] text-[#f0d28a] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-[#a3171e] transition-colors"
+                  className="mt-4 inline-block bg-vanich-navy text-vanich-gold-light px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-vanich-red transition-colors"
                 >
                   {isZh ? "重置所有条件" : "Xóa tất cả bộ lọc"}
                 </button>
@@ -466,14 +466,14 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                   return (
                     <article
                       key={lawyer.i}
-                      className="bg-white border border-[#e2dbce] flex flex-col sm:flex-row hover:border-[#c29a45] hover:shadow-lg transition-all"
+                      className="bg-white border border-vanich-line-soft flex flex-col sm:flex-row hover:border-vanich-gold hover:shadow-lg transition-all"
                     >
                       <Link
                         href={detailHref}
-                        className="w-full sm:w-44 h-48 sm:h-auto shrink-0 relative overflow-hidden bg-[#0b1d3f] border-b sm:border-b-0 sm:border-r-2 border-r-[#c29a45] block group"
+                        className="w-full sm:w-44 h-48 sm:h-auto shrink-0 relative overflow-hidden bg-vanich-navy border-b sm:border-b-0 sm:border-r-2 border-r-vanich-gold block group"
                       >
                         {renderLawyerBust(lawyer)}
-                        <span className="absolute right-2 bottom-2 w-7 h-7 bg-[#a3171e] text-[#fbeed0] font-chinese text-sm leading-7 text-center shadow-md">
+                        <span className="absolute right-2 bottom-2 w-7 h-7 bg-vanich-red text-vanich-gold-wash font-chinese text-sm leading-7 text-center shadow-md">
                           {lawyer.z[0]}
                         </span>
                       </Link>
@@ -481,16 +481,16 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                       <div className="p-5 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <h3 className="font-serif text-2xl font-bold text-[#0b1d3f]">
-                              <Link href={detailHref} className="hover:text-[#a3171e] transition-colors">
+                            <h3 className="font-serif text-2xl font-bold text-vanich-navy">
+                              <Link href={detailHref} className="hover:text-vanich-red transition-colors">
                                 {lawyer.n}
                               </Link>
                             </h3>
-                            <span className="font-chinese text-sm font-bold text-[#a3171e] tracking-wider">
+                            <span className="font-chinese text-sm font-bold text-vanich-red tracking-wider">
                               {lawyer.z}
                             </span>
                           </div>
-                          <p className="text-xs font-semibold text-[#8a96a3] uppercase tracking-wider mt-0.5">
+                          <p className="text-xs font-semibold text-vanich-mute-light uppercase tracking-wider mt-0.5">
                             {lawyer.r} · {OFFICE_MAP[lawyer.o][isZh ? "zh" : "vi"]} · {lawyer.y} {isZh ? "年经验" : "năm kinh nghiệm"}
                           </p>
 
@@ -499,7 +499,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                             {[...lawyer.l].map((c) => (
                               <span
                                 key={c}
-                                className="border border-[#c29a45] text-[#8e6d23] text-[10px] font-bold px-1.5 py-0.5 tracking-wider uppercase"
+                                className="border border-vanich-gold text-vanich-gold-bronze text-[10px] font-bold px-1.5 py-0.5 tracking-wider uppercase"
                               >
                                 {LANG_MAP[c].badge}
                               </span>
@@ -511,16 +511,16 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                           </p>
                         </div>
 
-                        <div className="flex gap-2.5 mt-4 pt-3 border-t border-[#f0ebe0]">
+                        <div className="flex gap-2.5 mt-4 pt-3 border-t border-vanich-paper-pale">
                           <Link
                             href={detailHref}
-                            className="bg-gradient-to-b from-[#c4252c] to-[#8f1218] text-white text-xs font-semibold uppercase tracking-wider px-4 py-2 hover:brightness-110 transition-all text-center flex-1"
+                            className="bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white text-xs font-semibold uppercase tracking-wider px-4 py-2 hover:brightness-110 transition-all text-center flex-1"
                           >
                             {isZh ? "查看详情" : "Xem hồ sơ"}
                           </Link>
                           <a
                             href="#lienhe-cta"
-                            className="border border-[#a3171e] text-[#a3171e] hover:bg-[#a3171e] hover:text-white text-xs font-semibold uppercase tracking-wider px-3 py-2 transition-all text-center"
+                            className="border border-vanich-red text-vanich-red hover:bg-vanich-red hover:text-white text-xs font-semibold uppercase tracking-wider px-3 py-2 transition-all text-center"
                           >
                             {isZh ? "预约咨询" : "Đặt lịch"}
                           </a>
@@ -534,14 +534,14 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                 return (
                   <article
                     key={lawyer.i}
-                    className="bg-white border border-[#e2dbce] flex flex-col hover:border-[#c29a45] hover:shadow-xl hover:-translate-y-1 transition-all"
+                    className="bg-white border border-vanich-line-soft flex flex-col hover:border-vanich-gold hover:shadow-xl hover:-translate-y-1 transition-all"
                   >
                     <Link
                       href={detailHref}
-                      className="relative block aspect-[4/3] overflow-hidden bg-[#0b1d3f] border-b-2 border-b-[#c29a45] group"
+                      className="relative block aspect-[4/3] overflow-hidden bg-vanich-navy border-b-2 border-b-vanich-gold group"
                     >
                       {renderLawyerBust(lawyer)}
-                      <span className="absolute right-3 bottom-3 w-8 h-8 bg-[#a3171e] text-[#fbeed0] font-chinese font-bold text-base leading-8 text-center shadow-md">
+                      <span className="absolute right-3 bottom-3 w-8 h-8 bg-vanich-red text-vanich-gold-wash font-chinese font-bold text-base leading-8 text-center shadow-md">
                         {lawyer.z[0]}
                       </span>
                     </Link>
@@ -549,16 +549,16 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                     <div className="p-5 flex-1 flex flex-col justify-between">
                       <div>
                         <div className="flex items-baseline justify-between gap-2">
-                          <h3 className="font-serif text-xl font-bold text-[#0b1d3f]">
-                            <Link href={detailHref} className="hover:text-[#a3171e] transition-colors">
+                          <h3 className="font-serif text-xl font-bold text-vanich-navy">
+                            <Link href={detailHref} className="hover:text-vanich-red transition-colors">
                               {lawyer.n}
                             </Link>
                           </h3>
-                          <span className="font-chinese text-xs font-bold text-[#a3171e] tracking-widest">
+                          <span className="font-chinese text-xs font-bold text-vanich-red tracking-widest">
                             {lawyer.z}
                           </span>
                         </div>
-                        <p className="text-xs font-semibold text-[#8a96a3] uppercase tracking-wider mt-0.5">
+                        <p className="text-xs font-semibold text-vanich-mute-light uppercase tracking-wider mt-0.5">
                           {lawyer.r}
                         </p>
 
@@ -567,7 +567,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                           {[...lawyer.l].map((c) => (
                             <span
                               key={c}
-                              className="border border-[#c29a45] text-[#8e6d23] text-[10px] font-bold px-1.5 py-0.5 tracking-wider uppercase"
+                              className="border border-vanich-gold text-vanich-gold-bronze text-[10px] font-bold px-1.5 py-0.5 tracking-wider uppercase"
                             >
                               {LANG_MAP[c].badge}
                             </span>
@@ -577,21 +577,21 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                         <p className="text-xs text-[#4b5563] italic line-clamp-2">
                           {lawyer.f}
                         </p>
-                        <p className="text-[11px] text-[#8a96a3] mt-2">
+                        <p className="text-[11px] text-vanich-mute-light mt-2">
                           {OFFICE_MAP[lawyer.o][isZh ? "zh" : "vi"]} · {lawyer.y} {isZh ? "年经验" : "năm kinh nghiệm"}
                         </p>
                       </div>
 
-                      <div className="flex gap-2 mt-5 pt-3 border-t border-[#f0ebe0]">
+                      <div className="flex gap-2 mt-5 pt-3 border-t border-vanich-paper-pale">
                         <Link
                           href={detailHref}
-                          className="bg-gradient-to-b from-[#c4252c] to-[#8f1218] text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-2 hover:brightness-110 transition-all text-center flex-1"
+                          className="bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-2 hover:brightness-110 transition-all text-center flex-1"
                         >
                           {isZh ? "Xem hồ sơ" : "Xem hồ sơ"}
                         </Link>
                         <a
                           href="#lienhe-cta"
-                          className="border border-[#a3171e] text-[#a3171e] hover:bg-[#a3171e] hover:text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-2 transition-all text-center"
+                          className="border border-vanich-red text-vanich-red hover:bg-vanich-red hover:text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-2 transition-all text-center"
                         >
                           {isZh ? "Đặt lịch" : "Đặt lịch"}
                         </a>
@@ -608,7 +608,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + 6)}
-                  className="bg-gradient-to-b from-[#c4252c] to-[#8f1218] text-white text-xs font-semibold uppercase tracking-widest px-8 py-3.5 shadow-md hover:brightness-110 transition-all"
+                  className="bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white text-xs font-semibold uppercase tracking-widest px-8 py-3.5 shadow-md hover:brightness-110 transition-all"
                 >
                   {isZh ? "查看更多律师" : "Xem thêm luật sư"} ({filteredLawyers.length - visibleCount})
                 </button>
@@ -618,15 +618,15 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
         </div>
 
         {/* Section Ghép luật sư phù hợp (matchmaker box) */}
-        <div className="mt-20 bg-white border border-[#e2dbce] border-l-4 border-l-[#c29a45] p-8 md:p-10 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="mt-20 bg-white border border-vanich-line-soft border-l-4 border-l-vanich-gold p-8 md:p-10 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
-            <span className="text-[#a3171e] text-xs font-bold uppercase tracking-[2px]">
+            <span className="text-vanich-red text-xs font-bold uppercase tracking-[2px]">
               {isZh ? "智能匹配 · 法律咨询" : "Tư vấn nhanh · Chưa biết chọn ai?"}
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0b1d3f] mt-1 mb-2">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-vanich-navy mt-1 mb-2">
               {isZh ? "让我们为您推荐最合适的专案律师" : "Để chúng tôi ghép luật sư phù hợp với bạn"}
             </h3>
-            <p className="text-sm text-[#62708d]">
+            <p className="text-sm text-vanich-mute-mid">
               {isZh
                 ? "简要描述您的案件需求，我们将在24个工作小时内为您指派主办律师及双语支持团队。"
                 : "Mô tả ngắn gọn vụ việc hoặc nhu cầu pháp lý, Vạn Ích sẽ sắp xếp luật sư am hiểu sâu nhất phụ trách và phản hồi trong 24 giờ làm việc."}
@@ -635,14 +635,14 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
           <div className="flex gap-3 flex-wrap">
             <a
               href="#lienhe-cta"
-              className="inline-flex items-center gap-2 bg-gradient-to-b from-[#c4252c] to-[#8f1218] text-white text-xs font-semibold uppercase tracking-wider px-6 py-3.5 shadow-md hover:brightness-110 transition-all"
+              className="inline-flex items-center gap-2 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white text-xs font-semibold uppercase tracking-wider px-6 py-3.5 shadow-md hover:brightness-110 transition-all"
             >
               <Calendar className="w-4 h-4" />
               {isZh ? "预约咨询" : "Đặt lịch tư vấn"}
             </a>
             <Link
               href={`/${lang}/offices`}
-              className="inline-flex items-center gap-2 border border-[#0b1d3f] text-[#0b1d3f] hover:bg-[#0b1d3f] hover:text-[#f0d28a] text-xs font-semibold uppercase tracking-wider px-6 py-3.5 transition-all"
+              className="inline-flex items-center gap-2 border border-vanich-navy text-vanich-navy hover:bg-vanich-navy hover:text-vanich-gold-light text-xs font-semibold uppercase tracking-wider px-6 py-3.5 transition-all"
             >
               <PhoneCall className="w-4 h-4" />
               {isZh ? "查看各地分所" : "Xem văn phòng"}

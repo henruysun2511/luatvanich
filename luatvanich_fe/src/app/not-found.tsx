@@ -5,7 +5,7 @@ import { Home, LayoutDashboard } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center bg-[#06122b] px-4 text-center overflow-hidden">
+    <div className="relative min-h-screen flex flex-col items-center justify-center bg-vanich-navy-deep px-4 text-center overflow-hidden">
       {/* Thủy ấn mờ nền */}
       <div
         aria-hidden="true"
@@ -17,11 +17,11 @@ export default function NotFound() {
       <div className="relative z-10 space-y-6 max-w-lg">
         {/* Con dấu triện vàng */}
         <div className="flex justify-center">
-          <SealStamp char="W" size="md" variant="gold" className="w-16 h-16 shadow-xl shadow-[#c29a45]/25" />
+          <SealStamp char="W" size="md" variant="gold" className="w-16 h-16 shadow-xl shadow-vanich-gold/25" />
         </div>
 
         {/* Số 404 Hoàng gia */}
-        <h1 className="font-royal text-8xl md:text-9xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-[#f0d28a] via-[#c29a45] to-[#855e14] leading-none select-none">
+        <h1 className="font-royal text-8xl md:text-9xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-vanich-gold-light via-vanich-gold to-vanich-gold-dark leading-none select-none">
           404
         </h1>
 
@@ -29,7 +29,7 @@ export default function NotFound() {
           <h2 className="font-royal text-2xl md:text-3xl font-bold tracking-wide text-white uppercase">
             TRANG KHÔNG TỒN TẠI
           </h2>
-          <p className="font-hanzi text-xs tracking-widest text-[#c29a45]">
+          <p className="font-hanzi text-xs tracking-widest text-vanich-gold">
             页面不存在 &bull; 请返回主页
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function NotFound() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
           <Button
             asChild
-            className="h-10 px-5 text-xs font-semibold bg-gradient-to-r from-[#85151b] via-[#a3171e] to-[#c29a45] hover:opacity-95 text-white shadow-lg shadow-[#a3171e]/30 gap-2"
+            className="h-10 px-5 text-xs font-semibold bg-gradient-to-r from-vanich-red-deep via-vanich-red to-vanich-gold hover:opacity-95 text-white shadow-lg shadow-vanich-red/30 gap-2"
           >
             <Link href="/">
               <Home className="size-4" />
@@ -53,7 +53,7 @@ export default function NotFound() {
           <Button
             asChild
             variant="outline"
-            className="h-10 px-5 text-xs font-semibold border-[#c29a45]/50 bg-transparent text-[#f0d28a] hover:bg-[#c29a45]/15 hover:border-[#f0d28a] gap-2"
+            className="h-10 px-5 text-xs font-semibold border-vanich-gold/50 bg-transparent text-vanich-gold-light hover:bg-vanich-gold/15 hover:border-vanich-gold-light gap-2"
           >
             <Link href="/admin">
               <LayoutDashboard className="size-4" />

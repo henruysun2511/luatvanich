@@ -7,34 +7,114 @@
 
 @layer base {
   :root {
-    /* Thiết lập Design Tokens Chuẩn Vạn Ích (Navy Hoàng Gia + Vàng Cát Lồi + Đỏ Chu Sa) */
-    --background: 43 54% 96%;        /* #fbf7ee Nền giấy cổ trang nhã */
-    --foreground: 222 55% 13%;       /* #0f1b33 Mực đen tuyền */
+    /* =====================================================================
+       VANICH ROYAL DESIGN TOKENS (Single Source of Truth)
+       RGB channels allow Tailwind opacity modifiers (e.g. bg-vanich-gold/40)
+       ===================================================================== */
 
-    --card: 0 0% 100%;               /* #ffffff Nền thẻ */
+    /* Navy */
+    --vanich-navy-rgb: 11 29 63;            /* #0b1d3f */
+    --vanich-navy-deep-rgb: 6 18 43;        /* #06122b */
+    --vanich-navy-dark-rgb: 7 21 48;        /* #071530 */
+    --vanich-navy-midnight-rgb: 5 14 32;    /* #050e20 */
+    --vanich-navy-light-rgb: 22 51 106;     /* #16336a */
+    --vanich-navy-mid-rgb: 15 42 88;        /* #0f2a58 */
+    --vanich-navy-card-rgb: 10 26 58;       /* #0a1a3a */
+
+    /* Gold */
+    --vanich-gold-rgb: 194 154 69;          /* #c29a45 */
+    --vanich-gold-light-rgb: 240 210 138;   /* #f0d28a */
+    --vanich-gold-soft-rgb: 246 220 152;    /* #f6dc98 */
+    --vanich-gold-wash-rgb: 251 238 208;    /* #fbeed0 */
+    --vanich-gold-warm-rgb: 246 236 210;    /* #f6ecd2 */
+    --vanich-gold-dim-rgb: 201 177 134;     /* #c9b186 */
+    --vanich-gold-dark-rgb: 133 94 20;      /* #855e14 */
+    --vanich-gold-bronze-rgb: 142 109 35;   /* #8e6d23 */
+    --vanich-gold-hover-rgb: 176 135 54;    /* #b08736 */
+
+    /* Red */
+    --vanich-red-rgb: 163 23 30;            /* #a3171e */
+    --vanich-red-bright-rgb: 196 37 44;     /* #c4252c */
+    --vanich-red-hover-rgb: 209 45 52;      /* #d12d34 */
+    --vanich-red-dark-rgb: 124 16 21;       /* #7c1015 */
+    --vanich-red-deep-rgb: 133 21 27;       /* #85151b */
+    --vanich-red-crimson-rgb: 143 18 24;    /* #8f1218 */
+    --vanich-red-warm-rgb: 181 54 42;       /* #b5362a */
+    --vanich-red-rust-rgb: 139 52 34;       /* #8b3422 */
+    --vanich-red-outline-rgb: 179 32 27;    /* #b3201b */
+
+    /* Paper / Surfaces */
+    --vanich-paper-rgb: 251 247 238;        /* #fbf7ee */
+    --vanich-paper-alt-rgb: 255 250 240;    /* #fffaf0 */
+    --vanich-paper-warm-rgb: 255 253 248;   /* #fffdf8 */
+    --vanich-paper-bright-rgb: 252 251 249; /* #fcfbf9 */
+    --vanich-paper-ivory-rgb: 252 251 247;  /* #fcfbf7 */
+    --vanich-paper-cream-rgb: 248 246 240;  /* #f8f6f0 */
+    --vanich-paper-soft-rgb: 252 250 246;   /* #fcfaf6 */
+    --vanich-paper-hover-rgb: 246 242 232;  /* #f6f2e8 */
+    --vanich-paper-pale-rgb: 240 235 224;   /* #f0ebe0 */
+
+    /* Lines / Borders */
+    --vanich-line-rgb: 231 220 195;         /* #e7dcc3 */
+    --vanich-line-soft-rgb: 226 219 206;    /* #e2dbce */
+    --vanich-line-warm-rgb: 232 223 207;    /* #e8dfcf */
+
+    /* Ink / Text */
+    --vanich-ink-rgb: 15 27 51;             /* #0f1b33 */
+    --vanich-ink-soft-rgb: 39 50 74;        /* #27324a */
+    --vanich-ink-brown-rgb: 58 36 20;       /* #3a2414 */
+
+    /* Muted / Slate / Light text on dark */
+    --vanich-mute-rgb: 91 97 116;           /* #5b6174 */
+    --vanich-mute-slate-rgb: 113 128 150;   /* #718096 */
+    --vanich-mute-mid-rgb: 98 112 141;      /* #62708d */
+    --vanich-mute-light-rgb: 138 150 163;   /* #8a96a3 */
+    --vanich-ice-rgb: 182 192 214;          /* #b6c0d6 */
+    --vanich-ice-soft-rgb: 170 182 208;     /* #aab6d0 */
+    --vanich-ice-dim-rgb: 127 138 166;      /* #7f8aa6 */
+    --vanich-steel-rgb: 141 155 181;        /* #8d9bb5 */
+    --vanich-pale-rgb: 201 211 232;         /* #c9d3e8 */
+    --vanich-frost-rgb: 219 227 245;        /* #dbe3f5 */
+
+    /* Solid CSS color aliases */
+    --vanich-navy: rgb(var(--vanich-navy-rgb));
+    --vanich-navy-deep: rgb(var(--vanich-navy-deep-rgb));
+    --vanich-gold: rgb(var(--vanich-gold-rgb));
+    --vanich-gold-light: rgb(var(--vanich-gold-light-rgb));
+    --vanich-red: rgb(var(--vanich-red-rgb));
+    --vanich-paper: rgb(var(--vanich-paper-rgb));
+    --vanich-line: rgb(var(--vanich-line-rgb));
+    --vanich-ink: rgb(var(--vanich-ink-rgb));
+    --vanich-mute: rgb(var(--vanich-mute-rgb));
+
+    /* Shadcn / Semantic Design Tokens */
+    --background: 43 54% 96%;        /* #fbf7ee */
+    --foreground: 222 55% 13%;       /* #0f1b33 */
+
+    --card: 0 0% 100%;               /* #ffffff */
     --card-foreground: 222 55% 13%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 222 55% 13%;
 
-    --primary: 220 70% 15%;          /* #0b1d3f Xanh Navy Hoàng Gia */
-    --primary-foreground: 0 0% 100%; /* Chữ trắng */
+    --primary: 220 70% 15%;          /* #0b1d3f */
+    --primary-foreground: 0 0% 100%;
     --primary-hover: 220 70% 12%;
     --primary-soft: 220 35% 94%;
 
-    --secondary: 220 66% 25%;        /* #16336a Xanh hỗ trợ */
+    --secondary: 220 66% 25%;        /* #16336a */
     --secondary-foreground: 0 0% 100%;
 
-    --accent: 41 53% 52%;            /* #c29a45 Vàng kim cát lồi */
+    --accent: 41 53% 52%;            /* #c29a45 */
     --accent-foreground: 220 70% 10%;
 
     --muted: 42 30% 92%;
-    --muted-foreground: 228 12% 41%; /* #5b6174 Chữ phụ */
+    --muted-foreground: 228 12% 41%; /* #5b6174 */
 
-    --destructive: 357 73% 37%;      /* #a3171e Đỏ chu sa ấn triện */
+    --destructive: 357 73% 37%;      /* #a3171e */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 42 42% 84%;            /* #e7dcc3 Đường chỉ cổ điển */
+    --border: 42 42% 84%;            /* #e7dcc3 */
     --input: 42 42% 84%;
     --ring: 41 53% 52%;
 
@@ -80,7 +160,9 @@
   }
 }
 
-/* Các Lớp Tiện Ích Giao Diện Hoàng Gia Tái Sử Dụng (Vanich UI Utilities) */
+/* =========================================================================
+   Các Lớp Tiện Ích Giao Diện Hoàng Gia Tái Sử Dụng (Vanich UI Utilities)
+   ========================================================================= */
 @layer components {
   /* Con dấu ấn triện */
   .seal-stamp {
@@ -93,11 +175,11 @@
 
   /* Nút bấm hoàng gia */
   .btn-royal {
-    @apply inline-flex items-center justify-center gap-3 bg-gradient-to-b from-[#c4252c] to-[#8f1218] text-white font-sans font-semibold text-xs uppercase tracking-[1.4px] px-7 py-3.5 border-0 transition-all cursor-pointer shadow-[0_8px_20px_rgba(163,23,30,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] hover:from-[#d12d34] hover:to-[#a3171e] hover:gap-4;
+    @apply inline-flex items-center justify-center gap-3 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white font-sans font-semibold text-xs uppercase tracking-[1.4px] px-7 py-3.5 border-0 transition-all cursor-pointer shadow-[0_8px_20px_rgba(163,23,30,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] hover:from-vanich-red-hover hover:to-vanich-red hover:gap-4;
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-3 bg-gradient-to-b from-[#f0d28a] via-[#c29a45] to-[#b08736] text-[#06122b] font-sans font-semibold text-xs uppercase tracking-[1.4px] px-7 py-3.5 border-0 transition-all cursor-pointer shadow-[0_6px_18px_rgba(194,154,69,0.35),inset_0_1px_0_rgba(255,255,255,0.4)] hover:opacity-95 hover:gap-4;
+    @apply inline-flex items-center justify-center gap-3 bg-gradient-to-b from-vanich-gold-light via-vanich-gold to-vanich-gold-hover text-vanich-navy-deep font-sans font-semibold text-xs uppercase tracking-[1.4px] px-7 py-3.5 border-0 transition-all cursor-pointer shadow-[0_6px_18px_rgba(194,154,69,0.35),inset_0_1px_0_rgba(255,255,255,0.4)] hover:opacity-95 hover:gap-4;
   }
 
   /* Thẻ Card 4 góc vàng chữ L (Corner accents) */
@@ -107,7 +189,7 @@
   .corner-accents::before,
   .corner-accents::after {
     content: '';
-    @apply absolute w-7 h-7 border-[3px] border-[#f0d28a] pointer-events-none;
+    @apply absolute w-7 h-7 border-[3px] border-vanich-gold-light pointer-events-none;
   }
   .corner-accents::before {
     @apply -left-0.5 -top-0.5 border-r-0 border-b-0;
@@ -122,7 +204,35 @@
   }
   .heading-royal::after {
     content: '';
-    @apply block w-14 h-[3px] bg-[#a3171e] mt-4;
+    @apply block w-14 h-[3px] bg-vanich-red mt-4;
+  }
+
+  /* Shared gradients & overlays */
+  .bg-vanich-hero-overlay {
+    background:
+      linear-gradient(100deg, rgba(6, 18, 43, 0.96) 18%, rgba(6, 18, 43, 0.72) 52%, rgba(6, 18, 43, 0.30) 100%),
+      linear-gradient(0deg, rgba(6, 18, 43, 0.85) 0%, transparent 40%);
+  }
+
+  .bg-vanich-about-hero {
+    background:
+      radial-gradient(800px 420px at 85% 10%, rgba(194, 154, 69, 0.22), transparent 60%),
+      radial-gradient(600px 400px at 0 100%, rgba(163, 23, 30, 0.32), transparent 60%),
+      linear-gradient(135deg, var(--vanich-navy-dark, #071530), #0f2a58 60%, var(--vanich-navy, #0b1d3f));
+  }
+
+  .bg-vanich-seal-gradient {
+    background: linear-gradient(160deg, rgb(var(--vanich-red-bright-rgb)), rgb(var(--vanich-red-dark-rgb)));
+  }
+
+  .text-stroke-gold {
+    -webkit-text-stroke: 1px rgba(194, 154, 69, 0.25);
+  }
+  .text-stroke-gold-soft {
+    -webkit-text-stroke: 1px rgba(194, 154, 69, 0.2);
+  }
+  .text-stroke-navy {
+    -webkit-text-stroke: 1px rgba(11, 29, 63, 0.07);
   }
 
   /* Animation Ken Burns cho Hero Background */
@@ -154,6 +264,27 @@
 }
 .animate-marquee {
   animation: marquee 28s linear infinite;
+}
+
+/* ── Network map animations (CatalogueNetworkSection) ─── */
+@keyframes netRun {
+  0%   { left: 0; opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes netRunV {
+  0%   { top: 0; opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes netFlow {
+  to { stroke-dashoffset: -60; }
+}
+@keyframes netPulse {
+  0%   { r: 6; opacity: 0.8; }
+  100% { r: 15; opacity: 0; }
 }
 
 /* ── Scroll-reveal: Ticker ───────────────────────────── */
@@ -190,7 +321,8 @@
     transform: none !important;
     transition: none !important;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .net-anim {
     animation: none !important;
   }
 }

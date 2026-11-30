@@ -237,7 +237,7 @@ export function PostListTable({
                       disabled={isRowUpdating}
                       onValueChange={(val) => handleChangeStatus(post, val as PostStatus)}
                     >
-                      <SelectTrigger className="h-8 text-xs w-[130px] border-[#e7dcc3] bg-white rounded-none">
+                      <SelectTrigger className="h-8 text-xs w-[130px] border-vanich-line bg-white rounded-none">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>

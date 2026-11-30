@@ -18,7 +18,7 @@ export function EyebrowBadge({
     return (
       <div
         className={cn(
-          "inline-block bg-gradient-to-r from-[#a3171e] to-[#7c1015] text-[#f0d28a] px-5 py-1.5 border border-[#f0d28a]/50 text-xs italic tracking-[1.5px] font-sans",
+          "inline-block bg-gradient-to-r from-vanich-red to-vanich-red-dark text-vanich-gold-light px-5 py-1.5 border border-vanich-gold-light/50 text-xs italic tracking-[1.5px] font-sans",
           className,
         )}
       >
@@ -28,7 +28,7 @@ export function EyebrowBadge({
     );
   }
 
-  const textColor = variant === "gold" ? "text-[#c29a45]" : "text-[#a3171e]";
+  const textColor = variant === "gold" ? "text-vanich-gold" : "text-vanich-red";
 
   return (
     <div

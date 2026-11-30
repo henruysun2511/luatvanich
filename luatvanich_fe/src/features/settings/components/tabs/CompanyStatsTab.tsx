@@ -50,7 +50,7 @@ export function CompanyStatsTab() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center p-12 text-xs text-[#718096]">
+      <div className="flex items-center justify-center p-12 text-xs text-vanich-mute-slate">
         <Loader2 className="size-4 animate-spin mr-2" /> Đang tải dữ liệu...
       </div>
     );
@@ -59,17 +59,17 @@ export function CompanyStatsTab() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* 1. Giới thiệu câu chuyện thương hiệu */}
-      <div className="border border-[#e7dcc3] bg-white p-5 rounded-none space-y-4">
-        <div className="pb-2 border-b border-[#e7dcc3]/60 flex items-center gap-2">
-          <Building2 className="size-4 text-[#85151b]" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b]">
+      <div className="border border-vanich-line bg-white p-5 rounded-none space-y-4">
+        <div className="pb-2 border-b border-vanich-line/60 flex items-center gap-2">
+          <Building2 className="size-4 text-vanich-red-deep" />
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep">
             Giới thiệu thương hiệu (Về chúng tôi)
           </h3>
         </div>
 
         <div className="space-y-4 font-sans">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#06122b]">
+            <label className="text-xs font-medium text-vanich-navy-deep">
               Đoạn giới thiệu Tiếng Việt (Hiển thị trang chủ)
             </label>
             <Textarea
@@ -82,7 +82,7 @@ export function CompanyStatsTab() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#06122b]">
+            <label className="text-xs font-medium text-vanich-navy-deep">
               Đoạn giới thiệu Tiếng Trung (中文简介)
             </label>
             <Textarea
@@ -97,57 +97,57 @@ export function CompanyStatsTab() {
       </div>
 
       {/* 2. Dãy số liệu ấn tượng */}
-      <div className="border border-[#e7dcc3] bg-white p-5 rounded-none space-y-4">
-        <div className="pb-2 border-b border-[#e7dcc3]/60 flex items-center gap-2">
-          <Award className="size-4 text-[#85151b]" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b]">
+      <div className="border border-vanich-line bg-white p-5 rounded-none space-y-4">
+        <div className="pb-2 border-b border-vanich-line/60 flex items-center gap-2">
+          <Award className="size-4 text-vanich-red-deep" />
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep">
             4 Con số ấn tượng trên Trang chủ (Numbers Ticker)
           </h3>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 font-sans">
-          <div className="space-y-1.5 p-3 border border-[#e7dcc3]/60 bg-[#fcfbf9]">
-            <label className="text-xs font-medium text-[#06122b]">Số năm kinh nghiệm</label>
+          <div className="space-y-1.5 p-3 border border-vanich-line/60 bg-vanich-paper-bright">
+            <label className="text-xs font-medium text-vanich-navy-deep">Số năm kinh nghiệm</label>
             <Input
               value={formData.stat_years}
               onChange={(e) => handleChange("stat_years", e.target.value)}
               placeholder="30 năm"
-              className="h-8 text-sm font-bold text-[#85151b] font-mono"
+              className="h-8 text-sm font-bold text-vanich-red-deep font-mono"
             />
-            <span className="text-[10px] text-[#718096]">Thành lập từ 1996 (30 năm kinh nghiệm)</span>
+            <span className="text-[10px] text-vanich-mute-slate">Thành lập từ 1996 (30 năm kinh nghiệm)</span>
           </div>
 
-          <div className="space-y-1.5 p-3 border border-[#e7dcc3]/60 bg-[#fcfbf9]">
-            <label className="text-xs font-medium text-[#06122b]">Hồ sơ & Trợ giúp</label>
+          <div className="space-y-1.5 p-3 border border-vanich-line/60 bg-vanich-paper-bright">
+            <label className="text-xs font-medium text-vanich-navy-deep">Hồ sơ & Trợ giúp</label>
             <Input
               value={formData.stat_cases}
               onChange={(e) => handleChange("stat_cases", e.target.value)}
               placeholder="4,000+"
-              className="h-8 text-sm font-bold text-[#85151b] font-mono"
+              className="h-8 text-sm font-bold text-vanich-red-deep font-mono"
             />
-            <span className="text-[10px] text-[#718096]">Lượt tư vấn & trợ giúp pháp lý</span>
+            <span className="text-[10px] text-vanich-mute-slate">Lượt tư vấn & trợ giúp pháp lý</span>
           </div>
 
-          <div className="space-y-1.5 p-3 border border-[#e7dcc3]/60 bg-[#fcfbf9]">
-            <label className="text-xs font-medium text-[#06122b]">Quy mô nhân sự</label>
+          <div className="space-y-1.5 p-3 border border-vanich-line/60 bg-vanich-paper-bright">
+            <label className="text-xs font-medium text-vanich-navy-deep">Quy mô nhân sự</label>
             <Input
               value={formData.stat_rate}
               onChange={(e) => handleChange("stat_rate", e.target.value)}
               placeholder="300+"
-              className="h-8 text-sm font-bold text-[#85151b] font-mono"
+              className="h-8 text-sm font-bold text-vanich-red-deep font-mono"
             />
-            <span className="text-[10px] text-[#718096]">Luật sư & chuyên gia pháp lý</span>
+            <span className="text-[10px] text-vanich-mute-slate">Luật sư & chuyên gia pháp lý</span>
           </div>
 
-          <div className="space-y-1.5 p-3 border border-[#e7dcc3]/60 bg-[#fcfbf9]">
-            <label className="text-xs font-medium text-[#06122b]">Đội ngũ song ngữ</label>
+          <div className="space-y-1.5 p-3 border border-vanich-line/60 bg-vanich-paper-bright">
+            <label className="text-xs font-medium text-vanich-navy-deep">Đội ngũ song ngữ</label>
             <Input
               value={formData.stat_bilingual}
               onChange={(e) => handleChange("stat_bilingual", e.target.value)}
               placeholder="100%"
-              className="h-8 text-sm font-bold text-[#85151b] font-mono"
+              className="h-8 text-sm font-bold text-vanich-red-deep font-mono"
             />
-            <span className="text-[10px] text-[#718096]">Luật sư thành thạo tiếng Trung</span>
+            <span className="text-[10px] text-vanich-mute-slate">Luật sư thành thạo tiếng Trung</span>
           </div>
         </div>
       </div>

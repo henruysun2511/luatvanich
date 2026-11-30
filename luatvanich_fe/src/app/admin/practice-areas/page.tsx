@@ -75,7 +75,7 @@ export default function PracticeAreasManagementPage() {
         description={
           <>
             Danh mục lĩnh vực pháp lý trọng điểm để phân nhóm các dịch vụ tư vấn của Luật Vạn Ích{" "}
-            <span className="font-hanzi text-[#c29a45] font-semibold hidden md:inline">
+            <span className="font-hanzi text-vanich-gold font-semibold hidden md:inline">
               &bull; 业务领域
             </span>
           </>
@@ -92,7 +92,7 @@ export default function PracticeAreasManagementPage() {
       />
 
       {/* Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-3 border border-[#e7dcc3] shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-3 border border-vanich-line shadow-xs">
         {/* Search */}
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />

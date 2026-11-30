@@ -200,7 +200,7 @@ export function HomepageContentTab() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center p-12 text-xs text-[#718096]">
+      <div className="flex items-center justify-center p-12 text-xs text-vanich-mute-slate">
         <Loader2 className="size-4 animate-spin mr-2" /> Đang tải cấu hình...
       </div>
     );
@@ -209,12 +209,12 @@ export function HomepageContentTab() {
   return (
     <form onSubmit={handleSubmit} className="space-y-8 pb-10">
       {/* Action Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 border border-[#e7dcc3] shadow-sm">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 border border-vanich-line shadow-sm">
         <div>
-          <h3 className="font-royal font-bold text-lg text-[#06122b]">
+          <h3 className="font-royal font-bold text-lg text-vanich-navy-deep">
             Cấu hình Từ điển, Quy trình &amp; Dải từ khóa
           </h3>
-          <p className="text-xs text-[#718096] mt-0.5">
+          <p className="text-xs text-vanich-mute-slate mt-0.5">
             Quản trị danh mục 10 thuật ngữ song ngữ, quy trình làm việc 4 bước và từ khóa chạy trên thanh Ticker.
           </p>
         </div>
@@ -239,11 +239,11 @@ export function HomepageContentTab() {
       </div>
 
       {/* 1. DẢI TỪ KHÓA CHẠY VÔ TẬN (MARQUEE TICKER) */}
-      <div className="bg-white border border-[#e7dcc3] p-6 space-y-4">
-        <div className="flex justify-between items-center pb-3 border-b border-[#e7dcc3]">
+      <div className="bg-white border border-vanich-line p-6 space-y-4">
+        <div className="flex justify-between items-center pb-3 border-b border-vanich-line">
           <div className="flex items-center gap-2.5">
-            <Sparkles className="size-4 text-[#85151b]" />
-            <h4 className="font-semibold text-sm text-[#06122b]">
+            <Sparkles className="size-4 text-vanich-red-deep" />
+            <h4 className="font-semibold text-sm text-vanich-navy-deep">
               Dải từ khóa chạy vô tận (Marquee Ticker)
             </h4>
           </div>
@@ -252,13 +252,13 @@ export function HomepageContentTab() {
             variant="outline"
             size="sm"
             onClick={handleAddMarquee}
-            className="text-xs h-8 border-[#c29a45] text-[#85151b] hover:bg-[#fbf7ee]"
+            className="text-xs h-8 border-vanich-gold text-vanich-red-deep hover:bg-vanich-paper"
           >
             <Plus className="size-3.5 mr-1" /> Thêm từ khóa
           </Button>
         </div>
 
-        <p className="text-xs text-[#718096]">
+        <p className="text-xs text-vanich-mute-slate">
           Các cặp từ khóa song ngữ Việt – Trung hiển thị lặp vô tận ở thanh màu đỏ đỉnh trang chủ.
         </p>
 
@@ -266,20 +266,20 @@ export function HomepageContentTab() {
           {marquee.map((item, idx) => (
             <div
               key={idx}
-              className="flex items-center gap-2 p-2.5 bg-[#fbf7ee] border border-[#e7dcc3]"
+              className="flex items-center gap-2 p-2.5 bg-vanich-paper border border-vanich-line"
             >
               <div className="flex-1 space-y-1.5">
                 <Input
                   value={item.vi}
                   onChange={(e) => handleMarqueeChange(idx, "vi", e.target.value)}
                   placeholder="Tiếng Việt (ví dụ: Hợp đồng)"
-                  className="h-7 text-xs bg-white rounded-none border-[#e7dcc3]"
+                  className="h-7 text-xs bg-white rounded-none border-vanich-line"
                 />
                 <Input
                   value={item.zh}
                   onChange={(e) => handleMarqueeChange(idx, "zh", e.target.value)}
                   placeholder="Tiếng Trung (ví dụ: 合同)"
-                  className="h-7 text-xs bg-white font-hanzi font-semibold text-[#85151b] rounded-none border-[#e7dcc3]"
+                  className="h-7 text-xs bg-white font-hanzi font-semibold text-vanich-red-deep rounded-none border-vanich-line"
                 />
               </div>
               <button
@@ -296,11 +296,11 @@ export function HomepageContentTab() {
       </div>
 
       {/* 2. TỪ ĐIỂN THUẬT NGỮ PHÁP LÝ VIỆT – TRUNG */}
-      <div className="bg-white border border-[#e7dcc3] p-6 space-y-4">
-        <div className="flex justify-between items-center pb-3 border-b border-[#e7dcc3]">
+      <div className="bg-white border border-vanich-line p-6 space-y-4">
+        <div className="flex justify-between items-center pb-3 border-b border-vanich-line">
           <div className="flex items-center gap-2.5">
-            <BookOpen className="size-4 text-[#85151b]" />
-            <h4 className="font-semibold text-sm text-[#06122b]">
+            <BookOpen className="size-4 text-vanich-red-deep" />
+            <h4 className="font-semibold text-sm text-vanich-navy-deep">
               Từ điển thuật ngữ pháp lý Việt – Trung (Legal Glossary)
             </h4>
           </div>
@@ -309,13 +309,13 @@ export function HomepageContentTab() {
             variant="outline"
             size="sm"
             onClick={handleAddGlossary}
-            className="text-xs h-8 border-[#c29a45] text-[#85151b] hover:bg-[#fbf7ee]"
+            className="text-xs h-8 border-vanich-gold text-vanich-red-deep hover:bg-vanich-paper"
           >
             <Plus className="size-3.5 mr-1" /> Thêm thuật ngữ
           </Button>
         </div>
 
-        <p className="text-xs text-[#718096]">
+        <p className="text-xs text-vanich-mute-slate">
           Quản lý danh sách 10 thuật ngữ song ngữ kèm phiên âm Pinyin và ghi chú lưu ý thực chiến của luật sư.
         </p>
 
@@ -323,49 +323,49 @@ export function HomepageContentTab() {
           {glossary.map((item, idx) => (
             <div
               key={idx}
-              className="p-3.5 bg-[#fcfbf9] border border-[#e7dcc3] grid grid-cols-1 lg:grid-cols-12 gap-3 items-center"
+              className="p-3.5 bg-vanich-paper-bright border border-vanich-line grid grid-cols-1 lg:grid-cols-12 gap-3 items-center"
             >
-              <div className="lg:col-span-1 text-center font-royal font-bold text-xs text-[#c29a45]">
+              <div className="lg:col-span-1 text-center font-royal font-bold text-xs text-vanich-gold">
                 #{idx + 1}
               </div>
 
               <div className="lg:col-span-3">
-                <label className="block text-[11px] text-[#718096] mb-1 font-medium">Tiếng Việt</label>
+                <label className="block text-[11px] text-vanich-mute-slate mb-1 font-medium">Tiếng Việt</label>
                 <Input
                   value={item.vi}
                   onChange={(e) => handleGlossaryChange(idx, "vi", e.target.value)}
                   placeholder="Thuật ngữ Tiếng Việt"
-                  className="h-8 text-xs bg-white rounded-none border-[#e7dcc3]"
+                  className="h-8 text-xs bg-white rounded-none border-vanich-line"
                 />
               </div>
 
               <div className="lg:col-span-2">
-                <label className="block text-[11px] text-[#718096] mb-1 font-medium">Tiếng Trung (Hán tự)</label>
+                <label className="block text-[11px] text-vanich-mute-slate mb-1 font-medium">Tiếng Trung (Hán tự)</label>
                 <Input
                   value={item.zh}
                   onChange={(e) => handleGlossaryChange(idx, "zh", e.target.value)}
                   placeholder="Chữ Hán"
-                  className="h-8 text-xs bg-white font-hanzi font-semibold text-[#85151b] rounded-none border-[#e7dcc3]"
+                  className="h-8 text-xs bg-white font-hanzi font-semibold text-vanich-red-deep rounded-none border-vanich-line"
                 />
               </div>
 
               <div className="lg:col-span-2">
-                <label className="block text-[11px] text-[#718096] mb-1 font-medium">Phiên âm Pinyin</label>
+                <label className="block text-[11px] text-vanich-mute-slate mb-1 font-medium">Phiên âm Pinyin</label>
                 <Input
                   value={item.pinyin}
                   onChange={(e) => handleGlossaryChange(idx, "pinyin", e.target.value)}
                   placeholder="Pinyin (ví dụ: hétong)"
-                  className="h-8 text-xs bg-white font-serif rounded-none border-[#e7dcc3]"
+                  className="h-8 text-xs bg-white font-serif rounded-none border-vanich-line"
                 />
               </div>
 
               <div className="lg:col-span-3">
-                <label className="block text-[11px] text-[#718096] mb-1 font-medium">Ghi chú nghiệp vụ luật sư</label>
+                <label className="block text-[11px] text-vanich-mute-slate mb-1 font-medium">Ghi chú nghiệp vụ luật sư</label>
                 <Input
                   value={item.note}
                   onChange={(e) => handleGlossaryChange(idx, "note", e.target.value)}
                   placeholder="Lưu ý pháp lý / điểm cốt lõi..."
-                  className="h-8 text-xs bg-white rounded-none border-[#e7dcc3]"
+                  className="h-8 text-xs bg-white rounded-none border-vanich-line"
                 />
               </div>
 
@@ -385,11 +385,11 @@ export function HomepageContentTab() {
       </div>
 
       {/* 3. QUY TRÌNH THỤ LÝ HỒ SƠ 4 BƯỚC */}
-      <div className="bg-white border border-[#e7dcc3] p-6 space-y-4">
-        <div className="flex justify-between items-center pb-3 border-b border-[#e7dcc3]">
+      <div className="bg-white border border-vanich-line p-6 space-y-4">
+        <div className="flex justify-between items-center pb-3 border-b border-vanich-line">
           <div className="flex items-center gap-2.5">
-            <GitBranch className="size-4 text-[#85151b]" />
-            <h4 className="font-semibold text-sm text-[#06122b]">
+            <GitBranch className="size-4 text-vanich-red-deep" />
+            <h4 className="font-semibold text-sm text-vanich-navy-deep">
               Quy trình thụ lý hồ sơ 4 bước (Legal Workflow)
             </h4>
           </div>
@@ -398,13 +398,13 @@ export function HomepageContentTab() {
             variant="outline"
             size="sm"
             onClick={handleAddWorkflow}
-            className="text-xs h-8 border-[#c29a45] text-[#85151b] hover:bg-[#fbf7ee]"
+            className="text-xs h-8 border-vanich-gold text-vanich-red-deep hover:bg-vanich-paper"
           >
             <Plus className="size-3.5 mr-1" /> Thêm bước quy trình
           </Button>
         </div>
 
-        <p className="text-xs text-[#718096]">
+        <p className="text-xs text-vanich-mute-slate">
           4 bước làm việc tiêu chuẩn minh bạch giúp khách hàng nắm rõ tiến độ vụ việc.
         </p>
 
@@ -412,10 +412,10 @@ export function HomepageContentTab() {
           {workflow.map((item, idx) => (
             <div
               key={idx}
-              className="p-4 bg-[#fbf7ee] border border-[#e7dcc3] relative space-y-3"
+              className="p-4 bg-vanich-paper border border-vanich-line relative space-y-3"
             >
               <div className="flex justify-between items-center">
-                <span className="font-royal font-bold text-sm text-[#85151b]">
+                <span className="font-royal font-bold text-sm text-vanich-red-deep">
                   Bước 0{idx + 1}
                 </span>
                 <button
@@ -430,43 +430,43 @@ export function HomepageContentTab() {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] text-[#718096] mb-1 font-medium">Thời gian</label>
+                  <label className="block text-[11px] text-vanich-mute-slate mb-1 font-medium">Thời gian</label>
                   <Input
                     value={item.time}
                     onChange={(e) => handleWorkflowChange(idx, "time", e.target.value)}
                     placeholder="Ví dụ: Ngày 1, Tuần 2"
-                    className="h-8 text-xs bg-white rounded-none border-[#e7dcc3]"
+                    className="h-8 text-xs bg-white rounded-none border-vanich-line"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#718096] mb-1 font-medium">Nhãn thẻ</label>
+                  <label className="block text-[11px] text-vanich-mute-slate mb-1 font-medium">Nhãn thẻ</label>
                   <Input
                     value={item.tag}
                     onChange={(e) => handleWorkflowChange(idx, "tag", e.target.value)}
                     placeholder="Ví dụ: Tiếp nhận, Rà soát"
-                    className="h-8 text-xs bg-white rounded-none border-[#e7dcc3]"
+                    className="h-8 text-xs bg-white rounded-none border-vanich-line"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#718096] mb-1 font-medium">Tiêu đề bước</label>
+                <label className="block text-[11px] text-vanich-mute-slate mb-1 font-medium">Tiêu đề bước</label>
                 <Input
                   value={item.title}
                   onChange={(e) => handleWorkflowChange(idx, "title", e.target.value)}
                   placeholder="Tiêu đề quy trình"
-                  className="h-8 text-xs bg-white font-medium rounded-none border-[#e7dcc3]"
+                  className="h-8 text-xs bg-white font-medium rounded-none border-vanich-line"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#718096] mb-1 font-medium">Mô tả công việc</label>
+                <label className="block text-[11px] text-vanich-mute-slate mb-1 font-medium">Mô tả công việc</label>
                 <Textarea
                   value={item.desc}
                   onChange={(e) => handleWorkflowChange(idx, "desc", e.target.value)}
                   placeholder="Mô tả các nội dung luật sư thực hiện..."
                   rows={2}
-                  className="text-xs bg-white rounded-none border-[#e7dcc3]"
+                  className="text-xs bg-white rounded-none border-vanich-line"
                 />
               </div>
             </div>

@@ -19,22 +19,22 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#e7dcc3]",
+        "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-vanich-line",
         className,
       )}
     >
       <div className="flex items-center gap-3">
         {Icon && (
-          <div className="size-10 rounded-none bg-[#06122b] text-[#f0d28a] flex items-center justify-center shrink-0 border border-[#c29a45]/40 shadow-xs">
+          <div className="size-10 rounded-none bg-vanich-navy-deep text-vanich-gold-light flex items-center justify-center shrink-0 border border-vanich-gold/40 shadow-xs">
             <Icon className="size-5" />
           </div>
         )}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold font-royal text-[#06122b] tracking-wide leading-tight">
+          <h1 className="text-xl sm:text-2xl font-bold font-royal text-vanich-navy-deep tracking-wide leading-tight">
             {title}
           </h1>
           {description && (
-            <p className="text-xs text-[#718096] mt-0.5 font-sans">
+            <p className="text-xs text-vanich-mute-slate mt-0.5 font-sans">
               {description}
             </p>
           )}

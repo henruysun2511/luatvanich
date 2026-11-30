@@ -73,22 +73,21 @@ export function CatalogueContactSection() {
           <div className="cc">
             <div>
               <h3>{CONTACT_SECTION_DATA.director.nameTitle}</h3>
-              <div style={{ color: "#b6c0d6" }}>
+              <div className="text-vanich-mute-ice">
                 {CONTACT_SECTION_DATA.director.role}
               </div>
               <div
-                className="big2"
+                className="big2 text-vanich-gold-light"
                 style={{
                   fontSize: "26px",
                   marginTop: "10px",
-                  color: "var(--gold2)",
                   fontFamily: "var(--d)",
                   fontWeight: 700,
                 }}
               >
                 {CONTACT_SECTION_DATA.director.phone}
               </div>
-              <div style={{ color: "#dbe3f5", fontSize: "14px" }}>
+              <div className="text-vanich-mute-frost text-[14px]">
                 {CONTACT_SECTION_DATA.director.wechatLine}
                 <br />
                 {CONTACT_SECTION_DATA.director.email}

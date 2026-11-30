@@ -93,7 +93,7 @@ export default function LawyersManagementPage() {
         description={
           <>
             Hồ sơ lý lịch, học vấn, kinh nghiệm và mạng lưới liên hệ của luật sư Vạn Ích{" "}
-            <span className="font-hanzi text-[#c29a45] font-semibold hidden md:inline">
+            <span className="font-hanzi text-vanich-gold font-semibold hidden md:inline">
               &bull; 律师团队
             </span>
           </>
@@ -110,7 +110,7 @@ export default function LawyersManagementPage() {
       />
 
       {/* Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-3 border border-[#e7dcc3] shadow-xs flex-wrap">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-3 border border-vanich-line shadow-xs flex-wrap">
         {/* Search */}
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />

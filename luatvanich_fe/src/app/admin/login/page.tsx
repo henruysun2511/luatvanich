@@ -8,7 +8,7 @@ export default function AdminLoginPage() {
   return (
     <Suspense fallback={<PageLoader />}>
       <GuestOnly>
-        <div className="relative min-h-screen flex items-center justify-center bg-[#06122b] overflow-hidden p-4">
+        <div className="relative min-h-screen flex items-center justify-center bg-vanich-navy-deep overflow-hidden p-4">
           {/* Họa tiết thủy ấn khổng lồ chữ Hán nền */}
           <div
             aria-hidden="true"
@@ -20,7 +20,7 @@ export default function AdminLoginPage() {
           {/* Vầng sáng hoàng gia trung tâm */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute w-[500px] h-[500px] rounded-full bg-radial from-[#c29a45]/10 via-transparent to-transparent blur-3xl -top-24 -right-24 z-0"
+            className="pointer-events-none absolute w-[500px] h-[500px] rounded-full bg-radial from-vanich-gold/10 via-transparent to-transparent blur-3xl -top-24 -right-24 z-0"
           />
 
           {/* Hộp đăng nhập trung tâm */}

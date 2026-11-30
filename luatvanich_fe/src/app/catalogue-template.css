@@ -4,17 +4,17 @@
    ========================================================================== */
 
 :root {
-  --navy: #0b1d3f;
-  --navy2: #16336a;
-  --deep: #06122b;
-  --gold: #c29a45;
-  --gold2: #f0d28a;
-  --red: #a3171e;
-  --red2: #7c1015;
-  --ink: #0f1b33;
-  --mute: #5b6174;
-  --paper: #fbf7ee;
-  --line: #e7dcc3;
+  --navy: rgb(var(--vanich-navy-rgb, 11 29 63));
+  --navy2: rgb(var(--vanich-navy-light-rgb, 22 51 106));
+  --deep: rgb(var(--vanich-navy-deep-rgb, 6 18 43));
+  --gold: rgb(var(--vanich-gold-rgb, 194 154 69));
+  --gold2: rgb(var(--vanich-gold-light-rgb, 240 210 138));
+  --red: rgb(var(--vanich-red-rgb, 163 23 30));
+  --red2: rgb(var(--vanich-red-dark-rgb, 124 16 21));
+  --ink: rgb(var(--vanich-ink-rgb, 15 27 51));
+  --mute: rgb(var(--vanich-mute-rgb, 91 97 116));
+  --paper: rgb(var(--vanich-paper-rgb, 251 247 238));
+  --line: rgb(var(--vanich-line-rgb, 231 220 195));
   --d: 'Cormorant Garamond', Georgia, serif;
   --s: 'Be Vietnam Pro', Arial, sans-serif;
   --c: 'Noto Serif SC', serif;

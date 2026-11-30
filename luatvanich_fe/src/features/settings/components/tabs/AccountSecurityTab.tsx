@@ -10,14 +10,14 @@ export function AccountSecurityTab() {
   return (
     <div className="space-y-6">
       {/* Sub tabs */}
-      <div className="flex border-b border-[#e7dcc3] gap-2">
+      <div className="flex border-b border-vanich-line gap-2">
         <button
           type="button"
           onClick={() => setSubTab("profile")}
           className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold border-b-2 transition-all -mb-px ${
             subTab === "profile"
-              ? "border-[#85151b] text-[#85151b]"
-              : "border-transparent text-[#718096] hover:text-[#06122b]"
+              ? "border-vanich-red-deep text-vanich-red-deep"
+              : "border-transparent text-vanich-mute-slate hover:text-vanich-navy-deep"
           }`}
         >
           <User className="size-3.5" />
@@ -29,8 +29,8 @@ export function AccountSecurityTab() {
           onClick={() => setSubTab("password")}
           className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold border-b-2 transition-all -mb-px ${
             subTab === "password"
-              ? "border-[#85151b] text-[#85151b]"
-              : "border-transparent text-[#718096] hover:text-[#06122b]"
+              ? "border-vanich-red-deep text-vanich-red-deep"
+              : "border-transparent text-vanich-mute-slate hover:text-vanich-navy-deep"
           }`}
         >
           <Shield className="size-3.5" />
@@ -39,15 +39,15 @@ export function AccountSecurityTab() {
       </div>
 
       {/* Sub Tab Content */}
-      <div className="border border-[#e7dcc3] bg-white p-6 rounded-none shadow-xs">
+      <div className="border border-vanich-line bg-white p-6 rounded-none shadow-xs">
         {subTab === "profile" ? (
           <div>
-            <div className="mb-5 pb-3 border-b border-[#e7dcc3]/60">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b] flex items-center gap-2">
-                <User className="size-4 text-[#85151b]" />
+            <div className="mb-5 pb-3 border-b border-vanich-line/60">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep flex items-center gap-2">
+                <User className="size-4 text-vanich-red-deep" />
                 Hồ sơ thông tin cá nhân
               </h3>
-              <p className="text-xs text-[#718096] mt-0.5">
+              <p className="text-xs text-vanich-mute-slate mt-0.5">
                 Cập nhật họ tên, email, số điện thoại và ảnh đại diện hiển thị trong hệ thống.
               </p>
             </div>
@@ -55,12 +55,12 @@ export function AccountSecurityTab() {
           </div>
         ) : (
           <div>
-            <div className="mb-5 pb-3 border-b border-[#e7dcc3]/60">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b] flex items-center gap-2">
-                <Shield className="size-4 text-[#85151b]" />
+            <div className="mb-5 pb-3 border-b border-vanich-line/60">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep flex items-center gap-2">
+                <Shield className="size-4 text-vanich-red-deep" />
                 Đổi mật khẩu tài khoản
               </h3>
-              <p className="text-xs text-[#718096] mt-0.5">
+              <p className="text-xs text-vanich-mute-slate mt-0.5">
                 Thiết lập mật khẩu mới an toàn để bảo vệ tài khoản quản trị viên.
               </p>
             </div>

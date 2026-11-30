@@ -112,7 +112,7 @@ export function ConsultationDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[95vw] sm:max-w-5xl lg:max-w-6xl max-h-[90vh] flex flex-col p-0 overflow-hidden">
         {/* Header */}
-        <DialogHeader className="p-5 border-b border-[#e7dcc3] bg-[#fbf7ee] shrink-0">
+        <DialogHeader className="p-5 border-b border-vanich-line bg-vanich-paper shrink-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <DialogTitle className="text-lg font-serif font-bold text-foreground flex items-center gap-2">
@@ -207,11 +207,11 @@ export function ConsultationDetailDialog({
             Không tìm thấy thông tin hồ sơ này.
           </div>
         ) : (
-          <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[#e7dcc3]">
+          <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-vanich-line">
             {/* CỘT TRÁI (7 Cột): Thông tin khách hàng & Nội dung yêu cầu */}
             <div className="md:col-span-7 p-5 space-y-5">
               {/* Box Thông tin liên hệ */}
-              <div className="bg-[#fcfbf9] p-4 rounded-none border border-[#e7dcc3] space-y-3">
+              <div className="bg-vanich-paper-bright p-4 rounded-none border border-vanich-line space-y-3">
                 <h3 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
                   <User className="size-3.5 text-primary" />
                   Thông tin người gửi yêu cầu
@@ -303,7 +303,7 @@ export function ConsultationDetailDialog({
 
               {/* Lĩnh vực & Luật sư yêu cầu */}
               {(detail.practiceAreaName || detail.lawyerName) && (
-                <div className="grid grid-cols-2 gap-3 text-xs bg-[#fcfbf9] p-3 rounded-none border border-[#e7dcc3]">
+                <div className="grid grid-cols-2 gap-3 text-xs bg-vanich-paper-bright p-3 rounded-none border border-vanich-line">
                   {detail.practiceAreaName && (
                     <div>
                       <span className="text-muted-foreground block text-[11px]">Lĩnh vực tư vấn:</span>
@@ -334,12 +334,12 @@ export function ConsultationDetailDialog({
                 </h3>
 
                 {detail.title && (
-                  <h4 className="font-semibold text-sm text-[#06122b] bg-[#fbf7ee] p-2 rounded-none border border-[#e7dcc3]">
+                  <h4 className="font-semibold text-sm text-vanich-navy-deep bg-vanich-paper p-2 rounded-none border border-vanich-line">
                     {detail.title}
                   </h4>
                 )}
 
-                <div className="p-3.5 rounded-none border border-[#e7dcc3] bg-[#fcfbf9] text-xs text-foreground leading-relaxed whitespace-pre-wrap max-h-56 overflow-y-auto">
+                <div className="p-3.5 rounded-none border border-vanich-line bg-vanich-paper-bright text-xs text-foreground leading-relaxed whitespace-pre-wrap max-h-56 overflow-y-auto">
                   {detail.content}
                 </div>
               </div>
@@ -356,7 +356,7 @@ export function ConsultationDetailDialog({
                     {detail.attachments.map((att) => (
                       <div
                         key={att.id}
-                        className="flex items-center justify-between p-2 px-3 rounded-none border border-[#e7dcc3] bg-[#fcfbf9] hover:bg-[#fbf7ee] transition-colors text-xs"
+                        className="flex items-center justify-between p-2 px-3 rounded-none border border-vanich-line bg-vanich-paper-bright hover:bg-vanich-paper transition-colors text-xs"
                       >
                         <div className="flex items-center gap-2 truncate">
                           <Paperclip className="size-3.5 text-muted-foreground shrink-0" />

@@ -100,14 +100,14 @@ export function SideRail() {
         }`}
       >
         <div
-          className="h-full bg-gradient-to-r from-[#a3171e] via-[#c29a45] to-[#f0d28a] transition-all duration-75"
+          className="h-full bg-gradient-to-r from-vanich-red via-vanich-gold to-vanich-gold-light transition-all duration-75"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
       {/* Thanh Rail bên trái (.rail) - hỗ trợ trượt ẩn/hiện */}
       <aside
-        className={`fixed left-0 top-0 bottom-0 w-[84px] bg-[#06122b] hidden lg:flex flex-col items-center justify-between py-[22px] z-40 border-r border-[#c29a45]/35 select-none transition-transform duration-300 ease-in-out ${
+        className={`fixed left-0 top-0 bottom-0 w-[84px] bg-vanich-navy-deep hidden lg:flex flex-col items-center justify-between py-[22px] z-40 border-r border-vanich-gold/35 select-none transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -135,12 +135,12 @@ export function SideRail() {
                 href={`/${lang}#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
                 className={`flex flex-col items-center gap-1.5 text-[10.5px] font-sans font-medium tracking-wider transition-colors ${
-                  activeSection === item.id ? "text-[#f0d28a]" : "text-[#7f8aa6] hover:text-[#f0d28a]"
+                  activeSection === item.id ? "text-vanich-gold-light" : "text-vanich-mute-ice-dim hover:text-vanich-gold-light"
                 }`}
               >
                 <i
                   className={`font-royal font-bold text-[15px] not-italic ${
-                    activeSection === item.id ? "border-b-2 border-[#c29a45] pb-0.5" : ""
+                    activeSection === item.id ? "border-b-2 border-vanich-gold pb-0.5" : ""
                   }`}
                 >
                   {item.num}
@@ -154,12 +154,12 @@ export function SideRail() {
         ) : (
           /* Nhãn trang dạng đứng và vạch cuộn dọc khi ở trang con (.rm) */
           <div className="flex-1 flex flex-col items-center justify-center gap-[18px] py-[26px]">
-            <span className="[writing-mode:vertical-rl] text-[#f0d28a] font-semibold text-[11px] font-sans tracking-[4px] uppercase select-none">
+            <span className="[writing-mode:vertical-rl] text-vanich-gold-light font-semibold text-[11px] font-sans tracking-[4px] uppercase select-none">
               {pageTitle}
             </span>
             <div className="flex-1 w-[2px] bg-white/15 relative min-h-[60px] rounded-full overflow-hidden">
               <i
-                className="absolute left-0 top-0 w-full bg-gradient-to-b from-[#f0d28a] to-[#a3171e] transition-all duration-75 not-italic"
+                className="absolute left-0 top-0 w-full bg-gradient-to-b from-vanich-gold-light to-vanich-red transition-all duration-75 not-italic"
                 style={{ height: `${scrollProgress}%` }}
               />
             </div>
@@ -172,7 +172,7 @@ export function SideRail() {
           onClick={toggleRail}
           aria-label="Thu gọn thanh rail"
           title="Thu gọn thanh rail"
-          className="w-[42px] h-[42px] flex items-center justify-center text-[#c29a45] hover:text-[#f0d28a] transition-colors cursor-pointer group"
+          className="w-[42px] h-[42px] flex items-center justify-center text-vanich-gold hover:text-vanich-gold-light transition-colors cursor-pointer group"
         >
           <PanelLeftClose className="size-6 group-hover:-translate-x-0.5 transition-transform" />
         </button>
@@ -185,7 +185,7 @@ export function SideRail() {
           onClick={toggleRail}
           aria-label="Mở rộng thanh rail"
           title="Mở rộng thanh rail"
-          className="fixed left-2 bottom-6 w-10 h-10 text-[#c29a45] hover:text-[#f0d28a] hidden lg:flex items-center justify-center z-50 transition-all cursor-pointer group hover:scale-110 drop-shadow-md"
+          className="fixed left-2 bottom-6 w-10 h-10 text-vanich-gold hover:text-vanich-gold-light hidden lg:flex items-center justify-center z-50 transition-all cursor-pointer group hover:scale-110 drop-shadow-md"
         >
           <PanelLeftOpen className="size-7 group-hover:translate-x-0.5 transition-transform" />
         </button>

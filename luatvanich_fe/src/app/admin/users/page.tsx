@@ -42,7 +42,7 @@ export default function UsersManagementPage() {
         description={
           <>
             Danh sách quản trị viên, luật sư, biên tập viên và phân bổ quyền truy cập hệ thống{" "}
-            <span className="font-hanzi text-[#c29a45] font-semibold hidden md:inline">
+            <span className="font-hanzi text-vanich-gold font-semibold hidden md:inline">
               &bull; 权限管理
             </span>
           </>

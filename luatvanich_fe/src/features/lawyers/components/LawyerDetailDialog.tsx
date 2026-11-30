@@ -66,7 +66,7 @@ export function LawyerDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[95vw] sm:max-w-4xl lg:max-w-5xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden">
         {/* Header */}
-        <DialogHeader className="p-6 pb-4 border-b border-[#e7dcc3] bg-[#fbf7ee] shrink-0">
+        <DialogHeader className="p-6 pb-4 border-b border-vanich-line bg-vanich-paper shrink-0">
           <div className="flex items-center justify-between gap-3 mr-6">
             <div className="flex items-center gap-2 flex-wrap">
               <DialogTitle className="text-base font-semibold">
@@ -92,7 +92,7 @@ export function LawyerDetailDialog({
             </div>
 
             {lawyer?.experienceYears && (
-              <span className="text-xs text-[#855e14] font-mono bg-[#fbf7ee] px-2 py-0.5 rounded-none border border-[#e7dcc3]">
+              <span className="text-xs text-vanich-gold-dark font-mono bg-vanich-paper px-2 py-0.5 rounded-none border border-vanich-line">
                 {lawyer.experienceYears} năm kinh nghiệm
               </span>
             )}
@@ -113,9 +113,9 @@ export function LawyerDetailDialog({
           ) : (
             <>
               {/* Khối Thông tin tổng quan (Ảnh thẻ 4:5 + Liên hệ) */}
-              <div className="flex flex-col sm:flex-row gap-5 p-4 rounded-none border border-[#e7dcc3] bg-[#fcfbf9] shadow-xs">
+              <div className="flex flex-col sm:flex-row gap-5 p-4 rounded-none border border-vanich-line bg-vanich-paper-bright shadow-xs">
                 {/* Ảnh thẻ 4:5 */}
-                <div className="w-28 h-36 rounded-none overflow-hidden border-2 border-[#c29a45]/40 bg-[#fbf7ee] shrink-0 relative shadow-xs">
+                <div className="w-28 h-36 rounded-none overflow-hidden border-2 border-vanich-gold/40 bg-vanich-paper shrink-0 relative shadow-xs">
                   {lawyer.avatarUrl ? (
                     <Image
                       src={lawyer.avatarUrl}
@@ -246,7 +246,7 @@ export function LawyerDetailDialog({
                   {currentTrans ? (
                     <>
                       {/* Chức vụ & Học vị */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs p-3.5 rounded-none border border-[#e7dcc3] bg-[#fbf7ee]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs p-3.5 rounded-none border border-vanich-line bg-vanich-paper">
                         {currentTrans.secondaryTitle && (
                           <div>
                             <span className="text-muted-foreground">Chức vụ kiêm nhiệm: </span>
@@ -269,7 +269,7 @@ export function LawyerDetailDialog({
 
                       {/* Tiểu sử chi tiết */}
                       {currentTrans.bio ? (
-                        <div className="border border-[#e7dcc3] rounded-none p-5 bg-[#fcfbf9]">
+                        <div className="border border-vanich-line rounded-none p-5 bg-vanich-paper-bright">
                           <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2.5">
                             Tiểu sử & Quá trình công tác
                           </h4>
@@ -278,14 +278,14 @@ export function LawyerDetailDialog({
                           </p>
                         </div>
                       ) : (
-                        <div className="p-4 text-center text-xs text-muted-foreground border border-dashed border-[#e7dcc3] rounded-none">
+                        <div className="p-4 text-center text-xs text-muted-foreground border border-dashed border-vanich-line rounded-none">
                           Chưa có tiểu sử giới thiệu cho ngôn ngữ này.
                         </div>
                       )}
 
                       {/* SEO Meta */}
                       {(currentTrans.metaTitle || currentTrans.metaDescription) && (
-                        <div className="rounded-none border border-[#e7dcc3] p-4 bg-[#fbf7ee] space-y-2">
+                        <div className="rounded-none border border-vanich-line p-4 bg-vanich-paper space-y-2">
                           <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
                             <ExternalLink className="size-3.5" /> Thẻ SEO Meta
                           </h4>
@@ -314,7 +314,7 @@ export function LawyerDetailDialog({
 
               {/* Danh sách Bằng cấp / Giải thưởng (Credentials) */}
               {lawyer.credentials && lawyer.credentials.length > 0 && (
-                <div className="space-y-3 pt-2 border-t border-[#e7dcc3]">
+                <div className="space-y-3 pt-2 border-t border-vanich-line">
                   <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider flex items-center gap-1.5">
                     <GraduationCap className="size-4 text-primary" /> Bằng cấp, Chứng chỉ & Thành tích
                   </h4>
@@ -332,7 +332,7 @@ export function LawyerDetailDialog({
                       return (
                         <div
                           key={cred.id || idx}
-                          className="flex items-start gap-3 p-3 rounded-none border border-[#e7dcc3] bg-[#fcfbf9] text-xs"
+                          className="flex items-start gap-3 p-3 rounded-none border border-vanich-line bg-vanich-paper-bright text-xs"
                         >
                           <div className="size-7 rounded-none bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
                             <CredIcon className="size-3.5" />

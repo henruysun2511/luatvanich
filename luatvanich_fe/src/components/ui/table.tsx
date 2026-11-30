@@ -5,7 +5,7 @@ const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement>
 >(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-auto rounded-none border border-[#e7dcc3] bg-white shadow-[0_14px_36px_rgba(11,29,63,0.07)]">
+  <div className="relative w-full overflow-auto rounded-none border border-vanich-line bg-white shadow-[0_14px_36px_rgba(11,29,63,0.07)]">
     <table
       ref={ref}
       className={cn("w-full caption-bottom text-sm border-collapse", className)}
@@ -22,7 +22,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "bg-gradient-to-r from-[#0a1a3a] to-[#122650] text-[#e6c984] border-b-[3px] border-b-[#a82025] select-none [&_tr]:border-b-0 [&_tr]:bg-transparent [&_tr:hover]:bg-transparent [&_[type=checkbox]]:border-[#e6c984]/60 [&_[type=checkbox]]:bg-white/10 [&_[type=checkbox]:checked]:bg-[#c29a45]",
+      "bg-gradient-to-r from-vanich-navy-card to-[#122650] text-[#e6c984] border-b-[3px] border-b-[#a82025] select-none [&_tr]:border-b-0 [&_tr]:bg-transparent [&_tr:hover]:bg-transparent [&_[type=checkbox]]:border-[#e6c984]/60 [&_[type=checkbox]]:bg-white/10 [&_[type=checkbox]:checked]:bg-vanich-gold",
       className,
     )}
     {...props}
@@ -36,7 +36,7 @@ const TableBody = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <tbody
     ref={ref}
-    className={cn("[&_tr:last-child]:border-0 divide-y divide-[#e7dcc3]/60", className)}
+    className={cn("[&_tr:last-child]:border-0 divide-y divide-vanich-line/60", className)}
     {...props}
   />
 ));
@@ -49,7 +49,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "border-b border-[#e7dcc3]/60 transition-colors bg-white hover:bg-[#fbf8ef] data-[state=selected]:bg-[#c29a45]/15",
+      "border-b border-vanich-line/60 transition-colors bg-white hover:bg-[#fbf8ef] data-[state=selected]:bg-vanich-gold/15",
       className,
     )}
     {...props}
@@ -79,7 +79,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      "px-5 py-4 align-middle text-sm text-[#0f1b33] [&:has([role=checkbox])]:pr-0",
+      "px-5 py-4 align-middle text-sm text-vanich-ink [&:has([role=checkbox])]:pr-0",
       className,
     )}
     {...props}

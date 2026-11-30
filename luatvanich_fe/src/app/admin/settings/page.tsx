@@ -46,7 +46,7 @@ export default function AdminSettingsPage() {
       />
 
       {/* 6 Tabs Navigation (Royal Style) */}
-      <div className="flex items-center gap-1 border-b border-[#e7dcc3] overflow-x-auto scrollbar-none font-sans">
+      <div className="flex items-center gap-1 border-b border-vanich-line overflow-x-auto scrollbar-none font-sans">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -59,14 +59,14 @@ export default function AdminSettingsPage() {
               className={cn(
                 "flex items-center gap-2 px-4 py-3 text-xs font-semibold border-b-2 transition-all whitespace-nowrap -mb-px select-none cursor-pointer",
                 isActive
-                  ? "border-[#85151b] text-[#85151b] bg-[#fbf7ee]"
-                  : "border-transparent text-[#718096] hover:text-[#06122b] hover:bg-[#fcfbf9]",
+                  ? "border-vanich-red-deep text-vanich-red-deep bg-vanich-paper"
+                  : "border-transparent text-vanich-mute-slate hover:text-vanich-navy-deep hover:bg-vanich-paper-bright",
               )}
             >
               <Icon
                 className={cn(
                   "size-4 shrink-0 transition-colors",
-                  isActive ? "text-[#85151b]" : "text-[#718096]",
+                  isActive ? "text-vanich-red-deep" : "text-vanich-mute-slate",
                 )}
               />
               <span>{tab.label}</span>

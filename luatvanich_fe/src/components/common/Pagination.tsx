@@ -57,15 +57,15 @@ export function Pagination({
   return (
     <div
       className={cn(
-        "flex flex-col sm:flex-row items-center justify-between gap-3 px-3 py-3.5 text-xs text-muted-foreground bg-white border border-[#e7dcc3] shadow-sm",
+        "flex flex-col sm:flex-row items-center justify-between gap-3 px-3 py-3.5 text-xs text-muted-foreground bg-white border border-vanich-line shadow-sm",
         className,
       )}
     >
       {/* Thông tin số lượng bản ghi */}
       <div className="select-none font-sans">
-        Hiển thị <span className="font-semibold text-[#06122b]">{startItem}</span> -{" "}
-        <span className="font-semibold text-[#06122b]">{endItem}</span> trên tổng số{" "}
-        <span className="font-semibold text-[#06122b]">{total}</span> {itemLabel}
+        Hiển thị <span className="font-semibold text-vanich-navy-deep">{startItem}</span> -{" "}
+        <span className="font-semibold text-vanich-navy-deep">{endItem}</span> trên tổng số{" "}
+        <span className="font-semibold text-vanich-navy-deep">{total}</span> {itemLabel}
       </div>
 
       <div className="flex items-center gap-3">
@@ -77,10 +77,10 @@ export function Pagination({
               value={limit.toString()}
               onValueChange={(val) => onLimitChange(Number(val))}
             >
-              <SelectTrigger className="h-8 w-18 text-xs border-[#e7dcc3] focus:border-[#c29a45] bg-white rounded-none">
+              <SelectTrigger className="h-8 w-18 text-xs border-vanich-line focus:border-vanich-gold bg-white rounded-none">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="rounded-none border-[#e7dcc3]">
+              <SelectContent className="rounded-none border-vanich-line">
                 {pageSizeOptions.map((size) => (
                   <SelectItem key={size} value={size.toString()} className="text-xs">
                     {size} / trang
@@ -97,7 +97,7 @@ export function Pagination({
             <Button
               variant="outline"
               size="icon"
-              className="h-8 w-8 border-[#e7dcc3] hover:bg-[#fbf7ee] text-[#06122b] disabled:opacity-40"
+              className="h-8 w-8 border-vanich-line hover:bg-vanich-paper text-vanich-navy-deep disabled:opacity-40"
               onClick={() => onPageChange(1)}
               disabled={!hasPrev}
               title="Trang đầu"
@@ -109,7 +109,7 @@ export function Pagination({
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8 border-[#e7dcc3] hover:bg-[#fbf7ee] text-[#06122b] disabled:opacity-40"
+            className="h-8 w-8 border-vanich-line hover:bg-vanich-paper text-vanich-navy-deep disabled:opacity-40"
             onClick={() => onPageChange(page - 1)}
             disabled={!hasPrev}
             title="Trang trước"
@@ -118,14 +118,14 @@ export function Pagination({
           </Button>
 
           {/* Hiển thị số trang hiện tại */}
-          <div className="px-2.5 py-1 text-xs font-semibold bg-[#06122b] text-[#f0d28a] border border-[#c29a45]/50 select-none shadow-xs">
+          <div className="px-2.5 py-1 text-xs font-semibold bg-vanich-navy-deep text-vanich-gold-light border border-vanich-gold/50 select-none shadow-xs">
             Trang {page} / {totalPages || 1}
           </div>
 
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8 border-[#e7dcc3] hover:bg-[#fbf7ee] text-[#06122b] disabled:opacity-40"
+            className="h-8 w-8 border-vanich-line hover:bg-vanich-paper text-vanich-navy-deep disabled:opacity-40"
             onClick={() => onPageChange(page + 1)}
             disabled={!hasNext}
             title="Trang tiếp"
@@ -137,7 +137,7 @@ export function Pagination({
             <Button
               variant="outline"
               size="icon"
-              className="h-8 w-8 border-[#e7dcc3] hover:bg-[#fbf7ee] text-[#06122b] disabled:opacity-40"
+              className="h-8 w-8 border-vanich-line hover:bg-vanich-paper text-vanich-navy-deep disabled:opacity-40"
               onClick={() => onPageChange(totalPages)}
               disabled={!hasNext}
               title="Trang cuối"

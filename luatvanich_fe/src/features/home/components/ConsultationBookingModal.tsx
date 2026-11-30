@@ -96,17 +96,17 @@ export function ConsultationBookingModal({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-w-lg bg-[#fbf7ee] border border-[#c29a45]/40 text-[#0f1b33] p-6 sm:p-8">
+      <DialogContent className="max-w-lg bg-vanich-paper border border-vanich-gold/40 text-vanich-ink p-6 sm:p-8">
         <DialogHeader className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="font-hanzi font-bold text-xs text-[#a3171e] tracking-[2px] uppercase">
+            <span className="font-hanzi font-bold text-xs text-vanich-red tracking-[2px] uppercase">
               {isZh ? "广西万益律师事务所 · 涉外预约" : "VẠN ÍCH · LIÊN HỆ TƯ VẤN"}
             </span>
           </div>
-          <DialogTitle className="font-royal text-2xl sm:text-3xl font-bold text-[#0b1d3f] tracking-wide">
+          <DialogTitle className="font-royal text-2xl sm:text-3xl font-bold text-vanich-navy tracking-wide">
             {isZh ? "预约中越双语律师咨询" : "Đặt lịch tư vấn với Luật sư"}
           </DialogTitle>
-          <DialogDescription className="text-xs sm:text-sm text-[#5b6174] leading-relaxed">
+          <DialogDescription className="text-xs sm:text-sm text-vanich-mute leading-relaxed">
             {isZh
               ? "请填写您的联系信息，万益资深涉外律师将严格保密并尽快为您提供专业法律建议。"
               : "Vui lòng để lại thông tin, Luật sư phụ trách của Vạn Ích sẽ bảo mật tuyệt đối và liên hệ lại với bạn trong thời gian sớm nhất."}
@@ -118,16 +118,16 @@ export function ConsultationBookingModal({
             <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="size-8" />
             </div>
-            <h3 className="font-royal text-xl font-bold text-[#0b1d3f]">
+            <h3 className="font-royal text-xl font-bold text-vanich-navy">
               {isZh ? "预约已成功提交" : "Gửi yêu cầu thành công"}
             </h3>
-            <p className="text-sm text-[#5b6174] max-w-sm mx-auto leading-relaxed">
+            <p className="text-sm text-vanich-mute max-w-sm mx-auto leading-relaxed">
               {successMessage}
             </p>
             <button
               type="button"
               onClick={() => handleClose(false)}
-              className="mt-4 px-6 py-2.5 bg-[#0b1d3f] text-white text-xs font-semibold tracking-wider uppercase hover:bg-[#16336a] transition-colors"
+              className="mt-4 px-6 py-2.5 bg-vanich-navy text-white text-xs font-semibold tracking-wider uppercase hover:bg-vanich-navy-light transition-colors"
             >
               {isZh ? "关闭窗口" : "Đóng cửa sổ"}
             </button>
@@ -136,9 +136,9 @@ export function ConsultationBookingModal({
           <form onSubmit={handleSubmit} className="space-y-4 mt-2">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-medium text-[#0b1d3f] mb-1">
+                <label className="block text-xs font-medium text-vanich-navy mb-1">
                   {isZh ? "您的姓名" : "Họ và tên"}{" "}
-                  <span className="text-[#a3171e]">*</span>
+                  <span className="text-vanich-red">*</span>
                 </label>
                 <input
                   type="text"
@@ -147,14 +147,14 @@ export function ConsultationBookingModal({
                   value={formData.fullName}
                   onChange={handleInputChange}
                   placeholder={isZh ? "例：李总 / 张经理" : "VD: Nguyễn Văn A"}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#e7dcc3] text-sm text-[#0f1b33] placeholder:text-stone-400 focus:outline-none focus:border-[#c29a45] transition-colors"
+                  className="w-full px-3.5 py-2.5 bg-white border border-vanich-line text-sm text-vanich-ink placeholder:text-stone-400 focus:outline-none focus:border-vanich-gold transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#0b1d3f] mb-1">
+                <label className="block text-xs font-medium text-vanich-navy mb-1">
                   {isZh ? "电话 / 微信" : "Số điện thoại / Zalo / WeChat"}{" "}
-                  <span className="text-[#a3171e]">*</span>
+                  <span className="text-vanich-red">*</span>
                 </label>
                 <input
                   type="text"
@@ -163,14 +163,14 @@ export function ConsultationBookingModal({
                   value={formData.phone}
                   onChange={handleInputChange}
                   placeholder={isZh ? "例：+86 138... / 微信号" : "VD: 0912 345 678"}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#e7dcc3] text-sm text-[#0f1b33] placeholder:text-stone-400 focus:outline-none focus:border-[#c29a45] transition-colors"
+                  className="w-full px-3.5 py-2.5 bg-white border border-vanich-line text-sm text-vanich-ink placeholder:text-stone-400 focus:outline-none focus:border-vanich-gold transition-colors"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-medium text-[#0b1d3f] mb-1">
+                <label className="block text-xs font-medium text-vanich-navy mb-1">
                   Email ({isZh ? "选填" : "Không bắt buộc"})
                 </label>
                 <input
@@ -179,19 +179,19 @@ export function ConsultationBookingModal({
                   value={formData.email}
                   onChange={handleInputChange}
                   placeholder="contact@company.com"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#e7dcc3] text-sm text-[#0f1b33] placeholder:text-stone-400 focus:outline-none focus:border-[#c29a45] transition-colors"
+                  className="w-full px-3.5 py-2.5 bg-white border border-vanich-line text-sm text-vanich-ink placeholder:text-stone-400 focus:outline-none focus:border-vanich-gold transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#0b1d3f] mb-1">
+                <label className="block text-xs font-medium text-vanich-navy mb-1">
                   {isZh ? "咨询领域" : "Lĩnh vực cần tư vấn"}
                 </label>
                 <select
                   name="practiceArea"
                   value={formData.practiceArea}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#e7dcc3] text-sm text-[#0f1b33] focus:outline-none focus:border-[#c29a45] transition-colors"
+                  className="w-full px-3.5 py-2.5 bg-white border border-vanich-line text-sm text-vanich-ink focus:outline-none focus:border-vanich-gold transition-colors"
                 >
                   <option value="fdi">
                     {isZh ? "外商直接投资 (FDI)" : "Đầu tư nước ngoài (FDI)"}
@@ -216,7 +216,7 @@ export function ConsultationBookingModal({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#0b1d3f] mb-1">
+              <label className="block text-xs font-medium text-vanich-navy mb-1">
                 {isZh ? "案件简述 / 咨询内容" : "Nội dung cần tư vấn sơ bộ"}
               </label>
               <textarea
@@ -229,20 +229,20 @@ export function ConsultationBookingModal({
                     ? "请简要阐述您遇到的法律问题、项目背景或预期目标..."
                     : "Mô tả ngắn gọn về tình huống pháp lý hoặc câu hỏi của bạn..."
                 }
-                className="w-full px-3.5 py-2 bg-white border border-[#e7dcc3] text-sm text-[#0f1b33] placeholder:text-stone-400 focus:outline-none focus:border-[#c29a45] transition-colors resize-none"
+                className="w-full px-3.5 py-2 bg-white border border-vanich-line text-sm text-vanich-ink placeholder:text-stone-400 focus:outline-none focus:border-vanich-gold transition-colors resize-none"
               />
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 text-xs text-[#5b6174]">
-                <ShieldCheck className="size-4 text-[#c29a45] shrink-0" />
+              <div className="flex items-center gap-1.5 text-xs text-vanich-mute">
+                <ShieldCheck className="size-4 text-vanich-gold shrink-0" />
                 <span>{isZh ? "信息严格保密" : "Bảo mật thông tin tuyệt đối"}</span>
               </div>
 
               <button
                 type="submit"
                 disabled={createConsultation.isPending}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#c4252c] to-[#8f1218] text-white font-sans font-semibold text-xs tracking-wider uppercase px-6 py-3 shadow-[0_4px_14px_rgba(163,23,30,0.3)] hover:shadow-lg transition-all disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white font-sans font-semibold text-xs tracking-wider uppercase px-6 py-3 shadow-[0_4px_14px_rgba(163,23,30,0.3)] hover:shadow-lg transition-all disabled:opacity-50"
               >
                 {createConsultation.isPending ? (
                   <>

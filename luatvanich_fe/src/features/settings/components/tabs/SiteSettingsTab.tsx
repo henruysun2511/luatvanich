@@ -110,7 +110,7 @@ export function SiteSettingsTab() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center p-12 text-xs text-[#718096]">
+      <div className="flex items-center justify-center p-12 text-xs text-vanich-mute-slate">
         <Loader2 className="size-4 animate-spin mr-2" /> Đang tải cấu hình...
       </div>
     );
@@ -119,17 +119,17 @@ export function SiteSettingsTab() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* 1. Slogan & Nhận diện cốt lõi */}
-      <div className="border border-[#e7dcc3] bg-white p-5 rounded-none space-y-4">
-        <div className="pb-2 border-b border-[#e7dcc3]/60 flex items-center gap-2">
-          <Sparkles className="size-4 text-[#85151b]" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b]">
+      <div className="border border-vanich-line bg-white p-5 rounded-none space-y-4">
+        <div className="pb-2 border-b border-vanich-line/60 flex items-center gap-2">
+          <Sparkles className="size-4 text-vanich-red-deep" />
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep">
             Khẩu hiệu thương hiệu & Slogan (Song ngữ)
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Slogan Tiếng Việt (Header & Hero)</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Slogan Tiếng Việt (Header & Hero)</label>
             <Input
               value={formData.brand_slogan_vi}
               onChange={(e) => handleChange("brand_slogan_vi", e.target.value)}
@@ -139,7 +139,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Slogan Tiếng Trung (中文标语)</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Slogan Tiếng Trung (中文标语)</label>
             <Input
               value={formData.brand_slogan_zh}
               onChange={(e) => handleChange("brand_slogan_zh", e.target.value)}
@@ -151,17 +151,17 @@ export function SiteSettingsTab() {
       </div>
 
       {/* 2. Thông tin liên hệ & Hotline */}
-      <div className="border border-[#e7dcc3] bg-white p-5 rounded-none space-y-4">
-        <div className="pb-2 border-b border-[#e7dcc3]/60 flex items-center gap-2">
-          <Phone className="size-4 text-[#85151b]" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b]">
+      <div className="border border-vanich-line bg-white p-5 rounded-none space-y-4">
+        <div className="pb-2 border-b border-vanich-line/60 flex items-center gap-2">
+          <Phone className="size-4 text-vanich-red-deep" />
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep">
             Thông tin liên hệ & Hotline
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Hotline Việt Nam (Tổng đài)</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Hotline Việt Nam (Tổng đài)</label>
             <Input
               value={formData.hotline_vn}
               onChange={(e) => handleChange("hotline_vn", e.target.value)}
@@ -171,7 +171,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Hotline Trung Quốc (Nam Ninh)</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Hotline Trung Quốc (Nam Ninh)</label>
             <Input
               value={formData.hotline_cn}
               onChange={(e) => handleChange("hotline_cn", e.target.value)}
@@ -181,7 +181,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Người phụ trách liên hệ (Luật sư)</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Người phụ trách liên hệ (Luật sư)</label>
             <Input
               value={formData.contact_person}
               onChange={(e) => handleChange("contact_person", e.target.value)}
@@ -191,7 +191,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Di động / Zalo / WeChat tiếp nhận</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Di động / Zalo / WeChat tiếp nhận</label>
             <Input
               value={formData.hotline_mobile_cn}
               onChange={(e) => handleChange("hotline_mobile_cn", e.target.value)}
@@ -201,7 +201,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Email tiếp nhận hồ sơ tư vấn</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Email tiếp nhận hồ sơ tư vấn</label>
             <Input
               type="email"
               value={formData.email_contact}
@@ -212,7 +212,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Thời gian làm việc hiển thị</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Thời gian làm việc hiển thị</label>
             <Input
               value={formData.working_hours}
               onChange={(e) => handleChange("working_hours", e.target.value)}
@@ -224,17 +224,17 @@ export function SiteSettingsTab() {
       </div>
 
       {/* 3. Địa chỉ & Pháp lý văn phòng Hà Nội */}
-      <div className="border border-[#e7dcc3] bg-white p-5 rounded-none space-y-4">
-        <div className="pb-2 border-b border-[#e7dcc3]/60 flex items-center gap-2">
-          <Building2 className="size-4 text-[#85151b]" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b]">
+      <div className="border border-vanich-line bg-white p-5 rounded-none space-y-4">
+        <div className="pb-2 border-b border-vanich-line/60 flex items-center gap-2">
+          <Building2 className="size-4 text-vanich-red-deep" />
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep">
             Địa chỉ & Pháp lý Văn phòng Hà Nội
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5 md:col-span-2 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Địa chỉ trụ sở Hà Nội (Tiếng Việt - Footer & Liên hệ)</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Địa chỉ trụ sở Hà Nội (Tiếng Việt - Footer & Liên hệ)</label>
             <Input
               value={formData.address_hq}
               onChange={(e) => handleChange("address_hq", e.target.value)}
@@ -244,7 +244,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 md:col-span-2 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Địa chỉ trụ sở Hà Nội (Tiếng Trung - 中文地址)</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Địa chỉ trụ sở Hà Nội (Tiếng Trung - 中文地址)</label>
             <Input
               value={formData.address_hq_zh}
               onChange={(e) => handleChange("address_hq_zh", e.target.value)}
@@ -254,7 +254,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 md:col-span-2 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Chỉ dẫn đường đi & Vị trí nhận diện</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Chỉ dẫn đường đi & Vị trí nhận diện</label>
             <Input
               value={formData.address_directions}
               onChange={(e) => handleChange("address_directions", e.target.value)}
@@ -264,7 +264,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Giấy phép hoạt động tại Việt Nam</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Giấy phép hoạt động tại Việt Nam</label>
             <Input
               value={formData.license_number}
               onChange={(e) => handleChange("license_number", e.target.value)}
@@ -274,7 +274,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Hãng luật chủ quản (Tổng sở Trung Quốc)</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Hãng luật chủ quản (Tổng sở Trung Quốc)</label>
             <Input
               value={formData.parent_firm_name}
               onChange={(e) => handleChange("parent_firm_name", e.target.value)}
@@ -286,17 +286,17 @@ export function SiteSettingsTab() {
       </div>
 
       {/* 2. Kênh kết nối & Mạng xã hội */}
-      <div className="border border-[#e7dcc3] bg-white p-5 rounded-none space-y-4">
-        <div className="pb-2 border-b border-[#e7dcc3]/60 flex items-center gap-2">
-          <QrCode className="size-4 text-[#85151b]" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b]">
+      <div className="border border-vanich-line bg-white p-5 rounded-none space-y-4">
+        <div className="pb-2 border-b border-vanich-line/60 flex items-center gap-2">
+          <QrCode className="size-4 text-vanich-red-deep" />
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep">
             WeChat, Zalo & Mạng xã hội
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">WeChat ID chính thức</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">WeChat ID chính thức</label>
             <Input
               value={formData.wechat_id}
               onChange={(e) => handleChange("wechat_id", e.target.value)}
@@ -306,21 +306,21 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Ảnh mã QR WeChat</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Ảnh mã QR WeChat</label>
             <div className="flex items-center gap-3">
               {formData.wechat_qr_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={formData.wechat_qr_url}
                   alt="WeChat QR"
-                  className="size-10 object-contain border border-[#e7dcc3] bg-[#fcfbf9]"
+                  className="size-10 object-contain border border-vanich-line bg-vanich-paper-bright"
                 />
               ) : (
-                <div className="size-10 border border-dashed border-[#e7dcc3] flex items-center justify-center text-[10px] text-[#718096]">
+                <div className="size-10 border border-dashed border-vanich-line flex items-center justify-center text-[10px] text-vanich-mute-slate">
                   Chưa có
                 </div>
               )}
-              <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#e7dcc3] bg-[#fbf7ee] text-[#06122b] hover:bg-[#e7dcc3]/50 transition-colors">
+              <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-vanich-line bg-vanich-paper text-vanich-navy-deep hover:bg-vanich-line/50 transition-colors">
                 <Upload className="size-3.5" />
                 <span>{uploadingQr ? "Đang tải..." : "Tải mã QR mới"}</span>
                 <input
@@ -335,7 +335,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Link Zalo Official Account</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Link Zalo Official Account</label>
             <Input
               value={formData.zalo_url}
               onChange={(e) => handleChange("zalo_url", e.target.value)}
@@ -345,7 +345,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans">
-            <label className="text-xs font-medium text-[#06122b]">Link Fanpage Facebook</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Link Fanpage Facebook</label>
             <Input
               value={formData.facebook_url}
               onChange={(e) => handleChange("facebook_url", e.target.value)}
@@ -355,7 +355,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5 font-sans md:col-span-2">
-            <label className="text-xs font-medium text-[#06122b]">Link Kênh YouTube</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Link Kênh YouTube</label>
             <Input
               value={formData.youtube_url}
               onChange={(e) => handleChange("youtube_url", e.target.value)}
@@ -367,17 +367,17 @@ export function SiteSettingsTab() {
       </div>
 
       {/* 3. SEO & Mã nhúng Tracking */}
-      <div className="border border-[#e7dcc3] bg-white p-5 rounded-none space-y-4">
-        <div className="pb-2 border-b border-[#e7dcc3]/60 flex items-center gap-2">
-          <Globe className="size-4 text-[#85151b]" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b]">
+      <div className="border border-vanich-line bg-white p-5 rounded-none space-y-4">
+        <div className="pb-2 border-b border-vanich-line/60 flex items-center gap-2">
+          <Globe className="size-4 text-vanich-red-deep" />
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep">
             SEO Mặc định & Mã đo lường (Tracking)
           </h3>
         </div>
 
         <div className="space-y-3 font-sans">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#06122b]">Meta Title trang chủ mặc định</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Meta Title trang chủ mặc định</label>
             <Input
               value={formData.seo_meta_title}
               onChange={(e) => handleChange("seo_meta_title", e.target.value)}
@@ -387,7 +387,7 @@ export function SiteSettingsTab() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#06122b]">Meta Description mặc định</label>
+            <label className="text-xs font-medium text-vanich-navy-deep">Meta Description mặc định</label>
             <Input
               value={formData.seo_meta_description}
               onChange={(e) => handleChange("seo_meta_description", e.target.value)}
@@ -398,7 +398,7 @@ export function SiteSettingsTab() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#06122b]">Google Analytics ID (GA4)</label>
+              <label className="text-xs font-medium text-vanich-navy-deep">Google Analytics ID (GA4)</label>
               <Input
                 value={formData.script_ga_id}
                 onChange={(e) => handleChange("script_ga_id", e.target.value)}
@@ -408,7 +408,7 @@ export function SiteSettingsTab() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#06122b]">Facebook Pixel ID</label>
+              <label className="text-xs font-medium text-vanich-navy-deep">Facebook Pixel ID</label>
               <Input
                 value={formData.script_pixel_id}
                 onChange={(e) => handleChange("script_pixel_id", e.target.value)}

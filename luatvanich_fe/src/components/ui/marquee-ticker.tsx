@@ -31,13 +31,13 @@ export function MarqueeTicker() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="ticker-reveal relative z-10 overflow-hidden whitespace-nowrap select-none border-y border-[#c29a45] py-3 bg-gradient-to-r from-[#7c1015] via-[#a3171e] to-[#7c1015] text-white"
+      className="ticker-reveal relative z-10 overflow-hidden whitespace-nowrap select-none border-y border-vanich-gold py-3 bg-gradient-to-r from-vanich-red-dark via-vanich-red to-vanich-red-dark text-white"
     >
       <div className="inline-block animate-marquee font-sans font-semibold text-xs sm:text-sm tracking-[1.5px] uppercase">
         {combined.map((item, idx) => (
           <span key={idx} className="mx-6 sm:mx-8">
             {item.vi}
-            <b className="font-bold ml-2 text-[#f0d28a]" style={{ fontFamily: "'Noto Serif SC', serif" }}>
+            <b className="font-bold ml-2 text-vanich-gold-light" style={{ fontFamily: "'Noto Serif SC', serif" }}>
               {item.zh}
             </b>
           </span>

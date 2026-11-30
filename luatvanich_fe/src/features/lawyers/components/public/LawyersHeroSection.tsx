@@ -23,23 +23,23 @@ export function LawyersHeroSection({ lang }: LawyersHeroSectionProps) {
 
       <div className="max-w-[1180px] mx-auto px-6 sm:px-10 relative z-10 pt-11 pb-16 lg:pb-[70px]">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2.5 flex-wrap text-[13px] text-[#aab6d0] mb-[34px] font-sans" aria-label="Breadcrumb">
-          <Link href={`/${lang}`} className="hover:text-[#f0d28a] transition-colors">
+        <nav className="flex items-center gap-2.5 flex-wrap text-[13px] text-vanich-mute-ice-soft mb-[34px] font-sans" aria-label="Breadcrumb">
+          <Link href={`/${lang}`} className="hover:text-vanich-gold-light transition-colors">
             {isZh ? "首页" : "Trang chủ"}
           </Link>
           <span className="opacity-50">/</span>
-          <Link href={`/${lang}/about`} className="hover:text-[#f0d28a] transition-colors">
+          <Link href={`/${lang}/about`} className="hover:text-vanich-gold-light transition-colors">
             {isZh ? "关于我们" : "Giới thiệu"}
           </Link>
           <span className="opacity-50">/</span>
-          <b className="font-normal text-[#f0d28a]">
+          <b className="font-normal text-vanich-gold-light">
             {isZh ? "律师名录" : "Danh sách luật sư"}
           </b>
         </nav>
 
         {/* Nội dung Banner */}
         <div className="max-w-[840px]">
-          <div className="text-[12px] font-sans font-medium tracking-[3px] uppercase text-[#f0d28a] flex items-center">
+          <div className="text-[12px] font-sans font-medium tracking-[3px] uppercase text-vanich-gold-light flex items-center">
             <b className="font-chinese font-bold text-[15px] tracking-[4px] mr-3">律师名录</b>
             {isZh ? "专家团队" : "Đội ngũ"}
           </div>
@@ -48,17 +48,17 @@ export function LawyersHeroSection({ lang }: LawyersHeroSectionProps) {
             {isZh ? (
               <>
                 专业{" "}
-                <span className="text-[#f0d28a] italic font-medium">中越双语律师名录</span>
+                <span className="text-vanich-gold-light italic font-medium">中越双语律师名录</span>
               </>
             ) : (
               <>
                 Danh sách{" "}
-                <span className="text-[#f0d28a] italic font-medium">luật sư</span>
+                <span className="text-vanich-gold-light italic font-medium">luật sư</span>
               </>
             )}
           </h1>
 
-          <p className="text-[#b6c0d6] text-base sm:text-[18px] max-w-[640px] m-0 leading-relaxed font-sans">
+          <p className="text-vanich-mute-ice text-base sm:text-[18px] max-w-[640px] m-0 leading-relaxed font-sans">
             {isZh
               ? "二十四名精通越南语、中文及涉外商业法律的专业律师与法务专员。根据业务领域、语言与执业办公室精准匹配最契合的办案团队。"
               : "Hai mươi bốn luật sư và chuyên viên pháp lý làm việc bằng tiếng Việt, tiếng Trung hoặc cả hai. Lọc theo lĩnh vực, ngôn ngữ và văn phòng để tìm người phù hợp."}
@@ -71,11 +71,11 @@ export function LawyersHeroSection({ lang }: LawyersHeroSectionProps) {
               type="text"
               placeholder={isZh ? "按姓名、汉字或擅长领域搜索…" : "Tìm theo tên, chữ Hán hoặc lĩnh vực…"}
               aria-label="Tìm luật sư"
-              className="flex-1 px-5 py-4 border-0 text-[15px] font-sans bg-white text-[#0f1b33] placeholder-[#7f8aa6] focus:outline-none"
+              className="flex-1 px-5 py-4 border-0 text-[15px] font-sans bg-white text-vanich-ink placeholder-vanich-mute-ice-dim focus:outline-none"
             />
             <button
               type="submit"
-              className="bg-[#a3171e] hover:bg-[#c4252c] text-white px-7 font-sans font-semibold text-[13px] tracking-[1.5px] uppercase cursor-pointer transition-colors"
+              className="bg-vanich-red hover:bg-vanich-red-bright text-white px-7 font-sans font-semibold text-[13px] tracking-[1.5px] uppercase cursor-pointer transition-colors"
             >
               {isZh ? "搜索" : "Tìm"}
             </button>

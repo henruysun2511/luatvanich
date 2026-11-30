@@ -37,10 +37,10 @@ const sizeClasses = {
 };
 
 const variantClasses = {
-  gold: "border-[1.5px] border-[#c29a45] text-[#f0d28a] bg-[#0b1d3f]",
-  red: "border-[1.5px] border-[#c29a45] text-[#f0d28a] bg-[#a3171e]",
-  navy: "border-[1.5px] border-[#c29a45] text-[#f0d28a] bg-[#06122b]",
-  outline: "border-[1.5px] border-[#c29a45] text-[#c29a45] bg-transparent",
+  gold: "border-[1.5px] border-vanich-gold text-vanich-gold-light bg-vanich-navy",
+  red: "border-[1.5px] border-vanich-gold text-vanich-gold-light bg-vanich-red",
+  navy: "border-[1.5px] border-vanich-gold text-vanich-gold-light bg-vanich-navy-deep",
+  outline: "border-[1.5px] border-vanich-gold text-vanich-gold bg-transparent",
 };
 
 export function SealStamp({

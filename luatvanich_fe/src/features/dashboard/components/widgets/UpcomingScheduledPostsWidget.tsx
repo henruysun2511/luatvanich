@@ -16,23 +16,23 @@ export function UpcomingScheduledPostsWidget({
   isLoading,
 }: UpcomingScheduledPostsWidgetProps) {
   return (
-    <div className="relative bg-white border border-[#c29a45]/35 p-5 md:p-6 shadow-[0_4px_16px_rgba(11,29,63,0.04)] hover:shadow-[0_12px_28px_rgba(10,26,58,0.08)] hover:border-[#c29a45] transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+    <div className="relative bg-white border border-vanich-gold/35 p-5 md:p-6 shadow-[0_4px_16px_rgba(11,29,63,0.04)] hover:shadow-[0_12px_28px_rgba(10,26,58,0.08)] hover:border-vanich-gold transition-all duration-300 flex flex-col justify-between overflow-hidden group">
       {/* Viền đỉnh gradient hoàng gia */}
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#06122b] via-[#c29a45] to-[#a3171e]" />
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-vanich-navy-deep via-vanich-gold to-vanich-red" />
 
       <div>
-        <div className="flex items-center justify-between pb-3.5 border-b border-[#e7dcc3]">
+        <div className="flex items-center justify-between pb-3.5 border-b border-vanich-line">
           <div className="flex items-center gap-2.5">
-            <div className="size-9 bg-[#06122b]/10 text-[#06122b] flex items-center justify-center shrink-0">
-              <CalendarClock className="size-4.5 text-[#06122b]" />
+            <div className="size-9 bg-vanich-navy-deep/10 text-vanich-navy-deep flex items-center justify-center shrink-0">
+              <CalendarClock className="size-4.5 text-vanich-navy-deep" />
             </div>
             <div>
-              <h3 className="font-royal text-lg font-bold text-[#06122b] leading-tight">
+              <h3 className="font-royal text-lg font-bold text-vanich-navy-deep leading-tight">
                 Bài viết chờ xuất bản theo hẹn giờ
               </h3>
               <p className="text-[11px] text-muted-foreground font-sans mt-0.5">
                 Tiến trình tự động phát hành công khai đúng lịch hẹn{" "}
-                <span className="font-hanzi text-[#c29a45] font-semibold hidden md:inline">
+                <span className="font-hanzi text-vanich-gold font-semibold hidden md:inline">
                   &bull; 定时发布
                 </span>
               </p>
@@ -41,14 +41,14 @@ export function UpcomingScheduledPostsWidget({
 
           <Link
             href="/admin/posts?status=scheduled"
-            className="text-xs font-semibold text-[#06122b] hover:text-[#a3171e] transition-colors flex items-center gap-1 font-sans"
+            className="text-xs font-semibold text-vanich-navy-deep hover:text-vanich-red transition-colors flex items-center gap-1 font-sans"
           >
             <span>Xem tất cả</span>
             <ArrowRight className="size-3" />
           </Link>
         </div>
 
-        <div className="divide-y divide-[#e7dcc3]/50 mt-2">
+        <div className="divide-y divide-vanich-line/50 mt-2">
           {isLoading ? (
             <div className="py-8 text-center text-xs text-muted-foreground animate-pulse">
               Đang tải danh sách bài viết...
@@ -61,26 +61,26 @@ export function UpcomingScheduledPostsWidget({
             items.map((post) => (
               <div
                 key={post.id}
-                className="py-3 flex items-start justify-between gap-3 hover:bg-[#fbf7ee] transition-colors px-2.5"
+                className="py-3 flex items-start justify-between gap-3 hover:bg-vanich-paper transition-colors px-2.5"
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <FileText className="size-3.5 text-[#c29a45] shrink-0" />
-                    <span className="text-xs font-royal font-bold text-[#06122b] line-clamp-1">
+                    <FileText className="size-3.5 text-vanich-gold shrink-0" />
+                    <span className="text-xs font-royal font-bold text-vanich-navy-deep line-clamp-1">
                       {post.title}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[11px] text-[#718096]">
-                    <Badge variant="outline" className="text-[10px] py-0 h-4 border-[#e7dcc3] font-normal text-[#718096] bg-white rounded-none">
+                  <div className="flex items-center gap-2 text-[11px] text-vanich-mute-slate">
+                    <Badge variant="outline" className="text-[10px] py-0 h-4 border-vanich-line font-normal text-vanich-mute-slate bg-white rounded-none">
                       {post.categoryName}
                     </Badge>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <div className="flex items-center gap-1 text-[11px] font-mono font-semibold text-[#855e14] bg-[#fbf7ee] px-2 py-0.5 border border-[#c29a45]/30">
-                    <Clock className="size-3 text-[#c29a45]" />
+                  <div className="flex items-center gap-1 text-[11px] font-mono font-semibold text-vanich-gold-dark bg-vanich-paper px-2 py-0.5 border border-vanich-gold/30">
+                    <Clock className="size-3 text-vanich-gold" />
                     <span>
                       {new Date(post.publishAt).toLocaleString("vi-VN", {
                         day: "2-digit",
@@ -90,7 +90,7 @@ export function UpcomingScheduledPostsWidget({
                       })}
                     </span>
                   </div>
-                  <span className="text-[10px] text-[#718096] mt-0.5 block">Hẹn giờ phát hành</span>
+                  <span className="text-[10px] text-vanich-mute-slate mt-0.5 block">Hẹn giờ phát hành</span>
                 </div>
               </div>
             ))
@@ -98,10 +98,10 @@ export function UpcomingScheduledPostsWidget({
         </div>
       </div>
 
-      <div className="pt-3.5 border-t border-[#e7dcc3] mt-3">
+      <div className="pt-3.5 border-t border-vanich-line mt-3">
         <Link
           href="/admin/posts"
-          className="text-xs font-semibold text-[#06122b] hover:text-[#a3171e] flex items-center justify-center gap-1.5 py-1 transition-colors font-sans"
+          className="text-xs font-semibold text-vanich-navy-deep hover:text-vanich-red flex items-center justify-center gap-1.5 py-1 transition-colors font-sans"
         >
           <span>Quản lý toàn bộ cẩm nang & bài viết</span>
           <ArrowRight className="size-3.5" />

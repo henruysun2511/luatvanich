@@ -30,7 +30,7 @@ export function DashboardStatCards({ stats, isLoading }: DashboardStatCardsProps
       subText: `${stats?.legalServices.publishedCount ?? 0} dịch vụ đang công khai`,
       subIcon: null,
       href: "/admin/services",
-      accent: "text-[#718096]",
+      accent: "text-vanich-mute-slate",
     },
     {
       num: "03",
@@ -42,7 +42,7 @@ export function DashboardStatCards({ stats, isLoading }: DashboardStatCardsProps
       }`,
       subIcon: Eye,
       href: "/admin/posts",
-      accent: "text-[#718096]",
+      accent: "text-vanich-mute-slate",
     },
     {
       num: "04",
@@ -52,7 +52,7 @@ export function DashboardStatCards({ stats, isLoading }: DashboardStatCardsProps
       subText: `${stats?.offices.total ?? 0} văn phòng đại diện`,
       subIcon: Building2,
       href: "/admin/lawyers",
-      accent: "text-[#718096]",
+      accent: "text-vanich-mute-slate",
     },
   ];
 
@@ -62,31 +62,31 @@ export function DashboardStatCards({ stats, isLoading }: DashboardStatCardsProps
         <Link
           key={c.num}
           href={c.href}
-          className="group relative bg-white border border-[#c29a45]/35 p-6 flex flex-col justify-between shadow-[0_4px_16px_rgba(11,29,63,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(10,26,58,0.14)] hover:border-[#c29a45] overflow-hidden"
+          className="group relative bg-white border border-vanich-gold/35 p-6 flex flex-col justify-between shadow-[0_4px_16px_rgba(11,29,63,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(10,26,58,0.14)] hover:border-vanich-gold overflow-hidden"
         >
           {/* Dải gradient đỉnh mở rộng khi hover chuẩn mẫu .sv::before trang chủ */}
-          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#c29a45] to-[#a3171e] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-vanich-gold to-vanich-red scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
 
           <div>
             {/* Hàng đỉnh: Số thứ tự đỏ son .no (viền nhọn chữ nhật) + Chữ Hán đại diện .hz */}
             <div className="flex items-center justify-between pb-2">
-              <span className="w-[38px] h-[24px] bg-gradient-to-b from-[#c4252c] to-[#8f1218] text-white font-royal font-bold text-[13px] grid place-items-center tracking-wider shadow-xs">
+              <span className="w-[38px] h-[24px] bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white font-royal font-bold text-[13px] grid place-items-center tracking-wider shadow-xs">
                 {c.num}
               </span>
               <span
                 aria-hidden="true"
-                className="font-hanzi font-bold text-3xl text-[#c29a45] leading-none group-hover:scale-110 group-hover:text-[#a3171e] transition-all select-none"
+                className="font-hanzi font-bold text-3xl text-vanich-gold leading-none group-hover:scale-110 group-hover:text-vanich-red transition-all select-none"
               >
                 {c.hz}
               </span>
             </div>
 
             {/* Tiêu đề & Chỉ số lớn */}
-            <h3 className="font-royal text-xl font-bold text-[#06122b] mt-3 mb-1 group-hover:text-[#a3171e] transition-colors leading-tight">
+            <h3 className="font-royal text-xl font-bold text-vanich-navy-deep mt-3 mb-1 group-hover:text-vanich-red transition-colors leading-tight">
               {c.title}
             </h3>
 
-            <div className="font-royal font-bold text-3xl md:text-4xl text-[#06122b] tracking-tight my-1">
+            <div className="font-royal font-bold text-3xl md:text-4xl text-vanich-navy-deep tracking-tight my-1">
               {isLoading ? (
                 <div className="h-9 w-20 bg-[#f0ede6] animate-pulse my-1" />
               ) : (
@@ -96,7 +96,7 @@ export function DashboardStatCards({ stats, isLoading }: DashboardStatCardsProps
 
             {/* Dòng thông tin phụ */}
             <div className={`mt-2 flex items-center gap-1.5 text-xs font-sans ${c.accent}`}>
-              {c.subIcon && <c.subIcon className="size-3.5 text-[#c29a45] shrink-0" />}
+              {c.subIcon && <c.subIcon className="size-3.5 text-vanich-gold shrink-0" />}
               <span className="truncate">{c.subText}</span>
             </div>
           </div>

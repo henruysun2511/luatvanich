@@ -29,7 +29,7 @@ export default function AdminLayout({
       <AuthInitializer />
       <AuthGuard>
         <AdminSidebarProvider>
-          <div className="flex min-h-screen bg-[#f8f6f0]">
+          <div className="flex min-h-screen bg-vanich-paper-cream">
             <AdminSidebar />
             <div className="flex-1 flex flex-col min-w-0">
               <AdminHeader />

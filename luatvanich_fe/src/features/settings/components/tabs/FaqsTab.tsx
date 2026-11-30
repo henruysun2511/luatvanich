@@ -136,10 +136,10 @@ export function FaqsTab() {
       {/* Header bar */}
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#06122b]">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-vanich-navy-deep">
             Câu hỏi pháp lý thường gặp (FAQs)
           </h3>
-          <p className="text-xs text-[#718096] mt-0.5">
+          <p className="text-xs text-vanich-mute-slate mt-0.5">
             Quản lý các câu hỏi và câu trả lời song ngữ Việt – Trung giải đáp thắc mắc cho khách hàng.
           </p>
         </div>
@@ -150,11 +150,11 @@ export function FaqsTab() {
 
       {/* Table */}
       {isLoading ? (
-        <div className="flex items-center justify-center p-12 text-xs text-[#718096]">
+        <div className="flex items-center justify-center p-12 text-xs text-vanich-mute-slate">
           <Loader2 className="size-4 animate-spin mr-2" /> Đang tải danh sách câu hỏi...
         </div>
       ) : (
-        <div className="border border-[#e7dcc3] bg-white rounded-none overflow-hidden">
+        <div className="border border-vanich-line bg-white rounded-none overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow>
@@ -175,15 +175,15 @@ export function FaqsTab() {
                     CATEGORIES.find((c) => c.value === item.category)?.label || item.category;
 
                   return (
-                    <TableRow key={item.id} className="hover:bg-[#fbf7ee]">
+                    <TableRow key={item.id} className="hover:bg-vanich-paper">
                       <TableCell className="text-center font-mono text-xs">{item.displayOrder}</TableCell>
-                      <TableCell className="text-xs font-medium text-[#718096]">{catLabel}</TableCell>
+                      <TableCell className="text-xs font-medium text-vanich-mute-slate">{catLabel}</TableCell>
                       <TableCell>
                         <div className="space-y-0.5">
-                          <p className="font-semibold text-xs text-[#06122b]">
+                          <p className="font-semibold text-xs text-vanich-navy-deep">
                             {vi?.question || "Chưa có câu hỏi tiếng Việt"}
                           </p>
-                          <p className="text-[11px] text-[#718096] line-clamp-1">
+                          <p className="text-[11px] text-vanich-mute-slate line-clamp-1">
                             {vi?.answer || ""}
                           </p>
                         </div>
@@ -221,7 +221,7 @@ export function FaqsTab() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleOpenEdit(item)}
-                            className="h-7 w-7 p-0 text-[#06122b] hover:text-[#a3171e]"
+                            className="h-7 w-7 p-0 text-vanich-navy-deep hover:text-vanich-red"
                             title="Sửa"
                           >
                             <Edit2 className="size-3.5" />
@@ -242,7 +242,7 @@ export function FaqsTab() {
                 })
               ) : (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center py-8 text-xs text-[#718096]">
+                  <TableCell colSpan={6} className="text-center py-8 text-xs text-vanich-mute-slate">
                     Chưa có câu hỏi nào. Bấm "Thêm câu hỏi" để tạo câu hỏi đầu tiên.
                   </TableCell>
                 </TableRow>
@@ -255,9 +255,9 @@ export function FaqsTab() {
       {/* Dialog Thêm/Sửa FAQ */}
       <Dialog open={openDialog} onOpenChange={setOpenDialog}>
         <DialogContent className="w-[95vw] sm:max-w-2xl rounded-none p-0 overflow-hidden">
-          <DialogHeader className="p-5 border-b border-[#e7dcc3] bg-[#fbf7ee]">
-            <DialogTitle className="text-sm font-semibold text-[#06122b] flex items-center gap-2">
-              <HelpCircle className="size-4 text-[#85151b]" />
+          <DialogHeader className="p-5 border-b border-vanich-line bg-vanich-paper">
+            <DialogTitle className="text-sm font-semibold text-vanich-navy-deep flex items-center gap-2">
+              <HelpCircle className="size-4 text-vanich-red-deep" />
               {editingItem ? "Chỉnh sửa câu hỏi thường gặp" : "Tạo câu hỏi thường gặp mới"}
             </DialogTitle>
           </DialogHeader>
@@ -265,11 +265,11 @@ export function FaqsTab() {
           <form onSubmit={handleSave} className="p-5 space-y-4 font-sans">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#06122b]">Chuyên mục</label>
+                <label className="text-xs font-medium text-vanich-navy-deep">Chuyên mục</label>
                 <select
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value)}
-                  className="h-8 w-full border border-[#e7dcc3] bg-white px-2 text-xs rounded-none"
+                  className="h-8 w-full border border-vanich-line bg-white px-2 text-xs rounded-none"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat.value} value={cat.value}>
@@ -280,7 +280,7 @@ export function FaqsTab() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#06122b]">Thứ tự</label>
+                <label className="text-xs font-medium text-vanich-navy-deep">Thứ tự</label>
                 <Input
                   type="number"
                   value={formOrder}
@@ -290,11 +290,11 @@ export function FaqsTab() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#06122b]">Trạng thái</label>
+                <label className="text-xs font-medium text-vanich-navy-deep">Trạng thái</label>
                 <select
                   value={formActive ? "1" : "0"}
                   onChange={(e) => setFormActive(e.target.value === "1")}
-                  className="h-8 w-full border border-[#e7dcc3] bg-white px-2 text-xs rounded-none"
+                  className="h-8 w-full border border-vanich-line bg-white px-2 text-xs rounded-none"
                 >
                   <option value="1">Hiển thị công khai</option>
                   <option value="0">Tạm ẩn</option>
@@ -303,14 +303,14 @@ export function FaqsTab() {
             </div>
 
             {/* Language Switch Tab */}
-            <div className="flex border-b border-[#e7dcc3] gap-2 pt-2">
+            <div className="flex border-b border-vanich-line gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setActiveLangTab("vi")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border-b-2 transition-all -mb-px ${
                   activeLangTab === "vi"
-                    ? "border-[#85151b] text-[#85151b]"
-                    : "border-transparent text-[#718096] hover:text-[#06122b]"
+                    ? "border-vanich-red-deep text-vanich-red-deep"
+                    : "border-transparent text-vanich-mute-slate hover:text-vanich-navy-deep"
                 }`}
               >
                 <span>Tiếng Việt</span>
@@ -322,8 +322,8 @@ export function FaqsTab() {
                 onClick={() => setActiveLangTab("zh-CN")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border-b-2 transition-all -mb-px ${
                   activeLangTab === "zh-CN"
-                    ? "border-[#85151b] text-[#85151b]"
-                    : "border-transparent text-[#718096] hover:text-[#06122b]"
+                    ? "border-vanich-red-deep text-vanich-red-deep"
+                    : "border-transparent text-vanich-mute-slate hover:text-vanich-navy-deep"
                 }`}
               >
                 <span>Tiếng Trung (中文)</span>
@@ -334,7 +334,7 @@ export function FaqsTab() {
             {activeLangTab === "vi" ? (
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[#06122b]">
+                  <label className="text-xs font-medium text-vanich-navy-deep">
                     Câu hỏi (Tiếng Việt) <span className="text-destructive">*</span>
                   </label>
                   <Input
@@ -347,7 +347,7 @@ export function FaqsTab() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[#06122b]">
+                  <label className="text-xs font-medium text-vanich-navy-deep">
                     Câu trả lời chi tiết (Tiếng Việt) <span className="text-destructive">*</span>
                   </label>
                   <Textarea
@@ -363,7 +363,7 @@ export function FaqsTab() {
             ) : (
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[#06122b]">
+                  <label className="text-xs font-medium text-vanich-navy-deep">
                     Câu hỏi (Tiếng Trung - 常见问题)
                   </label>
                   <Input
@@ -375,7 +375,7 @@ export function FaqsTab() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[#06122b]">
+                  <label className="text-xs font-medium text-vanich-navy-deep">
                     Câu trả lời chi tiết (Tiếng Trung - 中文详细解答)
                   </label>
                   <Textarea
@@ -389,7 +389,7 @@ export function FaqsTab() {
               </div>
             )}
 
-            <DialogFooter className="pt-3 border-t border-[#e7dcc3]/60 flex items-center justify-end gap-2">
+            <DialogFooter className="pt-3 border-t border-vanich-line/60 flex items-center justify-end gap-2">
               <Button
                 type="button"
                 variant="outline"

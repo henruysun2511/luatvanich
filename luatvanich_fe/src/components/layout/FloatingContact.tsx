@@ -44,7 +44,7 @@ export function FloatingContact() {
         {/* Nút Hotline Click-to-call Hoàng gia */}
         <a
           href={FLOATING_CONTACT_CONFIG.hotlineHref}
-          className="size-11 rounded-full bg-[#a3171e] text-white border-2 border-[#f0d28a] shadow-[0_6px_20px_rgba(163,23,30,0.45)] flex items-center justify-center hover:scale-110 transition-transform animate-pulse"
+          className="size-11 rounded-full bg-vanich-red text-white border-2 border-vanich-gold-light shadow-[0_6px_20px_rgba(163,23,30,0.45)] flex items-center justify-center hover:scale-110 transition-transform animate-pulse"
           title={FLOATING_CONTACT_CONFIG.hotlineTitle}
           aria-label="Gọi điện thoại Hotline"
         >
@@ -54,7 +54,7 @@ export function FloatingContact() {
         {/* Nút cuộn trang lên đầu */}
         <button
           onClick={scrollToTop}
-          className="size-9 rounded-full bg-white/90 text-[#0b1d3f] border border-[#e7dcc3] shadow hover:bg-[#fbf7ee] transition-colors flex items-center justify-center mt-1"
+          className="size-9 rounded-full bg-white/90 text-vanich-navy border border-vanich-line shadow hover:bg-vanich-paper transition-colors flex items-center justify-center mt-1"
           title="Cuộn lên đầu trang"
           aria-label="Cuộn lên đầu trang"
         >
@@ -69,7 +69,7 @@ export function FloatingContact() {
           aria-modal="true"
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in"
         >
-          <div className="bg-white rounded-lg p-6 max-w-sm w-full space-y-4 border border-[#e7dcc3] shadow-2xl relative text-center">
+          <div className="bg-white rounded-lg p-6 max-w-sm w-full space-y-4 border border-vanich-line shadow-2xl relative text-center">
             <button
               onClick={() => setWechatModalOpen(false)}
               className="absolute top-3 right-3 text-gray-400 hover:text-gray-700 p-1"
@@ -77,20 +77,20 @@ export function FloatingContact() {
             >
               <X className="size-5" />
             </button>
-            <div className="font-serif font-bold text-lg text-[#0b1d3f]">
+            <div className="font-serif font-bold text-lg text-vanich-navy">
               {FLOATING_CONTACT_CONFIG.wechatModalTitle}
             </div>
-            <p className="text-xs text-[#5b6174]">
+            <p className="text-xs text-vanich-mute">
               {FLOATING_CONTACT_CONFIG.wechatModalDesc}
             </p>
-            <div className="border border-[#e7dcc3] rounded-md p-4 bg-[#fbf7ee] inline-block shadow-inner">
+            <div className="border border-vanich-line rounded-md p-4 bg-vanich-paper inline-block shadow-inner">
               <div className="size-48 bg-white border border-gray-200 flex flex-col items-center justify-center text-xs text-gray-500 gap-2 mx-auto p-2">
                 <img
                   src={FLOATING_CONTACT_CONFIG.wechatQrImage}
                   alt={`WeChat ${FLOATING_CONTACT_CONFIG.wechatId}`}
                   className="w-36 h-36 object-contain"
                 />
-                <span className="text-[11px] font-mono text-[#0b1d3f]">
+                <span className="text-[11px] font-mono text-vanich-navy">
                   ID: {FLOATING_CONTACT_CONFIG.wechatId}
                 </span>
               </div>

@@ -33,24 +33,24 @@ export function HomeStatsSection({ stats = HOME_STATS }: HomeStatsSectionProps) 
   }, []);
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 bg-[#fcfaf6] border-b border-[#e8dfcf]">
+    <div className="grid grid-cols-2 lg:grid-cols-4 bg-vanich-paper-soft border-b border-vanich-line-warm">
       {stats.map((item, idx) => (
         <div
           key={idx}
           ref={(el) => { itemRefs.current[idx] = el; }}
-          className="stat-reveal relative p-8 sm:p-10 border-r border-b lg:border-b-0 border-[#e8dfcf] group transition-colors hover:bg-[#f6f2e8]"
+          className="stat-reveal relative p-8 sm:p-10 border-r border-b lg:border-b-0 border-vanich-line-warm group transition-colors hover:bg-vanich-paper-hover"
         >
           <span
-            className="absolute right-6 top-6 font-normal text-4xl sm:text-5xl text-[#c9b186] select-none"
+            className="absolute right-6 top-6 font-normal text-4xl sm:text-5xl text-vanich-gold-dim select-none"
             style={{ fontFamily: "'Noto Serif SC', serif" }}
           >
             {item.hz}
           </span>
-          <b className="block font-normal text-5xl sm:text-6xl text-[#0b1d3f] leading-none tracking-tight"
+          <b className="block font-normal text-5xl sm:text-6xl text-vanich-navy leading-none tracking-tight"
              style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {item.num}
           </b>
-          <span className="block mt-3 text-[#5b6174] text-xs sm:text-sm font-medium tracking-wide">
+          <span className="block mt-3 text-vanich-mute text-xs sm:text-sm font-medium tracking-wide">
             {isZh && item.labelZh ? item.labelZh : item.label}
           </span>
         </div>

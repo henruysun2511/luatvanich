@@ -33,14 +33,14 @@ export function ConsultationTrendChart({ data, isLoading }: ConsultationTrendCha
   const totalCount = formattedData.reduce((acc, cur) => acc + cur.count, 0);
 
   return (
-    <div className="relative bg-white border border-[#c29a45]/35 p-5 md:p-6 shadow-[0_4px_16px_rgba(11,29,63,0.04)] hover:shadow-[0_12px_28px_rgba(10,26,58,0.08)] hover:border-[#c29a45] transition-all duration-300 flex flex-col h-[360px] overflow-hidden">
+    <div className="relative bg-white border border-vanich-gold/35 p-5 md:p-6 shadow-[0_4px_16px_rgba(11,29,63,0.04)] hover:shadow-[0_12px_28px_rgba(10,26,58,0.08)] hover:border-vanich-gold transition-all duration-300 flex flex-col h-[360px] overflow-hidden">
       {/* Viền đỉnh gradient hoàng gia */}
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#85151b] via-[#a3171e] to-[#c29a45]" />
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-vanich-red-deep via-vanich-red to-vanich-gold" />
 
-      <div className="flex items-center justify-between pb-3.5 border-b border-[#e7dcc3]">
+      <div className="flex items-center justify-between pb-3.5 border-b border-vanich-line">
         <div>
-          <h3 className="font-royal text-lg font-bold text-[#06122b] flex items-center gap-2 leading-tight">
-            <TrendingUp className="size-4.5 text-[#c29a45]" />
+          <h3 className="font-royal text-lg font-bold text-vanich-navy-deep flex items-center gap-2 leading-tight">
+            <TrendingUp className="size-4.5 text-vanich-gold" />
             Xu hướng tiếp nhận yêu cầu tư vấn
           </h3>
           <p className="text-[11px] text-muted-foreground font-sans mt-0.5">
@@ -49,7 +49,7 @@ export function ConsultationTrendChart({ data, isLoading }: ConsultationTrendCha
         </div>
 
         <div className="text-right">
-          <span className="font-royal text-base font-bold text-[#06122b]">{totalCount} lượt</span>
+          <span className="font-royal text-base font-bold text-vanich-navy-deep">{totalCount} lượt</span>
           <span className="block text-[10px] text-muted-foreground font-sans">Tổng giai đoạn</span>
         </div>
       </div>
@@ -92,8 +92,8 @@ export function ConsultationTrendChart({ data, isLoading }: ConsultationTrendCha
                   if (active && payload && payload.length) {
                     const item = payload[0].payload as { fullDate: string; count: number };
                     return (
-                      <div className="bg-[#06122b] border border-[#c29a45]/40 p-2.5 rounded-none shadow-xl text-xs space-y-1 text-white">
-                        <div className="flex items-center gap-1.5 text-[#f0d28a] font-mono text-[11px]">
+                      <div className="bg-vanich-navy-deep border border-vanich-gold/40 p-2.5 rounded-none shadow-xl text-xs space-y-1 text-white">
+                        <div className="flex items-center gap-1.5 text-vanich-gold-light font-mono text-[11px]">
                           <Calendar className="size-3" />
                           <span>{item.fullDate}</span>
                         </div>
