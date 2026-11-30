@@ -2,112 +2,11 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { SERVICES_SECTION } from "@/constants";
 
-/* ------------------------------------------------------------------ */
-/* Dữ liệu                                                             */
-/* ------------------------------------------------------------------ */
-
-/** 4 nhóm dịch vụ — bố cục bento (ô 1 cao, ô 2-3 xếp chồng, ô 4 dải ngang) */
-const SERVICES = [
-  {
-    no: "01",
-    img: "/images/services/service-1.jpg",
-    alt: "Đầu tư và M&A",
-    zh: "投资并购",
-    title: "Đầu tư và M&A",
-    tags: ["Thẩm định pháp lý", "Đàm phán triển khai dự án", "Thủ tục đầu tư ra nước ngoài (ODI)"],
-    cell: "lg:col-span-7 lg:row-span-2 min-h-[360px] lg:min-h-0",
-  },
-  {
-    no: "02",
-    img: "/images/services/service-2.jpg",
-    alt: "Cố vấn và tuân thủ",
-    zh: "法律顾问与合规",
-    title: "Cố vấn và tuân thủ",
-    tags: ["Tư vấn pháp lý thường xuyên", "Rà soát hồ sơ hằng năm"],
-    cell: "lg:col-span-5 min-h-[260px]",
-  },
-  {
-    no: "03",
-    img: "/images/services/service-3.jpg",
-    alt: "Hỗ trợ doanh nghiệp",
-    zh: "商事配套",
-    title: "Hỗ trợ doanh nghiệp",
-    tags: ["Đăng ký doanh nghiệp", "Thuê địa điểm", "Nhãn hiệu", "Tài khoản ngân hàng"],
-    cell: "lg:col-span-5 min-h-[260px]",
-  },
-  {
-    no: "04",
-    img: "/images/services/service-4.jpg",
-    alt: "Giải quyết tranh chấp",
-    zh: "争议解决",
-    title: "Giải quyết tranh chấp",
-    tags: ["Tranh chấp dân sự", "Tranh chấp thương mại", "Vụ việc hình sự xuyên biên giới"],
-    cell: "lg:col-span-12 min-h-[240px]",
-  },
-];
-
-/** 5 lĩnh vực trọng điểm — sơ đồ tỏa tròn quanh "Việt Nam" */
-const TRACKS = [
-  {
-    no: "01",
-    hz: "智",
-    zh: "AI算力",
-    title: "Hạ tầng tính toán AI",
-    desc: "Tư vấn đầu tư, cấp phép và triển khai khu hạ tầng tính toán AI tại Việt Nam.",
-    tags: ["Tư vấn đầu tư", "Cấp phép", "Triển khai hạ tầng AI"],
-  },
-  {
-    no: "02",
-    hz: "建",
-    zh: "基建工程",
-    title: "Xây dựng hạ tầng",
-    desc: "Thẩm định dự án, hợp đồng tổng thầu và quản lý rủi ro vận hành công trình.",
-    tags: ["Thẩm định dự án", "Hợp đồng tổng thầu", "Rủi ro vận hành"],
-  },
-  {
-    no: "03",
-    hz: "地",
-    zh: "地产开发",
-    title: "Phát triển bất động sản",
-    desc: "Pháp lý đất đai, thuê địa điểm khu công nghiệp, M&A và chuyển nhượng dự án.",
-    tags: ["Pháp lý đất đai", "Thuê địa điểm KCN", "M&A và chuyển nhượng dự án"],
-  },
-  {
-    no: "04",
-    hz: "矿",
-    zh: "矿产资源",
-    title: "Tài nguyên khoáng sản",
-    desc: "Thủ tục tiếp cận thị trường, cấp phép khai thác và tuân thủ chuyên ngành.",
-    tags: ["Tiếp cận thị trường", "Cấp phép khai thác", "Tuân thủ chuyên ngành"],
-  },
-  {
-    no: "05",
-    hz: "农",
-    zh: "现代农业",
-    title: "Nông nghiệp hiện đại",
-    desc: "Chuỗi cung ứng nông sản xuyên biên giới, quy tắc xuất xứ FTA và RCEP.",
-    tags: ["Chuỗi cung ứng nông sản", "Quy tắc xuất xứ FTA", "RCEP"],
-  },
-];
-
-/** Phạm vi công việc — tách từ đoạn mô tả để dễ quét mắt */
-const SCOPE = [
-  "M&A xuyên biên giới",
-  "Thẩm định pháp lý",
-  "Đàm phán triển khai dự án",
-  "Tư vấn pháp lý thường xuyên",
-  "Tranh chấp dân sự, thương mại",
-  "Vụ việc hình sự xuyên biên giới",
-  "Thủ tục đầu tư ra nước ngoài (ODI)",
-  "Đăng ký doanh nghiệp tại Việt Nam",
-  "Thuê địa điểm hoạt động",
-  "Thủ tục đăng ký kinh doanh",
-  "Đăng ký và chuyển nhượng nhãn hiệu",
-  "Rà soát hồ sơ hằng năm",
-  "Kiểm toán doanh nghiệp ở nước ngoài",
-  "Mở tài khoản ngân hàng và tài khoản điện tử",
-];
+const SERVICES = SERVICES_SECTION.cards;
+const TRACKS = SERVICES_SECTION.tracks;
+const SCOPE = SERVICES_SECTION.scope;
 
 const SERIF = { fontFamily: "'Cormorant Garamond', Georgia, serif" } as const;
 const HANZI = { fontFamily: "'Noto Serif SC', serif" } as const;

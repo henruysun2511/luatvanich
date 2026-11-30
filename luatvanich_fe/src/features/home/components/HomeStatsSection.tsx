@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import { useParams } from "next/navigation";
-import { HOME_STATS } from "../constants/home.constants";
+import { HOME_STATS } from "@/constants";
 import type { StatItem } from "../types/home.types";
 
 interface HomeStatsSectionProps {

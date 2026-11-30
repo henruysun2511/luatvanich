@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { ABOUT_HERO } from "@/constants";
 
 interface AboutHeroSectionProps {
   lang: string;
@@ -27,7 +28,7 @@ export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
         }}
         aria-hidden="true"
       >
-        万益
+        {ABOUT_HERO.watermarkHanzi}
       </div>
 
       {/* Grid 2 cột (.w .ag) */}
@@ -43,18 +44,20 @@ export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
               href={`/${lang}`}
               className="hover:text-[#f0d28a] transition-colors"
             >
-              {isZh ? "首页" : "Trang chủ"}
+              {isZh ? ABOUT_HERO.breadcrumbs.home.zh : ABOUT_HERO.breadcrumbs.home.vi}
             </Link>
             <span className="opacity-50">/</span>
             <Link
               href={`/${lang}/about`}
               className="hover:text-[#f0d28a] transition-colors"
             >
-              {isZh ? "关于我们" : "Giới thiệu"}
+              {isZh ? ABOUT_HERO.breadcrumbs.about.zh : ABOUT_HERO.breadcrumbs.about.vi}
             </Link>
             <span className="opacity-50">/</span>
             <b className="font-normal text-[#f0d28a]">
-              {isZh ? "关于万益" : "Về Vạn Ích"}
+              {isZh
+                ? ABOUT_HERO.breadcrumbs.current.zh
+                : ABOUT_HERO.breadcrumbs.current.vi}
             </b>
           </nav>
 
@@ -64,9 +67,9 @@ export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
               className="font-bold text-[15px] tracking-[4px] mr-3"
               style={{ fontFamily: "'Noto Serif SC', serif" }}
             >
-              关于我们
+              {ABOUT_HERO.eyebrow.hanzi}
             </b>
-            {isZh ? "关于万益" : "Giới thiệu"}
+            {isZh ? ABOUT_HERO.eyebrow.zh : ABOUT_HERO.eyebrow.vi}
           </div>
 
           {/* Tiêu đề lớn (.at h1) */}
@@ -76,16 +79,16 @@ export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
           >
             {isZh ? (
               <>
-                关于
+                {ABOUT_HERO.title.zh.prefix}
                 <span className="block text-[#f0d28a] italic font-medium">
-                  万益
+                  {ABOUT_HERO.title.zh.highlight}
                 </span>
               </>
             ) : (
               <>
-                Về
+                {ABOUT_HERO.title.vi.prefix}
                 <span className="block text-[#f0d28a] italic font-medium">
-                  Vạn Ích
+                  {ABOUT_HERO.title.vi.highlight}
                 </span>
               </>
             )}
@@ -93,64 +96,47 @@ export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
 
           {/* Mô tả (.at p) */}
           <p className="text-[#b6c0d6] text-[16px] sm:text-[18px] max-w-[520px] mt-0 mb-[28px] leading-[1.7] font-sans">
-            {isZh
-              ? "从南宁总所到河内办公室：广西万益律师事务所的故事、组织架构与执业原则。"
-              : "Từ trụ sở chính ở Nam Ninh đến văn phòng tại Hà Nội: câu chuyện, cách tổ chức và nguyên tắc làm việc của Văn phòng Luật sư Vạn Ích Quảng Tây."}
+            {isZh ? ABOUT_HERO.description.zh : ABOUT_HERO.description.vi}
           </p>
 
           {/* Cụm nút CTA (.cta) */}
           <div className="flex gap-[14px] flex-wrap">
             <a
-              href="#lienhe-cta"
+              href={ABOUT_HERO.ctas.primary.href}
               className="inline-flex items-center gap-[10px] hover:gap-[16px] bg-gradient-to-b from-[#c4252c] to-[#8f1218] text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-[28px] py-[16px] shadow-[0_8px_20px_rgba(163,23,30,0.3),inset_0_1px_0_rgba(255,255,255,0.25)] hover:brightness-110 transition-all"
             >
-              {isZh ? "联系办公室" : "Liên hệ văn phòng"}
+              {isZh ? ABOUT_HERO.ctas.primary.zh : ABOUT_HERO.ctas.primary.vi}
             </a>
             <a
-              href="#chang-duong"
+              href={ABOUT_HERO.ctas.secondary.href}
               className="inline-flex items-center gap-[10px] hover:gap-[16px] bg-transparent text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-[28px] py-[16px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5)] hover:bg-white/10 transition-all"
             >
-              {isZh ? "核心团队" : "Xem chặng đường"}
+              {isZh ? ABOUT_HERO.ctas.secondary.zh : ABOUT_HERO.ctas.secondary.vi}
             </a>
           </div>
 
           {/* 3 chỉ số (.chp2) */}
           <ul className="list-none mt-[36px] mb-0 p-0 flex flex-wrap sm:flex-nowrap border-t border-[#c29a45]/45">
-            <li className="pt-[16px] pr-[14px] sm:pr-[24px] mr-[14px] sm:mr-[24px] border-r border-[#c29a45]/30">
-              <b
-                className="block font-bold text-[40px] leading-none text-[#f0d28a]"
-                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+            {ABOUT_HERO.stats.map((stat, idx) => (
+              <li
+                key={stat.num}
+                className={
+                  idx < ABOUT_HERO.stats.length - 1
+                    ? "pt-[16px] pr-[14px] sm:pr-[24px] mr-[14px] sm:mr-[24px] border-r border-[#c29a45]/30"
+                    : "pt-[16px] pr-0 mr-0"
+                }
               >
-                1996
-              </b>
-              <span className="text-[12.5px] text-[#b6c0d6] block max-w-[150px] leading-[1.4] mt-[4px]">
-                {isZh ? "总所设立年份" : "Thành lập trụ sở chính"}
-              </span>
-            </li>
-            <li className="pt-[16px] pr-[14px] sm:pr-[24px] mr-[14px] sm:mr-[24px] border-r border-[#c29a45]/30">
-              <b
-                className="block font-bold text-[40px] leading-none text-[#f0d28a]"
-                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-              >
-                ≈ 300
-              </b>
-              <span className="text-[12.5px] text-[#b6c0d6] block max-w-[150px] leading-[1.4] mt-[4px]">
-                {isZh ? "律师及专业人员" : "Luật sư và nhân sự"}
-              </span>
-            </li>
-            <li className="pt-[16px] pr-0 mr-0">
-              <b
-                className="block font-bold text-[40px] leading-none text-[#f0d28a]"
-                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-              >
-                3
-              </b>
-              <span className="text-[12.5px] text-[#b6c0d6] block max-w-[150px] leading-[1.4] mt-[4px]">
-                {isZh
-                  ? "南宁 · 崇左 · 河内"
-                  : "Đầu mối: Nam Ninh, Sùng Tả, Hà Nội"}
-              </span>
-            </li>
+                <b
+                  className="block font-bold text-[40px] leading-none text-[#f0d28a]"
+                  style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                >
+                  {stat.num}
+                </b>
+                <span className="text-[12.5px] text-[#b6c0d6] block max-w-[150px] leading-[1.4] mt-[4px]">
+                  {isZh ? stat.label.zh : stat.label.vi}
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -161,11 +147,11 @@ export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
             style={{ transform: "rotate(-2.5deg)" }}
           >
             <img
-              src="/images/office/catalogue_p1_xref49_1448x1086.jpeg"
+              src={ABOUT_HERO.collage.primaryImage.src}
               alt={
                 isZh
-                  ? "广西万益（河内）律师事务所"
-                  : "Văn phòng Luật sư Vạn Ích Quảng Tây tại Hà Nội"
+                  ? ABOUT_HERO.collage.primaryImage.alt.zh
+                  : ABOUT_HERO.collage.primaryImage.alt.vi
               }
               className="w-full h-full object-cover block"
             />
@@ -176,11 +162,11 @@ export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
             style={{ transform: "rotate(3deg)" }}
           >
             <img
-              src="/images/office/tap-the-van-ich.png"
+              src={ABOUT_HERO.collage.secondaryImage.src}
               alt={
                 isZh
-                  ? "广西万益律师事务所律师团队"
-                  : "Tập thể luật sư Vạn Ích Quảng Tây"
+                  ? ABOUT_HERO.collage.secondaryImage.alt.zh
+                  : ABOUT_HERO.collage.secondaryImage.alt.vi
               }
               className="w-full h-full object-cover block"
             />
@@ -197,10 +183,12 @@ export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
               className="font-bold text-[30px] lg:text-[38px] leading-none text-white"
               style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
             >
-              1996
+              {ABOUT_HERO.collage.sealYear}
             </b>
             <small className="font-sans font-semibold text-[9.5px] lg:text-[10.5px] tracking-[2px] uppercase text-[#f0d28a] mt-1">
-              {isZh ? "创立年份" : "Thành lập"}
+              {isZh
+                ? ABOUT_HERO.collage.sealLabel.zh
+                : ABOUT_HERO.collage.sealLabel.vi}
             </small>
           </div>
         </div>

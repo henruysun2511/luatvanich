@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useParams } from "next/navigation";
 import { SealStamp } from "@/components/ui/seal-stamp";
 import { scrollToAnchor } from "@/lib/utils";
+import { SITE_INFO, HEADER_NAV } from "@/constants";
 
 export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -66,14 +67,15 @@ export function Header() {
           href={`/${lang}#top`}
           onClick={(e) => handleNavClick(e, "top")}
           className="flex items-center gap-3 shrink-0"
-          title={
-            isZh
-              ? "广西万益（河内）律师事务所 • 越南分支机构"
-              : "Chi nhánh Văn phòng Luật sư Vạn Ích Quảng Tây tại Hà Nội • 广西万益（河内）律师事务所"
-          }
+          title={isZh ? SITE_INFO.brand.headerTitle.zh : SITE_INFO.brand.headerTitle.vi}
         >
           {/* Con dấu ấn triện chữ W hoàng gia */}
-          <SealStamp char="W" size="md" variant="gold" className="w-[38px] h-[38px]" />
+          <SealStamp
+            char={SITE_INFO.brand.sealChar}
+            size="md"
+            variant="gold"
+            className="w-[38px] h-[38px]"
+          />
           <div>
             <b
               className={`block leading-tight text-[#0b1d3f] ${
@@ -82,7 +84,7 @@ export function Header() {
                   : "font-royal font-bold text-[20px] lg:text-[22px] tracking-[1.2px]"
               }`}
             >
-              {isZh ? "广西万益（河内）律师事务所" : "LUẬT VẠN ÍCH"}
+              {isZh ? SITE_INFO.brand.shortName.zh : SITE_INFO.brand.shortName.vi}
             </b>
             <small
               className={`block font-semibold text-[#c29a45] mt-0.5 whitespace-nowrap ${
@@ -91,7 +93,7 @@ export function Header() {
                   : "font-hanzi text-[10px] lg:text-[11px] tracking-[1.5px] lg:tracking-[2px]"
               }`}
             >
-              {isZh ? "Văn phòng Luật sư Vạn Ích (Hà Nội)" : "广西万益（河内）律师事务所"}
+              {isZh ? SITE_INFO.brand.subNameHeaderZh : SITE_INFO.brand.subName.vi}
             </small>
           </div>
         </Link>
@@ -110,7 +112,7 @@ export function Header() {
                     : "border-transparent hover:text-[#a3171e]"
                 }`}
               >
-                Trang chủ
+                {HEADER_NAV.topLevel.home}
               </Link>
             </li>
 
@@ -129,7 +131,7 @@ export function Header() {
                     : "border-transparent hover:text-[#a3171e]"
                 }`}
               >
-                Giới thiệu
+                {HEADER_NAV.topLevel.about}
               </Link>
               <button
                 type="button"
@@ -150,30 +152,17 @@ export function Header() {
 
               {openDropdown === "gioithieu" && (
                 <div className="absolute top-full -left-4 min-w-[300px] bg-white border border-[#e7dcc3] border-t-[3px] border-t-[#c29a45] shadow-[0_22px_44px_rgba(10,26,58,0.2)] py-2.5 z-50 normal-case animate-in fade-in slide-in-from-top-2">
-                  <Link
-                    href={`/${lang}/about`}
-                    onClick={() => setOpenDropdown(null)}
-                    className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                  >
-                    <span>Về Luật Vạn Ích</span>
-                    <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">万益</em>
-                  </Link>
-                  <Link
-                    href={`/${lang}/lawyers`}
-                    onClick={() => setOpenDropdown(null)}
-                    className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                  >
-                    <span>Đội ngũ luật sư</span>
-                    <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">团队</em>
-                  </Link>
-                  <Link
-                    href={`/${lang}/offices`}
-                    onClick={() => setOpenDropdown(null)}
-                    className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                  >
-                    <span>Mạng lưới văn phòng</span>
-                    <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">网络</em>
-                  </Link>
+                  {HEADER_NAV.aboutDropdown.map((item) => (
+                    <Link
+                      key={item.hrefSuffix}
+                      href={`/${lang}${item.hrefSuffix}`}
+                      onClick={() => setOpenDropdown(null)}
+                      className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">{item.zhLabel}</em>
+                    </Link>
+                  ))}
                 </div>
               )}
             </li>
@@ -193,7 +182,7 @@ export function Header() {
                     : "border-transparent hover:text-[#a3171e]"
                 }`}
               >
-                Dịch vụ pháp lý
+                {HEADER_NAV.topLevel.services}
               </Link>
               <button
                 type="button"
@@ -214,103 +203,51 @@ export function Header() {
 
               {openDropdown === "dichvu" && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 w-[780px] bg-white border border-[#e7dcc3] border-t-[3px] border-t-[#c29a45] shadow-[0_22px_44px_rgba(10,26,58,0.2)] grid grid-cols-[1fr_1fr_250px] z-50 normal-case animate-in fade-in slide-in-from-top-2">
-                  {/* Cột 1: Doanh nghiệp & Đầu tư */}
-                  <div className="py-5 px-0 border-r border-[#e7dcc3]">
-                    <div className="flex justify-between items-center px-6 pb-2">
-                      <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-[#c29a45]">
-                        Doanh nghiệp &amp; đầu tư
-                      </small>
-                      <Link
-                        href={`/${lang}/legal-services`}
-                        onClick={() => setOpenDropdown(null)}
-                        className="text-[11px] text-[#85151b] hover:underline"
-                      >
-                        Tất cả &rarr;
-                      </Link>
+                  {HEADER_NAV.servicesMegaMenu.columns.map((col) => (
+                    <div key={col.title} className="py-5 px-0 border-r border-[#e7dcc3]">
+                      <div className="flex justify-between items-center px-6 pb-2">
+                        <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-[#c29a45]">
+                          {col.title}
+                        </small>
+                        <Link
+                          href={`/${lang}/legal-services`}
+                          onClick={() => setOpenDropdown(null)}
+                          className="text-[11px] text-[#85151b] hover:underline"
+                        >
+                          {col.allLabel}
+                        </Link>
+                      </div>
+                      {col.items.map((item) => (
+                        <Link
+                          key={item.tabIndex}
+                          href={isHomeActive ? `/${lang}#linhvuc` : `/${lang}/legal-services`}
+                          onClick={(e) => handleServiceSelect(e, item.tabIndex)}
+                          className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
+                        >
+                          <span>{item.label}</span>
+                          <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">{item.zhLabel}</em>
+                        </Link>
+                      ))}
                     </div>
-                    <Link
-                      href={isHomeActive ? `/${lang}#linhvuc` : `/${lang}/legal-services`}
-                      onClick={(e) => handleServiceSelect(e, 0)}
-                      className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                    >
-                      <span>Đầu tư nước ngoài</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">外商投资</em>
-                    </Link>
-                    <Link
-                      href={isHomeActive ? `/${lang}#linhvuc` : `/${lang}/legal-services`}
-                      onClick={(e) => handleServiceSelect(e, 1)}
-                      className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                    >
-                      <span>Hợp đồng song ngữ</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">双语合同</em>
-                    </Link>
-                    <Link
-                      href={isHomeActive ? `/${lang}#linhvuc` : `/${lang}/legal-services`}
-                      onClick={(e) => handleServiceSelect(e, 4)}
-                      className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                    >
-                      <span>Lao động &amp; nhân sự</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">劳动用工</em>
-                    </Link>
-                  </div>
-
-                  {/* Cột 2: Tranh chấp & Giao dịch */}
-                  <div className="py-5 px-0 border-r border-[#e7dcc3]">
-                    <div className="flex justify-between items-center px-6 pb-2">
-                      <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-[#c29a45]">
-                        Tranh chấp &amp; giao dịch
-                      </small>
-                      <Link
-                        href={`/${lang}/legal-services`}
-                        onClick={() => setOpenDropdown(null)}
-                        className="text-[11px] text-[#85151b] hover:underline"
-                      >
-                        Tất cả &rarr;
-                      </Link>
-                    </div>
-                    <Link
-                      href={isHomeActive ? `/${lang}#linhvuc` : `/${lang}/legal-services`}
-                      onClick={(e) => handleServiceSelect(e, 2)}
-                      className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                    >
-                      <span>Tranh tụng &amp; trọng tài</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">诉讼仲裁</em>
-                    </Link>
-                    <Link
-                      href={isHomeActive ? `/${lang}#linhvuc` : `/${lang}/legal-services`}
-                      onClick={(e) => handleServiceSelect(e, 3)}
-                      className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                    >
-                      <span>Thu hồi nợ</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">债务追收</em>
-                    </Link>
-                    <Link
-                      href={isHomeActive ? `/${lang}#linhvuc` : `/${lang}/legal-services`}
-                      onClick={(e) => handleServiceSelect(e, 5)}
-                      className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                    >
-                      <span>Mua bán &amp; sáp nhập</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">并购重组</em>
-                    </Link>
-                  </div>
+                  ))}
 
                   {/* Cột 3: Hộp tư vấn nhanh (.pm Navy Card) */}
                   <div className="bg-[#0b1d3f] text-white p-6 flex flex-col justify-center gap-2">
                     <b className="font-royal font-bold text-[22px] leading-tight text-white">
-                      Cần tư vấn gấp?
+                      {HEADER_NAV.servicesMegaMenu.urgentBox.title}
                     </b>
                     <span className="font-royal font-bold text-[22px] text-[#f0d28a]">
-                      +86 152 7702 0681
+                      {HEADER_NAV.servicesMegaMenu.urgentBox.phone}
                     </span>
                     <p className="m-0 text-xs text-[#b6c0d6] leading-relaxed">
-                      Luật sư phản hồi trong 24 giờ làm việc.
+                      {HEADER_NAV.servicesMegaMenu.urgentBox.description}
                     </p>
                     <Link
                       href={isHomeActive ? `/${lang}#lienhe` : `/${lang}/offices`}
                       onClick={(e) => isHomeActive && handleNavClick(e, "lienhe")}
                       className="btn-royal !px-4 !py-2.5 !text-xs !mt-2 justify-center"
                     >
-                      Đặt lịch
+                      {HEADER_NAV.servicesMegaMenu.urgentBox.cta}
                     </Link>
                   </div>
                 </div>
@@ -332,7 +269,7 @@ export function Header() {
                     : "border-transparent hover:text-[#a3171e]"
                 }`}
               >
-                Cẩm nang
+                {HEADER_NAV.topLevel.handbook}
               </Link>
               <button
                 type="button"
@@ -353,30 +290,19 @@ export function Header() {
 
               {openDropdown === "camnang" && (
                 <div className="absolute top-full -left-4 min-w-[300px] bg-white border border-[#e7dcc3] border-t-[3px] border-t-[#c29a45] shadow-[0_22px_44px_rgba(10,26,58,0.2)] py-2.5 z-50 normal-case animate-in fade-in slide-in-from-top-2">
-                  <Link
-                    href={`/${lang}/posts`}
-                    onClick={() => setOpenDropdown(null)}
-                    className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                  >
-                    <span>Góc nhìn pháp lý</span>
-                    <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">观点</em>
-                  </Link>
-                  <Link
-                    href={`/${lang}#thuatngu`}
-                    onClick={(e) => handleNavClick(e, "thuatngu")}
-                    className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                  >
-                    <span>Từ điển Việt – Trung</span>
-                    <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">词典</em>
-                  </Link>
-                  <Link
-                    href={`/${lang}#quytrinh`}
-                    onClick={(e) => handleNavClick(e, "quytrinh")}
-                    className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
-                  >
-                    <span>Quy trình làm việc</span>
-                    <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">流程</em>
-                  </Link>
+                  {HEADER_NAV.handbookDropdown.map((item) => (
+                    <Link
+                      key={item.hrefSuffix}
+                      href={`/${lang}${item.hrefSuffix}`}
+                      onClick={(e) =>
+                        item.anchorId ? handleNavClick(e, item.anchorId) : setOpenDropdown(null)
+                      }
+                      className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-[#0f1b33] hover:bg-[#fbf7ee] hover:text-[#a3171e] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <em className="font-hanzi font-bold text-sm not-italic text-[#c29a45]">{item.zhLabel}</em>
+                    </Link>
+                  ))}
                 </div>
               )}
             </li>
@@ -390,7 +316,7 @@ export function Header() {
             onClick={(e) => isHomeActive && handleNavClick(e, "lienhe")}
             className="btn-royal !py-3 !px-6 !text-xs shrink-0 hidden sm:inline-flex"
           >
-            Đặt lịch tư vấn
+            {HEADER_NAV.topLevel.cta}
           </Link>
 
           {/* Nút Hamburger cho Mobile / Tablet */}
@@ -400,7 +326,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? "Đóng" : "Menu"}
+            {mobileMenuOpen ? HEADER_NAV.topLevel.mobileMenuOpen : HEADER_NAV.topLevel.mobileMenuClosed}
           </button>
         </div>
       </div>
@@ -409,60 +335,27 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="xl:hidden bg-white border-b-2 border-[#c29a45] shadow-2xl max-h-[calc(100vh-78px)] overflow-y-auto">
           <ul className="flex flex-col m-0 p-0 list-none text-xs font-semibold uppercase">
-            <li className="border-t border-[#e7dcc3]">
-              <Link
-                href={`/${lang}`}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block p-4 ${isHomeActive ? "text-[#a3171e] bg-[#fbf7ee]" : "text-[#0b1d3f]"}`}
-              >
-                Trang chủ
-              </Link>
-            </li>
-            <li className="border-t border-[#e7dcc3]">
-              <Link
-                href={`/${lang}/about`}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block p-4 ${pathname?.startsWith(`/${lang}/about`) ? "text-[#a3171e] bg-[#fbf7ee]" : "text-[#0b1d3f]"}`}
-              >
-                Về Luật Vạn Ích
-              </Link>
-            </li>
-            <li className="border-t border-[#e7dcc3]">
-              <Link
-                href={`/${lang}/legal-services`}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block p-4 ${isServicesActive ? "text-[#a3171e] bg-[#fbf7ee]" : "text-[#0b1d3f]"}`}
-              >
-                Dịch vụ pháp lý
-              </Link>
-            </li>
-            <li className="border-t border-[#e7dcc3]">
-              <Link
-                href={`/${lang}/lawyers`}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block p-4 ${pathname?.startsWith(`/${lang}/lawyers`) ? "text-[#a3171e] bg-[#fbf7ee]" : "text-[#0b1d3f]"}`}
-              >
-                Đội ngũ luật sư
-              </Link>
-            </li>
-            <li className="border-t border-[#e7dcc3]">
-              <Link
-                href={`/${lang}/posts`}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block p-4 ${isPostsActive ? "text-[#a3171e] bg-[#fbf7ee]" : "text-[#0b1d3f]"}`}
-              >
-                Cẩm nang pháp lý
-              </Link>
-            </li>
-            <li className="border-t border-[#e7dcc3]">
-              <Link
-                href={`/${lang}/offices`}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block p-4 ${pathname?.startsWith(`/${lang}/offices`) ? "text-[#a3171e] bg-[#fbf7ee]" : "text-[#0b1d3f]"}`}
-              >
-                Mạng lưới văn phòng
-              </Link>
-            </li>
+            {HEADER_NAV.mobileItems.map((item) => {
+              const isActive =
+                item.matchKey === "home"
+                  ? isHomeActive
+                  : item.matchKey === "services"
+                  ? isServicesActive
+                  : item.matchKey === "posts"
+                  ? isPostsActive
+                  : pathname?.startsWith(`/${lang}${item.hrefSuffix}`);
+              return (
+                <li key={item.matchKey} className="border-t border-[#e7dcc3]">
+                  <Link
+                    href={`/${lang}${item.hrefSuffix}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block p-4 ${isActive ? "text-[#a3171e] bg-[#fbf7ee]" : "text-[#0b1d3f]"}`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
             <li className="border-t border-[#e7dcc3] p-4 bg-[#fbf7ee]">
               <Link
                 href={isHomeActive ? `/${lang}#lienhe` : `/${lang}/offices`}
@@ -472,7 +365,7 @@ export function Header() {
                 }}
                 className="btn-royal w-full justify-center !py-3 text-center"
               >
-                Đặt lịch tư vấn &rarr;
+                {HEADER_NAV.topLevel.mobileCta}
               </Link>
             </li>
           </ul>

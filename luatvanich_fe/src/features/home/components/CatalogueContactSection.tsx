@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useParams } from "next/navigation";
 import { ConsultationBookingModal } from "./ConsultationBookingModal";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { CONTACT_SECTION_DATA } from "@/constants";
 
 export function CatalogueContactSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -15,60 +16,66 @@ export function CatalogueContactSection() {
       <div className="w">
         <ScrollReveal className="poster" variant="scaleUp">
           <img
-            src="/images/contact/contact-poster.jpg"
-            alt="Liên hệ Vạn Ích"
+            src={CONTACT_SECTION_DATA.poster.src}
+            alt={CONTACT_SECTION_DATA.poster.alt}
           />
           <div className="pt2">
-            <span className="seal">万</span>
+            <span className="seal">{CONTACT_SECTION_DATA.poster.seal}</span>
             <b>
-              连接中越
+              {CONTACT_SECTION_DATA.poster.zhLines[0]}
               <br />
-              助力中资出海
+              {CONTACT_SECTION_DATA.poster.zhLines[1]}
             </b>
             <p>
-              KẾT NỐI VIỆT–TRUNG
-              <br />
-              HỖ TRỢ DOANH NGHIỆP TRUNG QUỐC
-              <br />
-              VƯƠN RA QUỐC TẾ
+              {CONTACT_SECTION_DATA.poster.viLines.map((line, idx) => (
+                <React.Fragment key={idx}>
+                  {idx > 0 && <br />}
+                  {line}
+                </React.Fragment>
+              ))}
             </p>
           </div>
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
           <div className="ey">
-            <b>07</b>Liên hệ 联系我们
+            <b>{CONTACT_SECTION_DATA.eyebrowNum}</b>
+            {CONTACT_SECTION_DATA.eyebrowText}
           </div>
           <h2>
-            Kết nối Việt–Trung,{" "}
-            <i>hỗ trợ doanh nghiệp Trung Quốc vươn ra quốc tế</i>
+            {CONTACT_SECTION_DATA.headingPrefix}
+            <i>{CONTACT_SECTION_DATA.headingItalic}</i>
           </h2>
-          <p className="zh">连接中越，助力中资出海</p>
+          <p className="zh">{CONTACT_SECTION_DATA.headingZh}</p>
 
           <div className="cg">
             <div>
-              <b>Văn phòng Hà Nội · 河内</b>
-              Số 17 đường số 23, KĐT Thành phố Giao Lưu, phường Đông Ngạc, Hà
-              Nội.
+              <b>{CONTACT_SECTION_DATA.hanoiOfficeTitle}</b>
+              {CONTACT_SECTION_DATA.hanoiAddressVi}
               <br />
-              <em>越南河内市 Đông Ngạc 坊，交流城都市区23号路17号</em>
+              <em>{CONTACT_SECTION_DATA.hanoiAddressZh}</em>
             </div>
             <div>
               <span className="big2">
-                033 8875783
-                <br />
-                0375042370
+                {CONTACT_SECTION_DATA.phones.map((phone, idx) => (
+                  <React.Fragment key={phone}>
+                    {idx > 0 && <br />}
+                    {phone}
+                  </React.Fragment>
+                ))}
               </span>
-              vanichglobal@gmail.com
+              {CONTACT_SECTION_DATA.email}
               <br />
-              Fanpage: Văn phòng Luật Vạn Ích Hà Nội
+              {CONTACT_SECTION_DATA.fanpage}
             </div>
           </div>
 
           <div className="cc">
             <div>
-              <h3>Ling Chen · 凌晨</h3>
-              <div style={{ color: "#b6c0d6" }}>Trưởng chi nhánh Hà Nội</div>
+              <h3>{CONTACT_SECTION_DATA.director.nameTitle}</h3>
+              <div style={{ color: "#b6c0d6" }}>
+                {CONTACT_SECTION_DATA.director.role}
+              </div>
               <div
                 className="big2"
                 style={{
@@ -79,57 +86,32 @@ export function CatalogueContactSection() {
                   fontWeight: 700,
                 }}
               >
-                +86 137 6865 5101
+                {CONTACT_SECTION_DATA.director.phone}
               </div>
               <div style={{ color: "#dbe3f5", fontSize: "14px" }}>
-                WeChat ID Lc1376865101
+                {CONTACT_SECTION_DATA.director.wechatLine}
                 <br />
-                lingchen@wanyimail.com
+                {CONTACT_SECTION_DATA.director.email}
               </div>
 
               <div className="qr">
-                <figure>
-                  <img
-                    src="/images/contact/qr-main.jpg"
-                    alt="QR WeChat trụ sở chính"
-                  />
-                  WeChat trụ sở chính
-                </figure>
-                <figure>
-                  <img
-                    src="/images/contact/qr-lingchen.jpg"
-                    alt="QR WeChat luật sư Ling Chen"
-                  />
-                  WeChat của luật sư Ling Chen
-                </figure>
+                {CONTACT_SECTION_DATA.qrCodes.map((qr) => (
+                  <figure key={qr.src}>
+                    <img src={qr.src} alt={qr.alt} />
+                    {qr.caption}
+                  </figure>
+                ))}
               </div>
             </div>
 
             <div>
               <ul>
-                <li>
-                  Hỗ trợ doanh nghiệp đầu tư và triển khai hoạt động tại nước
-                  ngoài<em>企业出海落地</em>
-                </li>
-                <li>
-                  Thành lập doanh nghiệp và thiết kế cấu trúc vốn chủ sở hữu
-                  <em>公司设立与股权架构设计</em>
-                </li>
-                <li>
-                  Mua bán, sáp nhập và tái cấu trúc doanh nghiệp (M&amp;A)
-                  <em>企业并购重组</em>
-                </li>
-                <li>
-                  Trí tuệ nhân tạo (AI), năng lượng mới<em>AI、新能源</em>
-                </li>
-                <li>
-                  Bất động sản, cơ sở hạ tầng, vật liệu xây dựng, khai khoáng,
-                  nông nghiệp<em>地产、基建、建材、矿业、农业</em>
-                </li>
-                <li>
-                  Giải quyết các vụ việc dân sự, thương mại và hình sự xuyên biên
-                  giới<em>跨境民商事、刑事案件处理</em>
-                </li>
+                {CONTACT_SECTION_DATA.serviceBullets.map((item, idx) => (
+                  <li key={idx}>
+                    {item.vi}
+                    <em>{item.zh}</em>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -142,7 +124,7 @@ export function CatalogueContactSection() {
               onClick={() => setIsModalOpen(true)}
               style={{ cursor: "pointer", border: 0 }}
             >
-              Liên hệ tư vấn →
+              {CONTACT_SECTION_DATA.ctaButton.vi} →
             </button>
           </div>
         </ScrollReveal>

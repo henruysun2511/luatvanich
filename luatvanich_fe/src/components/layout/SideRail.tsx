@@ -7,6 +7,12 @@ import { SealStamp } from "@/components/ui/seal-stamp";
 import { scrollToAnchor } from "@/lib/utils";
 import { useSideRail } from "@/components/layout/SideRailContext";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import {
+  SITE_INFO,
+  SIDERAIL_SECTIONS,
+  SIDERAIL_ANCHOR_IDS,
+  SIDERAIL_PAGE_TITLES,
+} from "@/constants";
 
 export function SideRail() {
   const { isOpen, toggleRail } = useSideRail();
@@ -25,17 +31,19 @@ export function SideRail() {
     pathname === "";
 
   // Page title mapping for subpages
-  let pageTitle = "Luật Vạn Ích";
+  let pageTitle: string = SIDERAIL_PAGE_TITLES.default;
   if (pathname.includes("/legal-services")) {
-    pageTitle = "Dịch vụ pháp lý";
+    pageTitle = SIDERAIL_PAGE_TITLES.legalServices;
   } else if (pathname.includes("/posts")) {
-    pageTitle = "Tiêu điểm luật";
+    pageTitle = SIDERAIL_PAGE_TITLES.posts;
   } else if (pathname.includes("/offices")) {
-    pageTitle = "Văn phòng đại diện";
+    pageTitle = SIDERAIL_PAGE_TITLES.offices;
   } else if (pathname.includes("/about")) {
-    pageTitle = "Về Vạn Ích";
+    pageTitle = SIDERAIL_PAGE_TITLES.about;
   } else if (pathname.includes("/lawyers")) {
-    pageTitle = pathname.split("/lawyers/")[1] ? "Hồ sơ luật sư" : "Danh sách luật sư";
+    pageTitle = pathname.split("/lawyers/")[1]
+      ? SIDERAIL_PAGE_TITLES.lawyerDetail
+      : SIDERAIL_PAGE_TITLES.lawyers;
   }
 
   // Scroll progress handler
@@ -58,7 +66,6 @@ export function SideRail() {
   useEffect(() => {
     if (!isHome) return;
 
-    const sectionIds = ["top", "gioithieu", "nentang", "doingu", "uuthe", "dichvu", "mangluoi", "lienhe"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -70,7 +77,7 @@ export function SideRail() {
       { rootMargin: "-40% 0px -55% 0px" },
     );
 
-    sectionIds.forEach((id) => {
+    SIDERAIL_ANCHOR_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -111,21 +118,18 @@ export function SideRail() {
           aria-label="Về trang chủ"
           className="transition-transform hover:scale-105"
         >
-          <SealStamp char="W" size="md" variant="gold" className="w-[46px] h-[46px]" />
+          <SealStamp
+            char={SITE_INFO.brand.sealChar}
+            size="md"
+            variant="gold"
+            className="w-[46px] h-[46px]"
+          />
         </Link>
 
         {isHome ? (
           /* Danh sách anchor sections khi ở trang chủ */
           <nav className="flex flex-col gap-5 items-center my-auto">
-            {[
-              { id: "gioithieu", num: "01", label: isZh ? "简介" : "Giới thiệu" },
-              { id: "nentang", num: "02", label: isZh ? "资质" : "Danh hiệu" },
-              { id: "doingu", num: "03", label: isZh ? "团队" : "Đội ngũ" },
-              { id: "uuthe", num: "04", label: isZh ? "优势" : "Lợi thế" },
-              { id: "dichvu", num: "05", label: isZh ? "业务" : "Dịch vụ" },
-              { id: "mangluoi", num: "06", label: isZh ? "网络" : "Mạng lưới" },
-              { id: "lienhe", num: "07", label: isZh ? "联系" : "Liên hệ" },
-            ].map((item) => (
+            {SIDERAIL_SECTIONS.map((item) => (
               <Link
                 key={item.id}
                 href={`/${lang}#${item.id}`}
@@ -141,7 +145,9 @@ export function SideRail() {
                 >
                   {item.num}
                 </i>
-                <span className="[writing-mode:vertical-rl] tracking-[2px] uppercase">{item.label}</span>
+                <span className="[writing-mode:vertical-rl] tracking-[2px] uppercase">
+                  {isZh ? item.label.zh : item.label.vi}
+                </span>
               </Link>
             ))}
           </nav>

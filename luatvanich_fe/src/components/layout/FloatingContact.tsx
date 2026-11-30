@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Phone, MessageCircle, ArrowUp, X, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FLOATING_CONTACT_CONFIG } from "@/constants";
 
 export function FloatingContact() {
   const [wechatModalOpen, setWechatModalOpen] = useState(false);
@@ -30,7 +31,7 @@ export function FloatingContact() {
 
         {/* Nút Zalo */}
         <a
-          href="https://zalo.me/0900123456"
+          href={FLOATING_CONTACT_CONFIG.zaloHref}
           target="_blank"
           rel="noopener noreferrer"
           className="size-11 rounded-full bg-[#0068FF] text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
@@ -42,9 +43,9 @@ export function FloatingContact() {
 
         {/* Nút Hotline Click-to-call Hoàng gia */}
         <a
-          href="tel:0900123456"
+          href={FLOATING_CONTACT_CONFIG.hotlineHref}
           className="size-11 rounded-full bg-[#a3171e] text-white border-2 border-[#f0d28a] shadow-[0_6px_20px_rgba(163,23,30,0.45)] flex items-center justify-center hover:scale-110 transition-transform animate-pulse"
-          title="Gọi Hotline tư vấn 0900.123.456"
+          title={FLOATING_CONTACT_CONFIG.hotlineTitle}
           aria-label="Gọi điện thoại Hotline"
         >
           <Phone className="size-5" />
@@ -77,15 +78,21 @@ export function FloatingContact() {
               <X className="size-5" />
             </button>
             <div className="font-serif font-bold text-lg text-[#0b1d3f]">
-              Quét mã WeChat (微信咨询)
+              {FLOATING_CONTACT_CONFIG.wechatModalTitle}
             </div>
             <p className="text-xs text-[#5b6174]">
-              Mở ứng dụng WeChat và quét mã QR dưới đây để kết nối trực tiếp với Luật sư thụ lý hồ sơ.
+              {FLOATING_CONTACT_CONFIG.wechatModalDesc}
             </p>
             <div className="border border-[#e7dcc3] rounded-md p-4 bg-[#fbf7ee] inline-block shadow-inner">
-              <div className="size-48 bg-white border border-gray-200 flex flex-col items-center justify-center text-xs text-gray-500 gap-2 mx-auto">
-                <QrCode className="size-20 text-[#07C160]" />
-                <span className="text-[11px] font-mono text-[#0b1d3f]">ID: LuatVanIch_Law</span>
+              <div className="size-48 bg-white border border-gray-200 flex flex-col items-center justify-center text-xs text-gray-500 gap-2 mx-auto p-2">
+                <img
+                  src={FLOATING_CONTACT_CONFIG.wechatQrImage}
+                  alt={`WeChat ${FLOATING_CONTACT_CONFIG.wechatId}`}
+                  className="w-36 h-36 object-contain"
+                />
+                <span className="text-[11px] font-mono text-[#0b1d3f]">
+                  ID: {FLOATING_CONTACT_CONFIG.wechatId}
+                </span>
               </div>
             </div>
             <div className="pt-2">
@@ -95,7 +102,7 @@ export function FloatingContact() {
                 className="w-full"
                 onClick={() => setWechatModalOpen(false)}
               >
-                Đã hiểu
+                {FLOATING_CONTACT_CONFIG.wechatModalClose}
               </Button>
             </div>
           </div>

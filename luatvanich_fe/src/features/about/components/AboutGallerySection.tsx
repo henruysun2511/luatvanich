@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { ABOUT_GALLERY } from "@/constants";
 
 interface Props {
   isZh: boolean;
@@ -15,88 +16,32 @@ export function AboutGallerySection({ isZh, onOpenImage }: Props) {
         <ScrollReveal className="hd">
           <div>
             <div className="ey">
-              <b>影像</b>
-              {isZh ? "律所影像" : "Hình ảnh"}
+              <b>{ABOUT_GALLERY.eyebrow.hanzi}</b>
+              {isZh ? ABOUT_GALLERY.eyebrow.zh : ABOUT_GALLERY.eyebrow.vi}
             </div>
-            <h2>
-              {isZh
-                ? "办公环境、团队与跨境交流"
-                : "Văn phòng, con người và hoạt động"}
-            </h2>
+            <h2>{isZh ? ABOUT_GALLERY.title.zh : ABOUT_GALLERY.title.vi}</h2>
           </div>
-          <p>
-            {isZh
-              ? "河内办公室风貌、中越交流活动及广西万益律师团队合影。"
-              : "Hình ảnh văn phòng Hà Nội, hoạt động giao lưu Việt–Trung và tập thể luật sư Vạn Ích Quảng Tây."}
-          </p>
+          <p>{isZh ? ABOUT_GALLERY.subtitle.zh : ABOUT_GALLERY.subtitle.vi}</p>
         </ScrollReveal>
 
         <div className="gc">
-          <figure className="ga">
-            <img
-              src="/images/office/catalogue_p1_xref49_1448x1086.jpeg"
-              alt={
-                isZh
-                  ? "河内办公室前台"
-                  : "Quầy lễ tân văn phòng Hà Nội"
-              }
-              onClick={() =>
-                onOpenImage(
-                  "/images/office/catalogue_p1_xref49_1448x1086.jpeg",
-                  isZh
-                    ? "广西万益（河内）律师事务所"
-                    : "Văn phòng Vạn Ích tại Hà Nội"
-                )
-              }
-            />
-            <figcaption>
-              {isZh ? "河内办公室" : "Văn phòng tại Hà Nội"}
-            </figcaption>
-          </figure>
-
-          <figure className="gb">
-            <img
-              src="/images/network/network-exchange.jpg"
-              alt={
-                isZh ? "中越交流活动" : "Hoạt động giao lưu Việt–Trung"
-              }
-              onClick={() =>
-                onOpenImage(
-                  "/images/network/network-exchange.jpg",
-                  isZh
-                    ? "中越交流活动"
-                    : "Hoạt động giao lưu Việt–Trung"
-                )
-              }
-            />
-            <figcaption>
-              {isZh ? "中越交流" : "Giao lưu Việt–Trung"}
-            </figcaption>
-          </figure>
-
-          <figure className="gcw">
-            <img
-              src="/images/office/tap-the-van-ich.png"
-              alt={
-                isZh
-                  ? "广西万益律师事务所律师团队"
-                  : "Tập thể luật sư Vạn Ích Quảng Tây"
-              }
-              onClick={() =>
-                onOpenImage(
-                  "/images/office/tap-the-van-ich.png",
-                  isZh
-                    ? "广西万益律师事务所律师团队"
-                    : "Tập thể luật sư Vạn Ích Quảng Tây"
-                )
-              }
-            />
-            <figcaption>
-              {isZh
-                ? "广西万益律师事务所律师团队"
-                : "Tập thể luật sư Vạn Ích Quảng Tây"}
-            </figcaption>
-          </figure>
+          {ABOUT_GALLERY.items.map((item) => (
+            <figure key={item.className} className={item.className}>
+              <img
+                src={item.src}
+                alt={isZh ? item.alt.zh : item.alt.vi}
+                onClick={() =>
+                  onOpenImage(
+                    item.src,
+                    isZh ? item.modalCaption.zh : item.modalCaption.vi
+                  )
+                }
+              />
+              <figcaption>
+                {isZh ? item.caption.zh : item.caption.vi}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

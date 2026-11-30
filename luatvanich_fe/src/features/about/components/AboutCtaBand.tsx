@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { ABOUT_CTA_BAND } from "@/constants";
 
 interface Props {
   isZh: boolean;
@@ -13,33 +14,39 @@ export function AboutCtaBand({ isZh }: Props) {
       <ScrollReveal className="w">
         <div>
           <div className="ey" style={{ color: "var(--gold2)" }}>
-            <b>委托</b>
-            {isZh ? "法律委托" : "Liên hệ luật sư"}
+            <b>{ABOUT_CTA_BAND.eyebrow.hanzi}</b>
+            {isZh ? ABOUT_CTA_BAND.eyebrow.zh : ABOUT_CTA_BAND.eyebrow.vi}
           </div>
           <h2 style={{ marginTop: "12px" }}>
             {isZh ? (
               <>
-                与<i>双语律师</i>直接沟通（中文 / Tiếng Việt）
+                {ABOUT_CTA_BAND.title.zh.prefix}
+                <i>{ABOUT_CTA_BAND.title.zh.italic}</i>
+                {ABOUT_CTA_BAND.title.zh.suffix}
               </>
             ) : (
               <>
-                Nói chuyện với <i>luật sư</i> bằng tiếng Việt hoặc 中文
+                {ABOUT_CTA_BAND.title.vi.prefix}
+                <i>{ABOUT_CTA_BAND.title.vi.italic}</i>
+                {ABOUT_CTA_BAND.title.vi.suffix}
               </>
             )}
           </h2>
           <p>
-            {isZh
-              ? "24个工作小时内回复 · 受理前明确书面报价"
-              : "Phản hồi trong 24 giờ làm việc · Báo phí trước khi nhận vụ việc"}
+            {isZh ? ABOUT_CTA_BAND.subtitle.zh : ABOUT_CTA_BAND.subtitle.vi}
           </p>
         </div>
 
         <div className="cta">
-          <a className="btn g" href="tel:0338875783">
-            {isZh ? "致电 033 8875783" : "Gọi 033 8875783"}
+          <a className="btn g" href={ABOUT_CTA_BAND.phoneButton.href}>
+            {isZh
+              ? ABOUT_CTA_BAND.phoneButton.label.zh
+              : ABOUT_CTA_BAND.phoneButton.label.vi}
           </a>
-          <a className="btn ol" href="mailto:vanichglobal@gmail.com">
-            {isZh ? "发送邮件" : "Gửi email"}
+          <a className="btn ol" href={ABOUT_CTA_BAND.emailButton.href}>
+            {isZh
+              ? ABOUT_CTA_BAND.emailButton.label.zh
+              : ABOUT_CTA_BAND.emailButton.label.vi}
           </a>
         </div>
       </ScrollReveal>

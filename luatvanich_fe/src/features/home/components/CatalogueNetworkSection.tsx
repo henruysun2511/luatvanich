@@ -2,63 +2,11 @@
 
 import React, { useState } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { NETWORK_SECTION, type RegionKey } from "@/constants";
 
-/* ------------------------------------------------------------------ */
-/* Dữ liệu                                                             */
-/* ------------------------------------------------------------------ */
-
-/** Ba đầu mối phối hợp: vẽ như một tuyến "metro" nối Nam Ninh – Sùng Tả – Hà Nội */
-const HUBS = [
-  {
-    key: "nn",
-    vi: "Nam Ninh",
-    zh: "南宁",
-    role: "Đầu mối chính",
-    country: "Trung Quốc",
-    desc: "Đầu mối chính của mạng lưới tại Trung Quốc.",
-  },
-  {
-    key: "st",
-    vi: "Sùng Tả",
-    zh: "崇左",
-    role: "Cửa khẩu",
-    country: "Trung Quốc",
-    desc: "Kết nối khu vực cửa khẩu giữa hai nước.",
-  },
-  {
-    key: "hn",
-    vi: "Hà Nội",
-    zh: "河内",
-    role: "Trung tâm Việt Nam",
-    country: "Việt Nam",
-    desc: "Trung tâm phục vụ khách hàng tại Việt Nam.",
-  },
-];
-
-type RegionKey = "bac" | "trung" | "nam";
-
-const REGIONS: { key: RegionKey; vi: string; zh: string; hz: string; places: string[] }[] = [
-  { key: "bac", vi: "Miền Bắc", zh: "越南北部", hz: "北", places: ["Hà Nội", "Bắc Ninh", "Cao Bằng", "Lạng Sơn", "Quảng Ninh", "Hải Phòng"] },
-  { key: "trung", vi: "Miền Trung", zh: "越南中部", hz: "中", places: ["Thanh Hóa", "Nghệ An", "Đà Nẵng"] },
-  { key: "nam", vi: "Miền Nam", zh: "越南南部", hz: "南", places: ["TP. Hồ Chí Minh", "Bình Dương", "Đồng Nai", "Long An"] },
-];
-
-/** Thứ tự các điểm trên "dải đất hình chữ S" từ Bắc xuống Nam (sơ đồ minh họa) */
-const SPINE: { region: RegionKey; name: string }[] = [
-  { region: "bac", name: "Cao Bằng" },
-  { region: "bac", name: "Lạng Sơn" },
-  { region: "bac", name: "Quảng Ninh" },
-  { region: "bac", name: "Hải Phòng" },
-  { region: "bac", name: "Bắc Ninh" },
-  { region: "bac", name: "Hà Nội" },
-  { region: "trung", name: "Thanh Hóa" },
-  { region: "trung", name: "Nghệ An" },
-  { region: "trung", name: "Đà Nẵng" },
-  { region: "nam", name: "Đồng Nai" },
-  { region: "nam", name: "Bình Dương" },
-  { region: "nam", name: "TP. Hồ Chí Minh" },
-  { region: "nam", name: "Long An" },
-];
+const HUBS = NETWORK_SECTION.hubs;
+const REGIONS = NETWORK_SECTION.regions;
+const SPINE = NETWORK_SECTION.spine;
 
 const SERIF = { fontFamily: "'Cormorant Garamond', Georgia, serif" } as const;
 const HANZI = { fontFamily: "'Noto Serif SC', serif" } as const;
@@ -404,35 +352,34 @@ export function CatalogueNetworkSection() {
         {/* ---------------- Ảnh hoạt động + lời kết (banner điện ảnh) ---------------- */}
         <ScrollReveal className="mt-20" delay={0.08}>
           <figure className="group relative m-0 min-h-[460px] overflow-hidden bg-[#06122b] shadow-[0_28px_60px_rgba(11,29,63,0.3)]">
-            <img
-              src="/images/network/network-exchange.jpg"
-              alt="Hoạt động giao lưu Việt–Trung"
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1400ms] group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#06122b] via-[#06122b]/55 to-[#06122b]/10" />
-            <span aria-hidden className="pointer-events-none absolute inset-4 border border-[#f0d28a]/30 sm:inset-6" />
+                <img
+                  src={NETWORK_SECTION.banner.image}
+                  alt={NETWORK_SECTION.banner.alt}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1400ms] group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#06122b] via-[#06122b]/55 to-[#06122b]/10" />
+                <span aria-hidden className="pointer-events-none absolute inset-4 border border-[#f0d28a]/30 sm:inset-6" />
 
-            <figcaption className="relative z-10 flex min-h-[460px] flex-col justify-end gap-8 p-8 text-white sm:p-12 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-md">
-                <small className="mb-2 block text-sm font-semibold tracking-[6px] text-[#f0d28a]" style={HANZI}>
-                  中越交流活动
-                </small>
-                <span className="block text-[38px] font-bold leading-[1.1] sm:text-[46px]" style={SERIF}>
-                  Hoạt động giao lưu Việt–Trung
-                </span>
-              </div>
+                <figcaption className="relative z-10 flex min-h-[460px] flex-col justify-end gap-8 p-8 text-white sm:p-12 lg:flex-row lg:items-end lg:justify-between">
+                  <div className="max-w-md">
+                    <small className="mb-2 block text-sm font-semibold tracking-[6px] text-[#f0d28a]" style={HANZI}>
+                      {NETWORK_SECTION.banner.zhLabel}
+                    </small>
+                    <span className="block text-[38px] font-bold leading-[1.1] sm:text-[46px]" style={SERIF}>
+                      {NETWORK_SECTION.banner.title}
+                    </span>
+                  </div>
 
-              <blockquote className="relative m-0 max-w-[520px] border-l-4 border-l-[#a3171e] bg-[#06122b]/65 p-6 backdrop-blur-md sm:p-7">
-                <span aria-hidden className="absolute -top-5 left-4 select-none text-[80px] font-bold leading-none text-[#f0d28a]" style={SERIF}>
-                  “
-                </span>
-                <p className="m-0 pt-3 text-[16px] italic leading-relaxed text-[#eef2fb] sm:text-[17px]">
-                  Đội ngũ Việt–Trung phối hợp hỗ trợ các dự án thuộc nhiều ngành, từ Trung Quốc đến các vùng công nghiệp
-                  trọng điểm ở cả ba miền Việt Nam.
-                </p>
-              </blockquote>
-            </figcaption>
+                  <blockquote className="relative m-0 max-w-[520px] border-l-4 border-l-[#a3171e] bg-[#06122b]/65 p-6 backdrop-blur-md sm:p-7">
+                    <span aria-hidden className="absolute -top-5 left-4 select-none text-[80px] font-bold leading-none text-[#f0d28a]" style={SERIF}>
+                      “
+                    </span>
+                    <p className="m-0 pt-3 text-[16px] italic leading-relaxed text-[#eef2fb] sm:text-[17px]">
+                      {NETWORK_SECTION.banner.quote}
+                    </p>
+                  </blockquote>
+                </figcaption>
           </figure>
         </ScrollReveal>
       </div>
