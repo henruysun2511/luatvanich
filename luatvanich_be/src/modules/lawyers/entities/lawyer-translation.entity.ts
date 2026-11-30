@@ -51,6 +51,10 @@ export class LawyerTranslation {
   @Column({ type: 'text', nullable: true })
   bio?: string | null;
 
+  /** Các điểm nổi bật / chip ngắn hiển thị trên thẻ & hồ sơ */
+  @Column({ type: 'jsonb', nullable: true })
+  highlights?: string[] | null;
+
   /** SEO meta title */
   @Column({ name: 'meta_title', type: 'varchar', nullable: true, length: 70 })
   metaTitle?: string | null;

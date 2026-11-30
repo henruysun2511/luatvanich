@@ -68,10 +68,6 @@ export class Lawyer extends BaseEntity {
   @Column({ name: 'mobile_phone', type: 'varchar', nullable: true, length: 50 })
   mobilePhone?: string | null;
 
-  /** Điện thoại bàn cơ quan */
-  @Column({ name: 'office_phone', type: 'varchar', nullable: true, length: 50 })
-  officePhone?: string | null;
-
   /** ID WeChat */
   @Column({ name: 'wechat_id', type: 'varchar', nullable: true, length: 100 })
   wechatId?: string | null;

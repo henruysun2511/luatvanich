@@ -96,6 +96,7 @@ export async function seedLawyers(
           academicTitle: t.academicTitle,
           affiliatedOrganization: t.affiliatedOrganization,
           bio: t.bio,
+          highlights: t.highlights ?? null,
           metaTitle: t.metaTitle,
           metaDescription: t.metaDescription,
           isComplete: true,
@@ -109,6 +110,7 @@ export async function seedLawyers(
         trans.academicTitle = t.academicTitle;
         trans.affiliatedOrganization = t.affiliatedOrganization;
         trans.bio = t.bio;
+        trans.highlights = t.highlights ?? null;
         trans.metaTitle = t.metaTitle;
         trans.metaDescription = t.metaDescription;
         trans.isComplete = true;

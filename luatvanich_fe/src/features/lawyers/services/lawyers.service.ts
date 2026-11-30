@@ -2,6 +2,7 @@ import { apiClient } from "@/lib/axios";
 import type {
   PaginatedLawyersResponse,
   LawyerItem,
+  LawyerPublicItem,
   LawyerQueryParams,
   CreateLawyerInput,
   UpdateLawyerInput,
@@ -78,8 +79,8 @@ export const lawyersService = {
   getPublicLawyers: async (
     lang = "vi",
     group?: string,
-  ): Promise<LawyerItem[]> => {
-    const res = await apiClient.get<{ data: LawyerItem[] }>(
+  ): Promise<LawyerPublicItem[]> => {
+    const res = await apiClient.get<{ data: LawyerPublicItem[] }>(
       LAWYERS_PUBLIC_URL,
       {
         params: { lang, teamGroup: group },

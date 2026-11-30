@@ -124,8 +124,8 @@ export function CatalogueNetworkSection() {
 
                   <article
                     className={`group relative h-full overflow-hidden border border-vanich-line border-b-4 p-7 text-left transition-all duration-300 hover:-translate-y-1.5 md:text-center ${i === 2
-                        ? "border-b-vanich-red bg-gradient-to-br from-vanich-navy to-vanich-navy-light text-white shadow-[0_22px_44px_rgba(11,29,63,0.28)]"
-                        : "border-b-vanich-gold bg-white text-vanich-ink shadow-[0_12px_28px_rgba(11,29,63,0.08)] hover:border-b-vanich-red"
+                      ? "border-b-vanich-red bg-gradient-to-br from-vanich-navy to-vanich-navy-light text-white shadow-[0_22px_44px_rgba(11,29,63,0.28)]"
+                      : "border-b-vanich-gold bg-white text-vanich-ink shadow-[0_12px_28px_rgba(11,29,63,0.08)] hover:border-b-vanich-red"
                       }`}
                   >
                     <i
@@ -272,8 +272,8 @@ export function CatalogueNetworkSection() {
                   <div
                     key={r.key}
                     className={`relative overflow-hidden border transition-all duration-500 ${on
-                        ? "border-vanich-navy bg-gradient-to-br from-vanich-navy to-vanich-navy-light text-white shadow-[0_22px_44px_rgba(11,29,63,0.26)]"
-                        : "border-vanich-line bg-white text-vanich-ink shadow-[0_10px_24px_rgba(11,29,63,0.06)] hover:border-vanich-gold"
+                      ? "border-vanich-navy bg-gradient-to-br from-vanich-navy to-vanich-navy-light text-white shadow-[0_22px_44px_rgba(11,29,63,0.26)]"
+                      : "border-vanich-line bg-white text-vanich-ink shadow-[0_10px_24px_rgba(11,29,63,0.06)] hover:border-vanich-gold"
                       }`}
                   >
                     <span

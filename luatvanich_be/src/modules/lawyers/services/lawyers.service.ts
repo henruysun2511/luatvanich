@@ -83,7 +83,6 @@ export class LawyersService {
       barAssociation: dto.barAssociation || null,
       email: dto.email || null,
       mobilePhone: dto.mobilePhone || null,
-      officePhone: dto.officePhone || null,
       wechatId: dto.wechatId || null,
       wechatQrUrl: dto.wechatQrUrl || null,
       practiceStartDate: dto.practiceStartDate || null,
@@ -112,6 +111,7 @@ export class LawyersService {
           academicTitle: t.academicTitle || null,
           affiliatedOrganization: t.affiliatedOrganization || null,
           bio: t.bio || null,
+          highlights: t.highlights ?? null,
           metaTitle: t.metaTitle || null,
           metaDescription: t.metaDescription || null,
           isComplete: t.isComplete ?? false,
@@ -189,8 +189,6 @@ export class LawyersService {
     if (dto.email !== undefined) lawyer.email = dto.email || null;
     if (dto.mobilePhone !== undefined)
       lawyer.mobilePhone = dto.mobilePhone || null;
-    if (dto.officePhone !== undefined)
-      lawyer.officePhone = dto.officePhone || null;
     if (dto.wechatId !== undefined) lawyer.wechatId = dto.wechatId || null;
     if (dto.wechatQrUrl !== undefined)
       lawyer.wechatQrUrl = dto.wechatQrUrl || null;
@@ -221,6 +219,7 @@ export class LawyersService {
           academicTitle: t.academicTitle || null,
           affiliatedOrganization: t.affiliatedOrganization || null,
           bio: t.bio || null,
+          highlights: t.highlights ?? null,
           metaTitle: t.metaTitle || null,
           metaDescription: t.metaDescription || null,
           isComplete: t.isComplete ?? false,

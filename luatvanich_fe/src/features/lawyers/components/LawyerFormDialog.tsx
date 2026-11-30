@@ -74,7 +74,6 @@ export function LawyerFormDialog({
   const [barAssociation, setBarAssociation] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [mobilePhone, setMobilePhone] = useState<string>("");
-  const [officePhone, setOfficePhone] = useState<string>("");
   const [wechatId, setWechatId] = useState<string>("");
   const [practiceStartDate, setPracticeStartDate] = useState<string>("");
   const [displayOrder, setDisplayOrder] = useState<number>(0);
@@ -98,6 +97,7 @@ export function LawyerFormDialog({
   const [academicTitleVi, setAcademicTitleVi] = useState<string>("");
   const [affiliatedOrgVi, setAffiliatedOrgVi] = useState<string>("");
   const [bioVi, setBioVi] = useState<string>("");
+  const [highlightsVi, setHighlightsVi] = useState<string>("");
   const [isSlugCustom, setIsSlugCustom] = useState<boolean>(false);
 
   // Tiếng Trung
@@ -109,6 +109,7 @@ export function LawyerFormDialog({
   const [academicTitleZh, setAcademicTitleZh] = useState<string>("");
   const [affiliatedOrgZh, setAffiliatedOrgZh] = useState<string>("");
   const [bioZh, setBioZh] = useState<string>("");
+  const [highlightsZh, setHighlightsZh] = useState<string>("");
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -152,7 +153,6 @@ export function LawyerFormDialog({
       setBarAssociation(lawyerToEdit.barAssociation || "");
       setEmail(lawyerToEdit.email || "");
       setMobilePhone(lawyerToEdit.mobilePhone || "");
-      setOfficePhone(lawyerToEdit.officePhone || "");
       setWechatId(lawyerToEdit.wechatId || "");
       setPracticeStartDate(lawyerToEdit.practiceStartDate || "");
       setDisplayOrder(lawyerToEdit.displayOrder || 0);
@@ -175,6 +175,7 @@ export function LawyerFormDialog({
         setAcademicTitleVi(vi.academicTitle || "");
         setAffiliatedOrgVi(vi.affiliatedOrganization || "");
         setBioVi(vi.bio || "");
+        setHighlightsVi((vi.highlights || []).join("\n"));
         setIsSlugCustom(true);
       } else {
         setFullNameVi("");
@@ -185,6 +186,7 @@ export function LawyerFormDialog({
         setAcademicTitleVi("");
         setAffiliatedOrgVi("");
         setBioVi("");
+        setHighlightsVi("");
         setIsSlugCustom(false);
       }
 
@@ -198,6 +200,7 @@ export function LawyerFormDialog({
         setAcademicTitleZh(zh.academicTitle || "");
         setAffiliatedOrgZh(zh.affiliatedOrganization || "");
         setBioZh(zh.bio || "");
+        setHighlightsZh((zh.highlights || []).join("\n"));
       } else {
         setFullNameZh("");
         setLatinNameZh("");
@@ -207,6 +210,7 @@ export function LawyerFormDialog({
         setAcademicTitleZh("");
         setAffiliatedOrgZh("");
         setBioZh("");
+        setHighlightsZh("");
       }
 
       setErrors({});
@@ -219,7 +223,6 @@ export function LawyerFormDialog({
       setBarAssociation("");
       setEmail("");
       setMobilePhone("");
-      setOfficePhone("");
       setWechatId("");
       setPracticeStartDate("");
       setDisplayOrder(0);
@@ -240,6 +243,7 @@ export function LawyerFormDialog({
       setAcademicTitleVi("");
       setAffiliatedOrgVi("");
       setBioVi("");
+      setHighlightsVi("");
       setIsSlugCustom(false);
 
       setFullNameZh("");
@@ -250,6 +254,7 @@ export function LawyerFormDialog({
       setAcademicTitleZh("");
       setAffiliatedOrgZh("");
       setBioZh("");
+      setHighlightsZh("");
 
       setErrors({});
       setActiveTab("vi");
@@ -279,6 +284,12 @@ export function LawyerFormDialog({
     e.preventDefault();
     setErrors({});
 
+    const parseHighlights = (raw: string) =>
+      raw
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
     const translationsPayload: UpsertLawyerTranslationInput[] = [
       {
         languageCode: "vi",
@@ -290,6 +301,7 @@ export function LawyerFormDialog({
         academicTitle: academicTitleVi.trim() || null,
         affiliatedOrganization: affiliatedOrgVi.trim() || null,
         bio: bioVi.trim() || null,
+        highlights: parseHighlights(highlightsVi),
         isComplete: true,
       },
     ];
@@ -305,6 +317,7 @@ export function LawyerFormDialog({
         academicTitle: academicTitleZh.trim() || null,
         affiliatedOrganization: affiliatedOrgZh.trim() || null,
         bio: bioZh.trim() || null,
+        highlights: parseHighlights(highlightsZh),
         isComplete: true,
       });
     }
@@ -317,7 +330,6 @@ export function LawyerFormDialog({
       barAssociation: barAssociation.trim() || null,
       email: email.trim() || null,
       mobilePhone: mobilePhone.trim() || null,
-      officePhone: officePhone.trim() || null,
       wechatId: wechatId.trim() || null,
       wechatQrUrl: wechatQrUrl?.trim() || null,
       practiceStartDate: practiceStartDate || null,
@@ -572,6 +584,19 @@ export function LawyerFormDialog({
                   rows={4}
                 />
               </div>
+
+              <div>
+                <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
+                  Điểm nổi bật / Chip ngắn (Mỗi dòng 1 mục)
+                </label>
+                <Textarea
+                  placeholder="VD:&#10;Giám đốc điều hành Chi nhánh Sùng Tả&#10;Hai giấy phép hành nghề&#10;Song ngữ Việt – Trung"
+                  value={highlightsVi}
+                  onChange={(e) => setHighlightsVi(e.target.value)}
+                  className="mt-1 text-xs"
+                  rows={3}
+                />
+              </div>
             </div>
           )}
 
@@ -654,6 +679,19 @@ export function LawyerFormDialog({
                   rows={4}
                 />
               </div>
+
+              <div>
+                <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
+                  Điểm nổi bật tiếng Trung (Mỗi dòng 1 mục)
+                </label>
+                <Textarea
+                  placeholder="VD:&#10;崇左分所执行主任&#10;中越双证执业&#10;中越双语实战"
+                  value={highlightsZh}
+                  onChange={(e) => setHighlightsZh(e.target.value)}
+                  className="mt-1 text-xs"
+                  rows={3}
+                />
+              </div>
             </div>
           )}
 
@@ -676,6 +714,7 @@ export function LawyerFormDialog({
                       <SelectItem value="core_leadership">Ban Lãnh đạo cốt lõi</SelectItem>
                       <SelectItem value="chinese_team">Đội ngũ Luật sư Trung Quốc</SelectItem>
                       <SelectItem value="vietnamese_team">Đội ngũ Luật sư Đối tác VN</SelectItem>
+                      <SelectItem value="external_affairs">Bộ phận đối ngoại</SelectItem>
                       <SelectItem value="senior_advisor">Ban Cố vấn cấp cao</SelectItem>
                     </SelectContent>
                   </Select>
@@ -765,7 +804,7 @@ export function LawyerFormDialog({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
                     Số di động
@@ -774,18 +813,6 @@ export function LawyerFormDialog({
                     placeholder="VD: 0901234567"
                     value={mobilePhone}
                     onChange={(e) => setMobilePhone(e.target.value)}
-                    className="mt-1 text-xs"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
-                    Điện thoại bàn
-                  </label>
-                  <Input
-                    placeholder="VD: 024-38258888"
-                    value={officePhone}
-                    onChange={(e) => setOfficePhone(e.target.value)}
                     className="mt-1 text-xs"
                   />
                 </div>

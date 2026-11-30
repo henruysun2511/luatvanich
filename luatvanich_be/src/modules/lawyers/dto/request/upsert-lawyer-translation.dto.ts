@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  IsArray,
   IsEnum,
   IsNotEmpty,
   IsOptional,
@@ -60,6 +61,15 @@ export class UpsertLawyerTranslationDto {
   @IsString()
   @IsOptional()
   bio?: string;
+
+  @ApiPropertyOptional({
+    type: [String],
+    example: ['Giám đốc điều hành Chi nhánh Sùng Tả', 'Song ngữ Việt – Trung'],
+  })
+  @IsArray()
+  @IsString({ each: true })
+  @IsOptional()
+  highlights?: string[];
 
   @ApiPropertyOptional({ example: 'Luật sư Nguyễn Văn A | Hãng luật Vạn Ích' })
   @IsString()

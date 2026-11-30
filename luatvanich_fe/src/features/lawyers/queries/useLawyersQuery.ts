@@ -21,6 +21,14 @@ export const lawyersKeys = {
     [...lawyersKeys.all, "public", lang, group] as const,
 };
 
+/** Hook lấy danh sách luật sư công khai (Public API) */
+export const usePublicLawyers = (lang = "vi", group?: string) => {
+  return useQuery({
+    queryKey: lawyersKeys.public(lang, group),
+    queryFn: () => lawyersService.getPublicLawyers(lang, group),
+  });
+};
+
 /** Hook lấy danh sách luật sư Admin */
 export const useAdminLawyers = (params?: LawyerQueryParams) => {
   const status = useAuthStore((s) => s.status);

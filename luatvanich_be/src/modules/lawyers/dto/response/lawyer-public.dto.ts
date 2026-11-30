@@ -16,6 +16,7 @@ export class LawyerPublicDto {
   @ApiProperty() isFeatured: boolean;
   @ApiProperty() displayOrder: number;
   @ApiPropertyOptional() primaryArea?: string;
+  @ApiPropertyOptional({ type: [String] }) highlights?: string[];
   @ApiPropertyOptional() languages?: string[];
   @ApiPropertyOptional() fallback?: boolean;
 }
@@ -25,7 +26,6 @@ export class LawyerDetailPublicDto extends LawyerPublicDto {
   @ApiPropertyOptional() barAssociation?: string;
   @ApiPropertyOptional() email?: string;
   @ApiPropertyOptional() mobilePhone?: string;
-  @ApiPropertyOptional() officePhone?: string;
   @ApiPropertyOptional() wechatId?: string;
   @ApiPropertyOptional() wechatQrUrl?: string;
   @ApiPropertyOptional() metaTitle?: string;

@@ -142,6 +142,7 @@ export default function LawyersManagementPage() {
               <SelectItem value="core_leadership">Ban Lãnh đạo</SelectItem>
               <SelectItem value="chinese_team">LS Trung Quốc</SelectItem>
               <SelectItem value="vietnamese_team">LS Việt Nam</SelectItem>
+              <SelectItem value="external_affairs">Bộ phận đối ngoại</SelectItem>
               <SelectItem value="senior_advisor">Cố vấn cao cấp</SelectItem>
             </SelectContent>
           </Select>

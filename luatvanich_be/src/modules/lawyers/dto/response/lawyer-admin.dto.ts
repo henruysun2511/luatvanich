@@ -13,6 +13,7 @@ export class LawyerTranslationAdminDto {
   @ApiPropertyOptional() academicTitle?: string;
   @ApiPropertyOptional() affiliatedOrganization?: string;
   @ApiPropertyOptional() bio?: string;
+  @ApiPropertyOptional({ type: [String] }) highlights?: string[];
   @ApiPropertyOptional() metaTitle?: string;
   @ApiPropertyOptional() metaDescription?: string;
   @ApiProperty() isComplete: boolean;
@@ -45,7 +46,6 @@ export class LawyerAdminDto {
   @ApiPropertyOptional() barAssociation?: string;
   @ApiPropertyOptional() email?: string;
   @ApiPropertyOptional() mobilePhone?: string;
-  @ApiPropertyOptional() officePhone?: string;
   @ApiPropertyOptional() wechatId?: string;
   @ApiPropertyOptional() wechatQrUrl?: string;
   @ApiPropertyOptional() practiceStartDate?: string;

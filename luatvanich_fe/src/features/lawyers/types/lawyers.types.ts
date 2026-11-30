@@ -2,6 +2,7 @@ export type LawyerTeamGroup =
   | "core_leadership"
   | "chinese_team"
   | "vietnamese_team"
+  | "external_affairs"
   | "senior_advisor";
 
 export type CredentialKind =
@@ -24,6 +25,7 @@ export interface LawyerTranslationItem {
   academicTitle?: string | null;
   affiliatedOrganization?: string | null;
   bio?: string | null;
+  highlights?: string[] | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
   isComplete: boolean;
@@ -69,7 +71,6 @@ export interface LawyerItem {
   barAssociation?: string | null;
   email?: string | null;
   mobilePhone?: string | null;
-  officePhone?: string | null;
   wechatId?: string | null;
   wechatQrUrl?: string | null;
   practiceStartDate?: string | null;
@@ -83,6 +84,27 @@ export interface LawyerItem {
   credentials?: LawyerCredentialItem[];
   createdAt: string;
   updatedAt: string;
+}
+
+export interface LawyerPublicItem {
+  id: string;
+  slug: string;
+  fullName: string;
+  latinName?: string;
+  title?: string;
+  secondaryTitle?: string;
+  academicTitle?: string;
+  teamGroup: LawyerTeamGroup;
+  avatarUrl?: string;
+  officeName?: string;
+  experienceYears?: number;
+  isFeatured: boolean;
+  displayOrder: number;
+  primaryArea?: string;
+  highlights?: string[];
+  languages?: string[];
+  fallback?: boolean;
+  bio?: string;
 }
 
 export interface PaginatedLawyersResponse {
@@ -118,6 +140,7 @@ export interface UpsertLawyerTranslationInput {
   academicTitle?: string | null;
   affiliatedOrganization?: string | null;
   bio?: string | null;
+  highlights?: string[] | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
   isComplete?: boolean;
@@ -132,7 +155,6 @@ export interface CreateLawyerInput {
   barAssociation?: string | null;
   email?: string | null;
   mobilePhone?: string | null;
-  officePhone?: string | null;
   wechatId?: string | null;
   wechatQrUrl?: string | null;
   practiceStartDate?: string | null;

@@ -2,6 +2,7 @@ import React from "react";
 import {
   LawyersHeroSection,
   LawyersBookSection,
+  LawyersFeaturedSection,
   LawyersDirectorySection,
 } from "@/features/lawyers";
 
@@ -15,6 +16,7 @@ export default async function LawyersPage({ params }: Props) {
     <>
       <LawyersHeroSection lang={lang} />
       <LawyersBookSection lang={lang} />
+      <LawyersFeaturedSection lang={lang} />
       <LawyersDirectorySection lang={lang} />
     </>
   );
