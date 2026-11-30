@@ -144,11 +144,11 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href={`/${lang}#thuatngu`}
-                  onClick={(e) => handleNavClick(e, "thuatngu")}
+                  href={`/${lang}#uuthe`}
+                  onClick={(e) => handleNavClick(e, "uuthe")}
                   className="hover:text-[#f0d28a] transition-colors block"
                 >
-                  {isZh ? "中越法律术语词典" : "Từ điển pháp lý"}
+                  {isZh ? "五大核心优势" : "Năm lợi thế cốt lõi"}
                 </Link>
               </li>
               <li>
@@ -176,8 +176,24 @@ export function Footer() {
                 </div>
                 <p className="text-xs text-[#8d9bb5] pl-5 leading-relaxed">
                   {isZh
-                    ? "河内市交流城都市区联排别墅区23路17号（公安部附近）"
-                    : "Số 17, Đường 23, KĐT Thành phố Giao Lưu, Bắc Từ Liêm, Hà Nội (gần Bộ Công an)"}
+                    ? "越南河内市 Đông Ngạc 坊，交流城都市区23号路17号"
+                    : "Số 17 đường số 23, KĐT Thành phố Giao Lưu, phường Đông Ngạc, Hà Nội"}
+                </p>
+                <p className="text-xs text-[#aab6d0] pl-5 leading-relaxed">
+                  <a href="tel:0338875783" className="hover:text-[#f0d28a] transition-colors">
+                    033 8875783
+                  </a>
+                  {" / "}
+                  <a href="tel:0375042370" className="hover:text-[#f0d28a] transition-colors">
+                    0375042370
+                  </a>
+                  {" · "}
+                  <a href="mailto:vanichglobal@gmail.com" className="hover:text-[#f0d28a] transition-colors">
+                    vanichglobal@gmail.com
+                  </a>
+                </p>
+                <p className="text-[11px] text-[#7e8ca8] pl-5">
+                  Fanpage: Văn phòng Luật Vạn Ích Hà Nội
                 </p>
               </div>
 
@@ -205,22 +221,25 @@ export function Footer() {
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-white/10">
-                <span className="block text-[11px] uppercase tracking-wider text-[#c29a45] font-semibold mb-1">
-                  {isZh ? "直接咨询对接人" : "Đầu mối tư vấn trực tiếp 24/7"}
+              <div className="pt-2 border-t border-white/10 space-y-1">
+                <span className="block text-[11px] uppercase tracking-wider text-[#c29a45] font-semibold">
+                  {isZh ? "河内分所主任 · 凌晨" : "Trưởng chi nhánh Hà Nội · Ling Chen"}
                 </span>
                 <div className="flex items-center gap-2.5 text-white">
                   <Phone className="size-4 text-[#c29a45] shrink-0" />
                   <a
-                    href="tel:+8615277020681"
+                    href="tel:+8613768655101"
                     className="font-royal font-bold text-base text-[#f0d28a] tracking-wide hover:underline"
                   >
-                    +86 152 7702 0681
+                    +86 137 6865 5101
                   </a>
-                  <span className="text-[11px] text-[#7e8ca8]">
-                    ({isZh ? "蒋女贞 律师" : "LS. Tưởng Nữ Trinh"})
-                  </span>
                 </div>
+                <p className="text-[11px] text-[#8d9bb5] pl-6 leading-relaxed">
+                  WeChat: Lc1376865101 ·{" "}
+                  <a href="mailto:lingchen@wanyimail.com" className="hover:text-[#f0d28a] transition-colors">
+                    lingchen@wanyimail.com
+                  </a>
+                </p>
               </div>
             </div>
           </div>
