@@ -107,7 +107,7 @@ export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
               {isZh ? "联系办公室" : "Liên hệ văn phòng"}
             </a>
             <a
-              href="#chuyen-gia"
+              href="#chang-duong"
               className="inline-flex items-center gap-[10px] hover:gap-[16px] bg-transparent text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-[28px] py-[16px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5)] hover:bg-white/10 transition-all"
             >
               {isZh ? "核心团队" : "Xem chặng đường"}
