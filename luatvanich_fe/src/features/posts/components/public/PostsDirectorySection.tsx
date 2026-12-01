@@ -49,14 +49,20 @@ function PostsDirectoryContent({ lang }: PostsDirectorySectionProps) {
   const searchParams = useSearchParams();
   const urlQuery = searchParams.get("q") || "";
   const urlTag = searchParams.get("tag") || "";
+  const urlCategory = searchParams.get("category") || "all";
 
-  const [selectedCatSlug, setSelectedCatSlug] = useState<string>("all");
+  const [selectedCatSlug, setSelectedCatSlug] = useState<string>(urlCategory);
   const [searchQuery, setSearchQuery] = useState<string>(urlQuery);
   const [visibleCount, setVisibleCount] = useState(6);
 
   useEffect(() => {
     setSearchQuery(urlQuery);
   }, [urlQuery]);
+
+  useEffect(() => {
+    setSelectedCatSlug(urlCategory);
+    setVisibleCount(6);
+  }, [urlCategory]);
 
   // Fetch published posts (and filter by tag if ?tag= is present)
   const { data, isLoading } = usePublicPosts(

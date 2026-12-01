@@ -10,6 +10,7 @@ import { HEADER_NAV } from "@/constants";
 import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 import { usePublicLegalServices } from "@/features/legal-services/queries/useServiceQuery";
 import { usePublicPostCategoriesTree } from "@/features/posts/queries/usePostCategoriesQuery";
+import { usePublicPosts } from "@/features/posts/queries/usePostsQuery";
 
 export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -24,6 +25,10 @@ export function Header() {
     usePublicLegalServices(lang);
   const { data: postCategories, isLoading: isCategoriesLoading } =
     usePublicPostCategoriesTree(undefined, lang);
+  const { data: latestPostsData, isLoading: isPostsLoading } = usePublicPosts(
+    { limit: 4 },
+    lang,
+  );
 
   const hasDynamicServices = Boolean(publicServices && publicServices.length > 0);
   const midPoint = hasDynamicServices ? Math.ceil(publicServices!.length / 2) : 0;
@@ -32,6 +37,7 @@ export function Header() {
 
   const hasDynamicCategories = Boolean(postCategories && postCategories.length > 0);
   const topCategories = hasDynamicCategories ? postCategories!.slice(0, 5) : [];
+  const featuredHandbookPosts = latestPostsData?.items?.slice(0, 4) ?? [];
 
   // Đóng dropdown khi click ra ngoài
   useEffect(() => {
@@ -449,68 +455,92 @@ export function Header() {
               </button>
 
               {openDropdown === "camnang" && (
-                <div className="absolute top-full -left-4 min-w-[320px] bg-white border border-vanich-line border-t-[3px] border-t-vanich-gold shadow-[0_22px_44px_rgba(10,26,58,0.2)] py-2.5 z-50 normal-case animate-in fade-in slide-in-from-top-2">
-                  {isCategoriesLoading ? (
+                <div className="absolute top-full -left-4 min-w-[360px] max-w-[400px] bg-white border border-vanich-line border-t-[3px] border-t-vanich-gold shadow-[0_22px_44px_rgba(10,26,58,0.2)] py-2.5 z-50 normal-case animate-in fade-in slide-in-from-top-2">
+                  {isCategoriesLoading && isPostsLoading ? (
                     // Loading skeleton cho cẩm nang
                     <div className="py-2 px-6 space-y-2.5">
                       <div className="h-4 w-3/4 bg-vanich-ink/10 rounded animate-pulse" />
                       <div className="h-4 w-1/2 bg-vanich-ink/5 rounded animate-pulse" />
                       <div className="h-4 w-2/3 bg-vanich-ink/5 rounded animate-pulse" />
                     </div>
-                  ) : hasDynamicCategories ? (
-                    // Render danh sách chuyên mục thực tế từ DB
+                  ) : (
                     <>
-                      <div className="flex justify-between items-center px-6 pb-2">
-                        <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-vanich-gold">
-                          {isZh ? "文章专栏" : "Chuyên mục tiêu điểm"}
-                        </small>
-                        <Link
-                          href={`/${lang}/posts`}
-                          onClick={() => setOpenDropdown(null)}
-                          className="text-[11px] text-vanich-red-deep hover:underline"
-                        >
-                          {isZh ? "全部 →" : "Tất cả →"}
-                        </Link>
-                      </div>
-                      {topCategories.map((cat) => (
-                        <Link
-                          key={cat.id}
-                          href={`/${lang}/posts?category=${cat.slug}`}
-                          onClick={() => setOpenDropdown(null)}
-                          className="flex justify-between items-center gap-4 px-6 py-2.5 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors group"
-                        >
-                          <span className="line-clamp-1 group-hover:text-vanich-red transition-colors">
-                            {cat.name}
-                          </span>
-                          {cat.hanziBadge && (
-                            <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold shrink-0">
-                              {cat.hanziBadge}
-                            </em>
-                          )}
-                        </Link>
-                      ))}
-                      <div className="border-t border-vanich-line/70 my-1.5 mx-4" />
-                    </>
-                  ) : null}
+                      {/* 1. Bài viết mới / tiêu điểm (trỏ thẳng vào chi tiết bài viết) */}
+                      {featuredHandbookPosts.length > 0 && (
+                        <>
+                          <div className="flex justify-between items-center px-6 pb-1.5 pt-1">
+                            <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-vanich-gold">
+                              {isZh ? "精选文章" : "Bài viết mới"}
+                            </small>
+                            <Link
+                              href={`/${lang}/posts`}
+                              onClick={() => setOpenDropdown(null)}
+                              className="text-[11px] text-vanich-red-deep hover:underline"
+                            >
+                              {isZh ? "全部 →" : "Tất cả →"}
+                            </Link>
+                          </div>
+                          {featuredHandbookPosts.map((post) => (
+                            <Link
+                              key={post.id}
+                              href={`/${lang}/posts/${post.slug}`}
+                              onClick={() => setOpenDropdown(null)}
+                              className="flex justify-between items-center gap-3 px-6 py-2 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors group"
+                            >
+                              <span className="line-clamp-1 group-hover:text-vanich-red transition-colors">
+                                {post.title}
+                              </span>
+                              {post.category?.hanziBadge && (
+                                <em className="font-hanzi font-bold text-xs not-italic text-vanich-gold shrink-0">
+                                  {post.category.hanziBadge}
+                                </em>
+                              )}
+                            </Link>
+                          ))}
+                        </>
+                      )}
 
-                  {/* Các tiện ích tra cứu chuẩn Vạn Ích (Từ điển, Quy trình, Toàn bộ bài viết) */}
-                  {HEADER_NAV.handbookDropdown.map((item) => (
-                    <Link
-                      key={item.hrefSuffix}
-                      href={`/${lang}${item.hrefSuffix}`}
-                      onClick={(e) =>
-                        item.anchorId
-                          ? handleNavClick(e, item.anchorId)
-                          : setOpenDropdown(null)
-                      }
-                      className="flex justify-between items-center gap-5 px-6 py-2.5 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors"
-                    >
-                      <span>{isZh ? item.label.zh : item.label.vi}</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold shrink-0">
-                        {isZh ? item.subLabel.zh : item.subLabel.vi}
-                      </em>
-                    </Link>
-                  ))}
+                      {/* 2. Chuyên mục (lọc danh sách theo ?category=) */}
+                      {hasDynamicCategories && (
+                        <>
+                          {featuredHandbookPosts.length > 0 && (
+                            <div className="border-t border-vanich-line/70 my-1.5 mx-4" />
+                          )}
+                          <div className="flex justify-between items-center px-6 pb-1.5 pt-1">
+                            <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-vanich-gold">
+                              {isZh ? "文章专栏" : "Chuyên mục"}
+                            </small>
+                          </div>
+                          {topCategories.map((cat) => (
+                            <Link
+                              key={cat.id}
+                              href={`/${lang}/posts?category=${cat.slug}`}
+                              onClick={() => setOpenDropdown(null)}
+                              className="flex justify-between items-center gap-4 px-6 py-2 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors group"
+                            >
+                              <span className="line-clamp-1 group-hover:text-vanich-red transition-colors">
+                                {cat.name}
+                              </span>
+                              {cat.hanziBadge && (
+                                <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold shrink-0">
+                                  {cat.hanziBadge}
+                                </em>
+                              )}
+                            </Link>
+                          ))}
+                        </>
+                      )}
+                    </>
+                  )}
+
+                  <div className="border-t border-vanich-line/70 my-1.5 mx-4" />
+                  <Link
+                    href={`/${lang}/posts`}
+                    onClick={() => setOpenDropdown(null)}
+                    className="flex justify-between items-center gap-5 px-6 py-2 font-sans font-semibold text-xs uppercase tracking-wider text-vanich-red-deep hover:bg-vanich-paper transition-colors"
+                  >
+                    <span>{isZh ? "查看全部法律文章 →" : "Xem tất cả cẩm nang pháp lý →"}</span>
+                  </Link>
                 </div>
               )}
             </li>
@@ -648,6 +678,21 @@ export function Header() {
                   {/* Sub-menu Cẩm nang Mobile */}
                   {item.matchKey === "posts" && isExpanded && (
                     <div className="bg-vanich-paper/50 border-t border-vanich-line/60 py-2 px-4 normal-case space-y-1">
+                      {featuredHandbookPosts.map((post) => (
+                        <Link
+                          key={post.id}
+                          href={`/${lang}/posts/${post.slug}`}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex justify-between items-center py-2 px-3 text-xs text-vanich-ink hover:text-vanich-red hover:bg-white rounded"
+                        >
+                          <span className="line-clamp-1">{post.title}</span>
+                          {post.category?.hanziBadge && (
+                            <em className="font-hanzi font-bold text-xs text-vanich-gold not-italic shrink-0 ml-2">
+                              {post.category.hanziBadge}
+                            </em>
+                          )}
+                        </Link>
+                      ))}
                       {hasDynamicCategories &&
                         topCategories.map((cat) => (
                           <Link
@@ -664,32 +709,6 @@ export function Header() {
                             )}
                           </Link>
                         ))}
-                      <Link
-                        href={`/${lang}#thuatngu`}
-                        onClick={(e) => {
-                          setMobileMenuOpen(false);
-                          handleNavClick(e, "thuatngu");
-                        }}
-                        className="flex justify-between items-center py-2 px-3 text-xs text-vanich-ink hover:text-vanich-red hover:bg-white rounded"
-                      >
-                        <span>{isZh ? "越中法律词典" : "Từ điển Việt – Trung"}</span>
-                        <em className="font-hanzi font-bold text-xs text-vanich-gold not-italic shrink-0 ml-2">
-                          词典
-                        </em>
-                      </Link>
-                      <Link
-                        href={`/${lang}#quytrinh`}
-                        onClick={(e) => {
-                          setMobileMenuOpen(false);
-                          handleNavClick(e, "quytrinh");
-                        }}
-                        className="flex justify-between items-center py-2 px-3 text-xs text-vanich-ink hover:text-vanich-red hover:bg-white rounded"
-                      >
-                        <span>{isZh ? "实务办案流程" : "Quy trình làm việc"}</span>
-                        <em className="font-hanzi font-bold text-xs text-vanich-gold not-italic shrink-0 ml-2">
-                          流程
-                        </em>
-                      </Link>
                       <Link
                         href={`/${lang}/posts`}
                         onClick={() => setMobileMenuOpen(false)}
