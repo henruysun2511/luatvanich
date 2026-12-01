@@ -12,12 +12,12 @@ export const metadata: Metadata = {
     "Chi nhánh Văn phòng Luật sư Vạn Ích Quảng Tây tại Hà Nội (广西万益（河内）律师事务所) - Được Bộ Tư pháp cấp Giấy phép số 73/TP/ĐKHĐ-ĐN. Chuyên sâu tư vấn Đầu tư FDI, M&A Doanh nghiệp, Thương mại và Giải quyết tranh chấp song ngữ Việt - Trung.",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png", sizes: "512x512" },
-      { url: "/images/brand/logo-w.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/icon.png?v=2", type: "image/png", sizes: "512x512" },
+      { url: "/images/brand/logo-w.svg?v=2", type: "image/svg+xml" },
     ],
     apple: [
-      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/apple-icon.png?v=2", sizes: "180x180", type: "image/png" },
     ],
   },
   openGraph: {
