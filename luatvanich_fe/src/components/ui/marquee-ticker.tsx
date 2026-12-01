@@ -1,14 +1,12 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { useParams } from "next/navigation";
-import { TICKER_WORDS } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 export function MarqueeTicker() {
   const ref = useRef<HTMLDivElement>(null);
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { isZh } = useSiteLang();
+  const TICKER_WORDS = useSiteSetting("home_ticker");
 
   useEffect(() => {
     const el = ref.current;

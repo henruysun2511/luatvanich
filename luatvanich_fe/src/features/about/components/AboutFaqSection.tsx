@@ -2,13 +2,14 @@
 
 import React from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ABOUT_FAQS } from "@/constants";
+import { useSiteSetting } from "@/features/site-settings";
 
 interface Props {
   isZh: boolean;
 }
 
 export function AboutFaqSection({ isZh }: Props) {
+  const ABOUT_FAQS = useSiteSetting("about_faqs");
   const list = isZh ? ABOUT_FAQS.listZh : ABOUT_FAQS.listVi;
 
   return (

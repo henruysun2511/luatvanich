@@ -32,6 +32,10 @@ export class PostCategory extends BaseEntity {
   @Column({ name: 'display_order', type: 'int', default: 0 })
   displayOrder: number;
 
+  /** Chữ Hán đại diện chuyên mục (VD: 债, 投, 约, 诉) */
+  @Column({ name: 'hanzi_badge', type: 'varchar', nullable: true, length: 10 })
+  hanziBadge?: string | null;
+
   /** Danh sách bản dịch song ngữ */
   @OneToMany(() => PostCategoryTranslation, (t) => t.category, { cascade: true })
   translations: PostCategoryTranslation[];

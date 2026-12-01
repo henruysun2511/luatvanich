@@ -33,6 +33,8 @@ import { ConsultationRequest } from '../../modules/consultations/entities/consul
 import { ConsultationAttachment } from '../../modules/consultations/entities/consultation-attachment.entity';
 import { ConsultationNote } from '../../modules/consultations/entities/consultation-note.entity';
 import { Notification } from '../../modules/notifications/entities/notification.entity';
+import { SeoConfig } from '../../modules/seo/entities/seo-config.entity';
+import { SeoPageMeta } from '../../modules/seo/entities/seo-page-meta.entity';
 
 // Import Seeders
 import { seedRolesAndUsers } from './seeders/01-roles-users.seeder';
@@ -43,6 +45,7 @@ import { seedLawyers } from './seeders/05-lawyers.seeder';
 import { seedPostsAndCategories } from './seeders/06-posts.seeder';
 import { seedConsultations } from './seeders/07-consultations.seeder';
 import { seedNotifications } from './seeders/08-notifications.seeder';
+import { seedSeo } from './seeders/09-seo.seeder';
 
 dotenv.config();
 
@@ -80,6 +83,8 @@ const AppDataSource = new DataSource({
     ConsultationAttachment,
     ConsultationNote,
     Notification,
+    SeoConfig,
+    SeoPageMeta,
   ],
   ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
   synchronize: false, // Dùng false trên production/cloud để bảo toàn schema
@@ -118,6 +123,9 @@ async function main() {
 
     // 8. Notifications
     await seedNotifications(AppDataSource);
+
+    // 9. SEO Configs & Page Metas
+    await seedSeo(AppDataSource);
 
     const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
     console.log('\n================================================================');

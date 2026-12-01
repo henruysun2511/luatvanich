@@ -1,6 +1,7 @@
 import { apiClient } from "@/lib/axios";
 import type {
   PaginatedLawyersResponse,
+  PaginatedPublicLawyersResponse,
   LawyerItem,
   LawyerPublicItem,
   LawyerDetailPublicItem,
@@ -106,6 +107,34 @@ export const lawyersService = {
         params: { lang },
       },
     );
+    return res.data.data;
+  },
+
+  /** Public: Lấy danh sách luật sư nổi bật */
+  getFeaturedPublic: async (lang = "vi", limit = 500): Promise<LawyerPublicItem[]> => {
+    const res = await apiClient.get<{
+      data: { items: LawyerPublicItem[] } | LawyerPublicItem[];
+    }>(`${LAWYERS_PUBLIC_URL}/featured`, {
+      params: { lang, limit },
+    });
+    // BE trả về PaginatedResponse { items, pagination } hoặc plain array
+    const payload = res.data.data;
+    if (Array.isArray(payload)) return payload;
+    if (payload && "items" in payload && Array.isArray(payload.items))
+      return payload.items;
+    return [];
+  },
+
+  /** Public: Lấy danh sách luật sư phân trang chuyên dụng cho Book Section */
+  getBookLawyers: async (
+    params: { lang?: string; page?: number; limit?: number; teamGroup?: string } = {},
+  ): Promise<PaginatedPublicLawyersResponse> => {
+    const { lang = "vi", page = 1, limit = 24, teamGroup } = params;
+    const res = await apiClient.get<{
+      data: PaginatedPublicLawyersResponse;
+    }>(`${LAWYERS_PUBLIC_URL}/book`, {
+      params: { lang, page, limit, teamGroup: teamGroup || undefined },
+    });
     return res.data.data;
   },
 };

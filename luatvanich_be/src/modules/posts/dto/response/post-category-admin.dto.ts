@@ -32,6 +32,9 @@ export class PostCategoryAdminDto {
   @ApiProperty({ description: 'Thứ tự hiển thị', example: 1 })
   displayOrder: number;
 
+  @ApiProperty({ description: 'Chữ Hán đại diện', example: '投', type: String, nullable: true })
+  hanziBadge: string | null;
+
   @ApiProperty({ description: 'Ngày tạo', example: "2026-11-24T00:00:00Z" })
   createdAt: Date;
 

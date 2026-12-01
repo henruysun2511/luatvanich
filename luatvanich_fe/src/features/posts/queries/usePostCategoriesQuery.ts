@@ -16,7 +16,7 @@ export const postCategoriesKeys = {
   lists: () => [...postCategoriesKeys.all, "list"] as const,
   list: (params?: PostCategoryQueryParams) => [...postCategoriesKeys.lists(), params] as const,
   trees: () => [...postCategoriesKeys.all, "tree"] as const,
-  tree: (section?: PostSection) => [...postCategoriesKeys.trees(), section] as const,
+  tree: (section?: PostSection, lang?: string) => [...postCategoriesKeys.trees(), section, lang] as const,
 };
 
 /** Hook lấy danh sách chuyên mục Admin */
@@ -31,11 +31,12 @@ export const useAdminPostCategories = (params?: PostCategoryQueryParams) => {
 };
 
 /** Hook lấy cây chuyên mục */
-export const usePublicPostCategoriesTree = (section?: PostSection) => {
+export const usePublicPostCategoriesTree = (section?: PostSection, lang = "vi") => {
   return useQuery({
-    queryKey: postCategoriesKeys.tree(section),
-    queryFn: () => postCategoriesService.getPublicCategoriesTree(section),
+    queryKey: postCategoriesKeys.tree(section, lang),
+    queryFn: () => postCategoriesService.getPublicCategoriesTree(section, lang),
     placeholderData: (prev) => prev,
+    staleTime: 1000 * 60 * 5,
   });
 };
 

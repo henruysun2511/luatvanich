@@ -17,18 +17,16 @@ import {
 } from "lucide-react";
 import { usePublicLawyers } from "../../queries/useLawyersQuery";
 import type { LawyerPublicItem, LawyerTeamGroup } from "../../types/lawyers.types";
+import { LawyerBookingDialog } from "./LawyerBookingDialog";
+import { EmptyState } from "@/components/ui/empty-state";
+import { CardGridSkeleton } from "@/components/ui/loading-skeleton";
+import { LAWYERS_PAGE } from "@/constants/lawyers.constants";
 
 interface LawyersDirectorySectionProps {
   lang: string;
 }
 
-const GROUP_LABELS: Record<LawyerTeamGroup, { vi: string; zh: string }> = {
-  core_leadership: { vi: "Ban lãnh đạo", zh: "核心领导" },
-  chinese_team: { vi: "Phía Trung Quốc", zh: "中方律师" },
-  vietnamese_team: { vi: "Phía Việt Nam", zh: "越方律师" },
-  external_affairs: { vi: "Bộ phận đối ngoại", zh: "对外联络部" },
-  senior_advisor: { vi: "Cố vấn cấp cao", zh: "高级顾问" },
-};
+const GROUP_LABELS: Record<LawyerTeamGroup, { vi: string; zh: string }> = LAWYERS_PAGE.groups;
 
 const LANG_MAP: Record<string, { vi: string; zh: string; badge: string }> = {
   vi: { vi: "Tiếng Việt", zh: "越南语", badge: "VI" },
@@ -160,12 +158,19 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
   const [selectedOffices, setSelectedOffices] = useState<string[]>([]);
   const [selectedGroups, setSelectedGroups] = useState<LawyerTeamGroup[]>([]);
   const [selectedLetter, setSelectedLetter] = useState<string>("");
-  const [sortBy, setSortBy] = useState<"az" | "exp">("az");
+  const [sortBy, setSortBy] = useState<"default" | "az" | "exp">("default");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [pageSize, setPageSize] = useState(12);
   const [currentPage, setCurrentPage] = useState(1);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [bookingLawyer, setBookingLawyer] = useState<LawyerPublicItem | null>(null);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
   const directoryRef = useRef<HTMLDivElement>(null);
+
+  const handleOpenBooking = (lawyerToBook?: LawyerPublicItem | null) => {
+    setBookingLawyer(lawyerToBook || null);
+    setIsBookingOpen(true);
+  };
 
   // Tự động quay về trang 1 khi đổi bộ lọc hoặc từ khóa tìm kiếm
   useEffect(() => {
@@ -180,6 +185,17 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
     sortBy,
     pageSize,
   ]);
+
+  // Nhận từ khóa từ thanh tìm kiếm ở banner đầu trang
+  useEffect(() => {
+    const handleExternalSearch = (event: Event) => {
+      const query = (event as CustomEvent<string>).detail;
+      setSearchQuery(typeof query === "string" ? query : "");
+    };
+
+    window.addEventListener("lawyer-search", handleExternalSearch);
+    return () => window.removeEventListener("lawyer-search", handleExternalSearch);
+  }, []);
 
   // Dynamic filter options extracted from API data
   const areaOptions = useMemo(() => {
@@ -289,6 +305,9 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
     });
 
     list.sort((a, b) => {
+      if (sortBy === "default") {
+        return (a.displayOrder ?? 0) - (b.displayOrder ?? 0);
+      }
       if (sortBy === "az") {
         const sourceA = isZh ? a.latinName || a.fullName : a.fullName;
         const sourceB = isZh ? b.latinName || b.fullName : b.fullName;
@@ -550,7 +569,7 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
           </aside>
 
           {/* Result Content */}
-          <div ref={directoryRef} id="danh-sach-luat-su" className="flex-1 min-w-0">
+          <div ref={directoryRef} id="danh-sach-luat-su" className="flex-1 min-w-0 scroll-mt-28">
             {/* Top Bar: Counter, Sorting, Layout switch */}
             <div className="flex flex-wrap justify-between items-center gap-4 bg-white p-4 border border-vanich-line-soft mb-4">
               <span className="text-sm text-vanich-mute-mid">
@@ -588,9 +607,10 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                   <span>{isZh ? "排序" : "Sắp xếp"}</span>
                   <select
                     value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value as "az" | "exp")}
+                    onChange={(e) => setSortBy(e.target.value as "default" | "az" | "exp")}
                     className="border border-vanich-line-soft bg-white px-2.5 py-1.5 text-xs text-[#121c2d] focus:outline-none cursor-pointer"
                   >
+                    <option value="default">{isZh ? "默认排序" : "Thứ tự sắp xếp"}</option>
                     <option value="az">{isZh ? "姓名 A–Z" : "Tên A–Z"}</option>
                     <option value="exp">{isZh ? "从业经验" : "Số năm kinh nghiệm"}</option>
                   </select>
@@ -667,63 +687,59 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
 
             {/* Loading State */}
             {isLoading && (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                {Array.from({ length: 6 }).map((_, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-white border border-vanich-line-soft h-96 animate-pulse"
-                  >
-                    <div className="aspect-[3/4] bg-vanich-navy/15" />
-                    <div className="p-5 space-y-3">
-                      <div className="h-5 bg-gray-200 w-2/3" />
-                      <div className="h-3 bg-gray-200 w-1/2" />
-                      <div className="h-4 bg-gray-100 w-full mt-4" />
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <CardGridSkeleton count={6} cols={3} />
             )}
 
             {/* Error State */}
             {!isLoading && isError && (
-              <div className="bg-white border border-vanich-line-soft text-center py-16 px-4">
-                <p className="text-lg text-vanich-mute-mid font-serif">
-                  {isZh
-                    ? "暂时无法加载律师名录，请稍后重试。"
-                    : "Không thể tải danh bạ luật sư lúc này. Vui lòng thử lại."}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => refetch()}
-                  className="mt-4 inline-block bg-vanich-navy text-vanich-gold-light px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-vanich-red transition-colors"
-                >
-                  {isZh ? "重新加载" : "Thử lại"}
-                </button>
-              </div>
+              <EmptyState
+                title={isZh ? "暂时无法加载律师名录" : "Không thể tải danh bạ luật sư"}
+                description={
+                  isZh
+                    ? "网络连接不稳定或服务暂时受限。请检查您的网络并点击重试。"
+                    : "Kết nối mạng hoặc hệ thống tạm thời gián đoạn. Vui lòng nhấn thử lại để tải lại dữ liệu."
+                }
+                actionText={isZh ? "重新加载" : "Thử lại ngay"}
+                onAction={() => refetch()}
+                hanziSeal="师"
+              />
             )}
 
             {/* Empty State */}
             {!isLoading && !isError && filteredLawyers.length === 0 && (
-              <div className="bg-white border border-vanich-line-soft text-center py-16 px-4">
-                <p className="text-lg text-vanich-mute-mid font-serif">
-                  {lawyers.length === 0
+              <EmptyState
+                title={
+                  lawyers.length === 0
                     ? isZh
-                      ? "暂无公开的律师资料。"
-                      : "Hiện chưa có hồ sơ luật sư công khai."
+                      ? "暂无公开的律师资料"
+                      : "Chưa có hồ sơ luật sư công khai"
                     : isZh
-                    ? "未找到匹配条件的律师。请尝试清除或放宽筛选条件。"
-                    : "Không tìm thấy luật sư phù hợp với bộ lọc. Vui lòng bỏ bớt điều kiện hoặc tìm kiếm khác."}
-                </p>
-                {(activeFiltersCount > 0 || searchQuery) && (
-                  <button
-                    type="button"
-                    onClick={handleResetFilters}
-                    className="mt-4 inline-block bg-vanich-navy text-vanich-gold-light px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-vanich-red transition-colors"
-                  >
-                    {isZh ? "重置所有条件" : "Xóa tất cả bộ lọc"}
-                  </button>
-                )}
-              </div>
+                    ? "未找到匹配条件的律师"
+                    : "Không tìm thấy luật sư phù hợp"
+                }
+                description={
+                  lawyers.length === 0
+                    ? isZh
+                      ? "律师名录正在编撰录入中，敬请期待。"
+                      : "Hồ sơ các luật sư thành viên đang được cập nhật đầy đủ."
+                    : isZh
+                    ? "未找到匹配您当前筛选条件的律师。请尝试清除或放宽筛选条件。"
+                    : "Không tìm thấy luật sư phù hợp với tiêu chí lọc hiện tại. Vui lòng xóa bớt điều kiện lọc hoặc tìm kiếm lại."
+                }
+                actionText={
+                  activeFiltersCount > 0 || searchQuery
+                    ? isZh
+                      ? "重置所有条件"
+                      : "Xóa tất cả bộ lọc"
+                    : undefined
+                }
+                onAction={
+                  activeFiltersCount > 0 || searchQuery
+                    ? handleResetFilters
+                    : undefined
+                }
+                hanziSeal="师"
+              />
             )}
 
             {/* Grid / List Cards */}
@@ -822,12 +838,13 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                             >
                               {isZh ? "查看详情" : "Xem hồ sơ"}
                             </Link>
-                            <a
-                              href="#lienhe-cta"
-                              className="border border-vanich-red text-vanich-red hover:bg-vanich-red hover:text-white text-xs font-semibold uppercase tracking-wider px-3 py-2 transition-all text-center"
+                            <button
+                              type="button"
+                              onClick={() => handleOpenBooking(lawyer)}
+                              className="border border-vanich-red text-vanich-red hover:bg-vanich-red hover:text-white text-xs font-semibold uppercase tracking-wider px-3 py-2 transition-all text-center cursor-pointer"
                             >
                               {isZh ? "预约咨询" : "Đặt lịch"}
-                            </a>
+                            </button>
                           </div>
                         </div>
                       </article>
@@ -912,12 +929,13 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
                           >
                             {isZh ? "查看详情" : "Xem hồ sơ"}
                           </Link>
-                          <a
-                            href="#lienhe-cta"
-                            className="border border-vanich-red text-vanich-red hover:bg-vanich-red hover:text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-2 transition-all text-center"
+                          <button
+                            type="button"
+                            onClick={() => handleOpenBooking(lawyer)}
+                            className="border border-vanich-red text-vanich-red hover:bg-vanich-red hover:text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-2 transition-all text-center cursor-pointer"
                           >
                             {isZh ? "预约咨询" : "Đặt lịch"}
-                          </a>
+                          </button>
                         </div>
                       </div>
                     </article>
@@ -1040,13 +1058,14 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
             </p>
           </div>
           <div className="flex gap-3 flex-wrap">
-            <a
-              href="#lienhe-cta"
-              className="inline-flex items-center gap-2 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white text-xs font-semibold uppercase tracking-wider px-6 py-3.5 shadow-md hover:brightness-110 transition-all"
+            <button
+              type="button"
+              onClick={() => handleOpenBooking(null)}
+              className="inline-flex items-center gap-2 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white text-xs font-semibold uppercase tracking-wider px-6 py-3.5 shadow-md hover:brightness-110 transition-all cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
               {isZh ? "预约咨询" : "Đặt lịch tư vấn"}
-            </a>
+            </button>
             <Link
               href={`/${lang}/offices`}
               className="inline-flex items-center gap-2 border border-vanich-navy text-vanich-navy hover:bg-vanich-navy hover:text-vanich-gold-light text-xs font-semibold uppercase tracking-wider px-6 py-3.5 transition-all"
@@ -1057,6 +1076,14 @@ export function LawyersDirectorySection({ lang }: LawyersDirectorySectionProps) 
           </div>
         </div>
       </div>
+
+      {/* Modal Dialog Đặt lịch hẹn luật sư */}
+      <LawyerBookingDialog
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+        lawyer={bookingLawyer}
+        lang={lang}
+      />
     </section>
   );
 }

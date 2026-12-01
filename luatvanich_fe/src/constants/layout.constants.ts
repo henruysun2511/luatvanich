@@ -182,12 +182,22 @@ export const FOOTER_LINKS = {
 
 export const SIDERAIL_SECTIONS = [
   { id: "gioithieu", num: "01", label: { vi: "Giới thiệu", zh: "简介" } },
-  { id: "nentang", num: "02", label: { vi: "Danh hiệu", zh: "资质" } },
-  { id: "doingu", num: "03", label: { vi: "Đội ngũ", zh: "团队" } },
-  { id: "uuthe", num: "04", label: { vi: "Lợi thế", zh: "优势" } },
-  { id: "dichvu", num: "05", label: { vi: "Dịch vụ", zh: "业务" } },
-  { id: "mangluoi", num: "06", label: { vi: "Mạng lưới", zh: "网络" } },
-  { id: "lienhe", num: "07", label: { vi: "Liên hệ", zh: "联系" } },
+  { id: "nentang",   num: "02", label: { vi: "Danh hiệu",  zh: "资质" } },
+  { id: "doingu",    num: "03", label: { vi: "Đội ngũ",    zh: "团队" } },
+  { id: "uuthe",     num: "04", label: { vi: "Lợi thế",    zh: "优势" } },
+  { id: "dichvu",    num: "05", label: { vi: "Dịch vụ",    zh: "业务" } },
+  { id: "mangluoi",  num: "06", label: { vi: "Mạng lưới",  zh: "网络" } },
+  { id: "lienhe",    num: "07", label: { vi: "Liên hệ",    zh: "联系" } },
+] as const;
+
+export const SIDERAIL_ABOUT_SECTIONS = [
+  { id: "ten-goi",    num: "01", label: { vi: "Tên gọi",   zh: "名称" } },
+  { id: "su-menh",    num: "02", label: { vi: "Sứ mệnh",   zh: "使命" } },
+  { id: "chang-duong", num: "03", label: { vi: "Lịch sử",  zh: "历程" } },
+  { id: "co-cau",     num: "04", label: { vi: "Cơ cấu",    zh: "架构" } },
+  { id: "cach-lam",   num: "05", label: { vi: "Quy trình", zh: "流程" } },
+  { id: "nguyen-tac", num: "06", label: { vi: "Nguyên tắc", zh: "准则" } },
+  { id: "lienhe-cta", num: "07", label: { vi: "Liên hệ",   zh: "联系" } },
 ] as const;
 
 export const SIDERAIL_ANCHOR_IDS = [
@@ -230,7 +240,7 @@ export const FLOATING_CONTACT_CONFIG = {
   hotlineAria: { vi: "Gọi điện thoại Hotline", zh: "拨打咨询热线" },
   scrollTopTitle: { vi: "Cuộn lên đầu trang", zh: "返回顶部" },
   wechatId: SITE_INFO.contact.branchDirector.wechat,
-  wechatQrImage: SITE_INFO.images.qrLingChen,
+  wechatQrImage: SITE_INFO.contact.branchDirector.wechatQr,
   wechatModalTitle: { vi: "Quét mã WeChat (微信咨询)", zh: "微信扫码咨询" },
   wechatModalDesc: {
     vi: "Mở ứng dụng WeChat và quét mã QR dưới đây để kết nối trực tiếp với Luật sư thụ lý hồ sơ.",

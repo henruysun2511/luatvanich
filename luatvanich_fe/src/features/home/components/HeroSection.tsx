@@ -1,14 +1,12 @@
 "use client";
 
 import React from "react";
-import { useParams } from "next/navigation";
 import { scrollToAnchor } from "@/lib/utils";
-import { HERO_CONTENT } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 export function HeroSection() {
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { lang, isZh } = useSiteLang();
+  const HERO_CONTENT = useSiteSetting("home_hero");
 
   return (
     <section

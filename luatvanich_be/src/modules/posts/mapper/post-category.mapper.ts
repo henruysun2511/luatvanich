@@ -14,6 +14,7 @@ export class PostCategoryMapper {
       section: category.section,
       parentId: category.parentId ?? null,
       displayOrder: category.displayOrder,
+      hanziBadge: category.hanziBadge ?? null,
       name: translation?.name ?? '',
       slug: translation?.slug ?? category.id,
       description: translation?.description ?? null,
@@ -41,6 +42,7 @@ export class PostCategoryMapper {
       section: category.section,
       parentId: category.parentId ?? null,
       displayOrder: category.displayOrder,
+      hanziBadge: category.hanziBadge ?? null,
       createdAt: category.createdAt,
       updatedAt: category.updatedAt,
       translations: (category.translations ?? []).map(({ languageCode, name, slug, description, updatedAt }) => ({

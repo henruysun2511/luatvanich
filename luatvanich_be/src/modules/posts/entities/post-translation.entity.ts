@@ -2,6 +2,23 @@ import { Column, Entity, ManyToOne, JoinColumn, PrimaryColumn, Index } from 'typ
 import { Post } from './post.entity';
 import { LangCode } from '../../../common/enums/lang.enum';
 
+export type PostContentBlock =
+  | { type: 'heading'; text: string }
+  | { type: 'paragraph'; text: string }
+  | { type: 'richtext'; html: string }
+  | { type: 'image'; url: string; caption?: string }
+  | { type: 'checklist'; items: string[] }
+  | { type: 'pullquote'; text: string }
+  | { type: 'callout'; variant: 'legal' | 'disclaimer'; title: string; text: string }
+  | {
+      type: 'bilingual';
+      vi: { no: string; title: string; text: string };
+      zh: { no: string; title: string; text: string };
+      flag?: string;
+    }
+  | { type: 'table'; columns: string[]; rows: string[][] }
+  | { type: 'steps'; items: { title: string; desc: string }[] };
+
 /**
  * Bảng `post_translations` — Nội dung chi tiết bài viết theo từng ngôn ngữ.
  * Khóa chính kép: (post_id, language_code).
@@ -34,6 +51,14 @@ export class PostTranslation {
   /** Nội dung chi tiết bài viết (Rich Text / HTML) */
   @Column({ name: 'content_html', type: 'text' })
   contentHtml: string;
+
+  /** Nội dung cấu trúc dạng Block Builder (JSONB) */
+  @Column({ name: 'content_blocks', type: 'jsonb', nullable: true })
+  contentBlocks?: PostContentBlock[] | null;
+
+  /** Thời gian đọc ước tính (phút) */
+  @Column({ name: 'reading_time_minutes', type: 'int', nullable: true })
+  readingTimeMinutes?: number | null;
 
   /** SEO meta title */
   @Column({ name: 'meta_title', type: 'varchar', nullable: true, length: 70 })

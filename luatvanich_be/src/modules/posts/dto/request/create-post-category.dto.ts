@@ -9,8 +9,10 @@ import {
   IsInt,
   IsObject,
   IsOptional,
+  IsString,
   IsUUID,
   Max,
+  MaxLength,
   Min,
   ValidateIf,
   ValidateNested,
@@ -39,6 +41,12 @@ export class CreatePostCategoryDto {
   @Min(0, { message: 'Thứ tự hiển thị phải từ 0' })
   @Max(2147483647, { message: 'Thứ tự hiển thị vượt giới hạn' })
   displayOrder?: number;
+
+  @ApiPropertyOptional({ description: 'Chữ Hán đại diện (VD: 债, 投, 约)', example: '投', nullable: true, type: String })
+  @IsOptional()
+  @IsString({ message: 'Chữ Hán phải là chuỗi' })
+  @MaxLength(10, { message: 'Chữ Hán tối đa 10 ký tự' })
+  hanziBadge?: string | null;
 
   @ApiProperty({
     type: [UpsertPostCategoryTranslationDto],

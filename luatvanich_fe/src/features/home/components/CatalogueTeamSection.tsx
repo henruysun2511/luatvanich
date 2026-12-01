@@ -1,17 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { TEAM_SECTION } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 export function CatalogueTeamSection() {
   const [activeGroup, setActiveGroup] = useState(0);
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { isZh } = useSiteLang();
+  const TEAM_SECTION = useSiteSetting("home_team");
 
-  const currentGroup = TEAM_SECTION.groups[activeGroup];
+  const safeGroupIdx = Math.min(activeGroup, Math.max((TEAM_SECTION.groups?.length || 1) - 1, 0));
+  const currentGroup = TEAM_SECTION.groups[safeGroupIdx] || { labelVi: "", labelZh: "", gridClass: "tg", members: [] };
   const leaderParagraphs = isZh
     ? TEAM_SECTION.leader.paragraphsZh
     : TEAM_SECTION.leader.paragraphsVi;

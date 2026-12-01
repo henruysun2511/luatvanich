@@ -19,6 +19,12 @@ export class PostTranslationDto {
   @ApiPropertyOptional({ description: 'Nội dung HTML đã làm sạch', example: "<h2>Đầu tư</h2>" })
   contentHtml?: string;
 
+  @ApiPropertyOptional({ description: 'Danh sách block nội dung cấu trúc' })
+  contentBlocks?: any[] | null;
+
+  @ApiPropertyOptional({ description: 'Thời gian đọc ước tính (phút)' })
+  readingTimeMinutes?: number | null;
+
   @ApiProperty({ description: 'Tiêu đề SEO', example: "Đầu tư FDI", type: String, nullable: true })
   metaTitle: string | null;
 

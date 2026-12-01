@@ -1,23 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { SERVICES_SECTION } from "@/constants";
-
-const SERVICES = SERVICES_SECTION.cards;
-const TRACKS = SERVICES_SECTION.tracks;
-const SCOPE = SERVICES_SECTION.scope;
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 const SERIF = { fontFamily: "'Cormorant Garamond', Georgia, serif" } as const;
 const HANZI = { fontFamily: "'Noto Serif SC', serif" } as const;
 
-/** Tọa độ (%) của 5 nút trên đường tròn, bắt đầu từ đỉnh, cách đều 72° */
 const RADIUS = 36;
-const NODES = TRACKS.map((_, i) => {
-  const a = ((-90 + i * 72) * Math.PI) / 180;
-  return { x: 50 + RADIUS * Math.cos(a), y: 50 + RADIUS * Math.sin(a) };
-});
 
 /* ------------------------------------------------------------------ */
 /* Thành phần                                                          */
@@ -28,14 +18,25 @@ export function CatalogueServicesSection() {
   const [shown, setShown] = useState(true); // dùng cho hiệu ứng mờ khi đổi nội dung
   const [auto, setAuto] = useState(true);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { isZh } = useSiteLang();
+  const SERVICES_SECTION = useSiteSetting("home_services");
+
+  const SERVICES = SERVICES_SECTION.cards || [];
+  const TRACKS = SERVICES_SECTION.tracks || [];
+  const SCOPE = SERVICES_SECTION.scope || { vi: [], zh: [] };
+  const safeActive = Math.min(active, Math.max(TRACKS.length - 1, 0));
+  const angleStep = 360 / Math.max(TRACKS.length, 1);
+  const NODES = TRACKS.map((_, i) => {
+    const a = ((-90 + i * angleStep) * Math.PI) / 180;
+    return { x: 50 + RADIUS * Math.cos(a), y: 50 + RADIUS * Math.sin(a) };
+  });
+
   const scopeList = isZh ? SCOPE.zh : SCOPE.vi;
 
   const go = (i: number) => {
+    if (TRACKS.length === 0) return;
     const next = (i + TRACKS.length) % TRACKS.length;
-    if (next === active) return;
+    if (next === safeActive) return;
     setShown(false);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {
@@ -51,18 +52,18 @@ export function CatalogueServicesSection() {
 
   // Tự chuyển lĩnh vực mỗi 6,5 giây (tôn trọng "giảm chuyển động")
   useEffect(() => {
-    if (!auto) return;
+    if (!auto || TRACKS.length <= 1) return;
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => go(active + 1), 6500);
+    const t = setTimeout(() => go(safeActive + 1), 6500);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [auto, active]);
+  }, [auto, safeActive, TRACKS.length]);
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
 
-  const track = TRACKS[active];
+  const track = TRACKS[safeActive];
 
   return (
     <section id="dichvu" className="relative overflow-hidden bg-vanich-paper-warm py-20 lg:py-28">
@@ -203,9 +204,9 @@ export function CatalogueServicesSection() {
                       y1="50"
                       x2={n.x}
                       y2={n.y}
-                      stroke={i === active ? "#a3171e" : "#c29a45"}
-                      strokeOpacity={i === active ? 0.9 : 0.35}
-                      strokeWidth={i === active ? 0.5 : 0.25}
+                      stroke={i === safeActive ? "#a3171e" : "#c29a45"}
+                      strokeOpacity={i === safeActive ? 0.9 : 0.35}
+                      strokeWidth={i === safeActive ? 0.5 : 0.25}
                       className="transition-all duration-500"
                     />
                   ))}
@@ -228,12 +229,12 @@ export function CatalogueServicesSection() {
                   </span>
                 </div>
 
-                {/* 5 nút lĩnh vực */}
+                {/* Các nút lĩnh vực */}
                 {TRACKS.map((t, i) => {
-                  const isActive = i === active;
+                  const isActive = i === safeActive;
                   return (
                     <button
-                      key={t.no}
+                      key={`${t.no}_${i}`}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
@@ -273,12 +274,12 @@ export function CatalogueServicesSection() {
             <div className="flex gap-2 overflow-x-auto pb-1 lg:hidden" role="tablist">
               {TRACKS.map((t, i) => (
                 <button
-                  key={t.no}
+                  key={`${t.no}_${i}`}
                   type="button"
                   role="tab"
-                  aria-selected={i === active}
+                  aria-selected={i === safeActive}
                   onClick={() => pick(i)}
-                  className={`flex shrink-0 items-center gap-2 border px-4 py-2.5 text-sm font-semibold transition-colors ${i === active
+                  className={`flex shrink-0 items-center gap-2 border px-4 py-2.5 text-sm font-semibold transition-colors ${i === safeActive
                     ? "border-vanich-navy bg-vanich-navy text-vanich-gold-light"
                     : "border-vanich-line bg-white text-vanich-mute"
                     }`}
@@ -292,88 +293,93 @@ export function CatalogueServicesSection() {
             </div>
 
             {/* Khung chi tiết */}
-            <div className="lg:col-span-5">
-              <article
-                aria-live="polite"
-                className="relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden border-t-4 border-t-vanich-red bg-gradient-to-br from-vanich-navy-dark via-vanich-navy to-vanich-navy-light p-8 text-white shadow-[0_24px_54px_rgba(11,29,63,0.3)] sm:p-10"
-              >
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -bottom-12 -right-4 select-none text-[300px] font-bold leading-none text-transparent"
-                  style={{ ...HANZI, WebkitTextStroke: "1px rgba(240,210,138,0.3)" }}
+            {track && (
+              <div className="lg:col-span-5">
+                <article
+                  aria-live="polite"
+                  className="relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden border-t-4 border-t-vanich-red bg-gradient-to-br from-vanich-navy-dark via-vanich-navy to-vanich-navy-light p-8 text-white shadow-[0_24px_54px_rgba(11,29,63,0.3)] sm:p-10"
                 >
-                  {track.hz}
-                </span>
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-12 -right-4 select-none text-[300px] font-bold leading-none text-transparent"
+                    style={{ ...HANZI, WebkitTextStroke: "1px rgba(240,210,138,0.3)" }}
+                  >
+                    {track.hz}
+                  </span>
 
-                <div
-                  className={`relative transition-all duration-300 ${shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-                    }`}
-                >
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="text-lg font-bold tracking-[4px] text-vanich-gold-light" style={SERIF}>
-                      {track.no} <span className="text-vanich-gold-light/50">/ 05</span>
-                    </span>
-                    <span className="text-sm tracking-[4px] text-vanich-gold-light/80" style={HANZI}>
-                      {isZh ? track.title.vi : track.zh}
-                    </span>
-                  </div>
-                  <h4 className="m-0 text-[36px] font-bold leading-[1.1] sm:text-[42px]" style={SERIF}>
-                    {isZh ? track.title.zh : track.title.vi}
-                  </h4>
-                  <p className="mb-6 mt-4 text-[15px] leading-relaxed text-vanich-mute-frost">
-                    {isZh ? track.desc.zh : track.desc.vi}
-                  </p>
-                  <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-                    {(isZh ? track.tags.zh : track.tags.vi).map((t) => (
-                      <li key={t} className="border border-vanich-gold-light/50 bg-white/5 px-3 py-1.5 text-[12.5px] text-[#f4e6c0]">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Điều khiển */}
-                <div className="relative mt-8 flex items-center justify-between gap-4 border-t border-vanich-gold/40 pt-5">
-                  <div className="flex gap-2" role="group" aria-label={isZh ? "切换赛道" : "Chuyển lĩnh vực"}>
-                    <button
-                      type="button"
-                      onClick={() => pick(active - 1)}
-                      aria-label={isZh ? "上一个赛道" : "Lĩnh vực trước"}
-                      className="grid h-11 w-11 place-items-center border border-vanich-gold/60 text-lg text-vanich-gold-light transition-colors hover:bg-vanich-red hover:text-white"
-                    >
-                      ←
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => pick(active + 1)}
-                      aria-label={isZh ? "下一个赛道" : "Lĩnh vực sau"}
-                      className="grid h-11 w-11 place-items-center border border-vanich-gold/60 text-lg text-vanich-gold-light transition-colors hover:bg-vanich-red hover:text-white"
-                    >
-                      →
-                    </button>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex gap-1.5" aria-hidden>
-                      {TRACKS.map((t, i) => (
-                        <span
-                          key={t.no}
-                          className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-7 bg-vanich-gold-light" : "w-1.5 bg-vanich-gold-light/35"
-                            }`}
-                        />
-                      ))}
+                  <div
+                    className={`relative transition-all duration-300 ${shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+                      }`}
+                  >
+                    <div className="mb-5 flex items-center justify-between">
+                      <span className="text-lg font-bold tracking-[4px] text-vanich-gold-light" style={SERIF}>
+                        {track.no}{" "}
+                        <span className="text-vanich-gold-light/50">
+                          / {String(TRACKS.length).padStart(2, "0")}
+                        </span>
+                      </span>
+                      <span className="text-sm tracking-[4px] text-vanich-gold-light/80" style={HANZI}>
+                        {isZh ? track.title.vi : track.zh}
+                      </span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setAuto((v) => !v)}
-                      aria-pressed={auto}
-                      className="border border-vanich-gold/50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[1.5px] text-vanich-gold-light transition-colors hover:bg-white/10"
-                    >
-                      {auto ? (isZh ? "暂停" : "Tạm dừng") : isZh ? "自动" : "Tự chạy"}
-                    </button>
+                    <h4 className="m-0 text-[36px] font-bold leading-[1.1] sm:text-[42px]" style={SERIF}>
+                      {isZh ? track.title.zh : track.title.vi}
+                    </h4>
+                    <p className="mb-6 mt-4 text-[15px] leading-relaxed text-vanich-mute-frost">
+                      {isZh ? track.desc.zh : track.desc.vi}
+                    </p>
+                    <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                      {(isZh ? track.tags.zh : track.tags.vi).map((t) => (
+                        <li key={t} className="border border-vanich-gold-light/50 bg-white/5 px-3 py-1.5 text-[12.5px] text-[#f4e6c0]">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
-              </article>
-            </div>
+
+                  {/* Điều khiển */}
+                  <div className="relative mt-8 flex items-center justify-between gap-4 border-t border-vanich-gold/40 pt-5">
+                    <div className="flex gap-2" role="group" aria-label={isZh ? "切换赛道" : "Chuyển lĩnh vực"}>
+                      <button
+                        type="button"
+                        onClick={() => pick(safeActive - 1)}
+                        aria-label={isZh ? "上一个赛道" : "Lĩnh vực trước"}
+                        className="grid h-11 w-11 place-items-center border border-vanich-gold/60 text-lg text-vanich-gold-light transition-colors hover:bg-vanich-red hover:text-white"
+                      >
+                        ←
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => pick(safeActive + 1)}
+                        aria-label={isZh ? "下一个赛道" : "Lĩnh vực sau"}
+                        className="grid h-11 w-11 place-items-center border border-vanich-gold/60 text-lg text-vanich-gold-light transition-colors hover:bg-vanich-red hover:text-white"
+                      >
+                        →
+                      </button>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="flex gap-1.5" aria-hidden>
+                        {TRACKS.map((t, i) => (
+                          <span
+                            key={`${t.no}_${i}`}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${i === safeActive ? "w-7 bg-vanich-gold-light" : "w-1.5 bg-vanich-gold-light/35"
+                              }`}
+                          />
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setAuto((v) => !v)}
+                        aria-pressed={auto}
+                        className="border border-vanich-gold/50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[1.5px] text-vanich-gold-light transition-colors hover:bg-white/10"
+                      >
+                        {auto ? (isZh ? "暂停" : "Tạm dừng") : isZh ? "自动" : "Tự chạy"}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            )}
           </div>
         </ScrollReveal>
 

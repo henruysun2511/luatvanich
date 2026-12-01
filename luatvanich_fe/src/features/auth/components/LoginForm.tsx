@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,7 +12,7 @@ import { useLogin } from "../queries/useAuthQuery";
 import { loginSchema, type LoginInput } from "../schemas/auth.schema";
 import { AuthCard } from "./AuthCard";
 import { extractErrorMessage } from "@/lib/axios";
-import { DASHBOARD_PATH } from "../constants/auth.constants";
+import { DASHBOARD_PATH, FORGOT_PASSWORD_PATH } from "../constants/auth.constants";
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -87,9 +88,17 @@ export function LoginForm() {
 
         {/* Password */}
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-vanich-navy-deep">
-            Mật khẩu
-          </label>
+          <div className="flex items-center justify-between">
+            <label className="text-xs font-semibold text-vanich-navy-deep">
+              Mật khẩu
+            </label>
+            <Link
+              href={FORGOT_PASSWORD_PATH}
+              className="text-[11px] font-semibold text-vanich-red-deep hover:underline"
+            >
+              Quên mật khẩu?
+            </Link>
+          </div>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input

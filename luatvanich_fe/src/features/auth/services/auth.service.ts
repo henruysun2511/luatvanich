@@ -87,4 +87,36 @@ export const authService = {
       NO_REFRESH,
     );
   },
+
+  /** Bước 1: Yêu cầu gửi mã OTP 6 số về Gmail/Email */
+  forgotPassword: async (email: string): Promise<void> => {
+    await apiClient.post(
+      `${AUTH_BASE_URL}/forgot-password`,
+      { email },
+      NO_REFRESH,
+    );
+  },
+
+  /** Bước 2: Xác thực mã OTP 6 số */
+  verifyResetOtp: async (input: { email: string; otp: string }): Promise<{ valid: boolean }> => {
+    const res = await apiClient.post<{ data: { valid: boolean } }>(
+      `${AUTH_BASE_URL}/verify-reset-otp`,
+      input,
+      NO_REFRESH,
+    );
+    return res.data.data;
+  },
+
+  /** Bước 3: Đặt lại mật khẩu mới bằng OTP */
+  resetPassword: async (input: {
+    email: string;
+    otp: string;
+    newPassword: string;
+  }): Promise<void> => {
+    await apiClient.post(
+      `${AUTH_BASE_URL}/reset-password`,
+      input,
+      NO_REFRESH,
+    );
+  },
 };

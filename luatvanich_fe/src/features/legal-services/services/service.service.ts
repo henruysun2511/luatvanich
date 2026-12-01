@@ -6,6 +6,7 @@ import type {
   CreateLegalServiceInput,
   UpdateLegalServiceInput,
   ServicePublishStatus,
+  LegalServicePublicItem,
 } from "../types/service.types";
 
 const LEGAL_SERVICES_ADMIN_URL = "/admin/legal-services";
@@ -80,12 +81,27 @@ export const legalServicesService = {
   getPublicServices: async (
     lang = "vi",
     practiceAreaId?: string,
-  ): Promise<LegalServiceItem[]> => {
-    const res = await apiClient.get<{ data: LegalServiceItem[] }>(
-      LEGAL_SERVICES_PUBLIC_URL,
-      {
-        params: { lang, practiceAreaId },
-      },
+  ): Promise<LegalServicePublicItem[]> => {
+    const res = await apiClient.get<{
+      data: LegalServicePublicItem[] | { items: LegalServicePublicItem[] };
+    }>(LEGAL_SERVICES_PUBLIC_URL, {
+      params: { lang, practiceAreaId },
+    });
+    const payload = res.data.data;
+    if (Array.isArray(payload)) return payload;
+    if (payload && "items" in payload && Array.isArray(payload.items))
+      return payload.items;
+    return [];
+  },
+
+  /** Public: Lấy chi tiết dịch vụ theo slug */
+  getPublicServiceBySlug: async (
+    slug: string,
+    lang = "vi",
+  ): Promise<LegalServicePublicItem> => {
+    const res = await apiClient.get<{ data: LegalServicePublicItem }>(
+      `${LEGAL_SERVICES_PUBLIC_URL}/${slug}`,
+      { params: { lang } },
     );
     return res.data.data;
   },

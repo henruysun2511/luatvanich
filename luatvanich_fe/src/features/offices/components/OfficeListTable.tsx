@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   Table,
   TableBody,
@@ -102,6 +103,7 @@ export function OfficeListTable({
         <TableHeader>
           <TableRow>
             <TableHead className="w-12 text-center">#</TableHead>
+            <TableHead className="w-20 text-center">Ảnh VP</TableHead>
             <TableHead className="w-28">Mã VP</TableHead>
             <TableHead className="min-w-[200px]">Tên văn phòng</TableHead>
             <TableHead className="min-w-[240px]">Địa chỉ</TableHead>
@@ -123,7 +125,25 @@ export function OfficeListTable({
                   {idx + 1}
                 </TableCell>
 
-                {/* 2. Mã văn phòng */}
+                {/* 2. Ảnh văn phòng */}
+                <TableCell className="text-center">
+                  <div className="w-14 h-10 rounded-none border border-border bg-muted/40 flex items-center justify-center mx-auto overflow-hidden relative shadow-xs">
+                    {office.imageUrl ? (
+                      <Image
+                        src={office.imageUrl}
+                        alt={vi?.name || office.code}
+                        width={56}
+                        height={40}
+                        className="object-cover w-full h-full"
+                        unoptimized
+                      />
+                    ) : (
+                      <Building2 className="size-4 text-muted-foreground/50" />
+                    )}
+                  </div>
+                </TableCell>
+
+                {/* 3. Mã văn phòng */}
                 <TableCell>
                   <Badge
                     variant="outline"

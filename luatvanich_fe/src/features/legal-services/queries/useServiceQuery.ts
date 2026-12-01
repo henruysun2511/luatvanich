@@ -19,6 +19,8 @@ export const legalServicesKeys = {
   detail: (id: string) => [...legalServicesKeys.details(), id] as const,
   public: (lang?: string, practiceAreaId?: string) =>
     [...legalServicesKeys.all, "public", lang, practiceAreaId] as const,
+  publicSlug: (slug: string, lang?: string) =>
+    [...legalServicesKeys.all, "public-slug", slug, lang] as const,
 };
 
 /** Hook lấy danh sách dịch vụ Admin */
@@ -156,5 +158,28 @@ export const useDeleteLegalService = () => {
         ),
       });
     },
+  });
+};
+
+/** Public: Lấy danh sách dịch vụ theo ngôn ngữ */
+export const usePublicLegalServices = (
+  lang: string,
+  practiceAreaId?: string,
+) => {
+  return useQuery({
+    queryKey: legalServicesKeys.public(lang, practiceAreaId),
+    queryFn: () =>
+      legalServicesService.getPublicServices(lang, practiceAreaId),
+    staleTime: 1000 * 60 * 5,
+  });
+};
+
+/** Public: Lấy chi tiết dịch vụ theo slug */
+export const usePublicLegalServiceBySlug = (slug: string, lang: string) => {
+  return useQuery({
+    queryKey: legalServicesKeys.publicSlug(slug, lang),
+    queryFn: () => legalServicesService.getPublicServiceBySlug(slug, lang),
+    enabled: Boolean(slug),
+    staleTime: 1000 * 60 * 5,
   });
 };

@@ -10,6 +10,7 @@ import { UpdateStatusDto } from '../dto/request/update-status.dto';
 import { ReorderDto } from '../dto/request/reorder.dto';
 import { LangCode, DEFAULT_LANG } from '../../../common/enums/lang.enum';
 import { ContentStatus } from '../../../common/enums/content-status.enum';
+import { BillingType } from '../enums/billing-type.enum';
 import { generateViSlug, generateZhSlug, appendSlugSuffix } from '../../../common/utils/slug.util';
 import { normalizePagination } from '../../../common/utils/pagination.util';
 import { PaginatedResponse } from '../../../common/response/api-response';
@@ -75,6 +76,10 @@ export class LegalServicesService {
       hanziBadge: dto.hanziBadge,
       coverImageUrl: dto.coverImageUrl,
       displayOrder: dto.displayOrder ?? 0,
+      durationEstimate: dto.durationEstimate,
+      billingType: dto.billingType as BillingType,
+      supportedLanguages: dto.supportedLanguages,
+      keyIndustries: dto.keyIndustries,
       status: ContentStatus.DRAFT,
     });
     const saved = await this.serviceRepo.save(entity, dto.practiceAreaId);
@@ -87,6 +92,13 @@ export class LegalServicesService {
       slug: slugVi,
       excerpt: dto.excerptVi,
       contentHtml: dto.contentHtmlVi,
+      tags: dto.tagsVi,
+      whenNeededCases: dto.whenNeededCasesVi,
+      scopeItems: dto.scopeItemsVi,
+      processSteps: dto.processStepsVi,
+      pricingPackages: dto.pricingPackagesVi,
+      comparisonExample: dto.comparisonExampleVi,
+      faqItems: dto.faqItemsVi,
       isComplete: true,
     });
 
@@ -99,7 +111,15 @@ export class LegalServicesService {
         title: dto.titleZh,
         slug: slugZh,
         excerpt: dto.excerptZh,
-        isComplete: false,
+        contentHtml: dto.contentHtmlZh,
+        tags: dto.tagsZh,
+        whenNeededCases: dto.whenNeededCasesZh,
+        scopeItems: dto.scopeItemsZh,
+        processSteps: dto.processStepsZh,
+        pricingPackages: dto.pricingPackagesZh,
+        comparisonExample: dto.comparisonExampleZh,
+        faqItems: dto.faqItemsZh,
+        isComplete: Boolean(dto.contentHtmlZh || dto.excerptZh),
       });
     }
 
@@ -115,6 +135,10 @@ export class LegalServicesService {
     if (dto.hanziBadge !== undefined) service.hanziBadge = dto.hanziBadge;
     if (dto.coverImageUrl !== undefined) service.coverImageUrl = dto.coverImageUrl;
     if (dto.displayOrder !== undefined) service.displayOrder = dto.displayOrder;
+    if (dto.durationEstimate !== undefined) service.durationEstimate = dto.durationEstimate;
+    if (dto.billingType !== undefined) service.billingType = dto.billingType as BillingType;
+    if (dto.supportedLanguages !== undefined) service.supportedLanguages = dto.supportedLanguages;
+    if (dto.keyIndustries !== undefined) service.keyIndustries = dto.keyIndustries;
     await this.serviceRepo.save(service, dto.practiceAreaId);
 
     // Cập nhật bản dịch tiếng Việt nếu có
@@ -127,8 +151,38 @@ export class LegalServicesService {
         languageCode: LangCode.VI,
         title: dto.titleVi,
         ...(slugVi ? { slug: slugVi } : {}),
-        excerpt: dto.excerptVi,
-        contentHtml: dto.contentHtmlVi,
+        ...(dto.excerptVi !== undefined ? { excerpt: dto.excerptVi } : {}),
+        ...(dto.contentHtmlVi !== undefined ? { contentHtml: dto.contentHtmlVi } : {}),
+        ...(dto.tagsVi !== undefined ? { tags: dto.tagsVi } : {}),
+        ...(dto.whenNeededCasesVi !== undefined ? { whenNeededCases: dto.whenNeededCasesVi } : {}),
+        ...(dto.scopeItemsVi !== undefined ? { scopeItems: dto.scopeItemsVi } : {}),
+        ...(dto.processStepsVi !== undefined ? { processSteps: dto.processStepsVi } : {}),
+        ...(dto.pricingPackagesVi !== undefined ? { pricingPackages: dto.pricingPackagesVi } : {}),
+        ...(dto.comparisonExampleVi !== undefined ? { comparisonExample: dto.comparisonExampleVi } : {}),
+        ...(dto.faqItemsVi !== undefined ? { faqItems: dto.faqItemsVi } : {}),
+      });
+    }
+
+    // Cập nhật bản dịch tiếng Trung nếu có
+    if (dto.titleZh) {
+      const slugZh = dto.slugZh
+        ? await this.resolveSlug(dto.slugZh, LangCode.ZH_CN, id)
+        : await this.resolveSlug(dto.titleZh, LangCode.ZH_CN, id);
+      await this.translationRepo.upsert({
+        serviceId: id,
+        languageCode: LangCode.ZH_CN,
+        title: dto.titleZh,
+        slug: slugZh,
+        ...(dto.excerptZh !== undefined ? { excerpt: dto.excerptZh } : {}),
+        ...(dto.contentHtmlZh !== undefined ? { contentHtml: dto.contentHtmlZh } : {}),
+        ...(dto.tagsZh !== undefined ? { tags: dto.tagsZh } : {}),
+        ...(dto.whenNeededCasesZh !== undefined ? { whenNeededCases: dto.whenNeededCasesZh } : {}),
+        ...(dto.scopeItemsZh !== undefined ? { scopeItems: dto.scopeItemsZh } : {}),
+        ...(dto.processStepsZh !== undefined ? { processSteps: dto.processStepsZh } : {}),
+        ...(dto.pricingPackagesZh !== undefined ? { pricingPackages: dto.pricingPackagesZh } : {}),
+        ...(dto.comparisonExampleZh !== undefined ? { comparisonExample: dto.comparisonExampleZh } : {}),
+        ...(dto.faqItemsZh !== undefined ? { faqItems: dto.faqItemsZh } : {}),
+        isComplete: Boolean(dto.contentHtmlZh || dto.excerptZh),
       });
     }
 
@@ -157,6 +211,13 @@ export class LegalServicesService {
       slug,
       excerpt: dto.excerpt,
       contentHtml: dto.contentHtml,
+      tags: dto.tags,
+      whenNeededCases: dto.whenNeededCases,
+      scopeItems: dto.scopeItems,
+      processSteps: dto.processSteps,
+      pricingPackages: dto.pricingPackages,
+      comparisonExample: dto.comparisonExample,
+      faqItems: dto.faqItems,
       metaTitle: dto.metaTitle,
       metaDescription: dto.metaDescription,
       isComplete: dto.isComplete ?? false,

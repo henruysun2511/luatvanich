@@ -16,7 +16,7 @@ interface AboutLowerSectionsProps {
 }
 
 export function AboutLowerSections({ lang }: AboutLowerSectionsProps) {
-  const isZh = lang === "zh-CN";
+  const isZh = lang === "zh-CN" || lang === "zh";
   const [lightbox, setLightbox] = useState<{ src: string; caption: string } | null>(
     null
   );

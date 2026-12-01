@@ -6,19 +6,35 @@ import { useParams } from "next/navigation";
 import { MapPin, Phone, Scale } from "lucide-react";
 import { SealStamp } from "@/components/ui/seal-stamp";
 import { scrollToAnchor } from "@/lib/utils";
-import { SITE_INFO, FOOTER_LINKS } from "@/constants";
+import { FOOTER_OFFICES } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 export function Footer() {
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { lang, isZh } = useSiteLang();
+  const SITE_INFO = useSiteSetting("site_info");
+  const FOOTER_LINKS = useSiteSetting("layout_footer");
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     scrollToAnchor(e, targetId);
   };
 
+  const resolvedOffices = FOOTER_OFFICES.map((office) =>
+    office.id === "hanoi"
+      ? {
+          ...office,
+          address: SITE_INFO.contact.addressHanoi,
+          phones: SITE_INFO.contact.hanoiHotlines,
+          email: SITE_INFO.contact.email,
+          fanpage: SITE_INFO.contact.fanpage,
+        }
+      : office,
+  );
+
   return (
-    <footer className="bg-vanich-navy-midnight text-[#9ba8c2] font-sans border-t border-vanich-gold/40 mt-auto">
+    <footer
+      id="site-footer"
+      className="bg-vanich-navy-midnight text-[#9ba8c2] font-sans border-t border-vanich-gold/40 mt-auto"
+    >
       {/* 1. Khung nội dung chính - Giãn cách rộng rãi, 4 cột tiêu chuẩn */}
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
@@ -118,7 +134,7 @@ export function Footer() {
                 : FOOTER_LINKS.officesColumnTitle.vi}
             </h4>
             <div className="space-y-4 text-xs sm:text-sm">
-              {SITE_INFO.offices.map((office) => (
+              {resolvedOffices.map((office) => (
                 <div key={office.id} className="space-y-1">
                   <div className="flex items-center gap-2 text-white font-medium text-[13px]">
                     <MapPin className="size-3.5 text-vanich-gold shrink-0" />
@@ -130,7 +146,7 @@ export function Footer() {
                   {office.phones && (
                     <p className="text-xs text-vanich-mute-ice-soft pl-5 leading-relaxed">
                       {office.phones.map((phone, idx) => (
-                        <React.Fragment key={phone.href}>
+                        <React.Fragment key={`${phone.href}_${idx}`}>
                           {idx > 0 && " / "}
                           <a href={phone.href} className="hover:text-vanich-gold-light transition-colors">
                             {phone.label}

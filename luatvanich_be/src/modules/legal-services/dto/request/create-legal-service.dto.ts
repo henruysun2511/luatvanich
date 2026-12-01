@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsOptional, IsBoolean, IsUUID, MaxLength } from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional, IsBoolean, IsUUID, MaxLength, IsArray } from 'class-validator';
 import { LangCode } from '../../../../common/enums/lang.enum';
 
 export class CreateLegalServiceDto {
@@ -29,6 +29,29 @@ export class CreateLegalServiceDto {
   @MaxLength(10)
   hanziBadge?: string;
 
+  @ApiPropertyOptional({ example: '3 – 7 ngày' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(80)
+  durationEstimate?: string;
+
+  @ApiPropertyOptional({ example: 'by_contract' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(30)
+  billingType?: string;
+
+  @ApiPropertyOptional({ example: 'VI · 中文 · EN' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(120)
+  supportedLanguages?: string;
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsArray()
+  @IsOptional()
+  keyIndustries?: string[];
+
   // ── Nội dung tiếng Việt (bắt buộc) ─────────────────────────────────
   @ApiProperty({ example: 'Tư Vấn Đầu Tư FDI' })
   @IsString()
@@ -52,6 +75,46 @@ export class CreateLegalServiceDto {
   @IsOptional()
   contentHtmlVi?: string;
 
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  tagsVi?: string[];
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  whenNeededCasesVi?: string[];
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  scopeItemsVi?: Array<{ hanzi?: string; title: string; desc: string }>;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  processStepsVi?: Array<{ step?: number; timeline?: string; hanzi?: string; title: string; desc: string }>;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  pricingPackagesVi?: Array<{ name: string; hanzi?: string; isPopular?: boolean; features: string[]; price?: string }>;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  comparisonExampleVi?: {
+    title?: string;
+    desc?: string;
+    viTerm: string;
+    viClause: string;
+    viContent: string;
+    zhTerm: string;
+    zhClause: string;
+    zhContent: string;
+    flagLabel?: string;
+    flagContent: string;
+    note?: string;
+  } | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  faqItemsVi?: Array<{ question: string; answer: string }>;
+
   // ── Nội dung tiếng Trung (tùy chọn) ────────────────────────────────
   @ApiPropertyOptional({ example: '外商直接投资咨询' })
   @IsString()
@@ -68,4 +131,49 @@ export class CreateLegalServiceDto {
   @IsString()
   @IsOptional()
   excerptZh?: string;
+
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  contentHtmlZh?: string;
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  tagsZh?: string[];
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  whenNeededCasesZh?: string[];
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  scopeItemsZh?: Array<{ hanzi?: string; title: string; desc: string }>;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  processStepsZh?: Array<{ step?: number; timeline?: string; hanzi?: string; title: string; desc: string }>;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  pricingPackagesZh?: Array<{ name: string; hanzi?: string; isPopular?: boolean; features: string[]; price?: string }>;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  comparisonExampleZh?: {
+    title?: string;
+    desc?: string;
+    viTerm: string;
+    viClause: string;
+    viContent: string;
+    zhTerm: string;
+    zhClause: string;
+    zhContent: string;
+    flagLabel?: string;
+    flagContent: string;
+    note?: string;
+  } | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  faqItemsZh?: Array<{ question: string; answer: string }>;
 }

@@ -29,6 +29,30 @@ export class LawyersController {
     return ApiResponse.success(data, 'Lấy danh sách luật sư thành công');
   }
 
+  @Get('featured')
+  @SwaggerDoc({
+    summary: 'Lấy danh sách luật sư nổi bật theo nhóm đội ngũ',
+    responseType: LawyerPublicDto,
+    isArray: true,
+  })
+  async getFeaturedList(@Query() query: LawyerQueryDto) {
+    const lang = query.lang || LangCode.VI;
+    const data = await this.lawyersService.findFeaturedPublic(query, lang);
+    return ApiResponse.success(data, 'Lấy danh sách luật sư nổi bật thành công');
+  }
+
+  @Get('book')
+  @SwaggerDoc({
+    summary: 'Lấy danh sách luật sư phân trang chuyên dụng cho Book Section',
+    responseType: LawyerPublicDto,
+    isArray: true,
+  })
+  async getBookList(@Query() query: LawyerQueryDto) {
+    const lang = query.lang || LangCode.VI;
+    const data = await this.lawyersService.findBookPublic(query, lang);
+    return ApiResponse.success(data, 'Lấy danh sách luật sư cho danh bạ sách thành công');
+  }
+
   @Get(':slug')
   @SwaggerDoc({
     summary: 'Lấy thông tin chi tiết hồ sơ luật sư theo slug',

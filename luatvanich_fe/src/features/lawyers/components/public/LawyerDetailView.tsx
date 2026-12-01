@@ -25,6 +25,7 @@ import {
   Mail,
   FileText,
 } from "lucide-react";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface LawyerDetailViewProps {
   lang: string;
@@ -344,22 +345,18 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
   // Not found / Error state
   if (isError || !lawyer) {
     return (
-      <div className="bg-vanich-navy-deep min-h-[70vh] flex flex-col items-center justify-center px-4 text-center text-white">
-        <h2 className="font-royal text-3xl sm:text-5xl font-bold text-vanich-gold-light mb-4">
-          {isZh ? "未找到该律师档案" : "Không tìm thấy hồ sơ luật sư"}
-        </h2>
-        <p className="text-vanich-mute-ice max-w-md mb-8 text-sm sm:text-base leading-relaxed">
-          {isZh
-            ? "抱歉，您访问的律师档案可能已调整或不存在，请返回律师名录重新查阅。"
-            : "Hồ sơ luật sư bạn tìm kiếm không tồn tại hoặc đã được điều chuyển. Vui lòng quay lại danh bạ luật sư."}
-        </p>
-        <Link
-          href={`/${lang}/lawyers`}
-          className="inline-flex items-center gap-2 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white px-6 py-3 text-xs font-semibold uppercase tracking-wider shadow-lg hover:brightness-110 transition-all"
-        >
-          {isZh ? "返回律师名录" : "Quay lại danh bạ luật sư"}
-        </Link>
-      </div>
+      <EmptyState
+        variant="fullpage"
+        title={isZh ? "未找到该律师档案" : "Không tìm thấy hồ sơ luật sư"}
+        description={
+          isZh
+            ? "抱歉，您访问的律师个人档案不存在或已被调整。请返回律师名录查阅其他团队成员。"
+            : "Hồ sơ luật sư bạn tìm kiếm không tồn tại hoặc đã được điều chuyển. Vui lòng quay lại danh bạ luật sư để xem các thành viên khác."
+        }
+        actionText={isZh ? "返回律师团队名录" : "Quay lại danh bạ luật sư"}
+        actionHref={`/${lang}/lawyers`}
+        hanziSeal="师"
+      />
     );
   }
 

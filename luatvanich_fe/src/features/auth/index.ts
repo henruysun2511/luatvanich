@@ -9,6 +9,7 @@ export * from "./components/AuthInitializer";
 export * from "./components/AuthGuard";
 export * from "./components/GuestOnly";
 export * from "./components/LoginForm";
+export * from "./components/ForgotPasswordForm";
 export * from "./components/AuthCard";
 export * from "./components/ProfileForm";
 export * from "./components/ChangePasswordForm";

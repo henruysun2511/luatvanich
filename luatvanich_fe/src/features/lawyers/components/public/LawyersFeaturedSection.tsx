@@ -2,9 +2,11 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { Calendar } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { usePublicLawyers } from "../../queries/useLawyersQuery";
+import { usePublicFeaturedLawyers } from "../../queries/useLawyersQuery";
 import type { LawyerPublicItem, LawyerTeamGroup } from "../../types/lawyers.types";
+import { LawyerBookingDialog } from "./LawyerBookingDialog";
 
 interface LawyersFeaturedSectionProps {
   lang: string;
@@ -15,24 +17,28 @@ const GROUP_TABS: {
   labelVi: string;
   labelZh: string;
   gridClass: string;
+  limit: number;
 }[] = [
   {
     key: "chinese_team",
     labelVi: "Phía Trung Quốc",
     labelZh: "中方律师",
     gridClass: "tg",
+    limit: 6,
   },
   {
     key: "vietnamese_team",
     labelVi: "Phía Việt Nam",
     labelZh: "越方律师",
     gridClass: "tg f4",
+    limit: 4,
   },
   {
     key: "external_affairs",
     labelVi: "Bộ phận đối ngoại",
     labelZh: "对外联络部",
     gridClass: "tg f2",
+    limit: 2,
   },
 ];
 
@@ -40,8 +46,16 @@ export function LawyersFeaturedSection({ lang }: LawyersFeaturedSectionProps) {
   const isZh = lang === "zh-CN" || lang === "zh";
   const apiLang = isZh ? "zh-CN" : "vi";
   const [activeTabIdx, setActiveTabIdx] = useState(0);
+  const [bookingLawyer, setBookingLawyer] = useState<LawyerPublicItem | null>(null);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
 
-  const { data: lawyers = [], isLoading, isError } = usePublicLawyers(apiLang);
+  const handleOpenBooking = (lawyerToBook?: LawyerPublicItem | null) => {
+    setBookingLawyer(lawyerToBook || null);
+    setIsBookingOpen(true);
+  };
+
+  const result = usePublicFeaturedLawyers(apiLang, 500);
+  const { data: lawyers = [] as LawyerPublicItem[], isLoading, isError } = result;
 
   const leader: LawyerPublicItem | undefined = useMemo(
     () =>
@@ -56,17 +70,23 @@ export function LawyersFeaturedSection({ lang }: LawyersFeaturedSectionProps) {
       vietnamese_team: [],
       external_affairs: [],
     };
-    for (const item of lawyers) {
+    for (const item of lawyers as LawyerPublicItem[]) {
       if (item.id === leader?.id) continue;
       if (map[item.teamGroup]) {
         map[item.teamGroup].push(item);
       }
     }
+    for (const key of Object.keys(map)) {
+      map[key].sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+    }
     return map;
   }, [lawyers, leader?.id]);
 
   const currentTab = GROUP_TABS[activeTabIdx];
-  const currentMembers = groupedMembers[currentTab.key] || [];
+  const currentMembers = (groupedMembers[currentTab.key] || []).slice(
+    0,
+    currentTab.limit,
+  );
 
   if (isError) return null;
   if (!isLoading && lawyers.length === 0) return null;
@@ -146,9 +166,31 @@ export function LawyersFeaturedSection({ lang }: LawyersFeaturedSectionProps) {
                 )}
                 {leader.bio && (
                   <div className="cols">
-                    <p>{leader.bio}</p>
+                    {leader.bio
+                      .split(/\n\s*\n|\n/)
+                      .map((p) => p.trim())
+                      .filter(Boolean)
+                      .map((p, idx) => (
+                        <p key={idx}>{p}</p>
+                      ))}
                   </div>
                 )}
+                <div className="flex gap-3 mt-5 items-center flex-wrap">
+                  <Link
+                    href={`/${lang}/lawyers/${leader.slug}`}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-vanich-navy text-white text-xs font-semibold uppercase tracking-wider hover:bg-vanich-navy/90 transition-all shadow-sm"
+                  >
+                    {isZh ? "查看完整档案" : "Xem hồ sơ chi tiết"} &rarr;
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => handleOpenBooking(leader)}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-gradient-to-b from-vanich-red-bright to-vanich-red-crimson text-white text-xs font-semibold uppercase tracking-wider hover:brightness-110 transition-all shadow-sm cursor-pointer"
+                  >
+                    <Calendar className="w-3.5 h-3.5" />
+                    {isZh ? "预约律师面谈" : "Đặt lịch với luật sư"}
+                  </button>
+                </div>
               </ScrollReveal>
             </div>
           )}
@@ -172,7 +214,7 @@ export function LawyersFeaturedSection({ lang }: LawyersFeaturedSectionProps) {
               ))}
             </ScrollReveal>
 
-            <ScrollReveal delay={0.1} id="tgrid">
+            <ScrollReveal delay={0.1} id="tgrid" amount="some">
               <div className={currentTab.gridClass}>
                 {currentMembers.map((member) => (
                   <Link
@@ -197,14 +239,34 @@ export function LawyersFeaturedSection({ lang }: LawyersFeaturedSectionProps) {
                             )}
                         </div>
                       </div>
-                      <div className="bd">
-                        <small>
-                          {member.title}
-                          {member.academicTitle
-                            ? ` · ${member.academicTitle}`
-                            : ""}
-                        </small>
-                        <p>{member.bio}</p>
+                      <div className="bd flex flex-col justify-between">
+                        <div>
+                          <small>
+                            {member.title}
+                            {member.academicTitle
+                              ? ` · ${member.academicTitle}`
+                              : ""}
+                          </small>
+                          <p>{member.bio}</p>
+                        </div>
+                        <div className="mt-3 pt-2 border-t border-vanich-line/40 flex justify-between items-center text-xs">
+                          <span className="text-vanich-red font-semibold text-[11px] group-hover:underline">
+                            {isZh ? "查看详情" : "Xem hồ sơ"} &rarr;
+                          </span>
+                          <span
+                            role="button"
+                            tabIndex={0}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleOpenBooking(member);
+                            }}
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-vanich-navy hover:text-vanich-red transition-colors px-2 py-0.5 border border-vanich-line-soft hover:border-vanich-red bg-white cursor-pointer shadow-xs"
+                          >
+                            <Calendar className="w-3 h-3 text-vanich-red" />
+                            {isZh ? "预约面谈" : "Đặt lịch"}
+                          </span>
+                        </div>
                       </div>
                     </article>
                   </Link>
@@ -214,6 +276,14 @@ export function LawyersFeaturedSection({ lang }: LawyersFeaturedSectionProps) {
           </div>
         </>
       )}
+
+      {/* Modal Dialog Đặt lịch hẹn luật sư */}
+      <LawyerBookingDialog
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+        lawyer={bookingLawyer}
+        lang={lang}
+      />
     </section>
   );
 }

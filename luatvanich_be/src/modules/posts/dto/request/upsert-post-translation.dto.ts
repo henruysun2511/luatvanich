@@ -1,7 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsBoolean, IsEnum, IsNotEmpty, IsOptional, IsString, Matches, MaxLength, ValidateIf } from 'class-validator';
+import { IsArray, IsBoolean, IsEnum, IsNotEmpty, IsOptional, IsString, Matches, MaxLength, ValidateIf } from 'class-validator';
 import { LangCode } from '../../../../common/enums/lang.enum';
+import type { PostContentBlock } from '../../entities/post-translation.entity';
 
 export class UpsertPostTranslationDto {
   @ApiProperty({ description: 'Ngôn ngữ bản dịch', example: 'vi', enum: LangCode })
@@ -28,12 +29,17 @@ export class UpsertPostTranslationDto {
   @MaxLength(5000, { message: 'Tóm tắt tối đa 5000 ký tự' })
   summary?: string | null;
 
-  @ApiProperty({ description: 'Nội dung HTML', example: '<h2>Đầu tư FDI</h2>' })
+  @ApiPropertyOptional({ description: 'Nội dung HTML', example: '<h2>Đầu tư FDI</h2>' })
+  @ValidateIf((o) => !o.contentBlocks || o.contentBlocks.length === 0)
   @IsString({ message: 'Nội dung HTML phải là chuỗi' })
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
-  @IsNotEmpty({ message: 'Nội dung HTML không được để trống' })
   @MaxLength(250000, { message: 'Nội dung HTML tối đa 250000 ký tự' })
-  contentHtml: string;
+  contentHtml?: string;
+
+  @ApiPropertyOptional({ description: 'Danh sách block nội dung cấu trúc' })
+  @IsOptional()
+  @IsArray({ message: 'contentBlocks phải là mảng' })
+  contentBlocks?: PostContentBlock[] | null;
 
   @ApiPropertyOptional({ description: 'Tiêu đề SEO', example: 'Đầu tư FDI', nullable: true, type: String })
   @IsOptional()

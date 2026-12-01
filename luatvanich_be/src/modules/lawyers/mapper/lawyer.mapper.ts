@@ -142,6 +142,7 @@ export class LawyerMapper {
       highlights: translation?.highlights ?? undefined,
       languages: (entity.languages || []).map((l) => l.languageCode),
       fallback: fallback || undefined,
+      bio: translation?.bio ?? undefined,
     };
   }
 

@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ABOUT_ORG, type AboutOrgKey } from "@/constants";
+import { type AboutOrgKey } from "@/constants";
+import { useSiteSetting } from "@/features/site-settings";
 
 interface Props {
   isZh: boolean;
@@ -10,6 +11,7 @@ interface Props {
 
 export function AboutOrgSection({ isZh }: Props) {
   const [selected, setSelected] = useState<AboutOrgKey>("hn");
+  const ABOUT_ORG = useSiteSetting("about_org");
   const current = (isZh ? ABOUT_ORG.dataZh : ABOUT_ORG.dataVi)[selected];
 
   return (

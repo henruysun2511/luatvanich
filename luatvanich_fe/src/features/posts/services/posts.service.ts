@@ -6,6 +6,10 @@ import type {
   CreatePostInput,
   UpdatePostInput,
   UpdatePostStatusInput,
+  PostDetailPublicItem,
+  PostPublicItem,
+  PaginatedPublicPostsResponse,
+  PublicPostQueryParams,
 } from "../types/posts.types";
 
 const POSTS_ADMIN_URL = "/admin/posts";
@@ -50,10 +54,41 @@ export const postsService = {
   },
 
   /** Public: Lấy danh sách bài viết */
-  getPublicPosts: async (params?: PostQueryParams): Promise<PaginatedPostsResponse> => {
-    const res = await apiClient.get<{ data: PaginatedPostsResponse }>(POSTS_PUBLIC_URL, {
-      params,
+  getPublicPosts: async (
+    params?: PublicPostQueryParams,
+    lang = "vi",
+  ): Promise<PaginatedPublicPostsResponse> => {
+    const res = await apiClient.get<{ data: PaginatedPublicPostsResponse }>(POSTS_PUBLIC_URL, {
+      params: { ...params, lang },
     });
+    return res.data.data;
+  },
+
+  /** Public: Lấy chi tiết bài viết theo slug */
+  getPublicPostBySlug: async (slug: string, lang = "vi"): Promise<PostDetailPublicItem> => {
+    const res = await apiClient.get<{ data: PostDetailPublicItem }>(
+      `${POSTS_PUBLIC_URL}/${slug}`,
+      { params: { lang } },
+    );
+    return res.data.data;
+  },
+
+  /** Public: Lấy bài viết liên quan */
+  getRelatedPosts: async (slug: string, lang = "vi", limit = 3): Promise<PostPublicItem[]> => {
+    const res = await apiClient.get<{ data: PostPublicItem[] }>(
+      `${POSTS_PUBLIC_URL}/${slug}/related`,
+      { params: { lang, limit } },
+    );
+    return res.data.data;
+  },
+
+  /** Public: Ghi nhận lượt xem */
+  incrementPostView: async (slug: string, lang = "vi"): Promise<{ viewsCount: number }> => {
+    const res = await apiClient.post<{ data: { viewsCount: number } }>(
+      `${POSTS_PUBLIC_URL}/${slug}/view`,
+      null,
+      { params: { lang } },
+    );
     return res.data.data;
   },
 };

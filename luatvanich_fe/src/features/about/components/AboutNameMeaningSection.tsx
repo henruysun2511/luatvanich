@@ -1,14 +1,17 @@
 "use client";
 
 import React from "react";
-import { ABOUT_NAME_MEANING } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 interface AboutNameMeaningSectionProps {
-  lang: string;
+  lang?: string;
 }
 
-export function AboutNameMeaningSection({ lang }: AboutNameMeaningSectionProps) {
-  const isZh = lang === "zh-CN";
+export function AboutNameMeaningSection({ lang: propLang }: AboutNameMeaningSectionProps) {
+  const { lang: ctxLang } = useSiteLang();
+  const activeLang = propLang || ctxLang;
+  const isZh = activeLang === "zh-CN" || activeLang === "zh";
+  const ABOUT_NAME_MEANING = useSiteSetting("about_name_meaning");
 
   return (
     <div className="font-sans text-vanich-ink bg-vanich-paper-warm">

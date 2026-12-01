@@ -2,13 +2,14 @@
 
 import React from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ABOUT_WORKFLOW } from "@/constants";
+import { useSiteSetting } from "@/features/site-settings";
 
 interface Props {
   isZh: boolean;
 }
 
 export function AboutWorkflowSection({ isZh }: Props) {
+  const ABOUT_WORKFLOW = useSiteSetting("about_workflow");
   return (
     <section className="sec" id="cach-lam">
       <div className="w">

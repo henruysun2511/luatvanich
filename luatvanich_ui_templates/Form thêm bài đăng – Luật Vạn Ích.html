@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thêm bài đăng – Luật Vạn Ích</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{--bg:#f3efe4;--card:#fff;--ink:#0f1b33;--mute:#5b6174;--line:#e2d8bf;--fld:#fffdf8;--acc:#a3171e;--gold:#c29a45;--btn:#0b1d3f;--btnt:#f0d28a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081020;--card:#101c36;--ink:#e8ecf5;--mute:#9aa6c0;--line:#27365a;--fld:#0b1630;--acc:#ff6b73;--btn:#f0d28a;--btnt:#0b1d3f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081020;--card:#101c36;--ink:#e8ecf5;--mute:#9aa6c0;--line:#27365a;--fld:#0b1630;--acc:#ff6b73;--btn:#f0d28a;--btnt:#0b1d3f;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.55 'Be Vietnam Pro',Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top h1{margin:0;font:700 24px 'Cormorant Garamond',Georgia,serif}
+.top small{color:var(--mute);display:block}
+.pub{background:var(--btn);color:var(--btnt);border:0;padding:10px 20px;font-weight:600;cursor:pointer}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;padding:20px 24px;align-items:start}
+.pane{background:var(--card);border:1px solid var(--line)}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;padding:13px 14px;font-weight:600;color:var(--mute);cursor:pointer}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.tp{display:none;padding:18px}.tp.on{display:block}
+label{display:block;font-weight:500;font-size:13px;color:var(--mute);margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:9px 10px;background:var(--fld);border:1px solid var(--line);color:var(--ink)}
+textarea{resize:vertical;line-height:1.5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.sp{grid-column:1/-1}
+.auto{border:1px dashed var(--gold);padding:12px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.auto b{color:var(--ink)}
+.blk{border:1px solid var(--line);margin-bottom:12px;background:var(--fld)}
+.bh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.bh button{background:none;border:1px solid var(--line);width:28px;height:28px;cursor:pointer;margin-left:4px}
+.fg{padding:12px 12px 0}.fg.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.add{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
+.add button{background:var(--card);border:1px solid var(--line);padding:7px 11px;cursor:pointer}.add button:hover{border-color:var(--acc)}
+.hint{font-size:12.5px;color:var(--mute);margin:0 0 12px}
+.ck{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:var(--ink)}.ck input{width:auto;margin:0}
+.rt{position:sticky;top:calc(64px + env(safe-area-inset-top,0px))}
+.rb{max-height:calc(100vh - 150px);overflow:auto}
+pre{margin:0;padding:16px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+/* preview: giao diện trang bài viết, giữ nền sáng */
+.pv{--n:#0b1d3f;--g:#c29a45;--g2:#f0d28a;--r:#a3171e;--l:#e7dcc3;--m:#5b6174;--pp:#fbf7ee;background:#fffdf8;color:#0f1b33}
+.ph{background:linear-gradient(135deg,#071530,#0f2a58 60%,#0b1d3f);color:#fff;padding:28px 26px 30px;position:relative;overflow:hidden}
+.ph::before{content:attr(data-z);position:absolute;right:10px;bottom:-60px;font:700 220px/1 'Noto Serif SC',serif;color:transparent;-webkit-text-stroke:1px rgba(194,154,69,.25)}
+.ph>*{position:relative}
+.tg{display:inline-block;background:var(--r);color:var(--g2);font-size:11.5px;padding:4px 12px;border:1px solid rgba(240,210,138,.45)}
+.ph h2{font:700 34px/1.12 'Cormorant Garamond',Georgia,serif;margin:14px 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:#b6c0d6;align-items:center}
+.meta i{font:700 16px 'Noto Serif SC',serif;font-style:normal;background:var(--r);color:#fbeed0;width:30px;height:30px;display:inline-grid;place-items:center;margin-right:8px}
+.art{padding:22px 26px 26px}
+.toc{border:1px solid var(--l);padding:12px 16px;margin-bottom:22px;font-size:13.5px}.toc b{color:var(--r)}.toc div{padding:3px 0 3px 10px;border-left:2px solid var(--l);margin-top:4px}
+.art p{font-size:15.5px;line-height:1.85;margin:0 0 16px;color:#27324a}
+.lead{font:italic 500 22px/1.45 'Cormorant Garamond',Georgia,serif!important;color:var(--n)!important;border-left:3px solid var(--g);padding-left:16px}
+.art h3{font:700 28px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--n);margin:30px 0 12px}.art h3 small{display:block;font:600 11px 'Be Vietnam Pro',sans-serif;letter-spacing:2px;color:var(--r);margin-bottom:4px}
+mark{background:rgba(163,23,30,.13);color:#7c1015;padding:0 3px;font-weight:600;border-bottom:2px solid var(--r)}
+.pq{background:var(--n);color:#fff;font:italic 500 22px/1.4 'Cormorant Garamond',Georgia,serif;padding:22px 26px;margin:22px 0}
+.co{border:1px solid var(--l);border-left:4px solid var(--r);padding:12px 16px;margin:18px 0;background:#fff}.co b{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--r)}.co p{margin:2px 0 0!important;font-size:14px!important}
+.cl{list-style:none;padding:0;margin:0 0 16px}.cl li{padding:8px 0 8px 26px;border-top:1px solid var(--l);position:relative}.cl li::before{content:'';position:absolute;left:3px;top:15px;width:8px;height:8px;background:var(--r);transform:rotate(45deg)}
+.bl{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--l);background:#fff;margin:18px 0}.bl>div{padding:16px 18px}.bl>div+div{background:#fbf9f4;border-left:1px solid var(--l)}
+.bl .t{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.5px;color:var(--m);border-bottom:1px solid var(--l);padding-bottom:6px;margin-bottom:10px}
+.bl h4{font:700 19px 'Cormorant Garamond',serif;margin:0 0 6px}.bl p{margin:0!important;font-size:14px!important;line-height:1.7!important}
+.bl .zh,.bl .zh h4{font-family:'Noto Serif SC',serif}
+.fl{grid-column:1/-1;background:var(--r);color:#fff;padding:10px 18px;font-size:13px}.fl b{border:1px solid rgba(255,255,255,.5);padding:1px 8px;margin-right:10px;font-size:11px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;background:#fff;border:1px solid var(--l)}th{background:var(--n);color:var(--g2);text-align:left;padding:10px 12px;border-bottom:3px solid var(--r);font-size:11.5px}td{padding:10px 12px;border-bottom:1px solid var(--l);vertical-align:top}td:first-child{font-weight:600;color:var(--n)}
+.st{list-style:none;padding:0;margin:0 0 16px;counter-reset:s}.st li{counter-increment:s;padding:0 0 16px 52px;position:relative}.st li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;background:var(--n);color:var(--g2);border:1px solid var(--g);font:700 19px/34px 'Cormorant Garamond',serif;text-align:center}.st b{display:block;font:700 19px 'Cormorant Garamond',serif;color:var(--n)}.st span{color:var(--m);font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0}.tags span{border:1px solid var(--l);padding:3px 11px;font-size:12.5px;color:var(--m);background:#fff}
+.ab{display:flex;gap:14px;align-items:center;background:var(--pp);border:1px solid var(--l);padding:16px}.ab i{flex:none;width:52px;height:52px;background:var(--r);color:#fbeed0;display:grid;place-items:center;font:700 26px 'Noto Serif SC',serif;font-style:normal}.ab p{margin:0!important;font-size:13px!important;color:var(--m)!important}.ab b{font:700 20px 'Cormorant Garamond',serif}
+.sv{margin-top:16px;font-size:13.5px}.sv b{color:var(--r);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.sv div{padding:6px 0;border-top:1px solid var(--l)}
+.empty{color:var(--m);font-style:italic}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--btn);color:var(--btnt);padding:10px 20px;opacity:0;pointer-events:none;transition:opacity .25s}.toast.on{opacity:1}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr;padding:14px}.rt{position:static}.rb{max-height:none}.bl{grid-template-columns:1fr}.bl>div+div{border-left:0;border-top:1px solid var(--l)}.ph h2{font-size:28px}}
+@media (max-width:560px){.g2,.fg.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="top"><div><h1>Thêm bài đăng</h1><small>Cẩm nang › Tiêu điểm luật · bản nháp, tự cập nhật xem trước</small></div><button class="pub" id="pub">Đăng bài</button></div>
+<div class="wrap">
+ <div class="pane">
+  <div class="tabs" id="tabs"><button class="on" data-t="a">Thông tin chung</button><button data-t="b">Nội dung</button><button data-t="c">Liên kết</button></div>
+  <div id="form">
+   <div class="tp on" id="ta">
+    <label>Tiêu đề<input data-k="title"></label>
+    <div class="g2"><label>Đường dẫn (slug)<input data-k="slug"></label><label>Ngày đăng<input type="date" data-k="date"></label>
+    <label>Chuyên mục<select data-k="cat" id="cat"></select></label><label>Tác giả<select data-k="auth" id="auth"></select></label></div>
+    <label>Tóm tắt (đoạn mở đầu, thẻ bài liên quan, meta description)<textarea rows="3" data-k="lead"></textarea></label>
+    <label>Thẻ (cách nhau bằng dấu phẩy)<input data-k="tags"></label>
+    <div class="auto" id="auto"></div>
+   </div>
+   <div class="tp" id="tb">
+    <p class="hint">Dùng <b>[[chữ]]</b> để đánh dấu đỏ trong đoạn văn. Mục lục và số thứ tự mục được tạo tự động từ các block Tiêu đề mục.</p>
+    <div id="bl"></div>
+    <div class="add" id="add"></div>
+   </div>
+   <div class="tp" id="tc">
+    <p class="hint" style="margin-bottom:8px">Dịch vụ liên quan (hiện ở cột bên phải trang bài viết)</p><div id="sv"></div>
+    <div class="auto">Bài trước, bài sau, bài liên quan và hộp tư vấn được lấy tự động theo chuyên mục, tag và cấu hình chung của site.</div>
+   </div>
+  </div>
+ </div>
+ <div class="pane rt">
+  <div class="tabs" id="rtabs"><button class="on" data-r="p">Xem trước</button><button data-r="j">JSON lưu trữ</button><button data-r="x" id="cpj" style="flex:0 0 auto">Sao chép JSON</button></div>
+  <div class="rb"><div class="pv" id="pv"></div><pre id="js" hidden></pre></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const CATS={'thu-hoi-no':{vi:'Thu hồi nợ',zh:'债务',ch:'债'},'dau-tu':{vi:'Đầu tư',zh:'投资',ch:'投'},'hop-dong':{vi:'Hợp đồng',zh:'合同',ch:'约'},'to-tung':{vi:'Tố tụng',zh:'诉讼',ch:'诉'}};
+const AUTH={'ha':{n:'Trần Thu Hà',zh:'陈秋河',r:'Luật sư thành viên',ch:'河',bio:'Tư vấn hợp đồng song ngữ và thu hồi công nợ cho doanh nghiệp Việt – Trung.'},'minh':{n:'Lê Quang Minh',zh:'黎光明',r:'Luật sư điều hành',ch:'明',bio:'Tư vấn đầu tư nước ngoài và giải quyết tranh chấp thương mại.'}};
+const SERV=['Hợp đồng song ngữ','Đầu tư nước ngoài','Tranh tụng & trọng tài','Thu hồi nợ'];
+const T={
+ heading:{n:'Tiêu đề mục',f:[['t','Tiêu đề','i']]},
+ paragraph:{n:'Đoạn văn',f:[['t','Nội dung','a']]},
+ checklist:{n:'Danh sách gạch đầu dòng',f:[['t','Mỗi dòng là một mục','a']]},
+ pullquote:{n:'Trích dẫn nổi bật',f:[['t','Nội dung','a']]},
+ callout:{n:'Hộp lưu ý',f:[['v','Loại hộp','s'],['t','Nội dung','a']]},
+ bilingual:{n:'Đối chiếu song ngữ',two:1,f:[['vn','Số điều (Việt)','i'],['zn','Số điều (中文)','i'],['vt','Tiêu đề (Việt)','i'],['zt','Tiêu đề (中文)','i'],['vx','Nội dung (Việt)','a'],['zx','Nội dung (中文)','a'],['fl','Ghi chú kiểm tra','a sp']]},
+ table:{n:'Bảng',f:[['t','Dòng đầu là tên cột. Các ô cách nhau bằng dấu |','a']]},
+ steps:{n:'Các bước',f:[['t','Mỗi dòng: Tiêu đề | mô tả','a']]}};
+const VAR=['Lưu ý pháp lý','Miễn trừ trách nhiệm'];
+const S={title:'Mất tiền đặt cọc thuê nhà xưởng: sai lầm cần tránh khi đặt cọc',slug:'',slugEdited:0,date:'2026-11-25',cat:'thu-hoi-no',auth:'ha',
+lead:'Một khoản đặt cọc vài trăm triệu đồng có thể biến thành tranh chấp kéo dài chỉ vì thiếu một dòng trong hợp đồng.',
+tags:'Đặt cọc, Thuê nhà xưởng, Hợp đồng song ngữ',serv:['Hợp đồng song ngữ','Thu hồi nợ'],
+blocks:[
+{type:'heading',t:'Vì sao doanh nghiệp hay mất tiền cọc?'},
+{type:'paragraph',t:'Nhiều nhà đầu tư chuyển tiền cọc ngay sau cuộc trao đổi đầu tiên, khi chưa kiểm tra [[quyền cho thuê]] của chủ nhà.'},
+{type:'checklist',t:'Hợp đồng chỉ có bản tiếng Trung hoặc bản dịch sơ sài\nKhông ghi rõ mục đích khoản tiền\nNgười ký không có thẩm quyền'},
+{type:'pullquote',t:'Hợp đồng tốt không phải hợp đồng dài, mà là hợp đồng mà cả hai bên đều hiểu giống nhau.'},
+{type:'heading',t:'Điều khoản cần có trong hợp đồng đặt cọc'},
+{type:'bilingual',vn:'Điều 5',zn:'第五条',vt:'Hậu quả khi từ chối',zt:'拒绝订约的后果',vx:'Bên nhận cọc từ chối giao kết thì phải hoàn trả và [[một khoản tương đương số tiền cọc]].',zx:'收取定金一方拒绝订约，应返还定金并[[另行支付与定金等额的款项]]。',fl:'Đối chiếu hai bản và ghi rõ bản ưu tiên.'},
+{type:'table',t:'Tiêu chí | Đặt cọc | Tạm ứng\nMục đích | Bảo đảm giao kết | Thanh toán trước\nBên nhận vi phạm | Hoàn trả và thêm khoản tương đương | Hoàn trả số đã nhận'},
+{type:'callout',v:'Lưu ý pháp lý',t:'Bảng trên chỉ tóm tắt nguyên tắc chung. Từng vụ việc cần xem hợp đồng cụ thể.'},
+{type:'heading',t:'Các bước nên làm trước khi chuyển tiền'},
+{type:'steps',t:'Xác minh chủ nhà | Kiểm tra giấy chứng nhận quyền sử dụng đất.\nThống nhất điều kiện bằng văn bản | Giá, thời hạn, bàn giao, hoàn cọc.\nChuyển khoản có nội dung rõ ràng | Ghi đúng mục đích, giữ chứng từ.'}]};
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inl=s=>e(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>');
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const cells=l=>l.split('|').map(x=>x.trim());
+const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+const fdate=d=>d?d.split('-').reverse().join('/'):'';
+S.slug=slugify(S.title);
+function opts(o,v){return Object.keys(o).map(k=>`<option value="${k}"${k===v?' selected':''}>${e(o[k].vi||o[k].n)}</option>`).join('')}
+function init(){
+ $('cat').innerHTML=opts(CATS,S.cat);$('auth').innerHTML=opts(AUTH,S.auth);
+ document.querySelectorAll('[data-k]').forEach(el=>{if(el.tagName!=='SELECT')el.value=S[el.dataset.k]||''});
+ $('add').innerHTML=Object.keys(T).map(k=>`<button data-add="${k}">+ ${T[k].n}</button>`).join('');
+ $('sv').innerHTML=SERV.map(s=>`<label class="ck"><input type="checkbox" data-s="${e(s)}"${S.serv.includes(s)?' checked':''}>${e(s)}</label>`).join('');
+ blocks();pv();
+}
+function blocks(){
+ $('bl').innerHTML=S.blocks.map((b,i)=>{const d=T[b.type];
+  const fs=d.f.map(([k,l,t])=>{const v=b[k]||'';let c;
+   if(t==='i')c=`<input data-b="${i}" data-f="${k}" value="${e(v)}">`;
+   else if(t==='s')c=`<select data-b="${i}" data-f="${k}">${VAR.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`;
+   else c=`<textarea rows="${b.type==='paragraph'||d.two?3:4}" data-b="${i}" data-f="${k}">${e(v)}</textarea>`;
+   return `<label class="${t.includes('sp')?'sp':''}">${l}${c}</label>`}).join('');
+  const hint=b.type==='paragraph'||b.type==='bilingual'?'<p class="hint" style="padding:0 12px;margin:0">Dùng [[chữ]] để đánh dấu đỏ.</p>':'';
+  return `<div class="blk"><div class="bh"><span>${i+1}. ${d.n}</span><span><button data-m="up" data-i="${i}" aria-label="Lên">↑</button><button data-m="dn" data-i="${i}" aria-label="Xuống">↓</button><button data-m="rm" data-i="${i}" aria-label="Xóa">✕</button></span></div>${hint}<div class="fg${d.two?' two':''}">${fs}</div></div>`}).join('')||'<p class="empty">Chưa có block nào. Hãy thêm block ở bên dưới.</p>';
+}
+function build(){
+ let n=0,toc=[],words=(S.lead||'').split(/\s+/).length,html='';
+ S.blocks.forEach(b=>{const t=b.t||'';words+=(t+' '+(b.vx||'')).split(/\s+/).length;
+  if(b.type==='heading'){n++;toc.push(t);html+=`<h3><small>${String(n).padStart(2,'0')}</small>${e(t)}</h3>`}
+  else if(b.type==='paragraph')html+=`<p>${inl(t)}</p>`;
+  else if(b.type==='checklist')html+=`<ul class="cl">${lines(t).map(x=>`<li>${inl(x)}</li>`).join('')}</ul>`;
+  else if(b.type==='pullquote')html+=`<div class="pq">${inl(t)}</div>`;
+  else if(b.type==='callout')html+=`<div class="co"><b>${e(b.v||VAR[0])}</b><p>${inl(t)}</p></div>`;
+  else if(b.type==='bilingual')html+=`<div class="bl"><div><div class="t"><span>Bản tiếng Việt</span><span>${e(b.vn)}</span></div><h4>${e(b.vt)}</h4><p>${inl(b.vx)}</p></div><div class="zh" lang="zh"><div class="t"><span>中文版本</span><span>${e(b.zn)}</span></div><h4>${e(b.zt)}</h4><p>${inl(b.zx)}</p></div>${b.fl?`<div class="fl"><b>Kiểm tra</b>${e(b.fl)}</div>`:''}</div>`;
+  else if(b.type==='table'){const r=lines(t).map(cells);if(r.length)html+=`<div style="overflow-x:auto"><table><thead><tr>${r[0].map(c=>`<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  else if(b.type==='steps')html+=`<ol class="st">${lines(t).map(l=>{const c=cells(l);return `<li><b>${e(c[0])}</b><span>${e(c.slice(1).join(' | '))}</span></li>`}).join('')}</ol>`});
+ return {html,toc,min:Math.max(1,Math.ceil(words/200)),n}
+}
+function pv(){
+ const c=CATS[S.cat],a=AUTH[S.auth],B=build(),tags=S.tags.split(',').map(x=>x.trim()).filter(Boolean);
+ $('pv').innerHTML=`<div class="ph" data-z="${c.ch}"><span class="tg">${e(c.vi)} · ${c.zh}</span><h2>${e(S.title)||'<span class="empty">Chưa có tiêu đề</span>'}</h2><div class="meta"><span><i>${a.ch}</i>${e(a.n)}</span><span>${fdate(S.date)}</span><span>${B.min} phút đọc</span><span>0 lượt xem</span></div></div>
+ <div class="art">${B.toc.length?`<div class="toc"><b>Mục lục (tự sinh)</b>${B.toc.map(t=>`<div>${e(t)}</div>`).join('')}</div>`:''}
+ ${S.lead?`<p class="lead">${e(S.lead)}</p>`:''}${B.html}
+ <div class="tags">${tags.map(t=>`<span>${e(t)}</span>`).join('')}</div>
+ <div class="ab"><i>${a.ch}</i><div><b>${e(a.n)} · ${a.zh}</b><p>${e(a.r)}. ${e(a.bio)}</p></div></div>
+ ${S.serv.length?`<div class="sv"><b>Dịch vụ liên quan</b>${S.serv.map(s=>`<div>${e(s)}</div>`).join('')}</div>`:''}</div>`;
+ $('auto').innerHTML=`<b>Tự sinh, không cần nhập:</b> thời gian đọc (${B.min} phút), mục lục (${B.toc.length} mục), chữ Hán nền “${c.ch}” theo chuyên mục, thông tin tác giả “${a.zh}”, lượt xem, bài trước/sau.`;
+ $('js').textContent=JSON.stringify(toJSON(),null,2);
+}
+function toJSON(){
+ return {title:S.title,slug:S.slug,category_id:S.cat,author_id:S.auth,published_at:S.date,lead:S.lead,
+ tags:S.tags.split(',').map(x=>x.trim()).filter(Boolean),service_ids:S.serv,
+ blocks:S.blocks.map(b=>{const t=b.t||'';switch(b.type){
+  case 'heading':case 'paragraph':case 'pullquote':return {type:b.type,text:t};
+  case 'checklist':return {type:b.type,items:lines(t)};
+  case 'callout':return {type:b.type,variant:b.v===VAR[1]?'disclaimer':'legal',title:b.v,text:t};
+  case 'bilingual':return {type:b.type,vi:{no:b.vn,title:b.vt,text:b.vx},zh:{no:b.zn,title:b.zt,text:b.zx},flag:b.fl};
+  case 'table':{const r=lines(t).map(cells);return {type:b.type,columns:r[0]||[],rows:r.slice(1)}}
+  case 'steps':return {type:b.type,items:lines(t).map(l=>{const c=cells(l);return {title:c[0],desc:c.slice(1).join(' | ')}})}}})}
+}
+document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.dataset.k){const k=t.dataset.k;S[k]=t.value;
+  if(k==='slug')S.slugEdited=1;
+  if(k==='title'&&!S.slugEdited){S.slug=slugify(t.value);document.querySelector('[data-k=slug]').value=S.slug}}
+ else if(t.dataset.b!==undefined)S.blocks[+t.dataset.b][t.dataset.f]=t.value;
+ else if(t.dataset.s){const s=t.dataset.s;S.serv=t.checked?[...S.serv,s]:S.serv.filter(x=>x!==s)}
+ else return;
+ pv()});
+document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+ if(t.dataset.add){const o={type:t.dataset.add};if(o.type==='callout')o.v=VAR[0];S.blocks.push(o);blocks();pv();
+  const l=$('bl').lastElementChild;if(l)l.scrollIntoView({block:'nearest'})}
+ else if(t.dataset.m){const i=+t.dataset.i,m=t.dataset.m,B=S.blocks;
+  if(m==='rm')B.splice(i,1);else{const j=m==='up'?i-1:i+1;if(j<0||j>=B.length)return;[B[i],B[j]]=[B[j],B[i]]}
+  blocks();pv()}
+ else if(t.parentElement.id==='tabs'){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b===t));['a','b','c'].forEach(k=>$('t'+k).classList.toggle('on',k===t.dataset.t))}
+ else if(t.dataset.r==='p'||t.dataset.r==='j'){document.querySelectorAll('#rtabs button[data-r]').forEach(b=>b.classList.toggle('on',b===t));$('pv').hidden=t.dataset.r!=='p';$('js').hidden=t.dataset.r!=='j'}
+ else if(t.id==='cpj'){const x=$('js').textContent;(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>toast('Đã sao chép JSON'),()=>toast('Không sao chép được. Hãy mở tab JSON và copy thủ công'))}
+ else if(t.id==='pub'){S.title.trim()?toast('Đã đăng bài (bản minh họa, chưa lưu vào máy chủ)'):toast('Hãy nhập tiêu đề trước khi đăng')}});
+function toast(m){const x=$('toast');x.textContent=m;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2400)}
+init();
+</script></body></html>

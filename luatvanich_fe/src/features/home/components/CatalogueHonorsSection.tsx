@@ -1,15 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { HONORS_SECTION } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 export function CatalogueHonorsSection() {
   const wallRef = useRef<HTMLDivElement>(null);
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { isZh } = useSiteLang();
+  const HONORS_SECTION = useSiteSetting("home_honors");
 
   const handleScroll = (dir: number) => {
     if (wallRef.current) {

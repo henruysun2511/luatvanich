@@ -1,16 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { useParams } from "next/navigation";
 import { ConsultationBookingModal } from "./ConsultationBookingModal";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { CONTACT_SECTION_DATA } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 export function CatalogueContactSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { lang, isZh } = useSiteLang();
+  const CONTACT_SECTION_DATA = useSiteSetting("home_contact");
 
   return (
     <section className="sec dk ct" id="lienhe">
@@ -81,7 +79,7 @@ export function CatalogueContactSection() {
             <div>
               <span className="big2">
                 {CONTACT_SECTION_DATA.phones.map((phone, idx) => (
-                  <React.Fragment key={phone}>
+                  <React.Fragment key={`${phone}_${idx}`}>
                     {idx > 0 && <br />}
                     {phone}
                   </React.Fragment>
@@ -119,8 +117,8 @@ export function CatalogueContactSection() {
               </div>
 
               <div className="qr">
-                {CONTACT_SECTION_DATA.qrCodes.map((qr) => (
-                  <figure key={qr.src}>
+                {CONTACT_SECTION_DATA.qrCodes.map((qr, idx) => (
+                  <figure key={idx}>
                     <img
                       src={qr.src}
                       alt={isZh ? qr.alt.zh : qr.alt.vi}

@@ -2,14 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
-import { ABOUT_HERO } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 interface AboutHeroSectionProps {
-  lang: string;
+  lang?: string;
 }
 
-export function AboutHeroSection({ lang }: AboutHeroSectionProps) {
-  const isZh = lang === "zh-CN";
+export function AboutHeroSection({ lang: propLang }: AboutHeroSectionProps) {
+  const { lang: contextLang } = useSiteLang();
+  const lang = propLang || contextLang;
+  const isZh = lang === "zh-CN" || lang === "zh";
+  const ABOUT_HERO = useSiteSetting("about_hero");
 
   return (
     <section className="relative text-white overflow-hidden bg-vanich-about-hero">

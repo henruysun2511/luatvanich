@@ -2,13 +2,14 @@
 
 import React from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ABOUT_CTA_BAND } from "@/constants";
+import { useSiteSetting } from "@/features/site-settings";
 
 interface Props {
   isZh: boolean;
 }
 
 export function AboutCtaBand({ isZh }: Props) {
+  const ABOUT_CTA_BAND = useSiteSetting("about_cta");
   return (
     <section className="band" id="lienhe-cta">
       <ScrollReveal className="w">

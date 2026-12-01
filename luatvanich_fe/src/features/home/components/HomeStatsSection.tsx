@@ -1,18 +1,17 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { useParams } from "next/navigation";
-import { HOME_STATS } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 import type { StatItem } from "../types/home.types";
 
 interface HomeStatsSectionProps {
   stats?: StatItem[];
 }
 
-export function HomeStatsSection({ stats = HOME_STATS }: HomeStatsSectionProps) {
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+export function HomeStatsSection({ stats: propStats }: HomeStatsSectionProps) {
+  const { isZh } = useSiteLang();
+  const homeStats = useSiteSetting("home_stats");
+  const stats = propStats || homeStats;
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {

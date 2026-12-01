@@ -19,6 +19,46 @@ export class UpsertTranslationDto {
   @IsOptional()
   excerpt?: string;
 
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  tags?: string[];
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  whenNeededCases?: string[];
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  scopeItems?: Array<{ hanzi?: string; title: string; desc: string }>;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  processSteps?: Array<{ step?: number; timeline?: string; hanzi?: string; title: string; desc: string }>;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  pricingPackages?: Array<{ name: string; hanzi?: string; isPopular?: boolean; features: string[] }>;
+
+  @ApiPropertyOptional({ description: 'Ví dụ đối chiếu điều khoản song ngữ' })
+  @IsOptional()
+  comparisonExample?: {
+    title?: string;
+    desc?: string;
+    viTerm: string;
+    viClause: string;
+    viContent: string;
+    zhTerm: string;
+    zhClause: string;
+    zhContent: string;
+    flagLabel?: string;
+    flagContent: string;
+    note?: string;
+  } | null;
+
+  @ApiPropertyOptional({ description: 'Danh sách câu hỏi thường gặp (FAQ)' })
+  @IsOptional()
+  faqItems?: Array<{ question: string; answer: string }> | null;
+
   @ApiPropertyOptional()
   @IsString()
   @IsOptional()

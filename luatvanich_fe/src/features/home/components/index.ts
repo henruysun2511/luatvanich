@@ -9,4 +9,3 @@ export { CatalogueAdvantagesSection } from "./CatalogueAdvantagesSection";
 export { CatalogueServicesSection } from "./CatalogueServicesSection";
 export { CatalogueNetworkSection } from "./CatalogueNetworkSection";
 export { CatalogueContactSection } from "./CatalogueContactSection";
-export * as OldHomeComponents from "./old";

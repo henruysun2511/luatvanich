@@ -19,8 +19,24 @@ export const lawyersKeys = {
   detail: (id: string) => [...lawyersKeys.details(), id] as const,
   public: (lang?: string, group?: string) =>
     [...lawyersKeys.all, "public", lang, group] as const,
+  book: (params?: { lang?: string; page?: number; limit?: number; teamGroup?: string }) =>
+    [...lawyersKeys.all, "book", params] as const,
   publicDetail: (slug: string, lang?: string) =>
     [...lawyersKeys.all, "publicDetail", slug, lang] as const,
+};
+
+/** Hook lấy danh sách luật sư phân trang chuyên dụng cho Book Section */
+export const usePublicBookLawyers = (params?: {
+  lang?: string;
+  page?: number;
+  limit?: number;
+  teamGroup?: string;
+}) => {
+  return useQuery({
+    queryKey: lawyersKeys.book(params),
+    queryFn: () => lawyersService.getBookLawyers(params),
+    placeholderData: (prev) => prev,
+  });
 };
 
 /** Hook lấy danh sách luật sư công khai (Public API) */
@@ -28,6 +44,14 @@ export const usePublicLawyers = (lang = "vi", group?: string, limit = 500) => {
   return useQuery({
     queryKey: [...lawyersKeys.public(lang, group), limit],
     queryFn: () => lawyersService.getPublicLawyers(lang, group, limit),
+  });
+};
+
+/** Hook lấy danh sách luật sư nổi bật (Public API) */
+export const usePublicFeaturedLawyers = (lang = "vi", limit = 500) => {
+  return useQuery({
+    queryKey: [...lawyersKeys.public(lang), "featured", limit],
+    queryFn: () => lawyersService.getFeaturedPublic(lang, limit),
   });
 };
 

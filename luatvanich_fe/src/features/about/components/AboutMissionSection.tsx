@@ -2,13 +2,14 @@
 
 import React from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ABOUT_MISSION } from "@/constants";
+import { useSiteSetting } from "@/features/site-settings";
 
 interface Props {
   isZh: boolean;
 }
 
 export function AboutMissionSection({ isZh }: Props) {
+  const ABOUT_MISSION = useSiteSetting("about_mission");
   return (
     <section className="sec slant ms" id="su-menh">
       <img

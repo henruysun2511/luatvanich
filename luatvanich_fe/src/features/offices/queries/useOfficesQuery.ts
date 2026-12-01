@@ -138,3 +138,12 @@ export const useReorderOffices = () => {
     },
   });
 };
+
+/** Hook lấy danh sách văn phòng công khai (Public) */
+export const usePublicOffices = (lang = "vi") => {
+  return useQuery({
+    queryKey: officesKeys.public(lang),
+    queryFn: () => officesService.getPublicOffices(lang),
+    staleTime: 5 * 60 * 1000,
+  });
+};

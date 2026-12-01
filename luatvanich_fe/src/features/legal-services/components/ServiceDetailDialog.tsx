@@ -42,8 +42,8 @@ export function ServiceDetailDialog({
     open && serviceId ? serviceId : "",
   );
 
-  const vi = (service as any)?.translations?.find((t: any) => t.languageCode === "vi");
-  const zh = (service as any)?.translations?.find((t: any) => t.languageCode === "zh-CN");
+  const vi = service?.translations?.find((t) => t.languageCode === "vi");
+  const zh = service?.translations?.find((t) => t.languageCode === "zh-CN");
   const currentTrans = activeTab === "vi" ? vi : zh;
 
   return (
@@ -127,6 +127,28 @@ export function ServiceDetailDialog({
                 </div>
               )}
 
+              {/* Thẻ thông số dịch vụ */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="p-3 border border-vanich-line bg-vanich-paper">
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">Thời gian</span>
+                  <strong className="text-xs text-foreground">{service.durationEstimate || "—"}</strong>
+                </div>
+                <div className="p-3 border border-vanich-line bg-vanich-paper">
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">Hình thức phí</span>
+                  <strong className="text-xs text-foreground">{service.billingType || "—"}</strong>
+                </div>
+                <div className="p-3 border border-vanich-line bg-vanich-paper">
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">Ngôn ngữ</span>
+                  <strong className="text-xs text-foreground">{service.supportedLanguages || "—"}</strong>
+                </div>
+                <div className="p-3 border border-vanich-line bg-vanich-paper">
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">Ngành trọng điểm</span>
+                  <strong className="text-xs text-foreground truncate block">
+                    {service.keyIndustries?.length ? service.keyIndustries.join(", ") : "—"}
+                  </strong>
+                </div>
+              </div>
+
               {/* Tab song ngữ */}
               <Tabs
                 value={activeTab}
@@ -192,6 +214,148 @@ export function ServiceDetailDialog({
                       ) : (
                         <div className="p-4 text-center text-xs text-muted-foreground border border-dashed rounded-none">
                           Chưa có bài viết chi tiết cho ngôn ngữ này.
+                        </div>
+                      )}
+
+                      {/* Tình huống cần dịch vụ */}
+                      {currentTrans.whenNeededCases && currentTrans.whenNeededCases.length > 0 && (
+                        <div className="border border-vanich-line p-4 bg-white space-y-2">
+                          <h4 className="text-xs font-semibold text-vanich-red uppercase tracking-wider">
+                            Bạn cần dịch vụ này khi
+                          </h4>
+                          <ul className="list-disc pl-5 space-y-1 text-xs text-foreground/90">
+                            {currentTrans.whenNeededCases.map((c, idx) => (
+                              <li key={idx}>{c}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {/* Phạm vi công việc */}
+                      {currentTrans.scopeItems && currentTrans.scopeItems.length > 0 && (
+                        <div className="border border-vanich-line p-4 bg-white space-y-3">
+                          <h4 className="text-xs font-semibold text-vanich-red uppercase tracking-wider">
+                            Phạm vi công việc ({currentTrans.scopeItems.length})
+                          </h4>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            {currentTrans.scopeItems.map((item, idx) => (
+                              <div key={idx} className="p-2.5 border border-vanich-line bg-vanich-paper/30 text-xs">
+                                <div className="font-semibold text-foreground flex items-center gap-1.5">
+                                  {item.hanzi && <span className="font-hanzi text-vanich-red">{item.hanzi}</span>}
+                                  <span>{item.title}</span>
+                                </div>
+                                <p className="text-muted-foreground mt-1 mb-0">{item.desc}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Ví dụ đối chiếu song ngữ */}
+                      {currentTrans.comparisonExample && (
+                        <div className="border border-vanich-line bg-white overflow-hidden">
+                          <div className="px-4 py-2.5 bg-vanich-paper border-b border-vanich-line flex items-center justify-between">
+                            <h4 className="text-xs font-semibold text-vanich-red uppercase tracking-wider m-0">
+                              Ví dụ đối chiếu song ngữ
+                            </h4>
+                            {currentTrans.comparisonExample.title && (
+                              <span className="text-xs text-muted-foreground">{currentTrans.comparisonExample.title}</span>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 text-xs">
+                            <div className="p-3 space-y-1">
+                              <div className="font-semibold text-foreground">
+                                {currentTrans.comparisonExample.viTerm}{" "}
+                                <span className="text-muted-foreground font-normal">({currentTrans.comparisonExample.viClause})</span>
+                              </div>
+                              <div
+                                className="text-muted-foreground [&_mark]:bg-red-100 [&_mark]:text-red-800 [&_mark]:px-1"
+                                dangerouslySetInnerHTML={{ __html: currentTrans.comparisonExample.viContent }}
+                              />
+                            </div>
+                            <div className="p-3 space-y-1 border-t sm:border-t-0 sm:border-l border-vanich-line bg-vanich-paper/30">
+                              <div className="font-semibold text-foreground">
+                                {currentTrans.comparisonExample.zhTerm}{" "}
+                                <span className="text-muted-foreground font-normal">({currentTrans.comparisonExample.zhClause})</span>
+                              </div>
+                              <div
+                                className="text-muted-foreground [&_mark]:bg-red-100 [&_mark]:text-red-800 [&_mark]:px-1"
+                                dangerouslySetInnerHTML={{ __html: currentTrans.comparisonExample.zhContent }}
+                              />
+                            </div>
+                          </div>
+                          <div className="bg-vanich-red text-white px-3 py-2 text-xs flex gap-2 items-center">
+                            <span className="font-semibold uppercase border border-white/50 px-1.5 py-0.5 text-[10px]">
+                              {currentTrans.comparisonExample.flagLabel || "Lệch"}
+                            </span>
+                            <span>{currentTrans.comparisonExample.flagContent}</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Quy trình */}
+                      {currentTrans.processSteps && currentTrans.processSteps.length > 0 && (
+                        <div className="border border-vanich-line p-4 bg-white space-y-2.5">
+                          <h4 className="text-xs font-semibold text-vanich-red uppercase tracking-wider">
+                            Quy trình thực hiện ({currentTrans.processSteps.length} bước)
+                          </h4>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            {currentTrans.processSteps.map((s, idx) => (
+                              <div key={idx} className="p-2.5 border border-vanich-line text-xs">
+                                <div className="font-semibold text-foreground flex items-center gap-1.5">
+                                  {s.hanzi && <span className="font-hanzi text-vanich-red">{s.hanzi}</span>}
+                                  <span>{s.title}</span>
+                                  {s.timeline && <span className="text-[10px] text-muted-foreground ml-auto">{s.timeline}</span>}
+                                </div>
+                                <p className="text-muted-foreground mt-1 mb-0">{s.desc}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Gói dịch vụ */}
+                      {currentTrans.pricingPackages && currentTrans.pricingPackages.length > 0 && (
+                        <div className="border border-vanich-line p-4 bg-white space-y-2.5">
+                          <h4 className="text-xs font-semibold text-vanich-red uppercase tracking-wider">
+                            Gói dịch vụ ({currentTrans.pricingPackages.length})
+                          </h4>
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            {currentTrans.pricingPackages.map((p, idx) => (
+                              <div
+                                key={idx}
+                                className={`p-3 border text-xs ${p.isPopular ? "border-vanich-red bg-vanich-paper/50" : "border-vanich-line"}`}
+                              >
+                                <div className="font-semibold text-foreground flex items-center justify-between">
+                                  <span>{p.name}</span>
+                                  {p.hanzi && <span className="font-hanzi text-vanich-gold">{p.hanzi}</span>}
+                                </div>
+                                {p.price && <div className="text-vanich-red font-semibold mt-0.5">{p.price}</div>}
+                                <ul className="list-disc pl-4 mt-1.5 space-y-0.5 text-muted-foreground">
+                                  {p.features.map((f, fi) => (
+                                    <li key={fi}>{f}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Hỏi đáp FAQ */}
+                      {currentTrans.faqItems && currentTrans.faqItems.length > 0 && (
+                        <div className="border border-vanich-line p-4 bg-white space-y-2">
+                          <h4 className="text-xs font-semibold text-vanich-red uppercase tracking-wider">
+                            Hỏi đáp thường gặp ({currentTrans.faqItems.length})
+                          </h4>
+                          <div className="space-y-2">
+                            {currentTrans.faqItems.map((faq, idx) => (
+                              <div key={idx} className="border-t border-vanich-line pt-2 first:border-0 first:pt-0 text-xs">
+                                <div className="font-semibold text-foreground">{faq.question}</div>
+                                <p className="text-muted-foreground mt-0.5 mb-0">{faq.answer}</p>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       )}
 

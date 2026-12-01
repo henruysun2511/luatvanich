@@ -12,6 +12,7 @@
 
 import React from "react";
 import { motion, type Variants, type HTMLMotionProps } from "framer-motion";
+import { useSiteSettingsContext } from "@/features/site-settings";
 
 type ValidTag = keyof JSX.IntrinsicElements;
 
@@ -66,7 +67,23 @@ export function ScrollReveal({
   style,
   ...rest
 }: ScrollRevealProps) {
+  const { isDraft } = useSiteSettingsContext();
   const MotionTag = motion[Tag as "div"] as typeof motion.div;
+
+  if (isDraft) {
+    return (
+      <MotionTag
+        className={className}
+        style={style}
+        variants={VARIANTS[variant]}
+        initial="visible"
+        animate="visible"
+        {...(rest as object)}
+      >
+        {children}
+      </MotionTag>
+    );
+  }
 
   return (
     <MotionTag
@@ -125,7 +142,23 @@ export function ScrollRevealGroup({
   amount = 0.1,
   once = false,
 }: GroupProps) {
+  const { isDraft } = useSiteSettingsContext();
   const MotionTag = motion[Tag as "div"] as typeof motion.div;
+
+  if (isDraft) {
+    return (
+      <MotionTag
+        className={className}
+        style={style}
+        variants={GROUP_VARIANTS}
+        initial="visible"
+        animate="visible"
+      >
+        {children}
+      </MotionTag>
+    );
+  }
+
   return (
     <MotionTag
       className={className}

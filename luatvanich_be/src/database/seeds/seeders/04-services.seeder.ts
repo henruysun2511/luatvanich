@@ -31,6 +31,11 @@ export async function seedLegalServices(
       service.status = item.status;
       service.isFeatured = item.isFeatured;
       service.coverImageUrl = item.coverImageUrl;
+      service.hanziBadge = item.hanziBadge;
+      service.durationEstimate = item.durationEstimate;
+      service.billingType = item.billingType;
+      service.supportedLanguages = item.supportedLanguages;
+      service.keyIndustries = item.keyIndustries;
       await serviceRepo.save(service);
     } else {
       service = serviceRepo.create({
@@ -39,6 +44,11 @@ export async function seedLegalServices(
         status: item.status,
         isFeatured: item.isFeatured,
         coverImageUrl: item.coverImageUrl,
+        hanziBadge: item.hanziBadge,
+        durationEstimate: item.durationEstimate,
+        billingType: item.billingType,
+        supportedLanguages: item.supportedLanguages,
+        keyIndustries: item.keyIndustries,
       });
       await serviceRepo.save(service);
       console.log(`    + Đã tạo dịch vụ: ${item.code} (${viTrans?.title})`);
@@ -61,6 +71,13 @@ export async function seedLegalServices(
             title: t.title,
             slug: t.slug,
             excerpt: t.excerpt,
+            tags: t.tags,
+            whenNeededCases: t.whenNeededCases,
+            scopeItems: t.scopeItems,
+            processSteps: t.processSteps,
+            pricingPackages: t.pricingPackages,
+            comparisonExample: t.comparisonExample,
+            faqItems: t.faqItems,
             contentHtml: t.contentHtml,
             metaTitle: t.metaTitle,
             metaDescription: t.metaDescription,
@@ -72,6 +89,13 @@ export async function seedLegalServices(
       trans.title = t.title;
       trans.slug = t.slug;
       trans.excerpt = t.excerpt;
+      trans.tags = t.tags;
+      trans.whenNeededCases = t.whenNeededCases;
+      trans.scopeItems = t.scopeItems;
+      trans.processSteps = t.processSteps;
+      trans.pricingPackages = t.pricingPackages;
+      trans.comparisonExample = t.comparisonExample;
+      trans.faqItems = t.faqItems;
       trans.contentHtml = t.contentHtml;
       trans.metaTitle = t.metaTitle;
       trans.metaDescription = t.metaDescription;

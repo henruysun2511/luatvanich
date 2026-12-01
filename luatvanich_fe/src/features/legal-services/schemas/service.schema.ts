@@ -8,6 +8,10 @@ export const serviceFormSchema = z.object({
   status: z.enum(["published", "draft"]).default("draft"),
   isFeatured: z.boolean().default(false),
   hanziBadge: z.string().max(10, "Chữ Hán tối đa 10 ký tự").optional().nullable().or(z.literal("")),
+  durationEstimate: z.string().max(80).optional().nullable().or(z.literal("")),
+  billingType: z.string().max(30).optional().nullable().or(z.literal("")),
+  supportedLanguages: z.string().max(120).optional().nullable().or(z.literal("")),
+  keyIndustries: z.array(z.string()).optional().nullable(),
 
   // Tiếng Việt (bắt buộc)
   titleVi: z
@@ -30,6 +34,7 @@ export const serviceFormSchema = z.object({
   titleZh: z.string().max(200, "Tên tiếng Trung tối đa 200 ký tự").optional().nullable().or(z.literal("")),
   slugZh: z.string().max(220, "Slug tiếng Trung tối đa 220 ký tự").optional().nullable().or(z.literal("")),
   excerptZh: z.string().optional().nullable().or(z.literal("")),
+  contentHtmlZh: z.string().optional().nullable().or(z.literal("")),
 });
 
 export type ServiceFormValues = z.infer<typeof serviceFormSchema>;

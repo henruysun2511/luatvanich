@@ -3,10 +3,48 @@ import type { Element, AnyNode } from 'domhandler';
 import sanitizeHtml from 'sanitize-html';
 import { LangCode } from '../../../common/enums/lang.enum';
 import { generateViSlug, generateZhSlug } from '../../../common/utils/slug.util';
+import type { PostContentBlock } from '../entities/post-translation.entity';
+
+const escapeHtml = (s: unknown) =>
+  String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] ?? c));
+
+const inlineFormat = (s: unknown) =>
+  escapeHtml(s).replace(/\[\[(.+?)\]\]/g, '<mark>$1</mark>');
+
+export function compilePostBlocksToHtml(blocks: PostContentBlock[]): string {
+  return blocks
+    .map((b) => {
+      switch (b.type) {
+        case 'heading':
+          return `<h2>${escapeHtml(b.text)}</h2>`;
+        case 'paragraph':
+          return `<p>${inlineFormat(b.text)}</p>`;
+        case 'richtext':
+          return b.html || '';
+        case 'image':
+          return `<figure><img src="${escapeHtml(b.url)}" alt="${escapeHtml(b.caption || '')}" />${b.caption ? `<figcaption>${escapeHtml(b.caption)}</figcaption>` : ''}</figure>`;
+        case 'checklist':
+          return `<ul>${(b.items || []).map((i) => `<li>${inlineFormat(i)}</li>`).join('')}</ul>`;
+        case 'pullquote':
+          return `<blockquote>${inlineFormat(b.text)}</blockquote>`;
+        case 'callout':
+          return `<div><strong>${escapeHtml(b.title)}</strong><p>${inlineFormat(b.text)}</p></div>`;
+        case 'bilingual':
+          return `<div><div><strong>${escapeHtml(b.vi?.no)} — ${escapeHtml(b.vi?.title)}</strong><p>${inlineFormat(b.vi?.text)}</p></div><div><strong>${escapeHtml(b.zh?.no)} — ${escapeHtml(b.zh?.title)}</strong><p>${inlineFormat(b.zh?.text)}</p></div>${b.flag ? `<p><strong>${escapeHtml(b.flag)}</strong></p>` : ''}</div>`;
+        case 'table':
+          return `<table><thead><tr>${(b.columns || []).map((c) => `<th>${escapeHtml(c)}</th>`).join('')}</tr></thead><tbody>${(b.rows || []).map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        case 'steps':
+          return `<ol>${(b.items || []).map((s) => `<li><strong>${escapeHtml(s.title)}</strong>: ${escapeHtml(s.desc)}</li>`).join('')}</ol>`;
+        default:
+          return '';
+      }
+    })
+    .join('\n');
+}
 
 export function sanitizePostHtml(html: string): string {
   return sanitizeHtml(html, {
-    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'figure', 'figcaption', 'caption'],
+    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'figure', 'figcaption', 'caption', 'mark'],
     allowedAttributes: {
       a: ['href', 'title'],
       img: ['src', 'alt', 'title', 'width', 'height'],

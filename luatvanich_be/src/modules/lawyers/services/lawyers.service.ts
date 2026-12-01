@@ -46,6 +46,31 @@ export class LawyersService {
     );
   }
 
+  /** Public: Lấy danh sách luật sư nổi bật đã xuất bản */
+  async findFeaturedPublic(query: LawyerQueryDto, lang: LangCode) {
+    const { page, limit } = normalizePagination(query);
+    const [items, total] = await this.lawyerRepo.findFeatured(query);
+    return PaginatedResponse.of(
+      items.map((l) => this.mapper.toPublicResponse(l, lang)),
+      total,
+      page,
+      limit,
+    );
+  }
+
+  /** Public: Lấy danh sách luật sư phân trang chuyên dụng cho Book */
+  async findBookPublic(query: LawyerQueryDto, lang: LangCode) {
+    const limit = query.limit && query.limit > 0 ? query.limit : 24;
+    const page = query.page && query.page > 0 ? query.page : 1;
+    const [items, total] = await this.lawyerRepo.findForBook({ ...query, limit, page });
+    return PaginatedResponse.of(
+      items.map((l) => this.mapper.toPublicResponse(l, lang)),
+      total,
+      page,
+      limit,
+    );
+  }
+
   /** Public: Chi tiết luật sư theo slug */
   async findBySlugPublic(slug: string, lang: LangCode) {
     const lawyer = await this.lawyerRepo.findBySlug(slug);

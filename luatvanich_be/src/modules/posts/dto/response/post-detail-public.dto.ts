@@ -27,11 +27,20 @@ export class PostAuthorDto {
 
   @ApiProperty({ description: 'Ảnh chân dung', example: null, type: String, nullable: true })
   avatarUrl: string | null;
+
+  @ApiProperty({ description: 'Chức danh / học hàm', example: 'Luật sư thành viên', type: String, nullable: true })
+  title: string | null;
+
+  @ApiProperty({ description: 'Tiểu sử ngắn tác giả', example: null, type: String, nullable: true })
+  bio: string | null;
 }
 
 export class PostDetailPublicDto extends PostPublicDto {
   @ApiProperty({ description: 'Nội dung HTML đã làm sạch', example: "<h2>Đầu tư</h2>" })
   contentHtml: string;
+
+  @ApiProperty({ description: 'Danh sách block nội dung cấu trúc', nullable: true })
+  contentBlocks?: any[] | null;
 
   @ApiProperty({ description: 'Tiêu đề SEO', example: "Đầu tư FDI", type: String, nullable: true })
   metaTitle: string | null;

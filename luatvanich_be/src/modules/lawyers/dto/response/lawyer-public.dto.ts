@@ -20,6 +20,7 @@ export class LawyerPublicDto {
   @ApiPropertyOptional({ type: [String] }) highlights?: string[];
   @ApiPropertyOptional() languages?: string[];
   @ApiPropertyOptional() fallback?: boolean;
+  @ApiPropertyOptional() bio?: string;
 }
 
 export class LawyerDetailPublicDto extends LawyerPublicDto {

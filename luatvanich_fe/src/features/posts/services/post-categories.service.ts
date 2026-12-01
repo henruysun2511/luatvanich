@@ -25,9 +25,12 @@ export const postCategoriesService = {
   },
 
   /** Public/Admin: Lấy cây chuyên mục theo phân vùng */
-  getPublicCategoriesTree: async (section?: PostSection): Promise<PostCategoryTreeItem[]> => {
+  getPublicCategoriesTree: async (
+    section?: PostSection,
+    lang = "vi",
+  ): Promise<PostCategoryTreeItem[]> => {
     const res = await apiClient.get<{ data: PostCategoryTreeItem[] }>(CATEGORIES_PUBLIC_URL, {
-      params: section ? { section } : undefined,
+      params: { ...(section ? { section } : {}), lang },
     });
     return res.data.data;
   },

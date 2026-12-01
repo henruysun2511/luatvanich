@@ -4,20 +4,32 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 
 interface AdminSidebarContextType {
   isCollapsed: boolean;
+  isVisible: boolean;
+  isMobileOpen: boolean;
   toggleSidebar: () => void;
+  toggleVisibility: () => void;
+  toggleMobileSidebar: () => void;
   setIsCollapsed: (val: boolean) => void;
+  setIsVisible: (val: boolean) => void;
+  setIsMobileOpen: (val: boolean) => void;
 }
 
 const AdminSidebarContext = createContext<AdminSidebarContextType | undefined>(undefined);
 
 export function AdminSidebarProvider({ children }: { children: React.ReactNode }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("admin_sidebar_collapsed");
-      if (saved !== null) {
-        setIsCollapsed(saved === "true");
+      const savedCollapsed = localStorage.getItem("admin_sidebar_collapsed");
+      if (savedCollapsed !== null) {
+        setIsCollapsed(savedCollapsed === "true");
+      }
+      const savedVisible = localStorage.getItem("admin_sidebar_visible");
+      if (savedVisible !== null) {
+        setIsVisible(savedVisible === "true");
       }
     } catch {
       // ignore
@@ -36,6 +48,22 @@ export function AdminSidebarProvider({ children }: { children: React.ReactNode }
     });
   };
 
+  const toggleVisibility = () => {
+    setIsVisible((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("admin_sidebar_visible", String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const toggleMobileSidebar = () => {
+    setIsMobileOpen((prev) => !prev);
+  };
+
   const handleSetCollapsed = (val: boolean) => {
     setIsCollapsed(val);
     try {
@@ -45,12 +73,27 @@ export function AdminSidebarProvider({ children }: { children: React.ReactNode }
     }
   };
 
+  const handleSetVisible = (val: boolean) => {
+    setIsVisible(val);
+    try {
+      localStorage.setItem("admin_sidebar_visible", String(val));
+    } catch {
+      // ignore
+    }
+  };
+
   return (
     <AdminSidebarContext.Provider
       value={{
         isCollapsed,
+        isVisible,
+        isMobileOpen,
         toggleSidebar,
+        toggleVisibility,
+        toggleMobileSidebar,
         setIsCollapsed: handleSetCollapsed,
+        setIsVisible: handleSetVisible,
+        setIsMobileOpen,
       }}
     >
       {children}

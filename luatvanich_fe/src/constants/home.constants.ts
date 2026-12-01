@@ -245,6 +245,8 @@ export const HONORS_SECTION = {
 
 export interface HomeTeamMember {
   id: string;
+  lawyerId?: string;
+  slug?: string;
   name: string;
   zhName: string;
   role: BilingualText;

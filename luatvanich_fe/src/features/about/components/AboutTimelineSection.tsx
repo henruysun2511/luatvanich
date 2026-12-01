@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ABOUT_TIMELINE } from "@/constants";
+import { useSiteSetting } from "@/features/site-settings";
 
 interface Props {
   isZh: boolean;
@@ -10,6 +10,7 @@ interface Props {
 }
 
 export function AboutTimelineSection({ isZh, onOpenImage }: Props) {
+  const ABOUT_TIMELINE = useSiteSetting("about_timeline");
   const m = ABOUT_TIMELINE.milestones;
 
   return (
@@ -256,6 +257,44 @@ export function AboutTimelineSection({ isZh, onOpenImage }: Props) {
               </ScrollReveal>
             </div>
           </li>
+
+          {/* Các mốc bổ sung do Admin thêm */}
+          {(ABOUT_TIMELINE.extraMilestones || []).map((extra, idx) => {
+            const isEven = idx % 2 === 0;
+            const yearLabel = isZh ? extra.year.zh : extra.year.vi;
+            const titleLabel = isZh ? extra.title.zh : extra.title.vi;
+            const descLabel = isZh ? extra.desc.zh : extra.desc.vi;
+            const captionLabel = isZh ? extra.caption.zh : extra.caption.vi;
+
+            const cardNode = (
+              <ScrollReveal className="zc" variant={isEven ? "fadeLeft" : "fadeRight"}>
+                <h3>{titleLabel}</h3>
+                <p>{descLabel}</p>
+              </ScrollReveal>
+            );
+
+            const imageNode = extra.image ? (
+              <button
+                type="button"
+                className="pol"
+                style={{ "--r": isEven ? "2deg" : "-2deg" } as React.CSSProperties}
+                onClick={() => onOpenImage(extra.image, captionLabel)}
+              >
+                <img src={extra.image} alt={captionLabel} />
+                <span>{captionLabel}</span>
+              </button>
+            ) : null;
+
+            return (
+              <li key={extra.id || idx} className="zi">
+                <div className="zl">{isEven ? cardNode : imageNode}</div>
+                <div className="zy">
+                  <b>{yearLabel}</b>
+                </div>
+                <div className="zr">{isEven ? imageNode : cardNode}</div>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

@@ -1,14 +1,12 @@
 "use client";
 
 import React from "react";
-import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ADVANTAGES_SECTION } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 export function CatalogueAdvantagesSection() {
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { isZh } = useSiteLang();
+  const ADVANTAGES_SECTION = useSiteSetting("home_advantages");
 
   return (
     <section className="sec dk" id="uuthe">

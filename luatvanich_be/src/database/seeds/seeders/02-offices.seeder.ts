@@ -1,6 +1,7 @@
 import { DataSource } from 'typeorm';
 import { Office } from '../../../modules/offices/entities/office.entity';
 import { OfficeTranslation } from '../../../modules/offices/entities/office-translation.entity';
+import { ContentStatus } from '../../../common/enums/content-status.enum';
 import { OFFICES_SEED_DATA } from '../data/offices.data';
 
 export async function seedOffices(dataSource: DataSource): Promise<Record<string, Office>> {
@@ -26,6 +27,7 @@ export async function seedOffices(dataSource: DataSource): Promise<Record<string
         mapEmbedUrl: item.mapEmbedUrl,
         isHeadquarters: item.isHeadquarters,
         displayOrder: item.displayOrder,
+        status: ContentStatus.PUBLISHED,
       });
       await officeRepo.save(office);
       console.log(`    + Đã tạo văn phòng: ${item.code}`);
@@ -41,6 +43,7 @@ export async function seedOffices(dataSource: DataSource): Promise<Record<string
       office.mapEmbedUrl = item.mapEmbedUrl;
       office.isHeadquarters = item.isHeadquarters;
       office.displayOrder = item.displayOrder;
+      office.status = ContentStatus.PUBLISHED;
       await officeRepo.save(office);
     }
 

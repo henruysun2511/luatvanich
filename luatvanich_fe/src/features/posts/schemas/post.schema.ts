@@ -19,13 +19,15 @@ export const postTranslationSchema = z.object({
   summary: z
     .string()
     .trim()
-    .max(500, "Tóm tắt tối đa 500 ký tự")
+    .max(5000, "Tóm tắt tối đa 5000 ký tự")
     .optional()
     .or(z.literal("")),
   contentHtml: z
     .string()
     .trim()
-    .min(10, "Nội dung bài viết tối thiểu 10 ký tự"),
+    .optional()
+    .or(z.literal("")),
+  contentBlocks: z.array(z.any()).optional().nullable(),
   metaTitle: z
     .string()
     .trim()

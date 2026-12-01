@@ -6,15 +6,32 @@ import { usePathname, useParams } from "next/navigation";
 import { SealStamp } from "@/components/ui/seal-stamp";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { scrollToAnchor } from "@/lib/utils";
-import { SITE_INFO, HEADER_NAV } from "@/constants";
+import { HEADER_NAV } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
+import { usePublicLegalServices } from "@/features/legal-services/queries/useServiceQuery";
+import { usePublicPostCategoriesTree } from "@/features/posts/queries/usePostCategoriesQuery";
 
 export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
   const pathname = usePathname();
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { lang, isZh } = useSiteLang();
+  const SITE_INFO = useSiteSetting("site_info");
+
+  // Truy vấn dữ liệu động từ API (tự động cache 5 phút & đa ngôn ngữ)
+  const { data: publicServices, isLoading: isServicesLoading } =
+    usePublicLegalServices(lang);
+  const { data: postCategories, isLoading: isCategoriesLoading } =
+    usePublicPostCategoriesTree(undefined, lang);
+
+  const hasDynamicServices = Boolean(publicServices && publicServices.length > 0);
+  const midPoint = hasDynamicServices ? Math.ceil(publicServices!.length / 2) : 0;
+  const col1Services = hasDynamicServices ? publicServices!.slice(0, midPoint) : [];
+  const col2Services = hasDynamicServices ? publicServices!.slice(midPoint) : [];
+
+  const hasDynamicCategories = Boolean(postCategories && postCategories.length > 0);
+  const topCategories = hasDynamicCategories ? postCategories!.slice(0, 5) : [];
 
   // Đóng dropdown khi click ra ngoài
   useEffect(() => {
@@ -244,76 +261,150 @@ export function Header() {
               </button>
 
               {openDropdown === "dichvu" && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[780px] bg-white border border-vanich-line border-t-[3px] border-t-vanich-gold shadow-[0_22px_44px_rgba(10,26,58,0.2)] grid grid-cols-[1fr_1fr_250px] z-50 normal-case animate-in fade-in slide-in-from-top-2">
-                  {HEADER_NAV.servicesMegaMenu.columns.map((col, colIdx) => (
-                    <div
-                      key={colIdx}
-                      className="py-5 px-0 border-r border-vanich-line"
-                    >
-                      <div className="flex justify-between items-center px-6 pb-2">
-                        <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-vanich-gold">
-                          {isZh ? col.title.zh : col.title.vi}
-                        </small>
-                        <Link
-                          href={`/${lang}/legal-services`}
-                          onClick={() => setOpenDropdown(null)}
-                          className="text-[11px] text-vanich-red-deep hover:underline"
+                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[540px] bg-white border border-vanich-line border-t-[3px] border-t-vanich-gold shadow-[0_22px_44px_rgba(10,26,58,0.2)] grid grid-cols-2 z-50 normal-case animate-in fade-in slide-in-from-top-2">
+                  {isServicesLoading ? (
+                    // Trạng thái Loading Shimmer 2 cột
+                    <>
+                      <div className="py-5 px-6 space-y-3 border-r border-vanich-line">
+                        <div className="h-4 w-28 bg-vanich-ink/10 rounded animate-pulse mb-3" />
+                        <div className="h-5 w-full bg-vanich-ink/5 rounded animate-pulse" />
+                        <div className="h-5 w-4/5 bg-vanich-ink/5 rounded animate-pulse" />
+                        <div className="h-5 w-3/4 bg-vanich-ink/5 rounded animate-pulse" />
+                      </div>
+                      <div className="py-5 px-6 space-y-3">
+                        <div className="h-4 w-28 bg-vanich-ink/10 rounded animate-pulse mb-3" />
+                        <div className="h-5 w-full bg-vanich-ink/5 rounded animate-pulse" />
+                        <div className="h-5 w-4/5 bg-vanich-ink/5 rounded animate-pulse" />
+                        <div className="h-5 w-3/4 bg-vanich-ink/5 rounded animate-pulse" />
+                      </div>
+                    </>
+                  ) : hasDynamicServices ? (
+                    // Trạng thái Render Động theo danh sách Dịch vụ DB
+                    <>
+                      <div className="py-5 px-0 border-r border-vanich-line">
+                        <div className="flex justify-between items-center px-6 pb-2">
+                          <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-vanich-gold">
+                            {isZh ? "企业与投资" : "Doanh nghiệp & Đầu tư"}
+                          </small>
+                          <Link
+                            href={`/${lang}/legal-services`}
+                            onClick={() => setOpenDropdown(null)}
+                            className="text-[11px] text-vanich-red-deep hover:underline"
+                          >
+                            {isZh ? "查看全部 →" : "Tất cả →"}
+                          </Link>
+                        </div>
+                        {col1Services.slice(0, 4).map((service) => (
+                          <Link
+                            key={service.id}
+                            href={`/${lang}/legal-services/${service.slug}`}
+                            onClick={() => setOpenDropdown(null)}
+                            className="flex justify-between items-center gap-3 px-6 py-2.5 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors group"
+                          >
+                            <span className="line-clamp-1 group-hover:text-vanich-red transition-colors">
+                              {service.title}
+                            </span>
+                            {service.hanziBadge && (
+                              <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold shrink-0">
+                                {service.hanziBadge}
+                              </em>
+                            )}
+                          </Link>
+                        ))}
+                      </div>
+
+                      <div className="py-5 px-0">
+                        <div className="flex justify-between items-center px-6 pb-2">
+                          <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-vanich-gold">
+                            {isZh ? "争议与交易" : "Tranh chấp & Giao dịch"}
+                          </small>
+                          <Link
+                            href={`/${lang}/legal-services`}
+                            onClick={() => setOpenDropdown(null)}
+                            className="text-[11px] text-vanich-red-deep hover:underline"
+                          >
+                            {isZh ? "查看全部 →" : "Tất cả →"}
+                          </Link>
+                        </div>
+                        {col2Services.slice(0, 4).map((service) => (
+                          <Link
+                            key={service.id}
+                            href={`/${lang}/legal-services/${service.slug}`}
+                            onClick={() => setOpenDropdown(null)}
+                            className="flex justify-between items-center gap-3 px-6 py-2.5 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors group"
+                          >
+                            <span className="line-clamp-1 group-hover:text-vanich-red transition-colors">
+                              {service.title}
+                            </span>
+                            {service.hanziBadge && (
+                              <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold shrink-0">
+                                {service.hanziBadge}
+                              </em>
+                            )}
+                          </Link>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    // Trạng thái Fallback khi chưa có dịch vụ nào trong DB
+                    <>
+                      {HEADER_NAV.servicesMegaMenu.columns.map((col, colIdx) => (
+                        <div
+                          key={colIdx}
+                          className={`py-5 px-0 ${colIdx === 0 ? "border-r border-vanich-line" : ""}`}
                         >
-                          {isZh ? col.allLabel.zh : col.allLabel.vi}
+                          <div className="flex justify-between items-center px-6 pb-2">
+                            <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-vanich-gold">
+                              {isZh ? col.title.zh : col.title.vi}
+                            </small>
+                            <Link
+                              href={`/${lang}/legal-services`}
+                              onClick={() => setOpenDropdown(null)}
+                              className="text-[11px] text-vanich-red-deep hover:underline"
+                            >
+                              {isZh ? col.allLabel.zh : col.allLabel.vi}
+                            </Link>
+                          </div>
+                          {col.items.map((item) => (
+                            <Link
+                              key={item.tabIndex}
+                              href={
+                                isHomeActive
+                                  ? `/${lang}#linhvuc`
+                                  : `/${lang}/legal-services`
+                              }
+                              onClick={(e) => handleServiceSelect(e, item.tabIndex)}
+                              className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors"
+                            >
+                              <span>{isZh ? item.label.zh : item.label.vi}</span>
+                              <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold">
+                                {isZh ? item.subLabel.zh : item.subLabel.vi}
+                              </em>
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
+                      <div className="col-span-2 bg-vanich-paper/80 px-6 py-2 border-t border-vanich-line flex justify-between items-center text-[11px] text-vanich-gold">
+                        <span>
+                          {isZh
+                            ? "服务内容更新中，欢迎直接咨询"
+                            : "Dịch vụ đang cập nhật, liên hệ để được tư vấn"}
+                        </span>
+                        <Link
+                          href={isHomeActive ? `/${lang}#lienhe` : `/${lang}/offices`}
+                          onClick={() => setOpenDropdown(null)}
+                          className="text-vanich-red font-semibold hover:underline"
+                        >
+                          {isZh ? "立即咨询 →" : "Liên hệ ngay →"}
                         </Link>
                       </div>
-                      {col.items.map((item) => (
-                        <Link
-                          key={item.tabIndex}
-                          href={
-                            isHomeActive
-                              ? `/${lang}#linhvuc`
-                              : `/${lang}/legal-services`
-                          }
-                          onClick={(e) => handleServiceSelect(e, item.tabIndex)}
-                          className="flex justify-between items-center gap-4 px-6 py-3 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors"
-                        >
-                          <span>{isZh ? item.label.zh : item.label.vi}</span>
-                          <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold">
-                            {isZh ? item.subLabel.zh : item.subLabel.vi}
-                          </em>
-                        </Link>
-                      ))}
-                    </div>
-                  ))}
-
-                  {/* Cột 3: Hộp tư vấn nhanh (.pm Navy Card) */}
-                  <div className="bg-vanich-navy text-white p-6 flex flex-col justify-center gap-2">
-                    <b className="font-royal font-bold text-[22px] leading-tight text-white">
-                      {isZh
-                        ? HEADER_NAV.servicesMegaMenu.urgentBox.title.zh
-                        : HEADER_NAV.servicesMegaMenu.urgentBox.title.vi}
-                    </b>
-                    <span className="font-royal font-bold text-[22px] text-vanich-gold-light">
-                      {HEADER_NAV.servicesMegaMenu.urgentBox.phone}
-                    </span>
-                    <p className="m-0 text-xs text-vanich-mute-ice leading-relaxed">
-                      {isZh
-                        ? HEADER_NAV.servicesMegaMenu.urgentBox.description.zh
-                        : HEADER_NAV.servicesMegaMenu.urgentBox.description.vi}
-                    </p>
-                    <Link
-                      href={isHomeActive ? `/${lang}#lienhe` : `/${lang}/offices`}
-                      onClick={(e) =>
-                        isHomeActive && handleNavClick(e, "lienhe")
-                      }
-                      className="btn-royal !px-4 !py-2.5 !text-xs !mt-2 justify-center"
-                    >
-                      {isZh
-                        ? HEADER_NAV.servicesMegaMenu.urgentBox.cta.zh
-                        : HEADER_NAV.servicesMegaMenu.urgentBox.cta.vi}
-                    </Link>
-                  </div>
+                    </>
+                  )}
                 </div>
               )}
             </li>
 
-            {/* 4. Cẩm nang (Dropdown đơn) */}
+            {/* 4. Cẩm nang (Dropdown đơn động) */}
             <li
               className="h-full flex items-center relative"
               onMouseEnter={() => setOpenDropdown("camnang")}
@@ -358,7 +449,51 @@ export function Header() {
               </button>
 
               {openDropdown === "camnang" && (
-                <div className="absolute top-full -left-4 min-w-[300px] bg-white border border-vanich-line border-t-[3px] border-t-vanich-gold shadow-[0_22px_44px_rgba(10,26,58,0.2)] py-2.5 z-50 normal-case animate-in fade-in slide-in-from-top-2">
+                <div className="absolute top-full -left-4 min-w-[320px] bg-white border border-vanich-line border-t-[3px] border-t-vanich-gold shadow-[0_22px_44px_rgba(10,26,58,0.2)] py-2.5 z-50 normal-case animate-in fade-in slide-in-from-top-2">
+                  {isCategoriesLoading ? (
+                    // Loading skeleton cho cẩm nang
+                    <div className="py-2 px-6 space-y-2.5">
+                      <div className="h-4 w-3/4 bg-vanich-ink/10 rounded animate-pulse" />
+                      <div className="h-4 w-1/2 bg-vanich-ink/5 rounded animate-pulse" />
+                      <div className="h-4 w-2/3 bg-vanich-ink/5 rounded animate-pulse" />
+                    </div>
+                  ) : hasDynamicCategories ? (
+                    // Render danh sách chuyên mục thực tế từ DB
+                    <>
+                      <div className="flex justify-between items-center px-6 pb-2">
+                        <small className="font-sans font-semibold text-[11px] tracking-[2px] uppercase text-vanich-gold">
+                          {isZh ? "文章专栏" : "Chuyên mục tiêu điểm"}
+                        </small>
+                        <Link
+                          href={`/${lang}/posts`}
+                          onClick={() => setOpenDropdown(null)}
+                          className="text-[11px] text-vanich-red-deep hover:underline"
+                        >
+                          {isZh ? "全部 →" : "Tất cả →"}
+                        </Link>
+                      </div>
+                      {topCategories.map((cat) => (
+                        <Link
+                          key={cat.id}
+                          href={`/${lang}/posts?category=${cat.slug}`}
+                          onClick={() => setOpenDropdown(null)}
+                          className="flex justify-between items-center gap-4 px-6 py-2.5 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors group"
+                        >
+                          <span className="line-clamp-1 group-hover:text-vanich-red transition-colors">
+                            {cat.name}
+                          </span>
+                          {cat.hanziBadge && (
+                            <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold shrink-0">
+                              {cat.hanziBadge}
+                            </em>
+                          )}
+                        </Link>
+                      ))}
+                      <div className="border-t border-vanich-line/70 my-1.5 mx-4" />
+                    </>
+                  ) : null}
+
+                  {/* Các tiện ích tra cứu chuẩn Vạn Ích (Từ điển, Quy trình, Toàn bộ bài viết) */}
                   {HEADER_NAV.handbookDropdown.map((item) => (
                     <Link
                       key={item.hrefSuffix}
@@ -368,10 +503,10 @@ export function Header() {
                           ? handleNavClick(e, item.anchorId)
                           : setOpenDropdown(null)
                       }
-                      className="flex justify-between items-center gap-5 px-6 py-3 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors"
+                      className="flex justify-between items-center gap-5 px-6 py-2.5 font-sans font-medium text-sm text-vanich-ink hover:bg-vanich-paper hover:text-vanich-red transition-colors"
                     >
                       <span>{isZh ? item.label.zh : item.label.vi}</span>
-                      <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold">
+                      <em className="font-hanzi font-bold text-sm not-italic text-vanich-gold shrink-0">
                         {isZh ? item.subLabel.zh : item.subLabel.vi}
                       </em>
                     </Link>
@@ -425,19 +560,145 @@ export function Header() {
                   : item.matchKey === "posts"
                   ? isPostsActive
                   : pathname?.startsWith(`/${lang}${item.hrefSuffix}`);
+
+              const isExpandable =
+                item.matchKey === "services" || item.matchKey === "posts";
+              const isExpanded = expandedMobile === item.matchKey;
+
               return (
                 <li key={item.matchKey} className="border-t border-vanich-line">
-                  <Link
-                    href={`/${lang}${item.hrefSuffix}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`block p-4 ${
-                      isActive
-                        ? "text-vanich-red bg-vanich-paper"
-                        : "text-vanich-navy"
-                    }`}
-                  >
-                    {isZh ? item.label.zh : item.label.vi}
-                  </Link>
+                  <div className="flex items-center justify-between">
+                    <Link
+                      href={`/${lang}${item.hrefSuffix}`}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`block flex-1 p-4 ${
+                        isActive
+                          ? "text-vanich-red bg-vanich-paper"
+                          : "text-vanich-navy"
+                      }`}
+                    >
+                      {isZh ? item.label.zh : item.label.vi}
+                    </Link>
+
+                    {isExpandable && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedMobile(isExpanded ? null : item.matchKey)
+                        }
+                        className="px-5 py-4 text-vanich-navy hover:text-vanich-red"
+                        aria-label="Toggle sub-menu"
+                      >
+                        <span
+                          className={`inline-block w-2 h-2 border-r-2 border-b-2 border-current transition-transform ${
+                            isExpanded ? "-rotate-[135deg] -translate-y-0.5" : "rotate-45"
+                          }`}
+                        />
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Sub-menu Dịch vụ pháp lý Mobile */}
+                  {item.matchKey === "services" && isExpanded && (
+                    <div className="bg-vanich-paper/50 border-t border-vanich-line/60 py-2 px-4 normal-case space-y-1">
+                      {hasDynamicServices ? (
+                        publicServices!.slice(0, 6).map((srv) => (
+                          <Link
+                            key={srv.id}
+                            href={`/${lang}/legal-services/${srv.slug}`}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex justify-between items-center py-2 px-3 text-xs text-vanich-ink hover:text-vanich-red hover:bg-white rounded"
+                          >
+                            <span className="line-clamp-1">{srv.title}</span>
+                            {srv.hanziBadge && (
+                              <em className="font-hanzi font-bold text-xs text-vanich-gold not-italic shrink-0 ml-2">
+                                {srv.hanziBadge}
+                              </em>
+                            )}
+                          </Link>
+                        ))
+                      ) : (
+                        HEADER_NAV.servicesMegaMenu.columns.flatMap((c) => c.items).map((ci) => (
+                          <Link
+                            key={ci.tabIndex}
+                            href={isHomeActive ? `/${lang}#linhvuc` : `/${lang}/legal-services`}
+                            onClick={(e) => {
+                              setMobileMenuOpen(false);
+                              handleServiceSelect(e, ci.tabIndex);
+                            }}
+                            className="flex justify-between items-center py-2 px-3 text-xs text-vanich-ink hover:text-vanich-red hover:bg-white rounded"
+                          >
+                            <span>{isZh ? ci.label.zh : ci.label.vi}</span>
+                            <em className="font-hanzi font-bold text-xs text-vanich-gold not-italic shrink-0 ml-2">
+                              {isZh ? ci.subLabel.zh : ci.subLabel.vi}
+                            </em>
+                          </Link>
+                        ))
+                      )}
+                      <Link
+                        href={`/${lang}/legal-services`}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="block py-2 px-3 text-xs font-semibold text-vanich-red-deep hover:underline"
+                      >
+                        {isZh ? "查看全部法律服务 →" : "Xem tất cả dịch vụ pháp lý →"}
+                      </Link>
+                    </div>
+                  )}
+
+                  {/* Sub-menu Cẩm nang Mobile */}
+                  {item.matchKey === "posts" && isExpanded && (
+                    <div className="bg-vanich-paper/50 border-t border-vanich-line/60 py-2 px-4 normal-case space-y-1">
+                      {hasDynamicCategories &&
+                        topCategories.map((cat) => (
+                          <Link
+                            key={cat.id}
+                            href={`/${lang}/posts?category=${cat.slug}`}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex justify-between items-center py-2 px-3 text-xs text-vanich-ink hover:text-vanich-red hover:bg-white rounded"
+                          >
+                            <span className="line-clamp-1">{cat.name}</span>
+                            {cat.hanziBadge && (
+                              <em className="font-hanzi font-bold text-xs text-vanich-gold not-italic shrink-0 ml-2">
+                                {cat.hanziBadge}
+                              </em>
+                            )}
+                          </Link>
+                        ))}
+                      <Link
+                        href={`/${lang}#thuatngu`}
+                        onClick={(e) => {
+                          setMobileMenuOpen(false);
+                          handleNavClick(e, "thuatngu");
+                        }}
+                        className="flex justify-between items-center py-2 px-3 text-xs text-vanich-ink hover:text-vanich-red hover:bg-white rounded"
+                      >
+                        <span>{isZh ? "越中法律词典" : "Từ điển Việt – Trung"}</span>
+                        <em className="font-hanzi font-bold text-xs text-vanich-gold not-italic shrink-0 ml-2">
+                          词典
+                        </em>
+                      </Link>
+                      <Link
+                        href={`/${lang}#quytrinh`}
+                        onClick={(e) => {
+                          setMobileMenuOpen(false);
+                          handleNavClick(e, "quytrinh");
+                        }}
+                        className="flex justify-between items-center py-2 px-3 text-xs text-vanich-ink hover:text-vanich-red hover:bg-white rounded"
+                      >
+                        <span>{isZh ? "实务办案流程" : "Quy trình làm việc"}</span>
+                        <em className="font-hanzi font-bold text-xs text-vanich-gold not-italic shrink-0 ml-2">
+                          流程
+                        </em>
+                      </Link>
+                      <Link
+                        href={`/${lang}/posts`}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="block py-2 px-3 text-xs font-semibold text-vanich-red-deep hover:underline"
+                      >
+                        {isZh ? "查看全部文章专栏 →" : "Xem tất cả bài viết →"}
+                      </Link>
+                    </div>
+                  )}
                 </li>
               );
             })}

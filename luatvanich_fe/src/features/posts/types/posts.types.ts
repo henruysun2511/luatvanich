@@ -7,6 +7,24 @@ export type PostStatus = "draft" | "scheduled" | "published";
 /** Phân vùng nội dung chuyên mục */
 export type PostSection = "news" | "handbook" | "knowledge_base";
 
+/** 8 loại Block nội dung chuẩn UI Luật Vạn Ích */
+export type PostContentBlock =
+  | { type: "heading"; text: string }
+  | { type: "paragraph"; text: string }
+  | { type: "richtext"; html: string }
+  | { type: "image"; url: string; caption?: string }
+  | { type: "checklist"; items: string[] }
+  | { type: "pullquote"; text: string }
+  | { type: "callout"; variant: "legal" | "disclaimer"; title: string; text: string }
+  | {
+      type: "bilingual";
+      vi: { no: string; title: string; text: string };
+      zh: { no: string; title: string; text: string };
+      flag?: string;
+    }
+  | { type: "table"; columns: string[]; rows: string[][] }
+  | { type: "steps"; items: { title: string; desc: string }[] };
+
 /** Dữ liệu công khai của Thẻ Tag */
 export interface TagPublicItem {
   id: string;
@@ -22,10 +40,86 @@ export interface PostTranslationItem {
   slug: string;
   summary: string | null;
   contentHtml?: string;
+  contentBlocks?: PostContentBlock[] | null;
+  readingTimeMinutes?: number | null;
   metaTitle: string | null;
   metaDescription: string | null;
   isComplete: boolean;
   updatedAt: string;
+}
+
+/** Public item danh sách bài viết */
+export interface PostPublicItem {
+  id: string;
+  categoryId: string;
+  authorLawyerId: string | null;
+  title: string;
+  slug: string;
+  languageCode: LangCode;
+  summary: string | null;
+  thumbnailUrl: string | null;
+  isFeatured: boolean;
+  viewsCount: number;
+  publishAt: string | null;
+  readingTimeMinutes?: number | null;
+  category?: {
+    id: string;
+    name: string;
+    slug: string;
+    hanziBadge?: string | null;
+  } | null;
+}
+
+export interface PaginatedPublicPostsResponse {
+  items: PostPublicItem[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export interface PublicPostQueryParams {
+  page?: number;
+  limit?: number;
+  q?: string;
+  categorySlug?: string;
+  tagSlug?: string;
+  section?: PostSection;
+}
+
+/** Public item chi tiết bài viết */
+export interface PostDetailPublicItem extends PostPublicItem {
+  contentHtml: string;
+  contentBlocks?: PostContentBlock[] | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
+  readingTimeMinutes: number;
+  tableOfContents: { id: string; title: string; level: number }[];
+  category: {
+    id: string;
+    parentId: string | null;
+    section: PostSection;
+    displayOrder: number;
+    hanziBadge?: string | null;
+    name: string;
+    slug: string;
+    description: string | null;
+  };
+  author: {
+    id: string;
+    fullName: string;
+    slug: string;
+    avatarUrl: string | null;
+    title?: string | null;
+    bio?: string | null;
+  } | null;
+  tags: TagPublicItem[];
+  services: {
+    id: string;
+    slug: string;
+    title: string;
+    excerpt?: string | null;
+    hanziBadge?: string | null;
+  }[];
 }
 
 /** Thực thể bài viết trong Admin */
@@ -81,7 +175,8 @@ export interface CreatePostInput {
     title: string;
     slug?: string;
     summary?: string | null;
-    contentHtml: string;
+    contentHtml?: string;
+    contentBlocks?: PostContentBlock[] | null;
     metaTitle?: string | null;
     metaDescription?: string | null;
     isComplete?: boolean;
@@ -116,6 +211,7 @@ export interface PostCategoryItem {
   section: PostSection;
   parentId: string | null;
   displayOrder: number;
+  hanziBadge?: string | null;
   createdAt: string;
   updatedAt: string;
   translations: PostCategoryTranslationItem[];
@@ -127,6 +223,7 @@ export interface PostCategoryTreeItem {
   section: PostSection;
   parentId: string | null;
   displayOrder: number;
+  hanziBadge?: string | null;
   name: string;
   slug: string;
   description: string | null;
@@ -155,6 +252,7 @@ export interface CreatePostCategoryInput {
   section: PostSection;
   parentId?: string | null;
   displayOrder?: number;
+  hanziBadge?: string | null;
   translations: {
     languageCode: LangCode;
     name: string;

@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { useParams } from "next/navigation";
 import { Phone, MessageCircle, ArrowUp, X, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FLOATING_CONTACT_CONFIG } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 export function FloatingContact() {
   const [wechatModalOpen, setWechatModalOpen] = useState(false);
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { isZh } = useSiteLang();
+  const FLOATING_CONTACT_CONFIG = useSiteSetting("layout_floating_contact");
+  const SITE_INFO = useSiteSetting("site_info");
+  const wechatQr = SITE_INFO.contact?.branchDirector?.wechatQr || FLOATING_CONTACT_CONFIG.wechatQrImage;
+  const wechatId = SITE_INFO.contact?.branchDirector?.wechat || FLOATING_CONTACT_CONFIG.wechatId;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -134,12 +135,12 @@ export function FloatingContact() {
             <div className="border border-vanich-line rounded-md p-4 bg-vanich-paper inline-block shadow-inner">
               <div className="size-48 bg-white border border-gray-200 flex flex-col items-center justify-center text-xs text-gray-500 gap-2 mx-auto p-2">
                 <img
-                  src={FLOATING_CONTACT_CONFIG.wechatQrImage}
-                  alt={`WeChat ${FLOATING_CONTACT_CONFIG.wechatId}`}
+                  src={wechatQr}
+                  alt={`WeChat ${wechatId}`}
                   className="w-36 h-36 object-contain"
                 />
                 <span className="text-[11px] font-mono text-vanich-navy">
-                  ID: {FLOATING_CONTACT_CONFIG.wechatId}
+                  ID: {wechatId}
                 </span>
               </div>
             </div>

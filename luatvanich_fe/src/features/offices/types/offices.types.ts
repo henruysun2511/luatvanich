@@ -30,6 +30,27 @@ export interface OfficeItem {
   updatedAt: string;
 }
 
+export interface PublicOfficeItem {
+  id: string;
+  code: string;
+  name: string;
+  address: string;
+  workingHours?: string;
+  description?: string;
+  phone?: string;
+  fax?: string;
+  email?: string;
+  wechatId?: string;
+  wechatQrUrl?: string;
+  imageUrl?: string;
+  latitude?: number;
+  longitude?: number;
+  mapEmbedUrl?: string;
+  isHeadquarters: boolean;
+  displayOrder: number;
+  fallback?: boolean;
+}
+
 export interface PaginatedOfficesResponse {
   items: OfficeItem[];
   total: number;

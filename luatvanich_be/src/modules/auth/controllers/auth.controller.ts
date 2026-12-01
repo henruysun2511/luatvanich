@@ -5,6 +5,9 @@ import { AuthService } from '../services/auth.service';
 import { LoginDto } from '../dto/request/login.dto';
 import { ChangePasswordDto } from '../dto/request/change-password.dto';
 import { UpdateProfileDto } from '../dto/request/update-profile.dto';
+import { ForgotPasswordDto } from '../dto/request/forgot-password.dto';
+import { VerifyResetOtpDto } from '../dto/request/verify-reset-otp.dto';
+import { ResetPasswordDto } from '../dto/request/reset-password.dto';
 import { AuthResponseDto } from '../dto/response/auth-response.dto';
 import { UserResponseDto } from '../../users/dto/response/user.dto';
 import { SwaggerDoc } from '../../../common/swagger/swagger-doc';
@@ -139,5 +142,59 @@ export class AuthController {
   ) {
     const data = await this.authService.updateProfile(userId, dto);
     return ApiResponse.success(data, 'Cập nhật thông tin cá nhân thành công');
+  }
+
+  /**
+   * POST /api/v1/admin/auth/forgot-password
+   * Gửi mã OTP 6 số về email tài khoản quản trị
+   */
+  @Post('forgot-password')
+  @Public()
+  @HttpCode(200)
+  @SwaggerDoc({
+    summary: 'Yêu cầu gửi mã OTP khôi phục mật khẩu qua email',
+    bodyType: ForgotPasswordDto,
+  })
+  async forgotPassword(@Body() dto: ForgotPasswordDto) {
+    await this.authService.forgotPassword(dto);
+    return ApiResponse.success(
+      null,
+      'Nếu email tồn tại trong hệ thống, mã OTP 6 số đã được gửi tới hộp thư của bạn.',
+    );
+  }
+
+  /**
+   * POST /api/v1/admin/auth/verify-reset-otp
+   * Xác thực mã OTP 6 số
+   */
+  @Post('verify-reset-otp')
+  @Public()
+  @HttpCode(200)
+  @SwaggerDoc({
+    summary: 'Xác thực mã OTP khôi phục mật khẩu',
+    bodyType: VerifyResetOtpDto,
+  })
+  async verifyResetOtp(@Body() dto: VerifyResetOtpDto) {
+    const data = await this.authService.verifyResetOtp(dto);
+    return ApiResponse.success(data, 'Mã OTP hợp lệ');
+  }
+
+  /**
+   * POST /api/v1/admin/auth/reset-password
+   * Đặt lại mật khẩu mới bằng OTP
+   */
+  @Post('reset-password')
+  @Public()
+  @HttpCode(200)
+  @SwaggerDoc({
+    summary: 'Đặt lại mật khẩu mới bằng mã OTP',
+    bodyType: ResetPasswordDto,
+  })
+  async resetPassword(@Body() dto: ResetPasswordDto) {
+    await this.authService.resetPassword(dto);
+    return ApiResponse.success(
+      null,
+      'Đặt lại mật khẩu thành công. Vui lòng đăng nhập lại với mật khẩu mới.',
+    );
   }
 }

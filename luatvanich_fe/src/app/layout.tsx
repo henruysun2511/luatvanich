@@ -39,26 +39,6 @@ export const metadata: Metadata = {
   },
 };
 
-const legalServiceSchema = {
-  "@context": "https://schema.org",
-  "@type": "LegalService",
-  name: "Luật Vạn Ích (Hà Nội)",
-  legalName: "Chi nhánh Văn phòng Luật sư Vạn Ích Quảng Tây tại Hà Nội",
-  alternateName: "广西万益（河内）律师事务所",
-  url: "https://luatvanich.vn",
-  logo: "https://luatvanich.vn/icon.png",
-  image: "https://luatvanich.vn/og-image.png",
-  telephone: "+86 152 7702 0681",
-  taxID: "0108962624",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Số 17, Đường 23, KĐT Thành phố Giao Lưu, Cổ Nhuế 2",
-    addressLocality: "Bắc Từ Liêm",
-    addressRegion: "Hà Nội",
-    addressCountry: "VN",
-  },
-};
-
 export default function RootLayout({
   children,
 }: {
@@ -66,12 +46,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi" suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(legalServiceSchema) }}
-        />
-      </head>
       <body className="font-sans min-h-screen antialiased flex flex-col">
         <AppProviders>{children}</AppProviders>
       </body>

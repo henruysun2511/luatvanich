@@ -4,19 +4,20 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { SealStamp } from "@/components/ui/seal-stamp";
-import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { scrollToAnchor } from "@/lib/utils";
 import { useSideRail } from "@/components/layout/SideRailContext";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import {
-  SITE_INFO,
   SIDERAIL_SECTIONS,
+  SIDERAIL_ABOUT_SECTIONS,
   SIDERAIL_ANCHOR_IDS,
   SIDERAIL_PAGE_TITLES,
   SIDERAIL_CONTROLS,
 } from "@/constants";
+import { useSiteSetting } from "@/features/site-settings";
 
 export function SideRail() {
+  const SITE_INFO = useSiteSetting("site_info");
   const { isOpen, toggleRail } = useSideRail();
   const [activeSection, setActiveSection] = useState("top");
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -30,6 +31,14 @@ export function SideRail() {
     pathname === `/${lang}/` ||
     pathname === "/" ||
     pathname === "";
+
+  const isAbout =
+    pathname === `/${lang}/about` || pathname === `/${lang}/about/`;
+
+  // Trang hiển thị nav sections thay vì scroll bar
+  const hasNavSections = isHome || isAbout;
+  const activeSections = isAbout ? SIDERAIL_ABOUT_SECTIONS : SIDERAIL_SECTIONS;
+  const aboutAnchorIds = SIDERAIL_ABOUT_SECTIONS.map((s) => s.id);
 
   let pageTitleObj: { vi: string; zh: string } = SIDERAIL_PAGE_TITLES.default;
   if (pathname.includes("/legal-services")) {
@@ -63,7 +72,9 @@ export function SideRail() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!isHome) return;
+    if (!hasNavSections) return;
+
+    const anchorIds = isAbout ? aboutAnchorIds : ["top", ...SIDERAIL_ANCHOR_IDS.slice(1)];
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -76,13 +87,13 @@ export function SideRail() {
       { rootMargin: "-40% 0px -55% 0px" }
     );
 
-    SIDERAIL_ANCHOR_IDS.forEach((id) => {
+    anchorIds.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, [isHome]);
+  }, [hasNavSections, isAbout]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -92,7 +103,6 @@ export function SideRail() {
       setActiveSection(targetId);
     }
   };
-
   return (
     <>
       {/* Thanh đo tiến trình cuộn trên đỉnh */}
@@ -132,13 +142,13 @@ export function SideRail() {
           />
         </Link>
 
-        {isHome ? (
+        {hasNavSections ? (
           <nav className="flex flex-col gap-5 items-center my-auto">
-            {SIDERAIL_SECTIONS.map((item) => (
-              <Link
+            {activeSections.map((item) => (
+              <a
                 key={item.id}
-                href={`/${lang}#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
+                href={isHome ? `/${lang}#${item.id}` : `#${item.id}`}
+                onClick={(e) => handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, item.id)}
                 className={`flex flex-col items-center gap-1.5 text-[10.5px] font-sans font-medium tracking-wider transition-colors ${
                   activeSection === item.id
                     ? "text-vanich-gold-light"
@@ -157,7 +167,7 @@ export function SideRail() {
                 <span className="[writing-mode:vertical-rl] tracking-[2px] uppercase">
                   {isZh ? item.label.zh : item.label.vi}
                 </span>
-              </Link>
+              </a>
             ))}
           </nav>
         ) : (
@@ -175,8 +185,6 @@ export function SideRail() {
         )}
 
         <div className="flex flex-col items-center gap-3">
-          <LanguageSwitcher variant="rail" />
-
           {/* Nút Toggle thu gọn thanh rail ở chân rail */}
           <button
             type="button"

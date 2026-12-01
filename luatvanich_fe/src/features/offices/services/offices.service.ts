@@ -2,6 +2,7 @@ import { apiClient } from "@/lib/axios";
 import type {
   PaginatedOfficesResponse,
   OfficeItem,
+  PublicOfficeItem,
   OfficeQueryParams,
   CreateOfficeInput,
   UpdateOfficeInput,
@@ -48,8 +49,8 @@ export const officesService = {
   },
 
   /** Public: Lấy danh sách văn phòng đã xuất bản */
-  getPublicOffices: async (lang = "vi"): Promise<OfficeItem[]> => {
-    const res = await apiClient.get<{ data: OfficeItem[] }>(OFFICES_PUBLIC_URL, {
+  getPublicOffices: async (lang = "vi"): Promise<PublicOfficeItem[]> => {
+    const res = await apiClient.get<{ data: PublicOfficeItem[] }>(OFFICES_PUBLIC_URL, {
       params: { lang },
     });
     return res.data.data;

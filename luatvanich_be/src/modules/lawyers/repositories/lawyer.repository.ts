@@ -111,6 +111,62 @@ export class LawyerRepository {
     return qb.getManyAndCount();
   }
 
+  async findFeatured(query: LawyerQueryDto): Promise<[Lawyer[], number]> {
+    const { page, limit, skip } = normalizePagination(query);
+    const qb = this.repo
+      .createQueryBuilder('l')
+      .leftJoinAndSelect('l.translations', 't')
+      .leftJoinAndSelect('l.office', 'o')
+      .leftJoinAndSelect('o.translations', 'ot')
+      .leftJoinAndSelect('l.practiceAreas', 'lpa')
+      .leftJoinAndSelect('lpa.practiceArea', 'pa')
+      .leftJoinAndSelect('pa.translations', 'pat')
+      .leftJoinAndSelect('l.languages', 'lang')
+      .where('l.status = :status', { status: ContentStatus.PUBLISHED })
+      .andWhere('l.isFeatured = :isFeatured', { isFeatured: true });
+
+    if (query.teamGroup) {
+      qb.andWhere('l.teamGroup = :teamGroup', { teamGroup: query.teamGroup });
+    }
+    if (query.officeId) {
+      qb.andWhere('l.officeId = :officeId', { officeId: query.officeId });
+    }
+    if (query.practiceAreaId) {
+      qb.innerJoin('l.practiceAreas', 'lpa', 'lpa.practiceAreaId = :practiceAreaId', {
+        practiceAreaId: query.practiceAreaId,
+      });
+    }
+
+    qb.orderBy('l.displayOrder', 'ASC').addOrderBy('l.createdAt', 'DESC');
+    qb.skip(skip).take(limit);
+
+    return qb.getManyAndCount();
+  }
+
+  async findForBook(query: LawyerQueryDto): Promise<[Lawyer[], number]> {
+    const { page, limit, skip } = normalizePagination(query);
+    const qb = this.repo
+      .createQueryBuilder('l')
+      .leftJoinAndSelect('l.translations', 't')
+      .leftJoinAndSelect('l.languages', 'lang')
+      .where('l.status = :status', { status: ContentStatus.PUBLISHED });
+
+    if (query.teamGroup) {
+      qb.andWhere('l.teamGroup = :teamGroup', { teamGroup: query.teamGroup });
+    }
+    if (query.q) {
+      qb.andWhere(
+        '(LOWER(t.fullName) LIKE LOWER(:q) OR LOWER(t.latinName) LIKE LOWER(:q))',
+        { q: `%${query.q.trim()}%` },
+      );
+    }
+
+    qb.orderBy('l.displayOrder', 'ASC').addOrderBy('l.createdAt', 'DESC');
+    qb.skip(skip).take(limit);
+
+    return qb.getManyAndCount();
+  }
+
   async findBySlug(slug: string): Promise<Lawyer | null> {
     return this.repo
       .createQueryBuilder('l')

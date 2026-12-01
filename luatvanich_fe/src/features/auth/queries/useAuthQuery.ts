@@ -105,3 +105,48 @@ export const useChangePassword = () => {
     },
   });
 };
+
+export const useForgotPassword = () =>
+  useMutation({
+    mutationFn: (email: string) => authService.forgotPassword(email),
+    onSuccess: () => {
+      toast.success("Đã gửi mã OTP!", {
+        description: "Nếu email tồn tại, mã OTP 6 số đã được gửi tới hộp thư của bạn.",
+      });
+    },
+    onError: (err) => {
+      toast.error("Không thể gửi mã OTP", {
+        description: extractErrorMessage(err, "Vui lòng thử lại sau ít phút."),
+      });
+    },
+  });
+
+export const useVerifyResetOtp = () =>
+  useMutation({
+    mutationFn: (input: { email: string; otp: string }) =>
+      authService.verifyResetOtp(input),
+    onSuccess: () => {
+      toast.success("Xác thực OTP thành công!");
+    },
+    onError: (err) => {
+      toast.error("Mã OTP không hợp lệ", {
+        description: extractErrorMessage(err, "Vui lòng kiểm tra lại mã OTP."),
+      });
+    },
+  });
+
+export const useResetPassword = () =>
+  useMutation({
+    mutationFn: (input: { email: string; otp: string; newPassword: string }) =>
+      authService.resetPassword(input),
+    onSuccess: () => {
+      toast.success("Đặt lại mật khẩu thành công!", {
+        description: "Vui lòng đăng nhập lại bằng mật khẩu mới.",
+      });
+    },
+    onError: (err) => {
+      toast.error("Đặt lại mật khẩu thất bại", {
+        description: extractErrorMessage(err, "Vui lòng thử lại."),
+      });
+    },
+  });

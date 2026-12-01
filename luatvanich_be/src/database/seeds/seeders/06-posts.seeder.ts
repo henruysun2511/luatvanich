@@ -6,6 +6,9 @@ import { PostTranslation } from '../../../modules/posts/entities/post-translatio
 import { Tag } from '../../../modules/posts/entities/tag.entity';
 import { TagTranslation } from '../../../modules/posts/entities/tag-translation.entity';
 import { PostTag } from '../../../modules/posts/entities/post-tag.entity';
+import { PostService } from '../../../modules/posts/entities/post-service.entity';
+import { LegalServiceTranslation } from '../../../modules/legal-services/entities/legal-service-translation.entity';
+import { compilePostBlocksToHtml, toPostContent } from '../../../modules/posts/utils/post-html.util';
 import { Lawyer } from '../../../modules/lawyers/entities/lawyer.entity';
 import { CATEGORIES_SEED_DATA, TAGS_SEED_DATA, POSTS_SEED_DATA } from '../data/posts.data';
 import { LangCode } from '../../../common/enums/lang.enum';
@@ -22,6 +25,8 @@ export async function seedPostsAndCategories(
   const postRepo = dataSource.getRepository(Post);
   const postTransRepo = dataSource.getRepository(PostTranslation);
   const postTagRepo = dataSource.getRepository(PostTag);
+  const postServiceRepo = dataSource.getRepository(PostService);
+  const svcTransRepo = dataSource.getRepository(LegalServiceTranslation);
 
   // 1. Chuyên mục phân cấp (cha trước, con sau)
   const categoriesMap: Record<string, PostCategory> = {};
@@ -38,11 +43,13 @@ export async function seedPostsAndCategories(
       category = (await catRepo.findOne({ where: { id: existingTrans.categoryId } }))!;
       category.section = c.section;
       category.displayOrder = c.displayOrder;
+      category.hanziBadge = c.hanziBadge;
       await catRepo.save(category);
     } else {
       category = catRepo.create({
         section: c.section,
         displayOrder: c.displayOrder,
+        hanziBadge: c.hanziBadge,
       });
       await catRepo.save(category);
       console.log(`    + Đã tạo chuyên mục cha: ${viTrans?.name}`);
@@ -85,12 +92,14 @@ export async function seedPostsAndCategories(
       category.parentId = parentCat?.id;
       category.section = c.section;
       category.displayOrder = c.displayOrder;
+      category.hanziBadge = c.hanziBadge;
       await catRepo.save(category);
     } else {
       category = catRepo.create({
         parentId: parentCat?.id,
         section: c.section,
         displayOrder: c.displayOrder,
+        hanziBadge: c.hanziBadge,
       });
       await catRepo.save(category);
       console.log(`    + Đã tạo chuyên mục con: ${viTrans?.name}`);
@@ -161,76 +170,68 @@ export async function seedPostsAndCategories(
     }
   }
 
-  // 3. Bài viết (Posts)
+  // 3. Xóa toàn bộ bài viết cũ và nạp lại danh sách bài đăng mới chuẩn Block Builder
+  await postRepo.createQueryBuilder().delete().execute();
+  console.log('    - Đã xóa các bài đăng cũ để nạp bộ bài đăng mới.');
+
   for (const p of POSTS_SEED_DATA) {
     const category = categoriesMap[p.categoryCode] || Object.values(categoriesMap)[0];
     const author = p.authorSlugKey ? lawyersMap[p.authorSlugKey] : null;
     const viTrans = p.translations.find((t) => t.languageCode === LangCode.VI);
 
-    let existingTrans = viTrans
-      ? await postTransRepo.findOne({ where: { slug: viTrans.slug, languageCode: LangCode.VI } })
-      : null;
-
-    let post: Post;
-    if (existingTrans) {
-      post = (await postRepo.findOne({ where: { id: existingTrans.postId } }))!;
-      post.categoryId = category.id;
-      post.authorLawyerId = author?.id;
-      post.thumbnailUrl = p.thumbnailUrl;
-      post.status = p.status;
-      post.isFeatured = p.isFeatured;
-      post.viewsCount = p.viewsCount;
-      await postRepo.save(post);
-    } else {
-      post = postRepo.create({
-        categoryId: category.id,
-        authorLawyerId: author?.id,
-        thumbnailUrl: p.thumbnailUrl,
-        status: p.status,
-        isFeatured: p.isFeatured,
-        viewsCount: p.viewsCount,
-        publishAt: new Date(),
-      });
-      await postRepo.save(post);
-      console.log(`    + Đã tạo bài viết: ${viTrans?.title}`);
-    }
+    const post = postRepo.create({
+      categoryId: category.id,
+      authorLawyerId: author?.id,
+      thumbnailUrl: p.thumbnailUrl,
+      status: p.status,
+      isFeatured: p.isFeatured,
+      viewsCount: p.viewsCount,
+      publishAt: new Date(),
+    });
+    await postRepo.save(post);
+    console.log(`    + Đã tạo bài viết: ${viTrans?.title}`);
 
     // Bản dịch
     for (const t of p.translations) {
-      let trans = await postTransRepo.findOne({
-        where: { postId: post.id, languageCode: t.languageCode },
+      const compiledHtml =
+        t.contentBlocks && t.contentBlocks.length > 0
+          ? compilePostBlocksToHtml(t.contentBlocks)
+          : t.contentHtml;
+      const { readingTimeMinutes } = toPostContent(compiledHtml, t.languageCode);
+
+      const trans = postTransRepo.create({
+        postId: post.id,
+        languageCode: t.languageCode,
+        title: t.title,
+        slug: t.slug,
+        summary: t.summary,
+        contentHtml: compiledHtml,
+        contentBlocks: t.contentBlocks ?? null,
+        readingTimeMinutes,
+        metaTitle: t.metaTitle,
+        metaDescription: t.metaDescription,
+        isComplete: true,
       });
-      if (!trans) {
-        trans = postTransRepo.create({
-          postId: post.id,
-          languageCode: t.languageCode,
-          title: t.title,
-          slug: t.slug,
-          summary: t.summary,
-          contentHtml: t.contentHtml,
-          metaTitle: t.metaTitle,
-          metaDescription: t.metaDescription,
-          isComplete: true,
-        });
-      } else {
-        trans.title = t.title;
-        trans.slug = t.slug;
-        trans.summary = t.summary;
-        trans.contentHtml = t.contentHtml;
-        trans.metaTitle = t.metaTitle;
-        trans.metaDescription = t.metaDescription;
-        trans.isComplete = true;
-      }
       await postTransRepo.save(trans);
     }
 
     // Gán tags
-    await postTagRepo.delete({ postId: post.id });
     for (const tagSlug of p.tagSlugs) {
       const tag = tagsMap[tagSlug];
       if (tag) {
         const pt = postTagRepo.create({ postId: post.id, tagId: tag.id });
         await postTagRepo.save(pt);
+      }
+    }
+
+    // Gán dịch vụ liên quan
+    if (p.serviceSlugs && p.serviceSlugs.length > 0) {
+      for (const sSlug of p.serviceSlugs) {
+        const svcTrans = await svcTransRepo.findOne({ where: { slug: sSlug } });
+        if (svcTrans) {
+          const ps = postServiceRepo.create({ postId: post.id, serviceId: svcTrans.serviceId });
+          await postServiceRepo.save(ps);
+        }
       }
     }
   }

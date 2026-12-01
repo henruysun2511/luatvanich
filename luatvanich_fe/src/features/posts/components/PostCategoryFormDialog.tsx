@@ -51,6 +51,7 @@ export function PostCategoryFormDialog({
   const [section, setSection] = useState<PostSection>("news");
   const [parentId, setParentId] = useState<string>("root");
   const [displayOrder, setDisplayOrder] = useState<number>(0);
+  const [hanziBadge, setHanziBadge] = useState<string>("");
 
   // Tiếng Việt
   const [viName, setViName] = useState("");
@@ -75,6 +76,7 @@ export function PostCategoryFormDialog({
       setSection(categoryToEdit.section);
       setParentId(categoryToEdit.parentId || "root");
       setDisplayOrder(categoryToEdit.displayOrder || 0);
+      setHanziBadge(categoryToEdit.hanziBadge || "");
 
       const vi = categoryToEdit.translations.find((t) => t.languageCode === "vi");
       setViName(vi?.name || "");
@@ -89,6 +91,7 @@ export function PostCategoryFormDialog({
       setSection("news");
       setParentId("root");
       setDisplayOrder(0);
+      setHanziBadge("");
       setViName("");
       setViSlug("");
       setViDescription("");
@@ -158,6 +161,7 @@ export function PostCategoryFormDialog({
       section,
       parentId: parentId === "root" ? null : parentId,
       displayOrder,
+      hanziBadge: hanziBadge.trim() || null,
       translations,
     };
 
@@ -235,8 +239,8 @@ export function PostCategoryFormDialog({
               </Select>
             </div>
 
-            {/* Thứ tự hiển thị */}
-            <div className="space-y-1 sm:col-span-2">
+            {/* Thứ tự hiển thị & Chữ Hán */}
+            <div className="space-y-1">
               <label className="text-xs font-medium text-foreground">Thứ tự hiển thị</label>
               <Input
                 type="number"
@@ -244,6 +248,18 @@ export function PostCategoryFormDialog({
                 onChange={(e) => setDisplayOrder(parseInt(e.target.value) || 0)}
                 className="h-8 text-xs w-32"
                 min={0}
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-foreground">Chữ Hán đại diện (Watermark)</label>
+              <Input
+                type="text"
+                maxLength={10}
+                placeholder="VD: 投, 债, 约, 诉"
+                value={hanziBadge}
+                onChange={(e) => setHanziBadge(e.target.value)}
+                className="h-8 text-sm font-hanzi font-bold text-vanich-red-deep w-36"
               />
             </div>
           </div>

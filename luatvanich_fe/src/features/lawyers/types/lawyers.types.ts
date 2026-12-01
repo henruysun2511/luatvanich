@@ -148,6 +148,18 @@ export interface PaginatedLawyersResponse {
   };
 }
 
+export interface PaginatedPublicLawyersResponse {
+  items: LawyerPublicItem[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNext: boolean;
+    hasPrev: boolean;
+  };
+}
+
 export interface LawyerQueryParams {
   page?: number;
   limit?: number;

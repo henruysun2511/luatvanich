@@ -1,73 +1,58 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
+import { usePublicBookLawyers } from "../../queries/useLawyersQuery";
+import type { LawyerPublicItem } from "../../types/lawyers.types";
 
 interface LawyersBookSectionProps {
   lang: string;
 }
 
-// Danh sách 24 luật sư từ template cổ trang
-const LAWYERS_DATA = [
-  { name: "Nguyễn Minh Hoàng", zh: "阮明皇", role: "Luật sư điều hành", langs: "VCE", focus: "Đầu tư, M&A" },
-  { name: "Trần Thu Hà", zh: "陈秋河", role: "Luật sư thành viên", langs: "VC", focus: "Hợp đồng song ngữ" },
-  { name: "Lê Quốc Bảo", zh: "黎国宝", role: "Luật sư thành viên", langs: "VE", focus: "Tranh tụng, trọng tài" },
-  { name: "Phạm Ngọc Lan", zh: "范玉兰", role: "Luật sư thành viên", langs: "VC", focus: "Thu hồi công nợ" },
-  { name: "Đỗ Hồng Ngọc", zh: "杜红玉", role: "Luật sư thành viên", langs: "VC", focus: "Sở hữu trí tuệ" },
-  { name: "Vũ Đức Anh", zh: "武德英", role: "Luật sư thành viên", langs: "VCE", focus: "M&A, thuế" },
-  { name: "Hoàng Thị Mai", zh: "黄氏梅", role: "Luật sư", langs: "VC", focus: "Thành lập doanh nghiệp" },
-  { name: "Phan Văn Khải", zh: "潘文凯", role: "Luật sư", langs: "VCE", focus: "Đầu tư nước ngoài" },
-  { name: "Bùi Thanh Tùng", zh: "裴青松", role: "Luật sư", langs: "VC", focus: "Cấp phép đầu tư" },
-  { name: "Đặng Khánh Linh", zh: "邓庆玲", role: "Luật sư", langs: "VE", focus: "Quản trị doanh nghiệp" },
-  { name: "Ngô Gia Huy", zh: "吴嘉辉", role: "Chuyên viên pháp lý", langs: "VC", focus: "Hồ sơ doanh nghiệp" },
-  { name: "Lý Thảo Vy", zh: "李草薇", role: "Chuyên viên pháp lý", langs: "VC", focus: "Chủ sở hữu hưởng lợi" },
-  { name: "Trương Minh Châu", zh: "张明珠", role: "Luật sư", langs: "VC", focus: "Soạn thảo hợp đồng" },
-  { name: "Đinh Quang Vinh", zh: "丁光荣", role: "Luật sư", langs: "VCE", focus: "Hợp đồng thương mại" },
-  { name: "Dương Bảo Ngọc", zh: "杨宝玉", role: "Luật sư", langs: "VC", focus: "Đối chiếu song ngữ" },
-  { name: "Mai Thu Trang", zh: "梅秋庄", role: "Luật sư", langs: "VC", focus: "Lao động, nhân sự" },
-  { name: "Hồ Đức Thịnh", zh: "胡德盛", role: "Chuyên viên pháp lý", langs: "VC", focus: "Giấy phép lao động" },
-  { name: "Lương Yến Nhi", zh: "梁燕儿", role: "Chuyên viên pháp lý", langs: "VC", focus: "Nội quy lao động" },
-  { name: "Cao Văn Hùng", zh: "高文雄", role: "Luật sư tranh tụng", langs: "VE", focus: "Tòa án, trọng tài" },
-  { name: "Võ Thị Hạnh", zh: "武氏幸", role: "Luật sư", langs: "VC", focus: "Thu hồi công nợ" },
-  { name: "Chu Minh Đạt", zh: "朱明达", role: "Luật sư", langs: "VC", focus: "Thi hành án" },
-  { name: "Tạ Phương Anh", zh: "谢芳英", role: "Luật sư", langs: "VCE", focus: "Tranh chấp thương mại" },
-  { name: "Lâm Quốc Việt", zh: "林国越", role: "Chuyên viên pháp lý", langs: "VC", focus: "Chứng cứ, vi bằng" },
-  { name: "Kiều Thanh Hà", zh: "乔清河", role: "Chuyên viên pháp lý", langs: "VC", focus: "Hồ sơ tố tụng" },
+const VOLUME_NUMERALS = [
+  "一", "二", "三", "四", "五", "六", "七", "八", "九", "十",
+  "十一", "十二", "十三", "十四", "十五"
+];
+const PAGE_NUMERALS = ["一", "二", "三", "四"];
+
+const LANG_MAP: Record<string, string> = {
+  vi: "VI",
+  "zh-CN": "中文",
+  zh: "中文",
+  en: "EN",
+  V: "VI",
+  C: "中文",
+  E: "EN",
+};
+
+const GROUP_OPTIONS = [
+  { value: "all", labelVi: "Tất cả đội ngũ", labelZh: "全部团队" },
+  { value: "core_leadership", labelVi: "Lãnh đạo nòng cốt", labelZh: "核心领导" },
+  { value: "chinese_team", labelVi: "Phía Trung Quốc", labelZh: "中方涉外团队" },
+  { value: "vietnamese_team", labelVi: "Phía Việt Nam", labelZh: "越方本土团队" },
+  { value: "external_affairs", labelVi: "Đối ngoại & Cố vấn", labelZh: "对外与顾问" },
 ];
 
-const GROUPS = [
-  { vi: "Ban điều hành", zh: "领导团队" },
-  { vi: "Đầu tư & Doanh nghiệp", zh: "投资企业" },
-  { vi: "Hợp đồng & Lao động", zh: "合同劳动" },
-  { vi: "Tranh tụng & Thu hồi nợ", zh: "诉讼债务" },
-];
-
-const NUMERALS = ["一", "二", "三", "四"];
-const LANG_MAP: Record<string, string> = { V: "VI", C: "中文", E: "EN" };
-const FEMALE_SET = new Set([1, 3, 4, 6, 9, 11, 12, 14, 15, 17, 19, 21, 23]);
-
-const slugify = (text: string) =>
-  text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-
-// Hàm vẽ ảnh minh họa chân dung cổ trang SVG
-function renderPortrait(i: number, name: string) {
-  const isFemale = FEMALE_SET.has(i);
+// Hàm vẽ ảnh minh họa chân dung SVG phong cách cổ điển khi ảnh thật chưa tải hoặc fallback
+function renderFallbackPortrait(i: number, name: string) {
+  const isFemale = i % 2 !== 0;
   const pick = (arr: string[], k: number) => arr[(i * k + (i >> 1)) % arr.length];
   const skin = pick(["#f0cfa8", "#e8bf94", "#f3d6b5", "#e2b68a"], 3);
   const neck = pick(["#dcb68c", "#d4a67a", "#e2c19a", "#cfa073"], 3);
   const hair = pick(["#1b1410", "#2a1a12", "#3a2a20", "#16161a"], 5);
-  const suit = pick(isFemale ? ["#2b3a6b", "#6a2f36", "#3b3b44", "#2e4a45"] : ["#1f2a55", "#2d2d35", "#3a2b2a", "#25403c"], 7);
+  const suit = pick(
+    isFemale
+      ? ["#2b3a6b", "#6a2f36", "#3b3b44", "#2e4a45"]
+      : ["#1f2a55", "#2d2d35", "#3a2b2a", "#25403c"],
+    7
+  );
   const bg = pick(["#d9c7a0", "#c8d3d6", "#dcc5b4", "#c9d4c0", "#d5cbe0"], 11);
   const tie = pick(["#b5362a", "#8b3422", "#1a2f86", "#7a6a2a"], 13);
   const glasses = i % 3 === 0;
 
-  const backHair = isFemale ? `<path d="M19 50C13 22 27 9 40 9s27 13 21 41l3 32H16z" fill="${hair}"/>` : "";
+  const backHair = isFemale
+    ? `<path d="M19 50C13 22 27 9 40 9s27 13 21 41l3 32H16z" fill="${hair}"/>`
+    : "";
   const topHair = isFemale
     ? `<path d="M24 45C20 22 31 15 41 15c12 0 19 8 15 30-1-13-8-19-18-19-7 3-11 9-14 19z" fill="${hair}"/>`
     : `<path d="M24 41C21 22 31 16 41 16c11 0 18 7 15 25-2-9-8-14-16-14s-13 5-16 14z" fill="${hair}"/>`;
@@ -118,19 +103,82 @@ function renderPortrait(i: number, name: string) {
 }
 
 export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
-  const isZh = lang === "zh-CN";
+  const isZh = lang === "zh-CN" || lang === "zh";
+  const apiLang = isZh ? "zh-CN" : "vi";
+
+  // Phân trang theo Quyển / Tập (mỗi quyển 24 luật sư = 4 trang x 6 luật sư)
+  const [selectedGroup, setSelectedGroup] = useState<string>("all");
+  const [volume, setVolume] = useState<number>(1);
 
   // Trạng thái lật trang: 0 = Bìa đóng, 1 = Mở trang 1-2, 2 = Mở trang 3-4, 3 = Trang cuối (跋)
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState<number>(0);
   const [scaleFactor, setScaleFactor] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Gọi API chuyên dụng cho Book Section
+  const { data: bookResponse, isLoading, isError } = usePublicBookLawyers({
+    lang: apiLang,
+    page: volume,
+    limit: 24,
+    teamGroup: selectedGroup !== "all" ? selectedGroup : undefined,
+  });
+
+  const lawyers = bookResponse?.items ?? [];
+  const pagination = bookResponse?.pagination;
+  const totalPages = pagination?.totalPages || 1;
+  const totalCount = pagination?.total || 0;
+
+  // Chia 24 luật sư của tập hiện tại vào 4 trang sách (mỗi trang tối đa 6 vị)
+  const bookPages = useMemo(() => {
+    const p1 = lawyers.slice(0, 6);
+    const p2 = lawyers.slice(6, 12);
+    const p3 = lawyers.slice(12, 18);
+    const p4 = lawyers.slice(18, 24);
+
+    const getGroupLabel = (isVi: boolean) => {
+      const g = GROUP_OPTIONS.find((opt) => opt.value === selectedGroup);
+      if (!g || g.value === "all") {
+        return isVi ? `Quyển ${volume}` : `第${VOLUME_NUMERALS[volume - 1] || volume}卷`;
+      }
+      return isVi ? `${g.labelVi} · Quyển ${volume}` : `${g.labelZh} · 第${VOLUME_NUMERALS[volume - 1] || volume}卷`;
+    };
+
+    return [
+      {
+        index: 0,
+        titleVi: `${getGroupLabel(true)} (Trang 1)`,
+        titleZh: `${getGroupLabel(false)}（第一页）`,
+        members: p1,
+      },
+      {
+        index: 1,
+        titleVi: `${getGroupLabel(true)} (Trang 2)`,
+        titleZh: `${getGroupLabel(false)}（第二页）`,
+        members: p2,
+      },
+      {
+        index: 2,
+        titleVi: `${getGroupLabel(true)} (Trang 3)`,
+        titleZh: `${getGroupLabel(false)}（第三页）`,
+        members: p3,
+      },
+      {
+        index: 3,
+        titleVi: `${getGroupLabel(true)} (Trang 4)`,
+        titleZh: `${getGroupLabel(false)}（第四页）`,
+        members: p4,
+      },
+    ];
+  }, [lawyers, volume, selectedGroup]);
 
   const BOOK_W = 600;
   const BOOK_H = 760;
   const TOTAL_LEAVES = 3;
 
+  const currentVolumeChar = VOLUME_NUMERALS[volume - 1] || `${volume}`;
+
   const TAB_LABELS = [
-    isZh ? "封面" : "Bìa sách",
+    isZh ? `封面（第${currentVolumeChar}卷）` : `Bìa sách (Quyển ${volume})`,
     isZh ? "第一 – 二页" : "Trang 一 – 二",
     isZh ? "第三 – 四页" : "Trang 三 – 四",
     isZh ? "结语" : "Lời cuối",
@@ -168,22 +216,66 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
     setCurrentStep(Math.max(0, Math.min(TOTAL_LEAVES, step)));
   };
 
+  const handleGroupChange = (groupVal: string) => {
+    setSelectedGroup(groupVal);
+    setVolume(1);
+    if (currentStep === 0) {
+      // Giữ nguyên ở bìa
+    } else {
+      setCurrentStep(1); // Mở trang 1-2 của quyển mới
+    }
+  };
+
+  const handleVolumeChange = (newVol: number) => {
+    if (newVol < 1 || newVol > totalPages) return;
+    setVolume(newVol);
+    if (currentStep === 0) {
+      // Giữ nguyên bìa
+    } else {
+      setCurrentStep(1); // Mở trang 1-2 của quyển mới
+    }
+  };
+
   // Render một thẻ luật sư trong vở cổ trang
-  const renderLawyerCard = (item: (typeof LAWYERS_DATA)[0], index: number) => {
-    const detailUrl = `/${lang}/lawyers/${slugify(item.name)}`;
+  const renderLawyerCard = (item: LawyerPublicItem, index: number) => {
+    const detailUrl = `/${lang}/lawyers/${item.slug}`;
+    const sealChar = isZh
+      ? item.fullName[0] || "万"
+      : item.latinName
+      ? item.latinName[0]
+      : item.fullName[0] || "万";
+
+    const focusText =
+      item.highlights && item.highlights.length > 0
+        ? item.highlights.slice(0, 2).join(" · ")
+        : item.primaryArea || item.bio || "";
+
+    const langs =
+      item.languages && item.languages.length > 0
+        ? item.languages
+        : ["vi", "zh-CN"];
 
     return (
       <Link
-        key={index}
+        key={item.id}
         href={detailUrl}
         className="flex gap-3 items-start p-3 border-b border-vanich-red-rust/35 odd:border-r hover:bg-vanich-red-warm/10 transition-colors cursor-pointer group"
       >
-        {/* Khung ảnh chân dung nghiêng cổ điển (.ph) */}
-        <div className="relative shrink-0 w-[96px] h-[122px] p-1 bg-[#fbf3dc] border-[1.5px] border-vanich-red-rust shadow-[2px_3px_6px_rgba(60,30,10,0.3)] group-hover:rotate-0 transition-transform">
-          {renderPortrait(index, item.name)}
+        {/* Khung ảnh chân dung cổ điển màu thật (.ph) */}
+        <div className="relative shrink-0 w-[96px] h-[122px] p-1 bg-[#fbf3dc] border-[1.5px] border-vanich-red-rust shadow-[2px_3px_6px_rgba(60,30,10,0.3)] group-hover:rotate-0 transition-transform overflow-hidden">
+          {item.avatarUrl ? (
+            <img
+              src={item.avatarUrl}
+              alt={item.fullName}
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            renderFallbackPortrait(index, item.fullName)
+          )}
           {/* Con dấu triện đỏ vuông góc dưới (.sl) */}
           <span className="absolute -right-2 -bottom-2 w-7 h-7 bg-vanich-red-warm text-vanich-gold-wash font-chinese font-bold text-sm leading-7 text-center -rotate-4 shadow-[0_0_0_1.5px_rgba(251,238,208,0.8),1px_2px_3px_rgba(0,0,0,0.3)]">
-            {item.zh[0]}
+            {sealChar}
           </span>
         </div>
 
@@ -191,21 +283,28 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
         <div className="flex-1 min-w-0 font-serif">
           <div className="mb-1 leading-tight">
             <b className="block font-bold text-[15px] text-vanich-ink-brown group-hover:text-vanich-red-warm transition-colors truncate">
-              {item.name}
+              {item.fullName}
             </b>
-            <i className="font-chinese font-semibold text-xs text-vanich-red-rust tracking-wider not-italic">
-              {item.zh}
-            </i>
+            {item.latinName && item.latinName !== item.fullName && (
+              <i className="font-chinese font-semibold text-xs text-vanich-red-rust tracking-wider not-italic">
+                {item.latinName}
+              </i>
+            )}
           </div>
-          <p className="m-0 mb-1 text-xs font-semibold text-vanich-ink-brown leading-normal">{item.role}</p>
-          <div className="text-xs text-[#6b4a30] italic leading-tight line-clamp-2">{item.focus}</div>
+          <p className="m-0 mb-1 text-xs font-semibold text-vanich-ink-brown leading-normal truncate">
+            {item.title}
+            {item.academicTitle ? ` · ${item.academicTitle}` : ""}
+          </p>
+          <div className="text-xs text-[#6b4a30] italic leading-tight line-clamp-2">
+            {focusText}
+          </div>
           <div className="flex gap-1 mt-2">
-            {[...item.langs].map((c, i) => (
+            {langs.map((c, i) => (
               <span
                 key={i}
                 className="border border-vanich-red-warm text-vanich-red-warm font-semibold text-[9px] px-1.5 py-0.2 tracking-wider"
               >
-                {LANG_MAP[c]}
+                {LANG_MAP[c] || c.toUpperCase()}
               </span>
             ))}
           </div>
@@ -215,9 +314,18 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
   };
 
   // Render một trang sách (.pg)
-  const renderBookPage = (groupIndex: number, pageNum: number, isRightPage: boolean) => {
-    const group = GROUPS[groupIndex];
-    const lawyers = LAWYERS_DATA.slice(groupIndex * 6, groupIndex * 6 + 6);
+  const renderBookPage = (pageIdx: number, pageNum: number, isRightPage: boolean) => {
+    const pageData = bookPages[pageIdx];
+    if (!pageData) return null;
+
+    const title = isZh ? pageData.titleZh : pageData.titleVi;
+    const subTitle = isZh ? pageData.titleVi : pageData.titleZh;
+
+    const startIndex = (volume - 1) * 24 + pageIdx * 6 + 1;
+    const endIndex = Math.min(
+      startIndex + pageData.members.length - 1,
+      totalCount
+    );
 
     return (
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#f8e9c2,#f3e2b4_55%,#edd5a0)] p-6 select-none overflow-hidden font-serif">
@@ -228,20 +336,65 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
 
         {/* Header trang (.hd2) */}
         <div className="flex justify-between items-baseline border-b-2 border-vanich-red-rust mx-2 pt-2 pb-1.5 mb-2">
-          <b className="font-bold text-lg text-vanich-ink-brown">{group.vi}</b>
-          <i className="font-chinese font-bold text-lg text-vanich-red-warm tracking-[4px] not-italic">
-            {group.zh}
+          <div className="flex items-baseline gap-2 truncate max-w-[340px]">
+            <b className="font-bold text-lg text-vanich-ink-brown truncate">
+              {title}
+            </b>
+            {totalCount > 0 && pageData.members.length > 0 && (
+              <span className="text-[11px] font-semibold text-vanich-red-rust">
+                [{startIndex}–{endIndex}/{totalCount}]
+              </span>
+            )}
+          </div>
+          <i className="font-chinese font-bold text-base text-vanich-red-warm tracking-[2px] not-italic truncate max-w-[180px]">
+            {subTitle}
           </i>
         </div>
 
-        {/* Lưới 6 luật sư (2 cột x 3 hàng) */}
+        {/* Lưới luật sư */}
         <div className="grid grid-cols-2 grid-rows-3 mx-2 h-[calc(100%-110px)]">
-          {lawyers.map((item, idx) => renderLawyerCard(item, groupIndex * 6 + idx))}
+          {pageData.members.map((item, idx) =>
+            renderLawyerCard(item, (volume - 1) * 24 + pageIdx * 6 + idx)
+          )}
+
+          {/* Nếu trang có ít hơn 6 thành viên -> Render khung triện phong cách cổ điển lấp đầy cân đối */}
+          {pageData.members.length < 6 && (
+            <div
+              className={`${
+                pageData.members.length === 0
+                  ? "col-span-2 row-span-3"
+                  : pageData.members.length <= 2
+                  ? "col-span-2 row-span-2"
+                  : pageData.members.length <= 4
+                  ? "col-span-2 row-span-1"
+                  : "col-span-1 row-span-1"
+              } m-1 p-4 border border-dashed border-vanich-red-rust/50 bg-[#faeed0]/70 flex items-center justify-center gap-4`}
+            >
+              <div className="shrink-0 w-12 h-12 border-2 border-vanich-red-warm text-vanich-red-warm grid grid-cols-2 font-chinese font-bold text-xs leading-none text-center p-1 items-center -rotate-2 select-none shadow-sm">
+                <span>万</span>
+                <span>益</span>
+                <span>律</span>
+                <span>所</span>
+              </div>
+              <div className="text-xs text-vanich-ink-brown leading-relaxed max-w-[280px]">
+                <b className="block text-vanich-red-warm font-bold text-xs sm:text-sm mb-0.5">
+                  {isZh
+                    ? "中越双向赋能 · 权威涉外法务"
+                    : "Đầu mối pháp lý & Cố vấn cấp cao Việt – Trung"}
+                </b>
+                <span className="text-[11.5px] text-[#5a3a22]">
+                  {isZh
+                    ? "熟练运用双语直接办案，竭诚为跨境企业与投资者提供务实合规的法律方案。"
+                    : "Làm việc trực tiếp bằng song ngữ Việt – Trung. Cam kết đồng hành cùng doanh nghiệp và nhà đầu tư."}
+                </span>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Số trang Hán tự ở chân trang (.pn) */}
         <div className="absolute bottom-5 left-0 right-0 text-center font-chinese font-semibold text-sm tracking-[3px] text-vanich-red-rust">
-          — {NUMERALS[pageNum]} —
+          — {PAGE_NUMERALS[pageNum]} —
         </div>
 
         {/* Góc gấp lật trang (.corner) */}
@@ -271,24 +424,38 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
       </div>
 
       <div className="flex flex-col items-center text-center px-6 pt-6">
-        <div className="font-chinese text-8xl text-vanich-red-warm mt-6 select-none leading-none">跋</div>
-        <p className="font-bold text-lg text-vanich-ink-brown mt-2 mb-2 font-serif">Lời cuối</p>
+        <div className="font-chinese text-8xl text-vanich-red-warm mt-6 select-none leading-none">
+          跋
+        </div>
+        <p className="font-bold text-lg text-vanich-ink-brown mt-2 mb-2 font-serif">
+          {isZh ? "万益律所结语" : "Lời cuối"}
+        </p>
         <p className="text-[14.5px] text-[#5a3a22] max-w-[420px] leading-relaxed mb-4">
-          Mỗi luật sư trong cuốn danh bạ này đều làm việc trực tiếp bằng tiếng Việt, tiếng Trung hoặc cả hai. Hãy chọn người phù hợp nhất với vụ việc của bạn.
+          {isZh
+            ? "名录中每一位律师均熟练运用中文、越南语或中越英三语直接办案，竭诚为跨境企业与投资者提供务实合规的法律方案。"
+            : "Mỗi luật sư trong cuốn danh bạ này đều làm việc trực tiếp bằng tiếng Việt, tiếng Trung hoặc song ngữ. Hãy chọn người phù hợp nhất với vụ việc của bạn."}
         </p>
 
         <dl className="text-left text-sm max-w-[380px] w-full border-t border-vanich-red-rust/30 pt-3 space-y-2 text-vanich-ink-brown">
           <div>
-            <dt className="font-bold text-xs uppercase tracking-wider text-vanich-red-rust">Điện thoại hotline</dt>
-            <dd className="font-semibold text-base mt-0.5">0900 123 456</dd>
+            <dt className="font-bold text-xs uppercase tracking-wider text-vanich-red-rust">
+              {isZh ? "热线电话" : "Điện thoại hotline"}
+            </dt>
+            <dd className="font-semibold text-base mt-0.5">033 887 5783 · 037 504 2370</dd>
           </div>
           <div>
-            <dt className="font-bold text-xs uppercase tracking-wider text-vanich-red-rust">Thư điện tử</dt>
-            <dd className="font-semibold text-base mt-0.5">lienhe@vanichlaw.vn</dd>
+            <dt className="font-bold text-xs uppercase tracking-wider text-vanich-red-rust">
+              {isZh ? "电子邮箱" : "Thư điện tử"}
+            </dt>
+            <dd className="font-semibold text-base mt-0.5">vanichglobal@gmail.com</dd>
           </div>
           <div>
-            <dt className="font-bold text-xs uppercase tracking-wider text-vanich-red-rust">Trụ sở chính</dt>
-            <dd className="font-semibold text-sm mt-0.5">Tầng 12, Tòa nhà Landmark, Quận 1, TP. Hồ Chí Minh</dd>
+            <dt className="font-bold text-xs uppercase tracking-wider text-vanich-red-rust">
+              {isZh ? "河内总部地址" : "Trụ sở Hà Nội"}
+            </dt>
+            <dd className="font-semibold text-sm mt-0.5">
+              Số 17 đường số 23, KĐT Thành phố Giao Lưu, phường Đông Ngạc, Hà Nội
+            </dd>
           </div>
         </dl>
 
@@ -300,7 +467,9 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
           <span>所</span>
         </div>
 
-        <p className="text-[11px] text-[#5a3a22]/70 mt-4">© 2026 Luật Vạn Ích · 万益律师事务所</p>
+        <p className="text-[11px] text-[#5a3a22]/70 mt-4">
+          © 2026 Luật Vạn Ích · 广西万益（河内）律师事务所
+        </p>
       </div>
 
       <div className="absolute bottom-5 left-0 right-0 text-center font-chinese font-semibold text-sm tracking-[3px] text-vanich-red-rust">
@@ -318,20 +487,94 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
     </div>
   );
 
+  if (isError) return null;
+
   return (
-    <section className="relative py-16 lg:py-24 bg-[repeating-linear-gradient(90deg,#c9ab80_0_7px,#bf9f72_7px_9px),#c4a477] overflow-hidden border-t-4 border-t-vanich-red-rust shadow-inner">
+    <section className="relative py-14 lg:py-20 bg-[repeating-linear-gradient(90deg,#c9ab80_0_7px,#bf9f72_7px_9px),#c4a477] overflow-hidden border-t-4 border-t-vanich-red-rust shadow-inner">
       {/* Tiêu đề mục cuốn vở cổ trang */}
-      <div className="text-center px-4 mb-4">
-        <h2 className="font-serif font-bold text-3xl sm:text-4xl text-vanich-ink-brown tracking-[2px] mb-2 uppercase">
-          {isZh ? "万益律师团队" : "Đội ngũ luật sư"}
+      <div className="text-center px-4 mb-3">
+        <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-vanich-ink-brown tracking-[2px] mb-2 uppercase">
+          {isZh ? "万益涉外律师团队名录" : "Danh mục Đội ngũ luật sư"}
         </h2>
         <span className="font-serif font-semibold text-xs tracking-[3px] uppercase text-[#5a3a22]">
-          {isZh ? "涉外法律专家 · 万益律所" : "Chuyên gia pháp lý & Cố vấn cấp cao · Luật Vạn Ích"}
+          {isZh
+            ? "涉外法律专家 · 中越双向赋能 · 万益律所"
+            : "Chuyên gia pháp lý & Cố vấn cấp cao · Luật Vạn Ích"}
         </span>
       </div>
 
-      {/* Khung chứa cuốn sách cổ 3D */}
-      <div className="flex flex-col items-center justify-center relative w-full px-4">
+      {/* Bộ lọc phân loại theo nhóm đội ngũ */}
+      <div className="flex flex-wrap justify-center gap-2 mb-4 px-4 font-serif">
+        {GROUP_OPTIONS.map((grp) => {
+          const isSelected = selectedGroup === grp.value;
+          return (
+            <button
+              key={grp.value}
+              type="button"
+              onClick={() => handleGroupChange(grp.value)}
+              className={`px-3 py-1.5 text-xs sm:text-sm tracking-wide transition-all border shadow-sm ${
+                isSelected
+                  ? "bg-vanich-red-warm text-vanich-gold-wash border-vanich-red-rust font-bold scale-105"
+                  : "bg-[#fbf3dc]/90 text-vanich-ink-brown border-vanich-red-rust/50 hover:bg-vanich-gold-warm"
+              }`}
+            >
+              {isZh ? grp.labelZh : grp.labelVi}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Thanh chuyển Quyển / Tập (Volume Switcher) */}
+      <div className="flex items-center justify-center gap-2 mb-4 px-4 flex-wrap font-serif">
+        <button
+          type="button"
+          disabled={volume <= 1 || isLoading}
+          onClick={() => handleVolumeChange(volume - 1)}
+          className="bg-vanich-gold-warm border-[1.5px] border-vanich-red-rust text-vanich-ink-brown font-semibold text-xs sm:text-sm px-3 py-1 hover:bg-vanich-red-rust hover:text-vanich-gold-wash disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        >
+          ⟪ {isZh ? "上一卷" : "Quyển trước"}
+        </button>
+
+        <div className="flex items-center gap-1 overflow-x-auto max-w-full px-1 py-0.5">
+          {Array.from({ length: totalPages }, (_, idx) => {
+            const volNum = idx + 1;
+            const isCurrent = volNum === volume;
+            const char = VOLUME_NUMERALS[idx] || `${volNum}`;
+            return (
+              <button
+                key={volNum}
+                type="button"
+                onClick={() => handleVolumeChange(volNum)}
+                className={`min-w-[32px] h-[30px] px-2 text-xs font-chinese font-bold border transition-colors ${
+                  isCurrent
+                    ? "bg-vanich-red-rust text-vanich-gold-wash border-vanich-red-rust"
+                    : "bg-[#fbf3dc]/80 text-vanich-ink-brown border-vanich-red-rust/40 hover:bg-vanich-gold-warm"
+                }`}
+              >
+                {isZh ? `第${char}卷` : `Q.${char}`}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          disabled={volume >= totalPages || isLoading}
+          onClick={() => handleVolumeChange(volume + 1)}
+          className="bg-vanich-gold-warm border-[1.5px] border-vanich-red-rust text-vanich-ink-brown font-semibold text-xs sm:text-sm px-3 py-1 hover:bg-vanich-red-rust hover:text-vanich-gold-wash disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        >
+          {isZh ? "下一卷" : "Quyển sau"} ⟫
+        </button>
+
+        {totalCount > 0 && (
+          <span className="text-xs font-semibold text-[#5a3a22] ml-2">
+            ({totalCount} {isZh ? "位律师" : "luật sư"})
+          </span>
+        )}
+      </div>
+
+      {/* Khung chứa cuốn sách cổ 3D (Desktop & Tablet) */}
+      <div className="hidden lg:flex flex-col items-center justify-center relative w-full px-4">
         {/* Vùng fit scale */}
         <div
           ref={containerRef}
@@ -339,7 +582,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
             width: `${BOOK_W * 2 * scaleFactor}px`,
             height: `${BOOK_H * scaleFactor}px`,
           }}
-          className="relative my-4"
+          className="relative my-2"
         >
           {/* Tọa độ perspective scale */}
           <div
@@ -369,8 +612,6 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
               }}
               className="absolute inset-0"
             >
-
-
               {/* TỜ 0: Bìa trước (Front Cover) & Trang 1 (Trang 一) */}
               <div
                 style={{
@@ -394,7 +635,11 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
                   className="absolute inset-0 rounded-r bg-[linear-gradient(135deg,#1a2f86,#12236a)] shadow-[6px_8px_24px_rgba(30,15,0,0.4)] cursor-pointer select-none overflow-hidden"
                 >
                   {/* Đường chỉ khâu sách cổ điển (.st) */}
-                  <svg className="absolute left-0 top-0 w-[70px] h-full pointer-events-none drop-shadow-[1px_1.5px_0_rgba(0,0,0,0.35)]" viewBox="0 0 70 760" preserveAspectRatio="none">
+                  <svg
+                    className="absolute left-0 top-0 w-[70px] h-full pointer-events-none drop-shadow-[1px_1.5px_0_rgba(0,0,0,0.35)]"
+                    viewBox="0 0 70 760"
+                    preserveAspectRatio="none"
+                  >
                     <g stroke="#f2f2ea" strokeWidth="3.4" fill="none" strokeLinecap="round">
                       <path d="M44 40V720" />
                       <path d="M0 40H44M0 170H44M0 370H44M0 530H44M0 720H44" />
@@ -412,24 +657,29 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
                         <span>名</span>
                         <span>录</span>
                       </div>
-                      <span className="w-14 border-2 border-vanich-red-warm text-vanich-red-warm grid grid-cols-2 font-chinese font-bold text-base leading-tight text-center p-1 -rotate-2">
-                        <span>万</span>
-                        <span>益</span>
-                        <span>律</span>
-                        <span>所</span>
-                      </span>
+                      <div className="flex flex-col items-center gap-2">
+                        <span className="font-chinese font-bold text-lg text-vanich-red-warm tracking-widest">
+                          第{currentVolumeChar}卷
+                        </span>
+                        <span className="w-14 border-2 border-vanich-red-warm text-vanich-red-warm grid grid-cols-2 font-chinese font-bold text-base leading-tight text-center p-1 -rotate-2">
+                          <span>万</span>
+                          <span>益</span>
+                          <span>律</span>
+                          <span>所</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
 
                   <span className="absolute left-0 right-0 bottom-8 text-center text-vanich-gold-warm/80 font-serif font-semibold text-xs tracking-[4px] uppercase">
-                    Luật Vạn Ích
+                    Luật Vạn Ích · Quyển {volume}
                   </span>
                   <span className="absolute right-6 top-6 text-vanich-gold-warm/80 font-serif font-semibold text-[11px] tracking-widest uppercase animate-pulse">
-                    {isZh ? "轻触翻开名录" : "Chạm để mở"}
+                    {isZh ? "轻触翻开名录" : "Chạm để mở danh mục"}
                   </span>
                 </div>
 
-                {/* Mặt sau Tờ 0: Trang 1 (Trang 一: Ban điều hành) */}
+                {/* Mặt sau Tờ 0: Trang 1 (Trang 一) */}
                 <div
                   style={{
                     transform: "rotateY(180deg)",
@@ -455,7 +705,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
                 }}
                 className="absolute left-1/2 top-0"
               >
-                {/* Mặt trước Tờ 1: Trang 2 (Trang 二: Đầu tư & Doanh nghiệp) */}
+                {/* Mặt trước Tờ 1: Trang 2 (Trang 二) */}
                 <div
                   style={{
                     backfaceVisibility: "hidden",
@@ -466,7 +716,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
                   {renderBookPage(1, 1, true)}
                 </div>
 
-                {/* Mặt sau Tờ 1: Trang 3 (Trang 三: Hợp đồng & Lao động) */}
+                {/* Mặt sau Tờ 1: Trang 3 (Trang 三) */}
                 <div
                   style={{
                     transform: "rotateY(180deg)",
@@ -492,7 +742,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
                 }}
                 className="absolute left-1/2 top-0"
               >
-                {/* Mặt trước Tờ 2: Trang 4 (Trang 四: Tranh tụng & Thu hồi nợ) */}
+                {/* Mặt trước Tờ 2: Trang 4 (Trang 四) */}
                 <div
                   style={{
                     backfaceVisibility: "hidden",
@@ -520,7 +770,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
         </div>
 
         {/* Thanh nút điều khiển lật trang (.ctl) */}
-        <div className="flex gap-3 items-center justify-center flex-wrap mt-8 font-serif">
+        <div className="flex gap-3 items-center justify-center flex-wrap mt-6 font-serif">
           <button
             type="button"
             disabled={currentStep === 0}
@@ -537,7 +787,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
           >
             &larr; {isZh ? "上一页" : "Trang trước"}
           </button>
-          <span className="min-w-[130px] text-center font-bold text-sm text-vanich-ink-brown px-2">
+          <span className="min-w-[150px] text-center font-bold text-sm text-vanich-ink-brown px-2">
             {TAB_LABELS[currentStep]}
           </span>
           <button
@@ -559,7 +809,7 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
               onClick={() => goToStep(idx)}
               className={`border-b-2 font-semibold text-xs sm:text-[13px] px-3 py-1 cursor-pointer transition-colors ${
                 currentStep === idx
-                  ? "border-vanich-red-warm text-vanich-red-warm"
+                  ? "border-vanich-red-warm text-vanich-red-warm font-bold"
                   : "border-transparent text-[#4a2e18] hover:text-vanich-red-warm"
               }`}
             >
@@ -567,56 +817,90 @@ export function LawyersBookSection({ lang }: LawyersBookSectionProps) {
             </button>
           ))}
         </div>
-
-
       </div>
 
-      {/* Giao diện sổ phẳng cổ trang cho màn hình điện thoại (Mobile Responsive) */}
-      <div className="block lg:hidden max-w-lg mx-auto px-4 mt-8 font-serif">
-        <div className="text-center mb-6">
+      {/* Giao diện sổ phẳng cổ trang cho màn hình điện thoại & máy tính bảng (Mobile / Tablet Responsive) */}
+      <div className="block lg:hidden max-w-lg mx-auto px-4 mt-6 font-serif">
+        <div className="text-center mb-4">
           <span className="inline-block bg-vanich-red-rust text-vanich-gold-wash font-chinese text-xs tracking-widest px-3 py-1">
-            名录卷轴 · 24位涉外律师
+            {isZh
+              ? `万益律师团队名录 · 第${currentVolumeChar}卷（${lawyers.length}位）`
+              : `Danh mục Đội ngũ · Quyển ${volume} (${lawyers.length} luật sư)`}
           </span>
         </div>
 
-        <div className="space-y-8">
-          {GROUPS.map((grp, gIdx) => (
-            <div key={gIdx} className="bg-[#fbf3dc] border-2 border-vanich-red-rust p-4 shadow-md">
-              <div className="flex justify-between items-baseline border-b-2 border-vanich-red-rust pb-2 mb-3">
-                <b className="font-bold text-lg text-vanich-ink-brown">{grp.vi}</b>
-                <i className="font-chinese font-bold text-base text-vanich-red-warm tracking-wider not-italic">
-                  {grp.zh}
-                </i>
-              </div>
+        <div className="space-y-6">
+          {bookPages
+            .filter((p) => p.members.length > 0)
+            .map((page, pIdx) => (
+              <div
+                key={pIdx}
+                className="bg-[#fbf3dc] border-2 border-vanich-red-rust p-4 shadow-md"
+              >
+                <div className="flex justify-between items-baseline border-b-2 border-vanich-red-rust pb-2 mb-3">
+                  <b className="font-bold text-base text-vanich-ink-brown">
+                    {isZh ? page.titleZh : page.titleVi}
+                  </b>
+                  <i className="font-chinese font-bold text-sm text-vanich-red-warm tracking-wider not-italic">
+                    {isZh ? page.titleVi : page.titleZh}
+                  </i>
+                </div>
 
-              <div className="divide-y divide-vanich-red-rust/30">
-                {LAWYERS_DATA.slice(gIdx * 6, gIdx * 6 + 6).map((item, idx) => {
-                  const realIdx = gIdx * 6 + idx;
-                  return (
-                    <Link
-                      key={realIdx}
-                      href={`/${lang}/lawyers/${slugify(item.name)}`}
-                      className="flex gap-3 items-center py-3 group"
-                    >
-                      <div className="w-16 h-20 shrink-0 border border-vanich-red-rust p-0.5 bg-white shadow-sm relative">
-                        {renderPortrait(realIdx, item.name)}
-                        <span className="absolute -right-1 -bottom-1 w-5 h-5 bg-vanich-red-warm text-vanich-gold-wash font-chinese text-[11px] leading-5 text-center">
-                          {item.zh[0]}
-                        </span>
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <b className="block text-sm text-vanich-ink-brown group-hover:text-vanich-red-warm transition-colors truncate">
-                          {item.name} <span className="font-chinese text-xs text-vanich-red-rust ml-1">{item.zh}</span>
-                        </b>
-                        <p className="text-xs text-[#5a3a22] m-0 mb-1">{item.role}</p>
-                        <p className="text-[11px] text-[#7a4e2f] italic line-clamp-1 m-0">{item.focus}</p>
-                      </div>
-                    </Link>
-                  );
-                })}
+                <div className="divide-y divide-vanich-red-rust/30">
+                  {page.members.map((item, idx) => {
+                    return (
+                      <Link
+                        key={item.id}
+                        href={`/${lang}/lawyers/${item.slug}`}
+                        className="flex gap-3 items-center py-3 group"
+                      >
+                        <div className="w-16 h-20 shrink-0 border border-vanich-red-rust p-0.5 bg-white shadow-sm relative overflow-hidden">
+                          {item.avatarUrl ? (
+                            <img
+                              src={item.avatarUrl}
+                              alt={item.fullName}
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                            />
+                          ) : (
+                            renderFallbackPortrait(
+                              (volume - 1) * 24 + pIdx * 6 + idx,
+                              item.fullName
+                            )
+                          )}
+                          <span className="absolute -right-1 -bottom-1 w-5 h-5 bg-vanich-red-warm text-vanich-gold-wash font-chinese text-[11px] leading-5 text-center">
+                            {isZh
+                              ? item.fullName[0] || "万"
+                              : item.latinName
+                              ? item.latinName[0]
+                              : item.fullName[0] || "万"}
+                          </span>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <b className="block text-sm text-vanich-ink-brown group-hover:text-vanich-red-warm transition-colors truncate">
+                            {item.fullName}{" "}
+                            {item.latinName && item.latinName !== item.fullName && (
+                              <span className="font-chinese text-xs text-vanich-red-rust ml-1">
+                                {item.latinName}
+                              </span>
+                            )}
+                          </b>
+                          <p className="text-xs text-[#5a3a22] m-0 mb-1 truncate">
+                            {item.title}
+                            {item.academicTitle ? ` · ${item.academicTitle}` : ""}
+                          </p>
+                          <p className="text-[11px] text-[#7a4e2f] italic line-clamp-1 m-0">
+                            {item.highlights && item.highlights.length > 0
+                              ? item.highlights.slice(0, 2).join(" · ")
+                              : item.primaryArea || item.bio || ""}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
       </div>
     </section>

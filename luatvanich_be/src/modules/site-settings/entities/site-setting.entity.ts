@@ -1,30 +1,25 @@
-import {
-  Entity,
-  PrimaryColumn,
-  Column,
-  UpdateDateColumn,
-} from 'typeorm';
-import { ApiProperty } from '@nestjs/swagger';
+import { Column, Entity, Index } from 'typeorm';
+import { BaseEntity } from '../../../common/entities/base.entity';
 
+/**
+ * Bảng `site_settings` — Lưu trữ toàn bộ cấu hình giao diện và nội dung website dưới dạng JSONB.
+ */
 @Entity('site_settings')
-export class SiteSetting {
-  @ApiProperty({ description: 'Mã định danh cấu hình (duy nhất)' })
-  @PrimaryColumn({ length: 100 })
-  key: string;
+export class SiteSetting extends BaseEntity {
+  /** Mã định danh duy nhất của khối cấu hình (VD: site_info, home_hero, about_mission) */
+  @Column({ length: 100, unique: true, name: 'setting_key' })
+  settingKey: string;
 
-  @ApiProperty({ description: 'Giá trị cấu hình (Text hoặc JSON String)' })
-  @Column({ type: 'text', nullable: true })
-  value: string;
+  /** Phân nhóm cấu hình (site, layout, home, about) */
+  @Column({ length: 50, name: 'setting_group' })
+  @Index('idx_site_settings_group')
+  settingGroup: string;
 
-  @ApiProperty({ description: 'Phân nhóm cấu hình (contact, social, stats, seo, branding)' })
-  @Column({ length: 50, default: 'general' })
-  group: string;
+  /** Dữ liệu JSONB của khối cấu hình */
+  @Column({ type: 'jsonb' })
+  value: Record<string, any>;
 
-  @ApiProperty({ description: 'Cho phép công khai phía frontend hay không' })
-  @Column({ type: 'boolean', default: true, name: 'is_public' })
-  isPublic: boolean;
-
-  @ApiProperty({ description: 'Thời điểm cập nhật gần nhất' })
-  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz' })
-  updatedAt: Date;
+  /** Mô tả ngắn gọn mục đích của khối cấu hình */
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  description?: string | null;
 }

@@ -1,38 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
-import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { NETWORK_SECTION, type RegionKey } from "@/constants";
-
-const HUBS = NETWORK_SECTION.hubs;
-const REGIONS = NETWORK_SECTION.regions;
-const SPINE = NETWORK_SECTION.spine;
+import { type RegionKey } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 const SERIF = { fontFamily: "'Cormorant Garamond', Georgia, serif" } as const;
 const HANZI = { fontFamily: "'Noto Serif SC', serif" } as const;
 
-/** Tọa độ điểm thứ i (0..12) trên đường cong chữ S, hệ tọa độ viewBox 300x520 */
-const N = SPINE.length - 1;
 const px = (t: number) => 150 + 55 * Math.sin(t * 2 * Math.PI);
 const py = (t: number) => 34 + 452 * t;
-const point = (i: number) => ({ x: px(i / N), y: py(i / N) });
+const point = (i: number, n: number) => ({ x: px(i / n), y: py(i / n) });
 
 /** Chuỗi path "M x,y L x,y ..." lấy mẫu đường cong từ chỉ số a đến b */
-function curve(a: number, b: number, steps = 48) {
+function curve(a: number, b: number, n: number, steps = 48) {
   const out: string[] = [];
   for (let k = 0; k <= steps; k++) {
-    const t = (a + ((b - a) * k) / steps) / N;
+    const t = (a + ((b - a) * k) / steps) / n;
     out.push(`${px(t).toFixed(1)},${py(t).toFixed(1)}`);
   }
   return "M" + out.join(" L");
 }
-
-const RANGE: Record<RegionKey, [number, number]> = {
-  bac: [0, 5],
-  trung: [6, 8],
-  nam: [9, 12],
-};
 
 /* ------------------------------------------------------------------ */
 /* Thành phần                                                          */
@@ -41,10 +29,25 @@ const RANGE: Record<RegionKey, [number, number]> = {
 export function CatalogueNetworkSection() {
   const [region, setRegion] = useState<RegionKey>("bac");
   const [hot, setHot] = useState<string | null>(null);
+  const { isZh } = useSiteLang();
+  const NETWORK_SECTION = useSiteSetting("home_network");
+  const HUBS = NETWORK_SECTION.hubs || [];
+  const REGIONS = NETWORK_SECTION.regions || [];
+  const SPINE = NETWORK_SECTION.spine || [];
+  const N = Math.max(SPINE.length - 1, 1);
+
+  const getRegionRange = (rKey: RegionKey): [number, number] => {
+    const indices = SPINE.map((s, idx) => (s.region === rKey ? idx : -1)).filter((idx) => idx !== -1);
+    if (indices.length === 0) return [0, 0];
+    return [indices[0], indices[indices.length - 1]];
+  };
+
+  const RANGE: Record<RegionKey, [number, number]> = {
+    bac: getRegionRange("bac"),
+    trung: getRegionRange("trung"),
+    nam: getRegionRange("nam"),
+  };
   const [range0, range1] = RANGE[region];
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
 
   return (
     <section id="mangluoi" className="relative overflow-hidden bg-vanich-paper py-20 lg:py-28">
@@ -191,9 +194,9 @@ export function CatalogueNetworkSection() {
                 </defs>
                 <rect width="300" height="520" fill="url(#netDots)" opacity="0.7" />
 
-                <path d={curve(0, N, 120)} fill="none" stroke="#c29a45" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="3 5" />
+                <path d={curve(0, N, N, 120)} fill="none" stroke="#c29a45" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="3 5" />
                 <path
-                  d={curve(range0, range1, 60)}
+                  d={curve(range0, range1, N, 60)}
                   fill="none"
                   stroke="#f0d28a"
                   strokeWidth="4"
@@ -204,7 +207,7 @@ export function CatalogueNetworkSection() {
                 />
 
                 {SPINE.map((s, i) => {
-                  const p = point(i);
+                  const p = point(i, N);
                   const onRegion = s.region === region;
                   const isHot = hot === s.name || hot === s.nameZh;
                   const right = p.x >= 150;

@@ -3,15 +3,6 @@ export interface BilingualText {
   zh: string;
 }
 
-export interface OfficeContactInfo {
-  id: "hanoi" | "sungta" | "namninh";
-  title: BilingualText;
-  address: BilingualText;
-  phones?: { label: string; href: string }[];
-  email?: string;
-  fanpage?: string;
-}
-
 export const SITE_INFO = {
   brand: {
     sealChar: "W",
@@ -83,50 +74,10 @@ export const SITE_INFO = {
       phone: "+86 137 6865 5101",
       phoneHref: "tel:+8613768655101",
       wechat: "Lc1376865101",
+      wechatQr: "/images/contact/qr-lingchen.jpg",
       email: "lingchen@wanyimail.com",
     },
   },
-  offices: [
-    {
-      id: "hanoi",
-      title: {
-        vi: "Văn phòng Hà Nội (Chi nhánh VN)",
-        zh: "河内办公室（越南分支机构）",
-      },
-      address: {
-        vi: "Số 17 đường số 23, KĐT Thành phố Giao Lưu, phường Đông Ngạc, Hà Nội",
-        zh: "越南河内市 Đông Ngạc 坊，交流城都市区23号路17号",
-      },
-      phones: [
-        { label: "033 8875783", href: "tel:0338875783" },
-        { label: "0375042370", href: "tel:0375042370" },
-      ],
-      email: "vanichglobal@gmail.com",
-      fanpage: "Văn phòng Luật Vạn Ích Hà Nội",
-    },
-    {
-      id: "sungta",
-      title: {
-        vi: "Chi nhánh Sùng Tả (Cửa khẩu TQ)",
-        zh: "崇左分所（边境口岸前沿）",
-      },
-      address: {
-        vi: "Khu hợp tác kinh tế biên giới Hữu Nghị Quan, TP. Bằng Tường / Sùng Tả",
-        zh: "广西崇左市友谊关口岸联检大楼 / 凭祥综合保税区",
-      },
-    },
-    {
-      id: "namninh",
-      title: {
-        vi: "Tổng sở Nam Ninh (Trung Quốc)",
-        zh: "广西南宁总所（中国总部）",
-      },
-      address: {
-        vi: "Tầng 27, Tòa nhà Cửu Châu Quốc Tế, số 9 đường Trung Tân, TP. Nam Ninh",
-        zh: "南宁市青秀区中新路9号九洲国际大厦27层",
-      },
-    },
-  ] as OfficeContactInfo[],
   images: {
     logoFull: "/images/brand/logo-wanyi-full.png",
     officeMain: "/images/office/catalogue_p1_xref49_1448x1086.jpeg",

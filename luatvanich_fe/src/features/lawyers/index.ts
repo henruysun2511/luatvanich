@@ -10,4 +10,6 @@ export * from "./components/public/LawyersHeroSection";
 export * from "./components/public/LawyersBookSection";
 export * from "./components/public/LawyersFeaturedSection";
 export * from "./components/public/LawyersDirectorySection";
+export * from "./components/public/LawyersCtaSection";
 export * from "./components/public/LawyerDetailView";
+export * from "./components/public/LawyerBookingDialog";

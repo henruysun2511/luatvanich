@@ -1,18 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { useParams } from "next/navigation";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { INTRO_SECTION } from "@/constants";
+import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
 export function CatalogueIntroSection() {
   const [activeTab, setActiveTab] = useState(0);
-  const params = useParams();
-  const lang = (params?.lang as string) || "vi";
-  const isZh = lang === "zh-CN" || lang === "zh";
+  const { isZh } = useSiteLang();
+  const INTRO_SECTION = useSiteSetting("home_intro");
 
-  const currentTab = INTRO_SECTION.tabs[activeTab];
-  const paragraphs = isZh ? currentTab.paragraphsZh : currentTab.paragraphsVi;
+  const safeTabIdx = Math.min(activeTab, Math.max((INTRO_SECTION.tabs?.length || 1) - 1, 0));
+  const currentTab = INTRO_SECTION.tabs[safeTabIdx] || INTRO_SECTION.tabs[0];
+  const paragraphs = currentTab ? (isZh ? currentTab.paragraphsZh : currentTab.paragraphsVi) : [];
 
   return (
     <section className="sec" id="gioithieu">

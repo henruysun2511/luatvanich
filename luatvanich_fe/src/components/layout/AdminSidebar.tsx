@@ -15,6 +15,9 @@ import {
   Settings,
   Building2,
   Scale,
+  ChevronsLeft,
+  ChevronsRight,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SealStamp } from "@/components/ui/seal-stamp";
@@ -38,7 +41,6 @@ const navGroups: NavGroup[] = [
       { href: "/admin", title: "Tổng quan", icon: LayoutDashboard, exact: true },
       { href: "/admin/consultations", title: "Yêu cầu tư vấn", icon: MessageSquareText },
       { href: "/admin/posts", title: "Cẩm nang & Bài viết", icon: FileText },
-      { href: "/admin/pages", title: "Quản lý trang & Builder", icon: Layers },
     ],
   },
   {
@@ -61,25 +63,27 @@ const navGroups: NavGroup[] = [
 
 export function AdminSidebar() {
   const pathname = usePathname();
-  const { isCollapsed } = useAdminSidebar();
+  const {
+    isCollapsed,
+    isVisible,
+    isMobileOpen,
+    toggleSidebar,
+    setIsMobileOpen,
+  } = useAdminSidebar();
 
-  return (
-    <aside
-      className={cn(
-        "bg-vanich-navy-deep text-white flex flex-col shrink-0 min-h-screen border-r border-vanich-gold/30 z-30 select-none shadow-xl transition-all duration-300 ease-in-out",
-        isCollapsed ? "w-[68px]" : "w-64",
-      )}
-    >
+  const renderSidebarContent = (compact: boolean, isMobileDrawer = false) => (
+    <>
       {/* Brand Header */}
       <div
         className={cn(
-          "h-16 border-b border-vanich-gold/25 flex items-center bg-[#040c1e] transition-all duration-300",
-          isCollapsed ? "justify-center px-0" : "px-4 gap-3",
+          "h-16 border-b border-vanich-gold/25 flex items-center bg-[#040c1e] transition-all duration-300 shrink-0",
+          compact ? "justify-center px-1" : "justify-between px-4 gap-2",
         )}
       >
         <Link
           href="/admin"
-          className="flex items-center gap-2.5 group"
+          onClick={() => isMobileDrawer && setIsMobileOpen(false)}
+          className="flex items-center gap-2.5 group min-w-0"
           title="LUẬT VẠN ÍCH • 广西万益（河内）律师事务所"
         >
           <SealStamp
@@ -88,7 +92,7 @@ export function AdminSidebar() {
             variant="gold"
             className="w-8 h-8 text-[17px] shadow-md shadow-vanich-gold/20 group-hover:scale-105 transition-transform shrink-0"
           />
-          {!isCollapsed && (
+          {!compact && (
             <div className="flex flex-col overflow-hidden whitespace-nowrap animate-in fade-in-50 duration-200">
               <span className="font-royal font-bold text-base text-vanich-gold-light tracking-[1.5px] uppercase leading-tight">
                 LUẬT VẠN ÍCH
@@ -99,13 +103,47 @@ export function AdminSidebar() {
             </div>
           )}
         </Link>
+
+        {isMobileDrawer ? (
+          <button
+            type="button"
+            onClick={() => setIsMobileOpen(false)}
+            className="p-1 text-vanich-mute-ice-dim hover:text-white cursor-pointer"
+            aria-label="Đóng menu"
+          >
+            <X className="size-4" />
+          </button>
+        ) : (
+          !compact && (
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              title="Thu gọn thành thanh biểu tượng"
+              className="p-1 text-vanich-mute-ice-dim hover:text-vanich-gold-light hover:bg-white/10 rounded transition-colors cursor-pointer shrink-0"
+            >
+              <ChevronsLeft className="size-4" />
+            </button>
+          )
+        )}
       </div>
+
+      {/* Expand button when compact */}
+      {compact && !isMobileDrawer && (
+        <button
+          type="button"
+          onClick={toggleSidebar}
+          title="Mở rộng thanh điều hướng"
+          className="w-full py-2 flex items-center justify-center border-b border-vanich-gold/15 text-vanich-mute-ice-dim hover:text-vanich-gold-light hover:bg-white/[0.05] transition-colors cursor-pointer"
+        >
+          <ChevronsRight className="size-4" />
+        </button>
+      )}
 
       {/* Nav List with Categorized Groups */}
       <nav className="flex-1 px-2.5 py-4 space-y-5 overflow-y-auto overflow-x-hidden font-sans scrollbar-thin scrollbar-thumb-vanich-gold/20">
         {navGroups.map((group) => (
           <div key={group.group} className="space-y-1">
-            {!isCollapsed ? (
+            {!compact ? (
               <div className="px-3 pb-1 text-[10px] font-semibold text-vanich-mute-ice-dim tracking-[1.5px] uppercase truncate">
                 {group.group}
               </div>
@@ -122,17 +160,18 @@ export function AdminSidebar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={() => isMobileDrawer && setIsMobileOpen(false)}
                   title={item.title}
                   className={cn(
                     "flex items-center text-xs font-medium transition-all duration-150 group",
-                    isCollapsed
+                    compact
                       ? "justify-center p-2.5 rounded-none"
                       : "justify-between px-3 py-2 border-l-2",
                     isActive
-                      ? isCollapsed
+                      ? compact
                         ? "bg-vanich-gold/25 text-vanich-gold-light shadow-xs"
                         : "bg-gradient-to-r from-vanich-gold/25 to-vanich-gold/5 text-vanich-gold-light font-semibold border-vanich-gold shadow-xs"
-                      : isCollapsed
+                      : compact
                         ? "text-[#a0aec0] hover:text-vanich-gold-light hover:bg-white/[0.06]"
                         : "text-[#a0aec0] hover:text-vanich-gold-light hover:bg-white/[0.04] border-transparent",
                   )}
@@ -140,16 +179,18 @@ export function AdminSidebar() {
                   <div
                     className={cn(
                       "flex items-center min-w-0",
-                      isCollapsed ? "justify-center" : "gap-2.5",
+                      compact ? "justify-center" : "gap-2.5",
                     )}
                   >
                     <IconComponent
                       className={cn(
                         "size-4 shrink-0 transition-colors",
-                        isActive ? "text-vanich-gold-light" : "text-vanich-mute-ice-dim group-hover:text-vanich-gold-light",
+                        isActive
+                          ? "text-vanich-gold-light"
+                          : "text-vanich-mute-ice-dim group-hover:text-vanich-gold-light",
                       )}
                     />
-                    {!isCollapsed && <span className="truncate">{item.title}</span>}
+                    {!compact && <span className="truncate">{item.title}</span>}
                   </div>
                 </Link>
               );
@@ -161,8 +202,8 @@ export function AdminSidebar() {
       {/* Bottom Action: Xem website công khai */}
       <div
         className={cn(
-          "border-t border-vanich-gold/20 bg-[#040c1e]/60 transition-all",
-          isCollapsed ? "p-2" : "p-3",
+          "border-t border-vanich-gold/20 bg-[#040c1e]/60 transition-all shrink-0",
+          compact ? "p-2" : "p-3",
         )}
       >
         <Link
@@ -171,13 +212,45 @@ export function AdminSidebar() {
           title="Xem website công khai"
           className={cn(
             "flex items-center justify-center border border-vanich-gold/40 text-vanich-gold-light hover:bg-vanich-gold/15 hover:border-vanich-gold-light transition-all shadow-xs",
-            isCollapsed ? "p-2.5" : "gap-2 w-full px-3 py-2 text-xs font-semibold",
+            compact ? "p-2.5" : "gap-2 w-full px-3 py-2 text-xs font-semibold",
           )}
         >
           <ExternalLink className="size-3.5 shrink-0" />
-          {!isCollapsed && <span>Xem website công khai</span>}
+          {!compact && <span>Xem website công khai</span>}
         </Link>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop Sidebar (Ẩn/hiện mượt mà với isVisible, thu gọn với isCollapsed) */}
+      <aside
+        aria-hidden={!isVisible}
+        className={cn(
+          "hidden lg:flex bg-vanich-navy-deep text-white flex-col shrink-0 min-h-screen z-30 select-none transition-all duration-300 ease-in-out overflow-hidden",
+          !isVisible
+            ? "w-0 border-r-0 opacity-0 pointer-events-none"
+            : isCollapsed
+              ? "w-[68px] border-r border-vanich-gold/30 shadow-xl opacity-100"
+              : "w-64 border-r border-vanich-gold/30 shadow-xl opacity-100",
+        )}
+      >
+        {renderSidebarContent(isCollapsed, false)}
+      </aside>
+
+      {/* Mobile Drawer Sidebar */}
+      {isMobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs animate-in fade-in"
+            onClick={() => setIsMobileOpen(false)}
+          />
+          <aside className="relative w-64 max-w-[80vw] bg-vanich-navy-deep text-white flex flex-col h-full border-r border-vanich-gold/30 shadow-2xl z-10 animate-in slide-in-from-left duration-200">
+            {renderSidebarContent(false, true)}
+          </aside>
+        </div>
+      )}
+    </>
   );
 }

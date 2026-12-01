@@ -29,6 +29,46 @@ export class LegalServiceTranslation {
   @Column({ type: 'text', nullable: true })
   excerpt?: string;
 
+  /** Thẻ nhãn nghiệp vụ (ví dụ: ["Đối chiếu", "Bản ưu tiên", "Phụ lục"]) */
+  @Column({ type: 'jsonb', nullable: true })
+  tags?: string[] | null;
+
+  /** 4-5 tình huống thực tế: "Bạn cần dịch vụ này khi..." */
+  @Column({ name: 'when_needed_cases', type: 'jsonb', nullable: true })
+  whenNeededCases?: string[] | null;
+
+  /** Các đầu việc trong phạm vi dịch vụ (6 việc) */
+  @Column({ name: 'scope_items', type: 'jsonb', nullable: true })
+  scopeItems?: Array<{ hanzi?: string; title: string; desc: string }> | null;
+
+  /** Các bước quy trình giải quyết vụ việc (4 bước) */
+  @Column({ name: 'process_steps', type: 'jsonb', nullable: true })
+  processSteps?: Array<{ step?: number; timeline?: string; hanzi?: string; title: string; desc: string }> | null;
+
+  /** Các gói dịch vụ & biểu phí (3 gói) */
+  @Column({ name: 'pricing_packages', type: 'jsonb', nullable: true })
+  pricingPackages?: Array<{ name: string; hanzi?: string; isPopular?: boolean; features: string[] }> | null;
+
+  /** Ví dụ đối chiếu điều khoản song ngữ & cảnh báo lệch */
+  @Column({ name: 'comparison_example', type: 'jsonb', nullable: true })
+  comparisonExample?: {
+    title?: string;
+    desc?: string;
+    viTerm: string;
+    viClause: string;
+    viContent: string;
+    zhTerm: string;
+    zhClause: string;
+    zhContent: string;
+    flagLabel?: string;
+    flagContent: string;
+    note?: string;
+  } | null;
+
+  /** Danh sách câu hỏi thường gặp (FAQ) */
+  @Column({ name: 'faq_items', type: 'jsonb', nullable: true })
+  faqItems?: Array<{ question: string; answer: string }> | null;
+
   /** Nội dung HTML đầy đủ */
   @Column({ name: 'content_html', type: 'text', nullable: true })
   contentHtml?: string;

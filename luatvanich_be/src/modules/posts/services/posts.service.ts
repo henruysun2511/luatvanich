@@ -24,7 +24,7 @@ import { PostTranslationRepository } from '../repositories/post-translation.repo
 import { PostRepository } from '../repositories/post.repository';
 import { TagRepository } from '../repositories/tag.repository';
 import { TagsService } from './tags.service';
-import { hasPostContent, sanitizePostHtml } from '../utils/post-html.util';
+import { compilePostBlocksToHtml, hasPostContent, sanitizePostHtml, toPostContent } from '../utils/post-html.util';
 import { validatePostThumbnail } from '../utils/post-thumbnail.util';
 
 @Injectable()
@@ -237,12 +237,26 @@ export class PostsService {
         slug = generated || id;
       }
       if (slug === 'latest') throw new PostSlugAlreadyExistsException(slug);
-      const contentHtml = sanitizePostHtml(input.contentHtml);
+      const rawHtml =
+        input.contentBlocks && input.contentBlocks.length > 0
+          ? compilePostBlocksToHtml(input.contentBlocks)
+          : (input.contentHtml ?? '');
+      const contentHtml = sanitizePostHtml(rawHtml);
       if (!hasPostContent(contentHtml)) {
         throw new PostPublicationException('Nội dung bản dịch không có văn bản hoặc ảnh hợp lệ');
       }
+      const { readingTimeMinutes } = toPostContent(contentHtml, input.languageCode);
       await this.translations.save(
-        { ...current, ...input, postId: id, slug, contentHtml, updatedAt: new Date() },
+        {
+          ...current,
+          ...input,
+          postId: id,
+          slug,
+          contentHtml,
+          contentBlocks: input.contentBlocks ?? current?.contentBlocks ?? null,
+          readingTimeMinutes,
+          updatedAt: new Date(),
+        },
       );
     }
   }

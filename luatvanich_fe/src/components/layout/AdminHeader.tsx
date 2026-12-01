@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import Link from "next/link";
-import { User, LogOut, Loader2, ExternalLink, Menu } from "lucide-react";
+import { User, LogOut, Loader2, ExternalLink, Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useLogout, useMe } from "@/features/auth";
 import { NotificationBellDropdown } from "./NotificationBellDropdown";
 import { useAdminSidebar } from "./AdminSidebarContext";
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export function AdminHeader() {
   const { data: user } = useMe();
   const logoutMutation = useLogout();
-  const { isCollapsed, toggleSidebar } = useAdminSidebar();
+  const { isVisible, toggleVisibility, toggleMobileSidebar } = useAdminSidebar();
   const [isOpen, setIsOpen] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -37,14 +37,33 @@ export function AdminHeader() {
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-vanich-red-deep via-vanich-red to-vanich-gold" />
 
       <div className="flex items-center gap-2.5 text-xs text-vanich-navy-deep/80 font-sans">
+        {/* Nút mở Drawer trên Mobile */}
         <button
           type="button"
-          onClick={toggleSidebar}
-          className="p-1.5 -ml-1.5 text-vanich-navy-deep hover:text-vanich-red hover:bg-vanich-paper border border-transparent hover:border-vanich-line transition-colors cursor-pointer select-none"
-          title={isCollapsed ? "Mở rộng thanh điều hướng" : "Thu gọn thanh điều hướng"}
-          aria-label={isCollapsed ? "Mở rộng thanh điều hướng" : "Thu gọn thanh điều hướng"}
+          onClick={toggleMobileSidebar}
+          className="lg:hidden p-1.5 -ml-1.5 text-vanich-navy-deep hover:text-vanich-red hover:bg-vanich-paper border border-transparent hover:border-vanich-line transition-colors cursor-pointer select-none"
+          title="Mở menu điều hướng"
+          aria-label="Mở menu điều hướng"
         >
           <Menu className="size-4.5 text-vanich-gold hover:text-vanich-red transition-colors" />
+        </button>
+
+        {/* Nút Toggle Ẩn / Hiện Sidebar trên Desktop */}
+        <button
+          type="button"
+          onClick={toggleVisibility}
+          className="hidden lg:inline-flex items-center gap-1.5 px-2 py-1.5 -ml-1.5 text-vanich-navy-deep hover:text-vanich-red hover:bg-vanich-paper border border-vanich-line/60 hover:border-vanich-gold/60 rounded transition-colors cursor-pointer select-none"
+          title={isVisible ? "Ẩn thanh điều hướng" : "Hiện thanh điều hướng"}
+          aria-label={isVisible ? "Ẩn thanh điều hướng" : "Hiện thanh điều hướng"}
+        >
+          {isVisible ? (
+            <PanelLeftClose className="size-4 text-vanich-navy-deep" />
+          ) : (
+            <PanelLeftOpen className="size-4 text-vanich-red-deep" />
+          )}
+          <span className="text-[11px] font-semibold hidden sm:inline">
+            {isVisible ? "Ẩn menu" : "Hiện menu"}
+          </span>
         </button>
         <span className="font-semibold tracking-wide">
           Hệ thống Quản trị & Điều hành Nội dung

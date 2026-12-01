@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, EntityManager } from 'typeorm';
+import { Repository } from 'typeorm';
 import { SiteSetting } from '../entities/site-setting.entity';
+import { SiteSettingQueryDto } from '../dto/request/site-setting-query.dto';
 
 @Injectable()
 export class SiteSettingRepository {
@@ -10,31 +11,44 @@ export class SiteSettingRepository {
     private readonly repo: Repository<SiteSetting>,
   ) {}
 
-  private getRepo(manager?: EntityManager): Repository<SiteSetting> {
-    return manager ? manager.getRepository(SiteSetting) : this.repo;
+  create(data: Partial<SiteSetting>): SiteSetting {
+    return this.repo.create(data);
   }
 
-  async count(manager?: EntityManager): Promise<number> {
-    return this.getRepo(manager).count();
+  async save(entity: SiteSetting): Promise<SiteSetting> {
+    return this.repo.save(entity);
   }
 
-  async findPublic(manager?: EntityManager): Promise<SiteSetting[]> {
-    return this.getRepo(manager).find({ where: { isPublic: true } });
+  async saveMany(entities: SiteSetting[]): Promise<SiteSetting[]> {
+    return this.repo.save(entities);
   }
 
-  async findAll(manager?: EntityManager): Promise<SiteSetting[]> {
-    return this.getRepo(manager).find();
+  async findAll(query?: SiteSettingQueryDto): Promise<SiteSetting[]> {
+    const qb = this.repo.createQueryBuilder('s');
+
+    if (query?.group) {
+      qb.andWhere('s.settingGroup = :group', { group: query.group });
+    }
+
+    if (query?.q) {
+      qb.andWhere(
+        '(LOWER(s.settingKey) LIKE LOWER(:q) OR LOWER(s.description) LIKE LOWER(:q))',
+        { q: `%${query.q.trim()}%` },
+      );
+    }
+
+    qb.orderBy('s.settingGroup', 'ASC').addOrderBy('s.settingKey', 'ASC');
+    return qb.getMany();
   }
 
-  async findByKey(key: string, manager?: EntityManager): Promise<SiteSetting | null> {
-    return this.getRepo(manager).findOne({ where: { key } });
+  async findByGroup(settingGroup: string): Promise<SiteSetting[]> {
+    return this.repo.find({
+      where: { settingGroup },
+      order: { settingKey: 'ASC' },
+    });
   }
 
-  create(dto: Partial<SiteSetting>): SiteSetting {
-    return this.repo.create(dto);
-  }
-
-  async save(setting: SiteSetting, manager?: EntityManager): Promise<SiteSetting> {
-    return this.getRepo(manager).save(setting);
+  async findByKey(settingKey: string): Promise<SiteSetting | null> {
+    return this.repo.findOne({ where: { settingKey } });
   }
 }

@@ -28,6 +28,7 @@ export class PostMapper {
   toPublicResponse(post: Post, lang: LangCode): PostPublicDto {
     const translation = this.visibleTranslation(post, lang);
     const authorLawyerId = post.author?.status === ContentStatus.PUBLISHED ? post.author.id : null;
+    const localizedCat = post.category ? selectTranslation(post.category.translations, lang) : undefined;
     return {
       id: post.id,
       categoryId: post.categoryId,
@@ -40,6 +41,15 @@ export class PostMapper {
       isFeatured: post.isFeatured,
       viewsCount: post.viewsCount,
       publishAt: post.publishAt ?? null,
+      readingTimeMinutes: translation?.readingTimeMinutes ?? null,
+      category: post.category
+        ? {
+            id: post.category.id,
+            name: localizedCat?.name ?? '',
+            slug: localizedCat?.slug ?? post.category.id,
+            hanziBadge: post.category.hanziBadge ?? null,
+          }
+        : null,
     };
   }
 
@@ -47,9 +57,12 @@ export class PostMapper {
     const translation = this.visibleTranslation(post, lang);
     const author = post.author?.status === ContentStatus.PUBLISHED ? post.author : undefined;
     const localizedAuthor = selectTranslation(author?.translations, lang);
+    const parsedContent = toPostContent(translation?.contentHtml ?? '', translation?.languageCode ?? lang);
     return {
       ...this.toPublicResponse(post, lang),
-      ...toPostContent(translation?.contentHtml ?? '', translation?.languageCode ?? lang),
+      ...parsedContent,
+      readingTimeMinutes: translation?.readingTimeMinutes || parsedContent.readingTimeMinutes,
+      contentBlocks: translation?.contentBlocks ?? null,
       metaTitle: translation?.metaTitle ?? null,
       metaDescription: translation?.metaDescription ?? null,
       category: this.categories.toPublicResponse(post.category, lang),
@@ -58,6 +71,8 @@ export class PostMapper {
         fullName: localizedAuthor.fullName,
         slug: localizedAuthor.slug,
         avatarUrl: author.avatarUrl ?? null,
+        title: localizedAuthor.title ?? null,
+        bio: localizedAuthor.bio ?? null,
       } : null,
       tags: (post.postTags ?? []).map(({ tag }) => this.tags.toPublicResponse(tag, lang)),
       services: (post.postServices ?? []).flatMap(({ service }) =>
@@ -89,6 +104,8 @@ export class PostMapper {
         slug: translation.slug,
         summary: translation.summary ?? null,
         contentHtml: translation.contentHtml,
+        contentBlocks: translation.contentBlocks ?? null,
+        readingTimeMinutes: translation.readingTimeMinutes ?? null,
         metaTitle: translation.metaTitle ?? null,
         metaDescription: translation.metaDescription ?? null,
         isComplete: translation.isComplete,

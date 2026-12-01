@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ABOUT_GALLERY } from "@/constants";
+import { useSiteSetting } from "@/features/site-settings";
 
 interface Props {
   isZh: boolean;
@@ -10,6 +10,7 @@ interface Props {
 }
 
 export function AboutGallerySection({ isZh, onOpenImage }: Props) {
+  const ABOUT_GALLERY = useSiteSetting("about_gallery");
   return (
     <section className="sec" id="hinh-anh">
       <div className="w">

@@ -51,3 +51,43 @@ export class InvalidCurrentPasswordException extends AppError {
     });
   }
 }
+
+export class InvalidOtpException extends AppError {
+  constructor(message = 'Mã OTP không chính xác') {
+    super({
+      code: AUTH_ERROR_CODE.OTP_INVALID,
+      message,
+      statusCode: HttpStatus.BAD_REQUEST,
+    });
+  }
+}
+
+export class OtpExpiredException extends AppError {
+  constructor() {
+    super({
+      code: AUTH_ERROR_CODE.OTP_EXPIRED,
+      message: 'Mã OTP đã hết hạn. Vui lòng yêu cầu mã mới.',
+      statusCode: HttpStatus.BAD_REQUEST,
+    });
+  }
+}
+
+export class OtpTooManyAttemptsException extends AppError {
+  constructor() {
+    super({
+      code: AUTH_ERROR_CODE.OTP_TOO_MANY_ATTEMPTS,
+      message: 'Bạn đã nhập sai mã OTP quá số lần cho phép. Vui lòng yêu cầu mã mới.',
+      statusCode: HttpStatus.TOO_MANY_REQUESTS,
+    });
+  }
+}
+
+export class OtpRateLimitedException extends AppError {
+  constructor(secondsLeft = 60) {
+    super({
+      code: AUTH_ERROR_CODE.OTP_RATE_LIMITED,
+      message: `Vui lòng đợi ${secondsLeft} giây trước khi yêu cầu gửi lại mã OTP.`,
+      statusCode: HttpStatus.TOO_MANY_REQUESTS,
+    });
+  }
+}

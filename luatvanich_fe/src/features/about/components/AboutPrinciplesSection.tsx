@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ABOUT_PRINCIPLES } from "@/constants";
+import { useSiteSetting } from "@/features/site-settings";
 
 interface Props {
   isZh: boolean;
@@ -10,6 +10,7 @@ interface Props {
 
 export function AboutPrinciplesSection({ isZh }: Props) {
   const [activeIdx, setActiveIdx] = useState(0);
+  const ABOUT_PRINCIPLES = useSiteSetting("about_principles");
 
   return (
     <section className="sec slant pr" id="nguyen-tac">

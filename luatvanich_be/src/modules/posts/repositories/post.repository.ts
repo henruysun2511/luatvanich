@@ -71,6 +71,7 @@ export class PostRepository {
         'translation.title',
         'translation.slug',
         'translation.summary',
+        'translation.readingTimeMinutes',
         'translation.isComplete',
         'translation.metaTitle',
         'translation.metaDescription',
@@ -119,7 +120,8 @@ export class PostRepository {
 
   private publicQuery(lang: LangCode): SelectQueryBuilder<Post> {
     const query = this.listQuery()
-      .innerJoin('post.category', 'category')
+      .innerJoinAndSelect('post.category', 'category')
+      .leftJoinAndSelect('category.translations', 'categoryTranslation')
       .leftJoin('post.author', 'author', 'author.status = :authorStatus', { authorStatus: ContentStatus.PUBLISHED })
       .addSelect(['author.id', 'author.status'])
       .where('post.status = :published', { published: PostStatus.PUBLISHED });
