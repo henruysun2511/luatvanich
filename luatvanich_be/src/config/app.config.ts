@@ -52,10 +52,24 @@ export const AppConfig = {
   get MAIL_FROM() { return process.env.MAIL_FROM || 'no-reply@luatvanich.vn'; },
 
   // CORS
-  get CORS_ORIGINS() {
-    return (process.env.CORS_ORIGINS || 'http://localhost:3000')
+  get CORS_ORIGINS(): string[] {
+    const raw = (process.env.CORS_ORIGINS || 'http://localhost:3000').trim();
+    if (raw.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed
+            .map((o) => String(o).trim().replace(/\/+$/, ''))
+            .filter(Boolean);
+        }
+      } catch {
+        // Fallback sang tách dấu phẩy nếu JSON không hợp lệ
+      }
+    }
+    return raw
       .split(',')
-      .map((o) => o.trim());
+      .map((o) => o.trim().replace(/\/+$/, ''))
+      .filter(Boolean);
   },
   get CORS_CREDENTIALS() { return process.env.CORS_CREDENTIALS !== 'false'; },
 } as const;

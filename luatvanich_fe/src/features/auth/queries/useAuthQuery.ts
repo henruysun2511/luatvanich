@@ -111,7 +111,7 @@ export const useForgotPassword = () =>
     mutationFn: (email: string) => authService.forgotPassword(email),
     onSuccess: () => {
       toast.success("Đã gửi mã OTP!", {
-        description: "Nếu email tồn tại, mã OTP 6 số đã được gửi tới hộp thư của bạn.",
+        description: "Mã OTP 6 số đã được gửi tới hộp thư của bạn.",
       });
     },
     onError: (err) => {

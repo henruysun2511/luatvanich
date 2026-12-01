@@ -33,7 +33,8 @@ Thumbs.db
 *.swp
 *.swo
 
-# TypeScript / Logs
+# TypeScript / Logs / Backups
 *.tsbuildinfo
 logs/
 *.log
+backups/

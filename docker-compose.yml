@@ -22,7 +22,32 @@ services:
     networks:
       - luatvanich_net
 
-  # ── 2. Dịch vụ lưu trữ Object Storage MinIO (S3 Tự Lưu Trữ) ─────────────
+  # ── 2. Tự động Backup PostgreSQL (hằng ngày, nén .sql.gz) ────────────────
+  postgres_backup:
+    image: prodrigestivill/postgres-backup-local:15-alpine
+    container_name: luatvanich_postgres_backup
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${DB_NAME:-luatvanich}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-postgres}
+      SCHEDULE: "@daily"
+      BACKUP_KEEP_DAYS: 7
+      BACKUP_KEEP_WEEKS: 4
+      BACKUP_KEEP_MONTHS: 6
+      HEALTHCHECK_PORT: 8080
+    volumes:
+      - ./backups/postgres:/backups
+    networks:
+      - luatvanich_net
+
+  # ── 3. Dịch vụ lưu trữ Object Storage MinIO (S3 Tự Lưu Trữ) ─────────────
   minio:
     image: minio/minio:latest
     container_name: luatvanich_minio
@@ -55,6 +80,11 @@ services:
       DB_USER: ${DB_USER:-postgres}
       DB_PASS: ${DB_PASS:-postgres}
       JWT_SECRET: ${JWT_SECRET:-luatvanich-production-secret-key-change-me-32chars}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      STORAGE_DRIVER: ${STORAGE_DRIVER:-s3}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
       S3_ENDPOINT: http://minio:9000
       S3_REGION: us-east-1
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-admin_minio}
@@ -62,8 +92,13 @@ services:
       S3_BUCKET_PUBLIC: luatvanich-public
       S3_BUCKET_PRIVATE: luatvanich-private
       S3_FORCE_PATH_STYLE: "true"
-      S3_PUBLIC_URL: http://localhost:9000/luatvanich-public
-      CORS_ORIGINS: http://localhost:3000
+      S3_PUBLIC_URL: ${S3_PUBLIC_URL:-http://localhost:9000/luatvanich-public}
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASS: ${MAIL_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@luatvanich.vn}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,https://guangxi-gold.vercel.app}
     ports:
       - "4000:4000"
     depends_on:

@@ -24,6 +24,8 @@ import {
   OtpExpiredException,
   OtpTooManyAttemptsException,
   OtpRateLimitedException,
+  EmailNotFoundException,
+  EmailSendFailedException,
 } from '../exceptions/auth.exception';
 import {
   UserNotFoundException,
@@ -180,9 +182,12 @@ export class AuthService {
     const cleanEmail = dto.email.trim().toLowerCase();
     const user = await this.userRepo.findByEmail(cleanEmail);
 
-    // Không tiết lộ email có tồn tại hay không nếu chưa đăng ký / bị khóa
-    if (!user || !user.isActive) {
-      return;
+    if (!user) {
+      throw new EmailNotFoundException(cleanEmail);
+    }
+
+    if (!user.isActive) {
+      throw new AccountInactiveException();
     }
 
     const latest = await this.passwordResetOtpRepo.findLatestActiveByEmail(cleanEmail);
@@ -210,12 +215,18 @@ export class AuthService {
     await this.passwordResetOtpRepo.save(otpEntity);
 
     const html = this.buildResetOtpEmailHtml(user.fullName || user.username, otp);
-    await this.mailerService.send({
+    const sent = await this.mailerService.send({
       to: cleanEmail,
       subject: '[LUẬT VẠN ÍCH] Mã OTP khôi phục mật khẩu quản trị',
       html,
       text: `Mã OTP khôi phục mật khẩu của bạn là: ${otp}. Mã có hiệu lực trong 10 phút.`,
     });
+
+    if (!sent) {
+      otpEntity.isUsed = true;
+      await this.passwordResetOtpRepo.save(otpEntity);
+      throw new EmailSendFailedException();
+    }
   }
 
   /**

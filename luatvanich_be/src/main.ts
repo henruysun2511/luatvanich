@@ -40,7 +40,8 @@ async function bootstrap() {
         return callback(null, true);
       }
 
-      if (AppConfig.CORS_ORIGINS.includes(origin)) {
+      const normalizedOrigin = origin.replace(/\/+$/, '');
+      if (AppConfig.CORS_ORIGINS.includes(normalizedOrigin)) {
         return callback(null, true);
       }
 

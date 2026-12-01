@@ -159,7 +159,7 @@ export class AuthController {
     await this.authService.forgotPassword(dto);
     return ApiResponse.success(
       null,
-      'Nếu email tồn tại trong hệ thống, mã OTP 6 số đã được gửi tới hộp thư của bạn.',
+      'Mã OTP 6 số đã được gửi tới hộp thư của bạn.',
     );
   }
 

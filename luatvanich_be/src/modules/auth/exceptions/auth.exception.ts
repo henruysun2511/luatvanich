@@ -91,3 +91,23 @@ export class OtpRateLimitedException extends AppError {
     });
   }
 }
+
+export class EmailNotFoundException extends AppError {
+  constructor(email: string) {
+    super({
+      code: AUTH_ERROR_CODE.EMAIL_NOT_FOUND,
+      message: `Email "${email}" không tồn tại trong hệ thống`,
+      statusCode: HttpStatus.NOT_FOUND,
+    });
+  }
+}
+
+export class EmailSendFailedException extends AppError {
+  constructor() {
+    super({
+      code: AUTH_ERROR_CODE.EMAIL_SEND_FAILED,
+      message: 'Không thể gửi email OTP lúc này. Vui lòng kiểm tra cấu hình SMTP hoặc thử lại sau.',
+      statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
+    });
+  }
+}
