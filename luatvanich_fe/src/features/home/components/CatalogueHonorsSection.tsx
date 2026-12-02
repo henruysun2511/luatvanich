@@ -162,36 +162,6 @@ export function CatalogueHonorsSection() {
               ))}
             </div>
           </ScrollReveal>
-
-          <ScrollReveal
-            className="sub"
-            style={{ marginTop: "70px", marginBottom: 0 }}
-          >
-            <div>
-              <h3>
-                {isZh
-                  ? HONORS_SECTION.licensesHeading.title.zh
-                  : HONORS_SECTION.licensesHeading.title.vi}
-              </h3>
-              <small>
-                {isZh
-                  ? HONORS_SECTION.licensesHeading.title.vi
-                  : HONORS_SECTION.licensesHeading.zh}
-              </small>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal className="lic" delay={0.1} style={{ marginTop: "22px" }}>
-            {HONORS_SECTION.licensesList.map((lic, idx) => (
-              <div key={idx}>
-                <i>{lic.char}</i>
-                <span>
-                  <em>{isZh ? lic.vi : lic.zh}</em>
-                  <b>{isZh ? lic.zh : lic.vi}</b>
-                </span>
-              </div>
-            ))}
-          </ScrollReveal>
         </div>
       </div>
     </section>

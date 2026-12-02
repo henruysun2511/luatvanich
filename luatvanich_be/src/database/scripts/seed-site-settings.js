@@ -146,6 +146,12 @@ async function main() {
         description: 'Trang chủ: Bản đồ mạng lưới Việt - Trung'
       },
       {
+        setting_key: 'home_why_choose',
+        setting_group: 'home',
+        value: homeMod.WHY_CHOOSE_SECTION,
+        description: 'Trang chủ: Tại sao chọn Luật Vạn Ích'
+      },
+      {
         setting_key: 'home_contact',
         setting_group: 'home',
         value: homeMod.CONTACT_SECTION_DATA,

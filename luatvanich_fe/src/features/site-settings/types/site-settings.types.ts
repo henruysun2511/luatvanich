@@ -12,6 +12,7 @@ import {
   ADVANTAGES_SECTION,
   SERVICES_SECTION,
   NETWORK_SECTION,
+  WHY_CHOOSE_SECTION,
   CONTACT_SECTION_DATA,
   ABOUT_HERO,
   ABOUT_NAME_MEANING,
@@ -26,6 +27,7 @@ import {
   type BilingualText,
   type FooterLinkItem,
   type HomeLicensesConfig,
+  type HomeWhyChooseConfig,
   type HomeTeamGroup,
   type RegionKey,
   type AboutOrgKey,
@@ -95,6 +97,7 @@ export interface SiteSettingsState {
       nameZh: string;
     }>;
   };
+  home_why_choose: HomeWhyChooseConfig;
   home_contact: Widen<typeof CONTACT_SECTION_DATA>;
 
   // About
@@ -141,6 +144,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsState = {
   home_advantages: ADVANTAGES_SECTION as unknown as Widen<typeof ADVANTAGES_SECTION>,
   home_services: SERVICES_SECTION as unknown as Widen<typeof SERVICES_SECTION>,
   home_network: NETWORK_SECTION as unknown as SiteSettingsState["home_network"],
+  home_why_choose: WHY_CHOOSE_SECTION,
   home_contact: CONTACT_SECTION_DATA as unknown as Widen<typeof CONTACT_SECTION_DATA>,
   about_hero: ABOUT_HERO as unknown as Widen<typeof ABOUT_HERO>,
   about_name_meaning: ABOUT_NAME_MEANING as unknown as Widen<typeof ABOUT_NAME_MEANING>,

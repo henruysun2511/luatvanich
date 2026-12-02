@@ -9,4 +9,5 @@ export { CatalogueTeamSection } from "./CatalogueTeamSection";
 export { CatalogueAdvantagesSection } from "./CatalogueAdvantagesSection";
 export { CatalogueServicesSection } from "./CatalogueServicesSection";
 export { CatalogueNetworkSection } from "./CatalogueNetworkSection";
+export { CatalogueWhyChooseSection } from "./CatalogueWhyChooseSection";
 export { CatalogueContactSection } from "./CatalogueContactSection";

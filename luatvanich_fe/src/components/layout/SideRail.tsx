@@ -145,7 +145,7 @@ export function SideRail() {
               ? SIDERAIL_CONTROLS.homeAria.zh
               : SIDERAIL_CONTROLS.homeAria.vi
           }
-          className="transition-transform hover:scale-105"
+          className="shrink-0 transition-transform hover:scale-105"
         >
           <SealStamp
             char={SITE_INFO.brand.sealChar}
@@ -156,32 +156,34 @@ export function SideRail() {
         </Link>
 
         {hasNavSections ? (
-          <nav className="flex flex-col gap-5 items-center my-auto">
-            {activeSections.map((item) => (
-              <a
-                key={item.id}
-                href={isHome ? `/${lang}#${item.id}` : `#${item.id}`}
-                onClick={(e) => handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, item.id)}
-                className={`flex flex-col items-center gap-1.5 text-[10.5px] font-sans font-medium tracking-wider transition-colors ${
-                  activeSection === item.id
-                    ? "text-vanich-gold-light"
-                    : "text-vanich-mute-ice-dim hover:text-vanich-gold-light"
-                }`}
-              >
-                <i
-                  className={`font-royal font-bold text-[15px] not-italic ${
+          <nav className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <div className="min-h-full flex flex-col gap-5 items-center justify-center">
+              {activeSections.map((item) => (
+                <a
+                  key={item.id}
+                  href={isHome ? `/${lang}#${item.id}` : `#${item.id}`}
+                  onClick={(e) => handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, item.id)}
+                  className={`shrink-0 flex flex-col items-center gap-1.5 text-[10.5px] font-sans font-medium tracking-wider transition-colors ${
                     activeSection === item.id
-                      ? "border-b-2 border-vanich-gold pb-0.5"
-                      : ""
+                      ? "text-vanich-gold-light"
+                      : "text-vanich-mute-ice-dim hover:text-vanich-gold-light"
                   }`}
                 >
-                  {item.num}
-                </i>
-                <span className="[writing-mode:vertical-rl] tracking-[2px] uppercase">
-                  {isZh ? item.label.zh : item.label.vi}
-                </span>
-              </a>
-            ))}
+                  <i
+                    className={`font-royal font-bold text-[15px] not-italic ${
+                      activeSection === item.id
+                        ? "border-b-2 border-vanich-gold pb-0.5"
+                        : ""
+                    }`}
+                  >
+                    {item.num}
+                  </i>
+                  <span className="[writing-mode:vertical-rl] tracking-[2px] uppercase">
+                    {isZh ? item.label.zh : item.label.vi}
+                  </span>
+                </a>
+              ))}
+            </div>
           </nav>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center gap-[18px] py-[26px]">
@@ -197,7 +199,7 @@ export function SideRail() {
           </div>
         )}
 
-        <div className="flex flex-col items-center gap-3">
+        <div className="shrink-0 flex flex-col items-center gap-3">
           {/* Nút Toggle thu gọn thanh rail ở chân rail */}
           <button
             type="button"

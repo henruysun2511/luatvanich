@@ -11,6 +11,7 @@ import {
   CatalogueAdvantagesSection,
   CatalogueServicesSection,
   CatalogueNetworkSection,
+  CatalogueWhyChooseSection,
   CatalogueContactSection,
 } from "@/features/home";
 import { MarqueeTicker } from "@/components/ui/marquee-ticker";
@@ -28,6 +29,7 @@ export function HomePageContent() {
       <CatalogueAdvantagesSection />
       <CatalogueServicesSection />
       <CatalogueNetworkSection />
+      <CatalogueWhyChooseSection />
       <CatalogueContactSection />
     </div>
   );

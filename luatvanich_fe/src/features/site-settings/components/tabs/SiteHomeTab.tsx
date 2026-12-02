@@ -1611,6 +1611,93 @@ export function SiteHomeTab() {
         </div>
       </SectionAccordion>
 
+      {/* Khối chuyển tiếp: Tại sao chọn chúng tôi */}
+      <SectionAccordion
+        stepCode="★"
+        title="Tại sao chọn Luật Vạn Ích (#taisao)"
+        subtitle="Ảnh nền, tiêu đề căn giữa & nội dung cam kết 2 cột trước khối Liên hệ"
+        isOpen={openSection === "why_choose"}
+        onToggle={() => toggle("why_choose")}
+        previewAnchorId="taisao"
+        onResetSection={() => resetDraft?.("home_why_choose")}
+      >
+        <div className="grid grid-cols-3 gap-3">
+          <div className="col-span-2">
+            <ImagePickerField
+              label="Ảnh nền section"
+              value={settings.home_why_choose?.backgroundImage || ""}
+              defaultValue={DEFAULT_SITE_SETTINGS.home_why_choose.backgroundImage}
+              onChange={(url) => updatePath("home_why_choose", "backgroundImage", url)}
+              folder="settings"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] font-semibold text-slate-600">Chữ Hán nền</label>
+            <input
+              type="text"
+              value={settings.home_why_choose?.watermarkChar || "信"}
+              onChange={(e) => updatePath("home_why_choose", "watermarkChar", e.target.value)}
+              className="mt-1 w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded bg-white font-hanzi"
+            />
+          </div>
+        </div>
+
+        <BilingualInput
+          label="Nhãn trên (Eyebrow)"
+          value={settings.home_why_choose?.eyebrow || { vi: "", zh: "" }}
+          onChange={(val) => updatePath("home_why_choose", "eyebrow", val)}
+        />
+        <BilingualInput
+          label="Tiêu đề chính"
+          value={settings.home_why_choose?.title || { vi: "", zh: "" }}
+          onChange={(val) => updatePath("home_why_choose", "title", val)}
+        />
+
+        <div className="pt-2 border-t border-slate-100">
+          <ArrayListEditor<{ vi: string; zh: string }>
+            label="Đoạn văn cột trái"
+            items={settings.home_why_choose?.leftParagraphs || []}
+            onChange={(next) => updatePath("home_why_choose", "leftParagraphs", next)}
+            addButtonLabel="Thêm đoạn cột trái"
+            createNewItem={() => ({ vi: "", zh: "" })}
+            getItemTitle={(item) => item.vi || item.zh || "(Đoạn mới)"}
+            renderItem={(item, _idx, updateItem) => (
+              <BilingualTextarea
+                label="Nội dung đoạn văn"
+                value={item}
+                onChange={(v) => updateItem(v)}
+                rows={3}
+              />
+            )}
+          />
+        </div>
+
+        <div className="pt-2 border-t border-slate-100">
+          <ArrayListEditor<{ vi: string; zh: string }>
+            label="Đoạn văn cột phải"
+            items={settings.home_why_choose?.rightParagraphs || []}
+            onChange={(next) => updatePath("home_why_choose", "rightParagraphs", next)}
+            addButtonLabel="Thêm đoạn cột phải"
+            createNewItem={() => ({ vi: "", zh: "" })}
+            getItemTitle={(item) => item.vi || item.zh || "(Đoạn mới)"}
+            renderItem={(item, _idx, updateItem) => (
+              <BilingualTextarea
+                label="Nội dung đoạn văn"
+                value={item}
+                onChange={(v) => updateItem(v)}
+                rows={3}
+              />
+            )}
+          />
+        </div>
+
+        <BilingualInput
+          label="Nút CTA cuộn xuống Liên hệ (để trống nếu ẩn)"
+          value={settings.home_why_choose?.ctaLabel || { vi: "", zh: "" }}
+          onChange={(val) => updatePath("home_why_choose", "ctaLabel", val)}
+        />
+      </SectionAccordion>
+
       {/* 07. Liên hệ */}
       <SectionAccordion
         stepCode="07"
