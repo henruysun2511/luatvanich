@@ -116,6 +116,12 @@ async function main() {
         description: 'Trang chủ: Danh hiệu & Uy tín'
       },
       {
+        setting_key: 'home_licenses',
+        setting_group: 'home',
+        value: homeMod.LICENSES_SECTION,
+        description: 'Trang chủ: Giấy phép & hồ sơ pháp lý'
+      },
+      {
         setting_key: 'home_team',
         setting_group: 'home',
         value: homeMod.TEAM_SECTION,

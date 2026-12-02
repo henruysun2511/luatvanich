@@ -6,6 +6,7 @@ import {
   HomeStatsSection,
   CatalogueIntroSection,
   CatalogueHonorsSection,
+  CatalogueLicensesSection,
   CatalogueTeamSection,
   CatalogueAdvantagesSection,
   CatalogueServicesSection,
@@ -22,6 +23,7 @@ export function HomePageContent() {
       <HomeStatsSection />
       <CatalogueIntroSection />
       <CatalogueHonorsSection />
+      <CatalogueLicensesSection />
       <CatalogueTeamSection />
       <CatalogueAdvantagesSection />
       <CatalogueServicesSection />

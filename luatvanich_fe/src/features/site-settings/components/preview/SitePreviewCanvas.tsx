@@ -10,6 +10,7 @@ import {
   HomeStatsSection,
   CatalogueIntroSection,
   CatalogueHonorsSection,
+  CatalogueLicensesSection,
   CatalogueTeamSection,
   CatalogueAdvantagesSection,
   CatalogueServicesSection,
@@ -193,6 +194,7 @@ export function SitePreviewCanvas({
                 <HomeStatsSection />
                 <CatalogueIntroSection />
                 <CatalogueHonorsSection />
+                <CatalogueLicensesSection />
                 <CatalogueTeamSection />
                 <CatalogueAdvantagesSection />
                 <CatalogueServicesSection />

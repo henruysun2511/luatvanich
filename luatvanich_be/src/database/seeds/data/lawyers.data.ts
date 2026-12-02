@@ -340,7 +340,7 @@ export const LAWYERS_SEED_DATA: LawyerSeedItem[] = [
     slugKey: 'huang-changjun',
     officeCode: 'hanoi_hq',
     teamGroup: LawyerTeamGroup.CHINESE_TEAM,
-    avatarUrl: '/images/lawyers/huang-changjun.jpeg',
+    avatarUrl: '/images/lawyers/huang-changjun.png',
     displayOrder: 7,
     isFeatured: true,
     status: ContentStatus.PUBLISHED,

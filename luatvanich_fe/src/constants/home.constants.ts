@@ -385,7 +385,7 @@ export const TEAM_SECTION = {
             vi: "Tư vấn doanh nghiệp, dân sự và thương mại.",
             zh: "公司治理、民事及商事法律顾问。",
           },
-          portrait: "/images/lawyers/huang-changjun.jpeg",
+          portrait: "/images/lawyers/huang-changjun.png",
         },
       ],
     },
@@ -716,9 +716,7 @@ export const SERVICES_SECTION = {
       "Đăng ký doanh nghiệp tại Việt Nam",
       "Thuê địa điểm hoạt động",
       "Thủ tục đăng ký kinh doanh",
-      "Đăng ký và chuyển nhượng nhãn hiệu",
       "Rà soát hồ sơ hằng năm",
-      "Kiểm toán doanh nghiệp ở nước ngoài",
       "Mở tài khoản ngân hàng và tài khoản điện tử",
     ],
     zh: [
@@ -732,8 +730,7 @@ export const SERVICES_SECTION = {
       "越南公司注册",
       "实体地址租赁",
       "工商代办",
-      "商标注册与转让",
-      "境外公司年审审计",
+      "境外公司年审",
       "银行及电子账户开户",
     ],
   },
@@ -937,3 +934,450 @@ export const CONTACT_SECTION_DATA = {
     zh: "立即咨询",
   },
 } as const;
+
+export interface HomeLicenseTier {
+  id: string;
+  badgeChar: string;
+  title: BilingualText;
+}
+
+export interface HomeLicenseItem {
+  id: string;
+  tierId: string;
+  image: string;
+  docNumber: string;
+  title: BilingualText;
+  zhTitle: string;
+  issuedBy: BilingualText;
+  details: BilingualText[];
+  redacted?: boolean;
+}
+
+export interface HomeLicensesConfig {
+  eyebrowNum: string;
+  eyebrowText: BilingualText;
+  title: BilingualText;
+  subtitle: BilingualText;
+  watermarkChar: string;
+  footerNote: BilingualText;
+  tiers: HomeLicenseTier[];
+  items: HomeLicenseItem[];
+}
+
+export const LICENSES_SECTION: HomeLicensesConfig = {
+  eyebrowNum: "03",
+  eyebrowText: {
+    vi: "Giấy phép & hồ sơ pháp lý 资质档案",
+    zh: "资质档案 · 执业许可",
+  },
+  title: {
+    vi: "Hồ sơ pháp lý: xem tận mắt từng văn bản",
+    zh: "完备执业资质：逐件查阅官方批文与执业证书",
+  },
+  subtitle: {
+    vi: "Bản scan đầy đủ các quyết định thành lập chi nhánh, đăng ký hoạt động, chứng nhận đăng ký thuế và giấy phép hành nghề của đội ngũ luật sư Việt – Trung.",
+    zh: "完整公开河内分所设立批文、执业登记证、税务登记证及中越执业律师资格证书扫描件。",
+  },
+  watermarkChar: "证",
+  footerNote: {
+    vi: "Số căn cước và số hộ chiếu trên các bản scan đã được che.",
+    zh: "扫描件中的身份证号及护照号已做脱敏遮盖处理。",
+  },
+  tiers: [
+    {
+      id: "org",
+      badgeChar: "所",
+      title: {
+        vi: "Tổ chức hành nghề",
+        zh: "执业机构",
+      },
+    },
+    {
+      id: "foreign",
+      badgeChar: "外",
+      title: {
+        vi: "Luật sư nước ngoài",
+        zh: "外国律师",
+      },
+    },
+    {
+      id: "vietnam",
+      badgeChar: "越",
+      title: {
+        vi: "Luật sư Việt Nam",
+        zh: "越南律师",
+      },
+    },
+  ],
+  items: [
+    {
+      id: "lic-org-1",
+      tierId: "org",
+      image: "/images/licenses/giay-phep-bo-tu-phap-van-ich-ha-noi.png",
+      docNumber: "148/QĐ-BTP",
+      title: {
+        vi: "Quyết định cấp Giấy phép thành lập chi nhánh tại Hà Nội",
+        zh: "批准设立河内分所决定书",
+      },
+      zhTitle: "设立分支机构许可决定",
+      issuedBy: {
+        vi: "Bộ Tư pháp · 22/01/2025",
+        zh: "越南司法部 · 2025/01/22",
+      },
+      details: [
+        {
+          vi: "Cấp Giấy phép thành lập Chi nhánh Văn phòng luật sư Vạn Ích Quảng Tây tại Hà Nội.",
+          zh: "批准广西万益律师事务所设立河内分所。",
+        },
+        {
+          vi: "Chi nhánh hành nghề theo các lĩnh vực ghi trong Giấy phép và chấp hành quy định pháp luật Việt Nam.",
+          zh: "分所依照许可证核准范围执业并遵守越南法律规定。",
+        },
+      ],
+    },
+    {
+      id: "lic-org-2",
+      tierId: "org",
+      image: "/images/licenses/giay-phep-bo-tu-phap-chinh-thuc-2.jpeg",
+      docNumber: "181/BTP/GP",
+      title: {
+        vi: "Giấy phép thành lập chi nhánh của tổ chức hành nghề luật sư nước ngoài",
+        zh: "外国律师事务所分支机构设立许可证",
+      },
+      zhTitle: "设立分支机构许可证",
+      issuedBy: {
+        vi: "Bộ Tư pháp · 22/01/2025",
+        zh: "越南司法部 · 2025/01/22",
+      },
+      redacted: true,
+      details: [
+        {
+          vi: "Tổ chức thành lập: Văn phòng luật sư Vạn Ích Quảng Tây (Trung Quốc).",
+          zh: "设立机构：中国广西万益律师事务所。",
+        },
+        {
+          vi: "Lĩnh vực: tư vấn pháp luật nước ngoài, pháp luật quốc tế và các dịch vụ pháp lý khác theo quy định pháp luật Việt Nam.",
+          zh: "执业范围：提供外国法律、国际法咨询及越南法律允许的其他法律服务。",
+        },
+        {
+          vi: "Trưởng chi nhánh: luật sư Ling Chen (Lăng Thần).",
+          zh: "分所负责人：凌晨（Ling Chen）律师。",
+        },
+      ],
+    },
+    {
+      id: "lic-org-3",
+      tierId: "org",
+      image: "/images/licenses/giay-phep-hoat-dong-ha-noi.png",
+      docNumber: "ĐKHĐ Hà Nội",
+      title: {
+        vi: "Giấy đăng ký hoạt động của Chi nhánh tại TP. Hà Nội",
+        zh: "河内分所执业登记证",
+      },
+      zhTitle: "分支机构执业登记证",
+      issuedBy: {
+        vi: "Sở Tư pháp TP. Hà Nội",
+        zh: "河内市司法厅",
+      },
+      details: [
+        {
+          vi: "Ghi nhận đăng ký hoạt động chính thức của Chi nhánh Văn phòng luật sư Vạn Ích tại địa bàn Hà Nội.",
+          zh: "依法核准广西万益律师事务所河内分所正式登记执业。",
+        },
+      ],
+    },
+    {
+      id: "lic-org-4",
+      tierId: "org",
+      image: "/images/licenses/dang-ky-thue-van-ich-ha-noi.png",
+      docNumber: "ĐK Thuế HN",
+      title: {
+        vi: "Giấy chứng nhận đăng ký thuế Chi nhánh Hà Nội",
+        zh: "河内分所税务登记证",
+      },
+      zhTitle: "税务登记证",
+      issuedBy: {
+        vi: "Cục Thuế TP. Hà Nội",
+        zh: "河内市税务局",
+      },
+      details: [
+        {
+          vi: "Xác nhận mã số thuế và nghĩa vụ kê khai, tuân thủ pháp luật thuế tại Việt Nam của Chi nhánh Hà Nội.",
+          zh: "确认河内分所税号及在越依法申报纳税资质。",
+        },
+      ],
+    },
+    {
+      id: "lic-org-5",
+      tierId: "org",
+      image: "/images/licenses/giay-dang-ky-hoat-dong-ha-noi-2026.png",
+      docNumber: "ĐKHĐ 2026",
+      title: {
+        vi: "Giấy đăng ký hoạt động Chi nhánh tại Hà Nội (cấp đổi 06/08/2026)",
+        zh: "河内分所执业登记证（2026/08/06变更）",
+      },
+      zhTitle: "分支机构执业登记证",
+      issuedBy: {
+        vi: "Sở Tư pháp TP. Hà Nội · 06/08/2026",
+        zh: "河内市司法厅 · 2026/08/06",
+      },
+      redacted: true,
+      details: [
+        {
+          vi: "Tên chi nhánh: Chi nhánh Văn phòng luật sư Vạn Ích Quảng Tây tại Hà Nội (Giấy phép thành lập số 181/BTP-GP ngày 22/01/2025).",
+          zh: "分所名称：广西万益律师事务所河内分所（设立许可证号：181/BTP-GP，2025年1月22日签发）。",
+        },
+        {
+          vi: "Địa chỉ trụ sở: Tầng 3, nhà TT16, số 204 đường Nguyễn Tuân, phường Thanh Xuân, thành phố Hà Nội.",
+          zh: "办公地址：河内市青春坊阮遵路204号TT16栋3层。",
+        },
+        {
+          vi: "Trưởng chi nhánh: luật sư Ling Chen (Giấy phép hành nghề tại Việt Nam số 802/BTP/GP).",
+          zh: "分所负责人：凌晨（Ling Chen）律师（越南执业许可证号：802/BTP/GP）。",
+        },
+      ],
+    },
+    {
+      id: "lic-fn-0",
+      tierId: "foreign",
+      image: "/images/licenses/bia-giay-phep-hanh-nghe-luat-su-nuoc-ngoai.jpg",
+      docNumber: "Bìa GP BTP",
+      title: {
+        vi: "Bìa Giấy phép hành nghề tại Việt Nam của luật sư nước ngoài",
+        zh: "外国律师越南执业许可证封面",
+      },
+      zhTitle: "外国律师越南执业许可证",
+      issuedBy: {
+        vi: "Bộ Tư pháp nước CHXHCN Việt Nam",
+        zh: "越南社会主义共和国司法部",
+      },
+      details: [
+        {
+          vi: "Trang bìa chính thức song ngữ Việt – Trung do Bộ Tư pháp phát hành cho luật sư nước ngoài được phép hành nghề tại Việt Nam.",
+          zh: "越南司法部向获准在越执业外国律师颁发的越中双语正式执业许可证封面。",
+        },
+      ],
+    },
+    {
+      id: "lic-fn-1",
+      tierId: "foreign",
+      image: "/images/licenses/giay-phep-hanh-nghe-lang-than-1.png",
+      docNumber: "149/QĐ-BTP",
+      title: {
+        vi: "Quyết định cấp Giấy phép hành nghề tại Việt Nam – Luật sư Ling Chen (Lăng Thần)",
+        zh: "越南执业许可决定 – 凌晨（Ling Chen）律师",
+      },
+      zhTitle: "越南执业许可决定",
+      issuedBy: {
+        vi: "Bộ Tư pháp · 22/01/2025",
+        zh: "越南司法部 · 2025/01/22",
+      },
+      details: [
+        {
+          vi: "Cấp Giấy phép hành nghề tại Việt Nam cho luật sư Ling Chen (Lăng Thần), quốc tịch Trung Quốc.",
+          zh: "批准中国籍律师凌晨（Ling Chen）在越南执业。",
+        },
+        {
+          vi: "Quyết định có hiệu lực kể từ ngày ký.",
+          zh: "本决定自签署之日起生效。",
+        },
+      ],
+    },
+    {
+      id: "lic-fn-2",
+      tierId: "foreign",
+      image: "/images/licenses/giay-phep-hanh-nghe-lang-than-2.png",
+      docNumber: "802/BTP/GP",
+      title: {
+        vi: "Giấy phép hành nghề tại Việt Nam – Luật sư Ling Chen (Lăng Thần)",
+        zh: "越南执业许可证 – 凌晨（Ling Chen）律师",
+      },
+      zhTitle: "越南执业许可证",
+      issuedBy: {
+        vi: "Bộ Tư pháp",
+        zh: "越南司法部",
+      },
+      details: [
+        {
+          vi: "Lĩnh vực hành nghề: tư vấn pháp luật nước ngoài và pháp luật quốc tế.",
+          zh: "执业范围：外国法及国际法咨询。",
+        },
+        {
+          vi: "Hành nghề theo phạm vi quy định tại Điều 76 Luật Luật sư Việt Nam, thời hạn 5 năm kể từ ngày ký.",
+          zh: "依据《越南律师法》第76条执业，有效期五年。",
+        },
+      ],
+    },
+    {
+      id: "lic-fn-3",
+      tierId: "foreign",
+      image: "/images/licenses/giay-phep-hanh-nghe-lang-than-3.png",
+      docNumber: "凌晨 执业证",
+      title: {
+        vi: "Chứng chỉ hành nghề luật sư Trung Quốc – 凌晨 (Ling Chen)",
+        zh: "中国律师执业证 – 凌晨（Ling Chen）",
+      },
+      zhTitle: "律师执业证",
+      issuedBy: {
+        vi: "Sở Tư pháp Khu tự trị Choang Quảng Tây",
+        zh: "广西壮族自治区司法厅",
+      },
+      redacted: true,
+      details: [
+        {
+          vi: "Tổ chức hành nghề: 广西万益（崇左）律师事务所.",
+          zh: "执业机构：广西万益（崇左）律师事务所。",
+        },
+        {
+          vi: "Loại chứng chỉ: luật sư chuyên trách (专职律师), đánh giá hằng năm đạt yêu cầu.",
+          zh: "执业类别：专职律师，年度考核称职。",
+        },
+      ],
+    },
+    {
+      id: "lic-fn-4",
+      tierId: "foreign",
+      image: "/images/licenses/giay-phep-vietnam-lieu-ai-1.png",
+      docNumber: "150/QĐ-BTP",
+      title: {
+        vi: "Quyết định cấp Giấy phép hành nghề tại Việt Nam – Luật sư Liu Ai (Liễu Ái)",
+        zh: "越南执业许可决定 – 柳爱（Liu Ai）律师",
+      },
+      zhTitle: "越南执业许可决定",
+      issuedBy: {
+        vi: "Bộ Tư pháp · 22/01/2025",
+        zh: "越南司法部 · 2025/01/22",
+      },
+      details: [
+        {
+          vi: "Cấp Giấy phép hành nghề tại Việt Nam cho luật sư Liu Ai (Liễu Ái), quốc tịch Trung Quốc.",
+          zh: "批准中国籍律师柳爱（Liu Ai）在越南执业。",
+        },
+        {
+          vi: "Quyết định có hiệu lực kể từ ngày ký.",
+          zh: "本决定自签署之日起生效。",
+        },
+      ],
+    },
+    {
+      id: "lic-fn-5",
+      tierId: "foreign",
+      image: "/images/licenses/giay-phep-vietnam-lieu-ai-2.png",
+      docNumber: "GP Liu Ai",
+      title: {
+        vi: "Giấy phép hành nghề luật sư nước ngoài tại Việt Nam – Luật sư Liu Ai (Liễu Ái)",
+        zh: "外国律师在越执业许可证 – 柳爱（Liu Ai）",
+      },
+      zhTitle: "越南执业许可证",
+      issuedBy: {
+        vi: "Bộ Tư pháp",
+        zh: "越南司法部",
+      },
+      details: [
+        {
+          vi: "Phạm vi tư vấn pháp luật Trung Quốc, pháp luật quốc tế và các giao dịch đầu tư xuyên biên giới Việt – Trung.",
+          zh: "执业范围涵盖中国法律、国际法及中越跨境投资交易。",
+        },
+      ],
+    },
+    {
+      id: "lic-fn-6",
+      tierId: "foreign",
+      image: "/images/licenses/giay-phep-tuong-nu-trinh.png",
+      docNumber: "蒋女贞 执业证",
+      title: {
+        vi: "Chứng chỉ hành nghề luật sư – Tưởng Nữ Trinh (Jiang Nvzhen)",
+        zh: "律师执业证 – 蒋女贞（Jiang Nvzhen）",
+      },
+      zhTitle: "律师执业证",
+      issuedBy: {
+        vi: "Sở Tư pháp Khu tự trị Choang Quảng Tây",
+        zh: "广西壮族自治区司法厅",
+      },
+      redacted: true,
+      details: [
+        {
+          vi: "Chứng chỉ hành nghề luật sư chuyên trách thuộc hệ thống Vạn Ích Quảng Tây.",
+          zh: "广西万益律师事务所专职律师执业资格证书。",
+        },
+      ],
+    },
+    {
+      id: "lic-fn-7",
+      tierId: "foreign",
+      image: "/images/licenses/giay-phep-hoang-thuong-quan.png",
+      docNumber: "黄常军 执业证",
+      title: {
+        vi: "Chứng chỉ hành nghề luật sư – Hoàng Thường Quân (Huang Changjun)",
+        zh: "律师执业证 – 黄常军（Huang Changjun）",
+      },
+      zhTitle: "律师执业证",
+      issuedBy: {
+        vi: "Sở Tư pháp Khu tự trị Choang Quảng Tây",
+        zh: "广西壮族自治区司法厅",
+      },
+      redacted: true,
+      details: [
+        {
+          vi: "Chứng chỉ hành nghề luật sư chuyên trách thuộc hệ thống Vạn Ích Quảng Tây.",
+          zh: "广西万益律师事务所专职律师执业资格证书。",
+        },
+      ],
+    },
+    {
+      id: "lic-fn-8",
+      tierId: "foreign",
+      image: "/images/licenses/giay-phep-dam-khai-dat.jpeg",
+      docNumber: "覃凯逸 执业证",
+      title: {
+        vi: "Chứng chỉ hành nghề luật sư Trung Quốc – 覃凯逸 (Qin Kaiyi)",
+        zh: "中国律师执业证 – 覃凯逸（Qin Kaiyi）",
+      },
+      zhTitle: "律师执业证",
+      issuedBy: {
+        vi: "Sở Tư pháp Khu tự trị Choang Quảng Tây · 02/08/2022",
+        zh: "广西壮族自治区司法厅 · 2022/08/02",
+      },
+      redacted: true,
+      details: [
+        {
+          vi: "Tổ chức hành nghề: 广西万益律师事务所.",
+          zh: "执业机构：广西万益律师事务所。",
+        },
+        {
+          vi: "Loại chứng chỉ: luật sư chuyên trách (专职律师), đánh giá hằng năm đạt yêu cầu.",
+          zh: "执业类别：专职律师，年度考核称职。",
+        },
+      ],
+    },
+    {
+      id: "lic-vn-1",
+      tierId: "vietnam",
+      image: "/images/licenses/the-luat-su-le-chi-chinh.jpeg",
+      docNumber: "19771/LS",
+      title: {
+        vi: "Thẻ luật sư Việt Nam – Lê Chí Chinh",
+        zh: "越南律师证 – 黎志征（Lê Chí Chinh）",
+      },
+      zhTitle: "越南律师证",
+      issuedBy: {
+        vi: "Liên đoàn Luật sư Việt Nam · 14/07/2023",
+        zh: "越南律师联合会 · 2023/07/14",
+      },
+      details: [
+        {
+          vi: "Thuộc Đoàn Luật sư tỉnh Quảng Ninh.",
+          zh: "所属律协：广宁省律师协会。",
+        },
+        {
+          vi: "Chứng chỉ hành nghề luật sư số 22212/TP/LS-CCHN, cấp ngày 07/06/2023.",
+          zh: "执业资格证书编号：22212/TP/LS-CCHN，2023年6月7日签发。",
+        },
+        {
+          vi: "Số thẻ luật sư: 19771/LS.",
+          zh: "律师证号：19771/LS。",
+        },
+      ],
+    },
+  ],
+};

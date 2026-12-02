@@ -10,6 +10,7 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import {
   SIDERAIL_SECTIONS,
   SIDERAIL_ABOUT_SECTIONS,
+  SIDERAIL_NHAT_HUY_SECTIONS,
   SIDERAIL_ANCHOR_IDS,
   SIDERAIL_PAGE_TITLES,
   SIDERAIL_CONTROLS,
@@ -35,10 +36,18 @@ export function SideRail() {
   const isAbout =
     pathname === `/${lang}/about` || pathname === `/${lang}/about/`;
 
+  const isNhatHuy =
+    pathname === `/${lang}/nhat-huy` || pathname === `/${lang}/nhat-huy/`;
+
   // Trang hiển thị nav sections thay vì scroll bar
-  const hasNavSections = isHome || isAbout;
-  const activeSections = isAbout ? SIDERAIL_ABOUT_SECTIONS : SIDERAIL_SECTIONS;
+  const hasNavSections = isHome || isAbout || isNhatHuy;
+  const activeSections = isAbout
+    ? SIDERAIL_ABOUT_SECTIONS
+    : isNhatHuy
+      ? SIDERAIL_NHAT_HUY_SECTIONS
+      : SIDERAIL_SECTIONS;
   const aboutAnchorIds = SIDERAIL_ABOUT_SECTIONS.map((s) => s.id);
+  const nhatHuyAnchorIds = SIDERAIL_NHAT_HUY_SECTIONS.map((s) => s.id);
 
   let pageTitleObj: { vi: string; zh: string } = SIDERAIL_PAGE_TITLES.default;
   if (pathname.includes("/legal-services")) {
@@ -74,7 +83,11 @@ export function SideRail() {
   useEffect(() => {
     if (!hasNavSections) return;
 
-    const anchorIds = isAbout ? aboutAnchorIds : ["top", ...SIDERAIL_ANCHOR_IDS.slice(1)];
+    const anchorIds = isAbout
+      ? aboutAnchorIds
+      : isNhatHuy
+        ? ["top", ...nhatHuyAnchorIds]
+        : ["top", ...SIDERAIL_ANCHOR_IDS.slice(1)];
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -93,7 +106,7 @@ export function SideRail() {
     });
 
     return () => observer.disconnect();
-  }, [hasNavSections, isAbout]);
+  }, [hasNavSections, isAbout, isNhatHuy]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,

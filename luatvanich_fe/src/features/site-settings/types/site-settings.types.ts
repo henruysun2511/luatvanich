@@ -7,6 +7,7 @@ import {
   HOME_STATS,
   INTRO_SECTION,
   HONORS_SECTION,
+  LICENSES_SECTION,
   TEAM_SECTION,
   ADVANTAGES_SECTION,
   SERVICES_SECTION,
@@ -24,6 +25,7 @@ import {
   ABOUT_CTA_BAND,
   type BilingualText,
   type FooterLinkItem,
+  type HomeLicensesConfig,
   type HomeTeamGroup,
   type RegionKey,
   type AboutOrgKey,
@@ -68,6 +70,7 @@ export interface SiteSettingsState {
   home_stats: Widen<typeof HOME_STATS>;
   home_intro: Widen<typeof INTRO_SECTION>;
   home_honors: Widen<typeof HONORS_SECTION>;
+  home_licenses: HomeLicensesConfig;
   home_team: Omit<Widen<typeof TEAM_SECTION>, "leader" | "groups"> & {
     leader: Widen<typeof TEAM_SECTION.leader> & {
       lawyerId?: string;
@@ -133,6 +136,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsState = {
   home_stats: HOME_STATS as unknown as Widen<typeof HOME_STATS>,
   home_intro: INTRO_SECTION as unknown as Widen<typeof INTRO_SECTION>,
   home_honors: HONORS_SECTION as unknown as Widen<typeof HONORS_SECTION>,
+  home_licenses: LICENSES_SECTION,
   home_team: TEAM_SECTION as unknown as SiteSettingsState["home_team"],
   home_advantages: ADVANTAGES_SECTION as unknown as Widen<typeof ADVANTAGES_SECTION>,
   home_services: SERVICES_SECTION as unknown as Widen<typeof SERVICES_SECTION>,

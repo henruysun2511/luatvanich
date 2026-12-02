@@ -13,7 +13,12 @@ import { ArrayListEditor } from "../form/ArrayListEditor";
 import { StringListEditor } from "../form/StringListEditor";
 import { LawyerPickerDialog } from "../form/LawyerPickerDialog";
 import { extractLawyerIdentity } from "../../utils/lawyer-mapper.util";
-import type { HomeTeamGroup, HomeTeamMember } from "@/constants";
+import type {
+  HomeTeamGroup,
+  HomeTeamMember,
+  HomeLicenseTier,
+  HomeLicenseItem,
+} from "@/constants";
 import type { LawyerItem } from "@/features/lawyers/types/lawyers.types";
 
 type LawyerPickerTarget =
@@ -658,9 +663,215 @@ export function SiteHomeTab() {
         </div>
       </SectionAccordion>
 
-      {/* 03. Đội ngũ */}
+      {/* 03. Giấy phép & Hồ sơ pháp lý */}
       <SectionAccordion
         stepCode="03"
+        title="Giấy phép & Hồ sơ pháp lý (#giayphep)"
+        subtitle="Quản lý các kệ trưng bày & bản scan giấy phép, chứng chỉ hành nghề"
+        isOpen={openSection === "licenses"}
+        onToggle={() => toggle("licenses")}
+        previewAnchorId="giayphep"
+        onResetSection={() => resetDraft?.("home_licenses")}
+      >
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="text-[11px] font-semibold text-slate-600">Số thứ tự (Eyebrow Num)</label>
+            <input
+              type="text"
+              value={settings.home_licenses?.eyebrowNum || "03"}
+              onChange={(e) => updatePath("home_licenses", "eyebrowNum", e.target.value)}
+              className="mt-1 w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded bg-white"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] font-semibold text-slate-600">Chữ Hán nền (Watermark)</label>
+            <input
+              type="text"
+              value={settings.home_licenses?.watermarkChar || "证"}
+              onChange={(e) => updatePath("home_licenses", "watermarkChar", e.target.value)}
+              className="mt-1 w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded bg-white font-hanzi"
+            />
+          </div>
+        </div>
+
+        <BilingualInput
+          label="Nhãn mục (Eyebrow)"
+          value={settings.home_licenses?.eyebrowText || { vi: "", zh: "" }}
+          onChange={(v) => updatePath("home_licenses", "eyebrowText", v)}
+        />
+        <BilingualInput
+          label="Tiêu đề lớn (Heading)"
+          value={settings.home_licenses?.title || { vi: "", zh: "" }}
+          onChange={(v) => updatePath("home_licenses", "title", v)}
+        />
+        <BilingualTextarea
+          label="Mô tả (Subtitle)"
+          value={settings.home_licenses?.subtitle || { vi: "", zh: "" }}
+          onChange={(v) => updatePath("home_licenses", "subtitle", v)}
+          rows={2}
+        />
+        <BilingualInput
+          label="Ghi chú cuối section"
+          value={settings.home_licenses?.footerNote || { vi: "", zh: "" }}
+          onChange={(v) => updatePath("home_licenses", "footerNote", v)}
+        />
+
+        <div className="pt-2 border-t border-slate-100">
+          <ArrayListEditor<HomeLicenseTier>
+            label="Các kệ nhóm văn bản (Tiers)"
+            items={settings.home_licenses?.tiers || []}
+            onChange={(next) => updatePath("home_licenses", "tiers", next)}
+            addButtonLabel="Thêm kệ nhóm"
+            createNewItem={() => ({
+              id: `tier_${Date.now()}`,
+              badgeChar: "证",
+              title: { vi: "Nhóm mới", zh: "新分类" },
+            })}
+            getItemTitle={(item) => `[${item.badgeChar}] ${item.title?.vi || item.id}`}
+            renderItem={(item, _idx, updateItem) => (
+              <div className="space-y-2">
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-600">Chữ Hán (1 ký tự)</label>
+                    <input
+                      type="text"
+                      value={item.badgeChar}
+                      onChange={(e) => updateItem({ ...item, badgeChar: e.target.value })}
+                      className="mt-1 w-full text-xs px-2 py-1.5 border border-slate-200 rounded bg-white font-hanzi"
+                    />
+                  </div>
+                  <div className="col-span-2">
+                    <label className="text-[11px] font-semibold text-slate-600">Mã nhóm (ID)</label>
+                    <input
+                      type="text"
+                      value={item.id}
+                      onChange={(e) => updateItem({ ...item, id: e.target.value })}
+                      className="mt-1 w-full text-xs px-2 py-1.5 border border-slate-200 rounded bg-slate-50 font-mono"
+                    />
+                  </div>
+                </div>
+                <BilingualInput
+                  label="Tên kệ nhóm"
+                  value={item.title}
+                  onChange={(v) => updateItem({ ...item, title: v })}
+                />
+              </div>
+            )}
+          />
+        </div>
+
+        <div className="pt-2 border-t border-slate-100">
+          <ArrayListEditor<HomeLicenseItem>
+            label="Danh sách Giấy phép & Chứng chỉ"
+            items={settings.home_licenses?.items || []}
+            onChange={(next) => updatePath("home_licenses", "items", next)}
+            addButtonLabel="Thêm giấy phép mới"
+            createNewItem={() => ({
+              id: `lic_${Date.now()}`,
+              tierId: settings.home_licenses?.tiers?.[0]?.id || "org",
+              image: "/images/licenses/giay-phep-bo-tu-phap-van-ich-ha-noi.png",
+              docNumber: "Số hiệu",
+              title: { vi: "Văn bản pháp lý mới", zh: "新执业文件" },
+              zhTitle: "执业文件",
+              issuedBy: { vi: "Cơ quan cấp", zh: "签发机关" },
+              details: [{ vi: "Thông tin chi tiết...", zh: "详细信息..." }],
+              redacted: false,
+            })}
+            getItemTitle={(item) => `[${item.docNumber}] ${item.title?.vi || "Văn bản"}`}
+            renderItem={(item, _idx, updateItem) => (
+              <div className="space-y-2.5">
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-600">Thuộc kệ nhóm</label>
+                    <select
+                      value={item.tierId}
+                      onChange={(e) => updateItem({ ...item, tierId: e.target.value })}
+                      className="mt-1 w-full text-xs px-2 py-1.5 border border-slate-200 rounded bg-white"
+                    >
+                      {(settings.home_licenses?.tiers || []).map((t) => (
+                        <option key={t.id} value={t.id}>
+                          [{t.badgeChar}] {t.title?.vi}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-600">Số hiệu / Nhãn đỏ (.tg)</label>
+                    <input
+                      type="text"
+                      value={item.docNumber}
+                      onChange={(e) => updateItem({ ...item, docNumber: e.target.value })}
+                      className="mt-1 w-full text-xs px-2 py-1.5 border border-slate-200 rounded bg-white"
+                    />
+                  </div>
+                </div>
+
+                <ImagePickerField
+                  label="Ảnh scan giấy phép"
+                  value={item.image}
+                  onChange={(url) => updateItem({ ...item, image: url })}
+                  folder="licenses"
+                />
+
+                <BilingualInput
+                  label="Tiêu đề văn bản"
+                  value={item.title}
+                  onChange={(v) => updateItem({ ...item, title: v })}
+                />
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-600">Tên chữ Hán (phụ đề thẻ)</label>
+                    <input
+                      type="text"
+                      value={item.zhTitle}
+                      onChange={(e) => updateItem({ ...item, zhTitle: e.target.value })}
+                      className="mt-1 w-full text-xs px-2 py-1.5 border border-slate-200 rounded bg-white font-hanzi"
+                    />
+                  </div>
+                  <div className="flex items-end pb-1">
+                    <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(item.redacted)}
+                        onChange={(e) => updateItem({ ...item, redacted: e.target.checked })}
+                        className="rounded border-slate-300"
+                      />
+                      Đã che số CCCD / hộ chiếu
+                    </label>
+                  </div>
+                </div>
+
+                <BilingualInput
+                  label="Cơ quan cấp & Ngày cấp"
+                  value={item.issuedBy}
+                  onChange={(v) => updateItem({ ...item, issuedBy: v })}
+                />
+
+                <ArrayListEditor<{ vi: string; zh: string }>
+                  label="Các gạch đầu dòng chi tiết"
+                  items={item.details || []}
+                  onChange={(nextDetails) => updateItem({ ...item, details: nextDetails })}
+                  addButtonLabel="Thêm dòng chi tiết"
+                  createNewItem={() => ({ vi: "", zh: "" })}
+                  getItemTitle={(d) => d.vi || d.zh || "(Trống)"}
+                  renderItem={(d, _dIdx, updateDetail) => (
+                    <BilingualInput
+                      label="Nội dung"
+                      value={d}
+                      onChange={(v) => updateDetail(v)}
+                    />
+                  )}
+                />
+              </div>
+            )}
+          />
+        </div>
+      </SectionAccordion>
+
+      {/* 04. Đội ngũ */}
+      <SectionAccordion
+        stepCode="04"
         title="Đội ngũ Nòng cốt (#doingu)"
         subtitle="Trưởng chi nhánh & Thêm/Sửa/Xóa luật sư trong các nhóm"
         isOpen={openSection === "team"}

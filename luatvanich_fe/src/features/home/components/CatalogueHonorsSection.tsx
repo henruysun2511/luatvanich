@@ -1,19 +1,54 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { useSiteSetting, useSiteLang } from "@/features/site-settings";
 
+const AUTO_SCROLL_INTERVAL_MS = 3500;
+const SCROLL_STEP_PX = 320;
+
 export function CatalogueHonorsSection() {
   const wallRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
   const { isZh } = useSiteLang();
   const HONORS_SECTION = useSiteSetting("home_honors");
 
   const handleScroll = (dir: number) => {
-    if (wallRef.current) {
-      wallRef.current.scrollBy({ left: dir * 320, behavior: "smooth" });
+    const el = wallRef.current;
+    if (!el) return;
+
+    if (dir > 0 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
     }
+    if (dir < 0 && el.scrollLeft <= 8) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      return;
+    }
+    el.scrollBy({ left: dir * SCROLL_STEP_PX, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    if (isPaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      const el = wallRef.current;
+      if (!el) return;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: SCROLL_STEP_PX, behavior: "smooth" });
+      }
+    }, AUTO_SCROLL_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
 
   return (
     <section className="sec g" id="nentang">
@@ -104,7 +139,14 @@ export function CatalogueHonorsSection() {
           </ScrollReveal>
 
           <ScrollReveal>
-            <div className="wall" ref={wallRef}>
+            <div
+              className="wall"
+              ref={wallRef}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={() => setIsPaused(true)}
+              onTouchEnd={() => setIsPaused(false)}
+            >
               {HONORS_SECTION.honorsList.map((item) => (
                 <figure key={item.id} className="pl" style={{ margin: 0 }}>
                   <span className="y">{item.year}</span>

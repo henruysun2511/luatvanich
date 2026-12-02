@@ -215,12 +215,20 @@ export function Footer() {
               ? SITE_INFO.brand.copyrightSuffix.zh
               : SITE_INFO.brand.copyrightSuffix.vi}
           </span>
-          <span className="flex items-center gap-2 text-vanich-gold">
-            <Scale className="size-3.5" />
-            <span>
-              {isZh ? SITE_INFO.brand.slogan.zh : SITE_INFO.brand.slogan.vi}
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <span className="flex items-center gap-2 text-vanich-gold">
+              <Scale className="size-3.5" />
+              <span>
+                {isZh ? SITE_INFO.brand.slogan.zh : SITE_INFO.brand.slogan.vi}
+              </span>
             </span>
-          </span>
+            <Link
+              href={`/${lang}/nhat-huy`}
+              className="text-[11px] text-[#55627d] hover:text-vanich-gold-light transition-colors"
+            >
+              {isZh ? "技术开发：Nhật Huy (Yichen)" : "Dev: Nhật Huy (Yichen)"}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

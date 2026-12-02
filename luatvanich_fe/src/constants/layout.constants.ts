@@ -183,11 +183,12 @@ export const FOOTER_LINKS = {
 export const SIDERAIL_SECTIONS = [
   { id: "gioithieu", num: "01", label: { vi: "Giới thiệu", zh: "简介" } },
   { id: "nentang",   num: "02", label: { vi: "Danh hiệu",  zh: "资质" } },
-  { id: "doingu",    num: "03", label: { vi: "Đội ngũ",    zh: "团队" } },
-  { id: "uuthe",     num: "04", label: { vi: "Lợi thế",    zh: "优势" } },
-  { id: "dichvu",    num: "05", label: { vi: "Dịch vụ",    zh: "业务" } },
-  { id: "mangluoi",  num: "06", label: { vi: "Mạng lưới",  zh: "网络" } },
-  { id: "lienhe",    num: "07", label: { vi: "Liên hệ",    zh: "联系" } },
+  { id: "giayphep",  num: "03", label: { vi: "Giấy phép",  zh: "证照" } },
+  { id: "doingu",    num: "04", label: { vi: "Đội ngũ",    zh: "团队" } },
+  { id: "uuthe",     num: "05", label: { vi: "Lợi thế",    zh: "优势" } },
+  { id: "dichvu",    num: "06", label: { vi: "Dịch vụ",    zh: "业务" } },
+  { id: "mangluoi",  num: "07", label: { vi: "Mạng lưới",  zh: "网络" } },
+  { id: "lienhe",    num: "08", label: { vi: "Liên hệ",    zh: "联系" } },
 ] as const;
 
 export const SIDERAIL_ABOUT_SECTIONS = [
@@ -200,10 +201,20 @@ export const SIDERAIL_ABOUT_SECTIONS = [
   { id: "lienhe-cta", num: "07", label: { vi: "Liên hệ",   zh: "联系" } },
 ] as const;
 
+export const SIDERAIL_NHAT_HUY_SECTIONS = [
+  { id: "gioithieu",  num: "01", label: { vi: "Giới thiệu",  zh: "简介" } },
+  { id: "kynang",     num: "02", label: { vi: "Kỹ năng",     zh: "技术" } },
+  { id: "kinhnghiem", num: "03", label: { vi: "Kinh nghiệm", zh: "经历" } },
+  { id: "duan",       num: "04", label: { vi: "Dự án",       zh: "项目" } },
+  { id: "hocvan",     num: "05", label: { vi: "Học vấn",     zh: "学历" } },
+  { id: "lienhe",     num: "06", label: { vi: "Liên hệ",     zh: "联系" } },
+] as const;
+
 export const SIDERAIL_ANCHOR_IDS = [
   "top",
   "gioithieu",
   "nentang",
+  "giayphep",
   "doingu",
   "uuthe",
   "dichvu",

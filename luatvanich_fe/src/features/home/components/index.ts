@@ -4,6 +4,7 @@ export { CorridorRadarMap } from "./CorridorRadarMap";
 export { ConsultationBookingModal } from "./ConsultationBookingModal";
 export { CatalogueIntroSection } from "./CatalogueIntroSection";
 export { CatalogueHonorsSection } from "./CatalogueHonorsSection";
+export { CatalogueLicensesSection } from "./CatalogueLicensesSection";
 export { CatalogueTeamSection } from "./CatalogueTeamSection";
 export { CatalogueAdvantagesSection } from "./CatalogueAdvantagesSection";
 export { CatalogueServicesSection } from "./CatalogueServicesSection";
