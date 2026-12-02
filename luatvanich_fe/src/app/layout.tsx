@@ -1,6 +1,34 @@
 import type { Metadata } from "next";
+import {
+  Be_Vietnam_Pro,
+  Cormorant_Garamond,
+  Noto_Serif_SC,
+} from "next/font/google";
 import { AppProviders } from "./providers";
 import "./globals.css";
+
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-royal",
+  display: "swap",
+});
+
+const notoSerifSC = Noto_Serif_SC({
+  weight: ["600", "700"],
+  variable: "--font-hanzi",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://luatvanich.vn"),
@@ -45,7 +73,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="vi" suppressHydrationWarning>
+    <html
+      lang="vi"
+      suppressHydrationWarning
+      className={`${beVietnamPro.variable} ${cormorantGaramond.variable} ${notoSerifSC.variable}`}
+    >
       <body className="font-sans min-h-screen antialiased flex flex-col">
         <AppProviders>{children}</AppProviders>
       </body>

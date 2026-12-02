@@ -15,9 +15,10 @@
   --mute: rgb(var(--vanich-mute-rgb, 91 97 116));
   --paper: rgb(var(--vanich-paper-rgb, 251 247 238));
   --line: rgb(var(--vanich-line-rgb, 231 220 195));
-  --d: 'Cormorant Garamond', Georgia, serif;
-  --s: 'Be Vietnam Pro', Arial, sans-serif;
-  --c: 'Noto Serif SC', serif;
+  --d: var(--font-royal), 'Cormorant Garamond', Georgia, serif;
+  --s: var(--font-sans), 'Be Vietnam Pro', Arial, sans-serif;
+  --c: var(--font-hanzi), 'Noto Serif SC', serif;
+  --font-serif: var(--font-royal);
   --rail: 84px;
 }
 
