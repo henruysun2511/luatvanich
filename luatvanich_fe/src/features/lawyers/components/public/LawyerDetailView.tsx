@@ -6,8 +6,9 @@ import {
   usePublicLawyerDetail,
   usePublicLawyers,
 } from "../../queries/useLawyersQuery";
-import type { LawyerDetailPublicItem } from "../../types/lawyers.types";
 import { useCreatePublicConsultation } from "@/features/consultations";
+import { useSiteSetting } from "@/features/site-settings/context/SiteSettingsContext";
+import { DEFAULT_SITE_SETTINGS } from "@/features/site-settings/types/site-settings.types";
 import {
   Dialog,
   DialogContent,
@@ -119,6 +120,14 @@ function LawyerAvatar({
 export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
   const isZh = lang === "zh-CN" || lang === "zh";
   const apiLang = isZh ? "zh-CN" : "vi";
+  const { leader } = useSiteSetting("home_team");
+  const leaderSlug = leader.profileSlug || DEFAULT_SITE_SETTINGS.home_team.leader.profileSlug;
+  const featuredProfile = slug === leaderSlug ? leader : undefined;
+  const localize = (value: { vi: string; zh: string }) => isZh ? value.zh : value.vi;
+  const featuredParagraphs = (isZh ? featuredProfile?.paragraphsZh : featuredProfile?.paragraphsVi)
+    ?.filter((paragraph) => paragraph.trim());
+  const professionalIntro = featuredProfile?.professionalIntro;
+  const professionalIntroText = professionalIntro && localize(professionalIntro).trim();
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [activeSpy, setActiveSpy] = useState<string>("p1");
@@ -129,6 +138,9 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
     isLoading,
     isError,
   } = usePublicLawyerDetail(slug || "", apiLang);
+  const introParagraphs = professionalIntroText
+    ? professionalIntroText.split(/\r?\n\s*\r?\n/)
+    : featuredParagraphs?.length ? featuredParagraphs : [lawyer?.bio];
 
   // Fetch đồng nghiệp cùng nhóm
   const { data: peers = [] } = usePublicLawyers(apiLang, lawyer?.teamGroup);
@@ -416,7 +428,7 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
               {/* Khung ảnh chính */}
               <div className="relative aspect-[4/5] bg-gradient-to-br from-[#102447] to-vanich-navy-deep shadow-[0_24px_50px_rgba(0,0,0,0.4)] overflow-hidden">
                 <LawyerAvatar
-                  avatarUrl={lawyer.avatarUrl}
+                  avatarUrl={featuredProfile?.portrait || lawyer.avatarUrl}
                   fullName={lawyer.fullName}
                   seed={lawyer.id}
                 />
@@ -431,7 +443,8 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
             {/* Cột phải: Thông tin & Nút hành động */}
             <div>
               <span className="inline-block bg-gradient-to-r from-vanich-red to-vanich-red-dark text-vanich-gold-light font-sans font-semibold text-[11.5px] tracking-[2px] uppercase px-4 py-1.5 border border-vanich-gold-light/45">
-                {lawyer.title ||
+                {(featuredProfile && localize(featuredProfile.role)) ||
+                  lawyer.title ||
                   lawyer.secondaryTitle ||
                   (isZh ? "高级合伙人" : "Luật sư thành viên")}
               </span>
@@ -446,7 +459,7 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
               )}
 
               <p className="text-vanich-mute-ice text-[17px] max-w-[560px] leading-relaxed mb-5 font-sans">
-                {lawyer.bio ||
+                {featuredParagraphs?.[0] || lawyer.bio ||
                   (isZh
                     ? "专注为中越两国跨境企业提供中越双语合同审裁、外商直接投资准入与商事争议化解。可直接使用越南语及中文无障碍双语执业。"
                     : "Tư vấn hợp đồng song ngữ và đầu tư nước ngoài cho doanh nghiệp Việt Nam và Trung Quốc. Làm việc trực tiếp bằng tiếng Việt và tiếng Trung.")}
@@ -454,7 +467,16 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
 
               {/* Chips ngôn ngữ */}
               <div className="flex gap-2 flex-wrap mb-7">
-                {uniqueLangs.length > 0 ? (
+                {featuredProfile?.chips?.length ? (
+                  featuredProfile.chips.map((chip, idx) => (
+                    <span
+                      key={idx}
+                      className="border border-vanich-gold text-vanich-gold-light font-sans font-semibold text-xs px-3.5 py-1 tracking-wide"
+                    >
+                      {localize(chip)}
+                    </span>
+                  ))
+                ) : uniqueLangs.length > 0 ? (
                   uniqueLangs.map((c) => {
                     const info = getLangBadge(c);
                     return (
@@ -462,7 +484,7 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
                         key={c}
                         className="border border-vanich-gold text-vanich-gold-light font-sans font-semibold text-xs px-3.5 py-1 tracking-wide"
                       >
-                        {info.badge} · {info.vi}
+                        {info.badge} · {localize(info)}
                       </span>
                     );
                   })
@@ -528,7 +550,7 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
           </div>
           <div className="p-6 lg:px-7 lg:py-6 border-r-0 lg:border-r border-vanich-line border-b lg:border-b-0">
             <b className="block font-royal font-bold text-4xl lg:text-[46px] leading-none text-vanich-navy">
-              {lawyer.casesCount || "400+"}
+              {lawyer.casesCount ?? (featuredProfile ? "—" : "400+")}
             </b>
             <small className="text-vanich-mute text-[13px] font-sans mt-1 block">
               {isZh ? "宗已办结涉华案件" : "hồ sơ đã xử lý"}
@@ -565,12 +587,23 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
               </span>
               {isZh ? "个人简介" : "Giới thiệu"}
             </h2>
-            <p className="text-base sm:text-[17px] leading-[1.9] mb-5 text-vanich-ink-soft whitespace-pre-line">
-              {lawyer.bio ||
-                (isZh
-                  ? "陈秋河律师专注于涉及中国因素的各类跨国商事交易：双语合同起草与交叉校核、外商直接投资企业设立及跨国商事争端化解。其办案风格为倾听细致、说理清晰透明，并在接受正式委任前书面确认方案与费用。"
-                  : "Luật sư Trần Thu Hà tập trung vào các giao dịch có yếu tố Trung Quốc: soạn thảo và đối chiếu hợp đồng song ngữ, thành lập doanh nghiệp có vốn đầu tư nước ngoài và xử lý tranh chấp thương mại. Phong cách làm việc của luật sư là nghe kỹ, giải thích rõ và báo trước chi phí.")}
-            </p>
+            {introParagraphs.map(
+              (paragraph, idx) => (
+                <p key={idx} className="text-base sm:text-[17px] leading-[1.9] mb-5 text-vanich-ink-soft whitespace-pre-line">
+                  {paragraph || notAvailableText}
+                </p>
+              ),
+            )}
+            {!!featuredProfile?.quickInfo?.length && (
+              <dl className="grid gap-x-6 gap-y-4 border-t border-vanich-line pt-5 sm:grid-cols-2">
+                {featuredProfile.quickInfo.map(({ label, value }, idx) => (
+                  <div key={idx}>
+                    <dt className="font-semibold text-vanich-navy">{localize(label)}</dt>
+                    <dd className="mt-1 break-words text-vanich-mute">{localize(value)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </section>
 
           {/* P2: Lĩnh vực chuyên môn (.sk) - GIỮ NGUYÊN BỐ CỤC PROGRESS BARS GỐC */}
@@ -581,22 +614,30 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
               </span>
               {isZh ? "专业业务擅长" : "Lĩnh vực chuyên môn"}
             </h2>
-            <div className="space-y-5">
-              {skillBars.map((sk, idx) => (
-                <div key={idx}>
-                  <div className="flex justify-between font-semibold text-sm text-vanich-navy mb-2">
-                    <span>{sk.label}</span>
-                    <span className="text-vanich-red">{sk.val}</span>
+            {featuredProfile?.fields?.length ? (
+              <ul className="list-disc space-y-2 pl-5">
+                {featuredProfile.fields.map((field, idx) => (
+                  <li key={idx}>{localize(field)}</li>
+                ))}
+              </ul>
+            ) : (
+              <div className="space-y-5">
+                {skillBars.map((sk, idx) => (
+                  <div key={idx}>
+                    <div className="flex justify-between font-semibold text-sm text-vanich-navy mb-2">
+                      <span>{sk.label}</span>
+                      <span className="text-vanich-red">{sk.val}</span>
+                    </div>
+                    <div className="h-2 bg-vanich-line relative overflow-hidden rounded-full">
+                      <div
+                        className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-vanich-red to-vanich-gold rounded-full transition-all duration-500"
+                        style={{ width: sk.val }}
+                      />
+                    </div>
                   </div>
-                  <div className="h-2 bg-vanich-line relative overflow-hidden rounded-full">
-                    <div
-                      className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-vanich-red to-vanich-gold rounded-full transition-all duration-500"
-                      style={{ width: sk.val }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </section>
 
           {/* P3: Dấu mốc nghề nghiệp (.sp2) - GIỮ NGUYÊN TIMELINE GỐC */}
@@ -605,9 +646,28 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
               <span className="block font-sans font-semibold text-xs tracking-[3px] text-vanich-red uppercase mb-2">
                 03
               </span>
-              {isZh ? "执业历程与里程碑" : "Dấu mốc nghề nghiệp"}
+              {featuredProfile?.experiencePillars?.length
+                ? (isZh ? "执业经验与代表性项目" : "Kinh nghiệm và dự án tiêu biểu")
+                : (isZh ? "执业历程与里程碑" : "Dấu mốc nghề nghiệp")}
             </h2>
-            {experienceMilestones.length > 0 ? (
+            {featuredProfile?.experiencePillars?.length ? (
+              <div className="space-y-6">
+                {featuredProfile.experiencePillars.map((pillar, idx) => (
+                  <article key={idx} className="border border-vanich-line bg-white p-5">
+                    <p className="mb-2 text-sm font-semibold text-vanich-red">{localize(pillar.tag)}</p>
+                    <h3 className="mb-2 font-royal text-xl font-bold text-vanich-navy">{localize(pillar.title)}</h3>
+                    <p className="leading-relaxed">{localize(pillar.summary)}</p>
+                    {!!pillar.items?.length && (
+                      <ul className="mt-4 list-disc space-y-2 pl-5">
+                        {pillar.items.map((item, itemIdx) => (
+                          <li key={itemIdx}>{localize(item)}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                ))}
+              </div>
+            ) : experienceMilestones.length > 0 ? (
               <ol className="space-y-6 relative border-l border-vanich-gold ml-5 pl-8">
                 {experienceMilestones.map((item, idx) => (
                   <li key={item.id || idx} className="relative">
@@ -658,7 +718,10 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
                     </span>
                   </li>
                 )}
-                {educationAndCerts.map((item, idx) => {
+                {educationAndCerts.filter((item) =>
+                  !(item.kind === "award" && featuredProfile?.honors?.length) &&
+                  !(item.kind === "membership" && featuredProfile?.socialFunctions?.length),
+                ).map((item, idx) => {
                   const kindLabel =
                     item.kind === "education"
                       ? isZh
@@ -703,6 +766,31 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
               </ul>
             ) : (
               <p className="text-sm text-vanich-mute italic">{notAvailableText}</p>
+            )}
+
+            {!!featuredProfile?.honors?.length && (
+              <div className="mt-6">
+                <h3 className="mb-2 font-royal text-xl font-bold text-vanich-navy">
+                  {isZh ? "荣誉" : "Danh hiệu"}
+                </h3>
+                <ul className="list-disc space-y-2 pl-5">
+                  {featuredProfile.honors.map(({ year, text }, idx) => (
+                    <li key={idx}>{year && year !== "★" ? `${year} – ` : ""}{localize(text)}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {!!featuredProfile?.socialFunctions?.length && (
+              <div className="mt-6">
+                <h3 className="mb-2 font-royal text-xl font-bold text-vanich-navy">
+                  {isZh ? "社会职务" : "Chức vụ xã hội"}
+                </h3>
+                <ul className="list-disc space-y-2 pl-5">
+                  {featuredProfile.socialFunctions.map((role, idx) => (
+                    <li key={idx}>{localize(role)}</li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             <div className="bg-white border border-vanich-line border-l-4 border-l-vanich-red p-5 mt-6">
@@ -807,7 +895,12 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
               {[
                 { id: "p1", label: isZh ? "个人简介" : "Giới thiệu" },
                 { id: "p2", label: isZh ? "专业擅长" : "Lĩnh vực chuyên môn" },
-                { id: "p3", label: isZh ? "执业历程" : "Dấu mốc nghề nghiệp" },
+                {
+                  id: "p3",
+                  label: featuredProfile?.experiencePillars?.length
+                    ? (isZh ? "执业经验" : "Kinh nghiệm và dự án")
+                    : (isZh ? "执业历程" : "Dấu mốc nghề nghiệp"),
+                },
                 { id: "p4", label: isZh ? "教育资质" : "Học vấn & chứng chỉ" },
                 { id: "p5", label: isZh ? "典型案例" : "Vụ việc tiêu biểu" },
                 { id: "p6", label: isZh ? "法评文章" : "Bài viết của luật sư" },

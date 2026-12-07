@@ -295,6 +295,12 @@ export const TEAM_SECTION = {
       "拥有十余年中越跨境法律实务经验，专注企业赴越投资并购、跨境项目谈判、法律尽职调查及跨境民商事、刑事案件处理；熟练运用RCEP及越南本土法律，业务涵盖人工智能、基建工程、矿业、地产及现代农业等领域，同时承接越南机构及企业在华双向法律业务。",
       "广西大学法学学士，2010年留学河内大学，熟练掌握中文与越南语，具备中越双证执业资格。",
     ],
+    professionalIntro: {
+      vi: "Với hơn một thập kỷ kinh nghiệm hành nghề tại Việt Nam và Trung Quốc, Luật sư Ling Chen đã đồng hành cùng nhiều doanh nghiệp trong suốt quá trình thẩm định pháp lý, đàm phán và triển khai các dự án đầu tư, mua bán và sáp nhập doanh nghiệp (M&A), đồng thời tham gia giải quyết các vụ việc dân sự, thương mại và hình sự có yếu tố xuyên biên giới. Am hiểu Hiệp định Đối tác Kinh tế Toàn diện Khu vực (RCEP) và hệ thống pháp luật Việt Nam, ông có kinh nghiệm tư vấn pháp lý trong các lĩnh vực thương mại quốc tế, trí tuệ nhân tạo, cơ sở hạ tầng, khai khoáng, bất động sản và nông nghiệp hiện đại. Bên cạnh đó, ông còn hỗ trợ các tổ chức, doanh nghiệp Việt Nam giải quyết các vấn đề pháp lý tại Trung Quốc, góp phần thúc đẩy hoạt động đầu tư và hợp tác kinh doanh song phương.\n\n" +
+        "Luật sư Ling Chen là Ủy viên Chính hiệp thành phố Sùng Tả các khóa IV, V và VI, đồng thời đảm nhiệm vai trò Cố vấn lập pháp cho Đại hội Đại biểu Nhân dân thành phố Sùng Tả và là thành viên Ủy ban Pháp luật ASEAN thuộc Hiệp hội Luật sư Quảng Tây. Những đóng góp của ông trong hoạt động hành nghề và công tác pháp luật đã được ghi nhận qua nhiều danh hiệu: Cá nhân tiên tiến trong công tác phổ biến pháp luật toàn khu, Luật sư xuất sắc thành phố Sùng Tả và Đảng viên xuất sắc ngành luật sư Quảng Tây.",
+      zh: "凌律师拥有十余年中越跨境法律实务经验，为企业投资并购提供从法律尽职调查、项目谈判到落地实施的法律支持，并处理跨境民商事及刑事案件。他熟悉RCEP及越南法律，服务领域涵盖国际贸易、人工智能、基础设施、矿业、房地产和现代农业，同时协助越南机构和企业处理在华法律事务，为中越双向项目提供法律支持。\n\n" +
+        "凌律师担任崇左市第四、第五、第六届政协委员，兼任崇左市人大立法专家顾问、广西律师协会东盟法律专业委员会委员。他曾获全区普法先进个人、崇左市优秀律师和广西律师行业优秀共产党员等荣誉。",
+    },
     quickInfo: [
       {
         label: { vi: "Văn phòng", zh: "办公地点" },

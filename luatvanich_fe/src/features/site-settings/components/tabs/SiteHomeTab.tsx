@@ -992,6 +992,12 @@ export function SiteHomeTab() {
             addButtonLabel="Thêm đoạn ZH"
           />
 
+          <BilingualTextarea
+            label="Giới thiệu năng lực & chuyên môn"
+            value={settings.home_team?.leader?.professionalIntro}
+            onChange={(value) => updatePath("home_team", "leader.professionalIntro", value)}
+          />
+
           <div className="pt-2 border-t border-amber-200/70">
             <label className="text-[11px] font-semibold text-slate-600">
               Slug trang hồ sơ chi tiết (nút Xem hồ sơ chi tiết)

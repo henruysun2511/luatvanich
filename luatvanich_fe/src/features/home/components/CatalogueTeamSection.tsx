@@ -264,19 +264,14 @@ export function LeaderShowcase() {
                   </h4>
                 </div>
 
-                <div className="space-y-5">
-                  {paragraphs.map((paragraph, i) => (
-                    <p
-                      key={i}
-                      className={`m-0 text-sm leading-[2] text-vanich-ink-soft sm:text-[15px] ${i === 0 && !isZh
-                        ? "first-letter:float-left first-letter:mr-3 first-letter:font-royal first-letter:text-[68px] first-letter:font-bold first-letter:leading-[0.9] first-letter:text-vanich-gold-dark"
-                        : ""
-                        }`}
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
+                <p
+                  className={`m-0 whitespace-pre-line text-sm leading-[2] text-vanich-ink-soft sm:text-[15px] ${!isZh
+                    ? "first-letter:float-left first-letter:mr-3 first-letter:font-royal first-letter:text-[68px] first-letter:font-bold first-letter:leading-[0.9] first-letter:text-vanich-gold-dark"
+                    : ""
+                    }`}
+                >
+                  {t(leader.professionalIntro)}
+                </p>
               </div>
             </ScrollReveal>
 
