@@ -288,12 +288,12 @@ export const TEAM_SECTION = {
       { vi: "Hơn 10 năm kinh nghiệm", zh: "十余年跨境经验" },
     ],
     paragraphsVi: [
-      "Cử nhân Đại học Quảng Tây, từng học tập tại Trường Đại học Hà Nội năm 2010. Ông thông thạo tiếng Việt và tiếng Trung, sở hữu chứng chỉ hành nghề luật sư tại cả Trung Quốc và Việt Nam.",
       "Với hơn 10 năm kinh nghiệm pháp lý xuyên biên giới Việt–Trung, ông trực tiếp tư vấn đầu tư, M&A, đàm phán dự án, thẩm định pháp lý và xử lý các vụ việc dân sự, thương mại, hình sự có yếu tố nước ngoài; am hiểu RCEP cùng thực tiễn pháp luật bản địa trong các lĩnh vực AI, hạ tầng, khai khoáng, bất động sản và nông nghiệp hiện đại.",
+      "Cử nhân Đại học Quảng Tây, từng học tập tại Trường Đại học Hà Nội năm 2010. Ông thông thạo tiếng Việt và tiếng Trung, sở hữu chứng chỉ hành nghề luật sư tại cả Trung Quốc và Việt Nam.",
     ],
     paragraphsZh: [
-      "广西大学法学学士，2010年留学河内大学，熟练掌握中文与越南语，具备中越双证执业资格。",
       "拥有十余年中越跨境法律实务经验，专注企业赴越投资并购、跨境项目谈判、法律尽职调查及跨境民商事、刑事案件处理；熟练运用RCEP及越南本土法律，业务涵盖人工智能、基建工程、矿业、地产及现代农业等领域，同时承接越南机构及企业在华双向法律业务。",
+      "广西大学法学学士，2010年留学河内大学，熟练掌握中文与越南语，具备中越双证执业资格。",
     ],
     quickInfo: [
       {
@@ -425,8 +425,8 @@ export const TEAM_SECTION = {
   },
   groups: [
     {
-      labelVi: "Phía Trung Quốc",
-      labelZh: "中方律师",
+      labelVi: "Đội ngũ luật sư phía Trung Quốc",
+      labelZh: "中方律师团队",
       gridClass: "tg",
       members: [
         {
@@ -516,8 +516,8 @@ export const TEAM_SECTION = {
       ],
     },
     {
-      labelVi: "Phía Việt Nam",
-      labelZh: "越方律师",
+      labelVi: "Đội ngũ luật sư phía Việt Nam",
+      labelZh: "越方律师团队",
       gridClass: "tg f4",
       members: [
         {
