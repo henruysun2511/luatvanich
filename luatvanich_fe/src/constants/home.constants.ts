@@ -273,28 +273,154 @@ export const TEAM_SECTION = {
   },
   leader: {
     portrait: "/images/lawyers/ling-chen.jpeg",
+    profileSlug: "ling-chen",
     badge: { vi: "Người sáng lập", zh: "创始人" },
     zhTitle: "凌晨主任",
     name: "Ling Chen",
     role: {
-      vi: "Người sáng lập và Trưởng chi nhánh Hà Nội",
-      zh: "广西万益（河内）律师事务所创始人、主任",
+      vi: "Người sáng lập & Trưởng chi nhánh Hà Nội · Giám đốc điều hành Chi nhánh Sùng Tả | Luật sư thành viên",
+      zh: "广西万益（河内）律师事务所创始人、主任｜崇左办公室执行主任 · 合伙人",
     },
     chips: [
-      { vi: "Giám đốc điều hành Chi nhánh Sùng Tả", zh: "崇左分所执行主任" },
+      { vi: "Giám đốc điều hành Chi nhánh Sùng Tả", zh: "崇左办公室执行主任" },
       { vi: "Hai giấy phép hành nghề", zh: "中越双证执业" },
       { vi: "Song ngữ Việt – Trung", zh: "中越双语实战" },
       { vi: "Hơn 10 năm kinh nghiệm", zh: "十余年跨境经验" },
     ],
     paragraphsVi: [
-      "Đồng thời là Giám đốc điều hành Chi nhánh Sùng Tả. Cử nhân Luật, từng học tại Trường Đại học Hà Nội năm 2010. Ông sử dụng tiếng Việt và tiếng Trung, có hai giấy phép hành nghề và kinh nghiệm xử lý các vụ việc có yếu tố nước ngoài.",
-      "Ủy viên Chính hiệp Sùng Tả khóa IV, V, VI; cố vấn lập pháp cho Đại hội Đại biểu Nhân dân Sùng Tả; thành viên Ủy ban Pháp luật ASEAN thuộc Hiệp hội Luật sư Quảng Tây. Danh hiệu gồm cá nhân tiên tiến về phổ biến pháp luật toàn khu, luật sư xuất sắc Sùng Tả và đảng viên xuất sắc ngành luật sư Quảng Tây.",
-      "Hơn 10 năm kinh nghiệm pháp lý xuyên biên giới Việt–Trung. Ông tư vấn đầu tư, M&A, đàm phán, thẩm định pháp lý và xử lý vụ việc dân sự, thương mại, hình sự xuyên biên giới. Ông am hiểu RCEP và pháp luật Việt Nam trong các lĩnh vực quốc tế, AI, hạ tầng, khai khoáng, bất động sản và nông nghiệp hiện đại. Ông cũng hỗ trợ các tổ chức, doanh nghiệp Việt Nam tại Trung Quốc và các dự án hai chiều.",
+      "Cử nhân Đại học Quảng Tây, từng học tập tại Trường Đại học Hà Nội năm 2010. Ông thông thạo tiếng Việt và tiếng Trung, sở hữu chứng chỉ hành nghề luật sư tại cả Trung Quốc và Việt Nam.",
+      "Với hơn 10 năm kinh nghiệm pháp lý xuyên biên giới Việt–Trung, ông trực tiếp tư vấn đầu tư, M&A, đàm phán dự án, thẩm định pháp lý và xử lý các vụ việc dân sự, thương mại, hình sự có yếu tố nước ngoài; am hiểu RCEP cùng thực tiễn pháp luật bản địa trong các lĩnh vực AI, hạ tầng, khai khoáng, bất động sản và nông nghiệp hiện đại.",
     ],
     paragraphsZh: [
-      "广西万益（河内）律师事务所创始人、主任｜广西万益（崇左）律师事务所执行主任。法学学士，2010年留学河内大学，中越双语双证实战涉外律师。",
-      "社会职务：崇左市第四、五、六届政协委员、崇左市人大立法专家顾问、广西律协东盟法律专业委员会委员。所获荣誉：全区普法先进个人、崇左市优秀律师、广西律师行业优秀共产党员。",
-      "拥有十余年中越跨境法律实务经验，擅长企业赴越投资并购、跨境项目谈判、法律尽职调查、跨境民商事及跨境刑事业务；专业覆盖国际贸易、人工智能、基建工程、矿业、地产、现代农业领域，熟练运用RCEP及越南本土法律实务。同时承接越南机构及企业在华法律业务，为双向跨境项目提供务实落地的法律保障。",
+      "广西大学法学学士，2010年留学河内大学，熟练掌握中文与越南语，具备中越双证执业资格。",
+      "拥有十余年中越跨境法律实务经验，专注企业赴越投资并购、跨境项目谈判、法律尽职调查及跨境民商事、刑事案件处理；熟练运用RCEP及越南本土法律，业务涵盖人工智能、基建工程、矿业、地产及现代农业等领域，同时承接越南机构及企业在华双向法律业务。",
+    ],
+    quickInfo: [
+      {
+        label: { vi: "Văn phòng", zh: "办公地点" },
+        value: {
+          vi: "Chi nhánh Sùng Tả · Tầng 5 Wanlong Shangwu Lingyu, đường Hoa Sơn, P. Thạch Cảnh Lâm, Q. Giang Châu, TP. Sùng Tả",
+          zh: "崇左办公室 · 崇左市江州区花山路石景林街道万隆商务领寓5楼",
+        },
+      },
+      {
+        label: { vi: "Email", zh: "电子邮箱" },
+        value: { vi: "lingchen@wanyimail.com", zh: "lingchen@wanyimail.com" },
+      },
+      {
+        label: { vi: "Di động / Máy bàn", zh: "手机 / 办公电话" },
+        value: { vi: "13768655101 · 0771-7823330", zh: "13768655101 · 0771-7823330" },
+      },
+      {
+        label: { vi: "Học vấn & Tư cách", zh: "学历与资质" },
+        value: {
+          vi: "Cử nhân ĐH Quảng Tây · Chứng chỉ hành nghề luật sư",
+          zh: "广西大学学士 · 律师执业资格",
+        },
+      },
+    ],
+    fields: [
+      { vi: "Tố tụng dân sự – thương mại", zh: "民商事诉讼" },
+      { vi: "Pháp lý hành chính", zh: "行政法律事务" },
+      { vi: "Cố vấn cơ quan nhà nước", zh: "政府法律顾问" },
+      { vi: "Pháp lý xuyên biên giới Việt–Trung", zh: "中越边境跨境法律业务" },
+    ],
+    honors: [
+      {
+        year: "2017",
+        text: {
+          vi: "Danh hiệu “Luật sư xuất sắc thành phố Sùng Tả giai đoạn 2012–2016”",
+          zh: "获崇左市律师行业“2012年—2016年崇左市优秀律师”称号",
+        },
+      },
+      {
+        year: "2021",
+        text: {
+          vi: "Danh hiệu “Cá nhân tiên tiến phổ biến pháp luật toàn khu giai đoạn 2016–2020” (Ban Tuyên giáo Khu ủy & Sở Tư pháp Quảng Tây)",
+          zh: "获自治区党委宣传部、司法厅联合表彰“2016年—2020年全区普法先进个人”称号",
+        },
+      },
+      {
+        year: "★",
+        text: {
+          vi: "Đảng viên xuất sắc ngành Luật sư Quảng Tây",
+          zh: "广西律师行业优秀共产党员",
+        },
+      },
+    ],
+    socialFunctions: [
+      {
+        vi: "Ủy viên Chính hiệp thành phố Sùng Tả khóa IV, V, VI",
+        zh: "崇左市第四、五、六届政协委员",
+      },
+      {
+        vi: "Cố vấn lập pháp Đại hội Đại biểu Nhân dân thành phố Sùng Tả",
+        zh: "崇左市人大立法专家顾问",
+      },
+      {
+        vi: "Thành viên Ủy ban Pháp luật ASEAN – Hiệp hội Luật sư Quảng Tây",
+        zh: "广西律协东盟法律专业委员会委员",
+      },
+      {
+        vi: "Luật sư trợ giúp pháp lý công ích thành phố Sùng Tả",
+        zh: "崇左市法律援助公益律师",
+      },
+    ],
+    experiencePillars: [
+      {
+        num: "01",
+        tag: { vi: "15+ cơ quan nhà nước", zh: "15+ 机关单位" },
+        title: {
+          vi: "Pháp lý hành chính & Cố vấn chính quyền",
+          zh: "行政法律服务与政府顾问",
+        },
+        summary: {
+          vi: "Đóng góp tích cực cho công tác lập pháp địa phương, xây dựng dự án trọng điểm, hành chính theo pháp luật và hóa giải mâu thuẫn xã hội.",
+          zh: "为政府立法、重大项目建设、依法行政、行政执法规范和化解社会矛盾做出积极贡献。",
+        },
+        items: [
+          { vi: "Ban Tuyên giáo, Cục Dân chính, Cục Tài nguyên Thiên nhiên TP. Sùng Tả", zh: "崇左市宣传部、民政局、自然资源局" },
+          { vi: "Ban Chỉ huy Giải phóng mặt bằng & Thu hồi đất, Cục Lâm nghiệp, Cục GTVT, Cục Thủy lợi, Cục Môi trường Sinh thái", zh: "征地拆迁办指挥部、林业局、交通运输局、水利局、生态环境局" },
+          { vi: "Trung tâm Quản lý Công trình Chống hạn Tả Giang, Trung tâm Quỹ Nhà ở Công tích, Trung tâm Sự vụ Cơ quan, Hội NKT", zh: "左江治旱工程管理中心、住房公积金管理中心、机关事务管理中心、市残联" },
+          { vi: "Chi đội Cảnh sát Vũ trang, Chi đội PCCC & CNCH TP. Sùng Tả; Cục Tư pháp TP. Bằng Tường", zh: "崇左市武警支队、消防救援支队、凭祥市司法局等" },
+        ],
+      },
+      {
+        num: "02",
+        tag: { vi: "Doanh nghiệp & Biên mậu", zh: "国企与边贸企业" },
+        title: {
+          vi: "Cố vấn pháp lý doanh nghiệp",
+          zh: "公司常年法律顾问",
+        },
+        summary: {
+          vi: "Bảo đảm hành lang pháp lý cho đầu tư kinh doanh, quản trị tuân thủ, phòng ngừa rủi ro và giải quyết tranh chấp thương mại.",
+          zh: "为企业投资经营、合规管理、风险防范、商事纠纷化解提供专业法律保障，助力优化营商环境。",
+        },
+        items: [
+          { vi: "Công ty TNHH Tập đoàn Đầu tư Xây dựng Đô thị Sùng Tả Quảng Tây", zh: "广西崇左市城市建设投资集团有限公司" },
+          { vi: "Công ty TNHH Bất động sản Kim Đỉnh Sùng Tả & Công ty TNHH Đầu tư Địa ốc Dịch Đại Quảng Tây", zh: "崇左市金鼎房地产有限责任公司、广西易大置业投资有限责任公司" },
+          { vi: "Công ty TNHH Đầu tư Lương Tân Quảng Tây & Công ty TNHH Kiểm định Ô tô Vận Thông Sùng Tả", zh: "广西良滨投资有限责任公司、崇左市运通汽车检测有限公司" },
+          { vi: "Công ty TNHH Khách sạn Nghi Thượng Sùng Tả cùng nhiều doanh nghiệp biên mậu, XNK & xây dựng", zh: "崇左市宜尚酒店有限公司及崇左多家边贸、进出口、工程建设企业" },
+        ],
+      },
+      {
+        num: "03",
+        tag: { vi: "7 dự án tại Việt Nam", zh: "7项涉越重点项目" },
+        title: {
+          vi: "Pháp vụ đối ngoại & Dự án FDI / M&A Việt Nam",
+          zh: "涉外法务与越南投资并购",
+        },
+        summary: {
+          vi: "Trực tiếp tư vấn thành lập chi nhánh, đầu tư khu công nghiệp, thâu tóm (M&A) và làm tổng cố vấn cho nhiều tập đoàn tại Việt Nam.",
+          zh: "主导多项中资企业在越工业园投资、股权并购及分支机构设立，并担任大型在越企业总法律顾问。",
+        },
+        items: [
+          { vi: "Ninh Ba Mox: Dự án đầu tư tại KCN Đại Đồng – Bắc Ninh; Công ty Hào Thái (Hồng Kông): Dự án dệt may tại Việt Nam", zh: "宁波摩克斯越南北宁大同工业园投资项目；香港豪泰纺织品越南投资项目" },
+          { vi: "Khoáng sản Tụ Bảo Nguyên (Hồng Kông) mua lại Công ty Gia Long; Công ty Lực Tuấn (Hồng Kông) mua lại Công ty Hán Ba", zh: "香港聚宝源矿业收购越南嘉龙公司；香港力俊公司收购越南汉波公司" },
+          { vi: "Công ty Rượu Mao Thị Trường Sa (Hồ Nam) M&A Công ty Rượu Mẫu Sơn Lạng Sơn", zh: "湖南长沙毛氏酒业收购越南谅山母山酒业并购项目" },
+          { vi: "May mặc Trung Miên Mới (Hồng Kông) lập Chi nhánh Trung Miên VN; Tổng cố vấn Tập đoàn Hưng Phát Việt Nam", zh: "香港中棉新服装新设越南中棉分公司；越南兴发集团总顾问等" },
+        ],
+      },
     ],
   },
   groups: [
@@ -396,15 +522,15 @@ export const TEAM_SECTION = {
       members: [
         {
           id: "lt",
-          name: "Lê Chí Trinh",
-          zhName: "黎志贞",
+          name: "Lê Chí Chinh",
+          zhName: "黎志征",
           role: {
-            vi: "Luật sư Việt Nam · Tiến sĩ",
-            zh: "越南律师 · 博士",
+            vi: "Luật sư Việt Nam · CCHN số 22212/TP/LS-CCHN",
+            zh: "越南律师 · 执业证号 22212/TP/LS-CCHN",
           },
           bio: {
-            vi: "Luật sư Việt Nam. Tiến sĩ, từng được đào tạo bằng tiếng Trung.",
-            zh: "越南执业律师，中文博士。",
+            vi: "Tiến sĩ chuyên ngành tiếng Trung, có hơn 10 năm kinh nghiệm trong lĩnh vực pháp lý doanh nghiệp, đầu tư và thương mại Việt–Trung; chuyên tư vấn hợp tác và hoạt động xuyên biên giới. Thành thạo tiếng Việt và tiếng Trung.",
+            zh: "中文专业博士，拥有十余年越中企业法务、投资及商事贸易法律实务经验，专注跨境合作与涉外业务咨询。精通越南语与中文。",
           },
           portrait: "/images/lawyers/le-chi-trinh.png",
         },
@@ -413,40 +539,40 @@ export const TEAM_SECTION = {
           name: "Trần Anh Tú",
           zhName: "陈英秀",
           role: {
-            vi: "Luật sư Việt Nam · Tiến sĩ Luật",
-            zh: "越南律师 · 法学博士",
+            vi: "Luật sư Việt Nam · CCHN số 9021/TP/LS-CCHN",
+            zh: "越南律师 · 执业证号 9021/TP/LS-CCHN",
           },
           bio: {
-            vi: "Tư vấn đầu tư Việt–Trung, M&A, tuân thủ và tranh chấp thương mại. Thành thạo tiếng Trung.",
-            zh: "法学博士，擅长中越投资、跨境并购、企业合规及商事争议解决，精通中文。",
+            vi: "Tốt nghiệp Đại học Luật Hà Nội, Thạc sĩ Luật tại Đại học Trung Sơn và Tiến sĩ Luật tại Đại học Chính pháp Tây Nam. Chuyên về đầu tư xuyên biên giới Việt–Trung, M&A, tuân thủ doanh nghiệp và giải quyết tranh chấp thương mại.",
+            zh: "毕业于河内法律大学，中山大学法学硕士、西南政法大学法学博士。专注越中跨境投资、并购（M&A）、企业合规及商事争议解决。",
           },
           portrait: "/images/lawyers/tran-anh-tu.jpg",
         },
         {
           id: "th",
-          name: "Trần Thị Hằng",
+          name: "Trần Thị Thu Hằng",
           zhName: "陈氏恒",
           role: {
-            vi: "Luật sư Việt Nam · Tiến sĩ",
-            zh: "越南律师 · 博士",
+            vi: "Luật sư Việt Nam · CCHN số 23921/TP/LS-CCHN",
+            zh: "越南律师 · 执业证号 23921/TP/LS-CCHN",
           },
           bio: {
-            vi: "Luật sư hành nghề tại Việt Nam, có bằng tiến sĩ tại Việt Nam.",
-            zh: "越南执业律师，在越南取得博士学位。",
+            vi: "Cử nhân Luật, Đại học Luật Hà Nội; Thạc sĩ Luật học, Học viện Khoa học xã hội. Có 15 năm kinh nghiệm tư vấn doanh nghiệp, đầu tư, đất đai và đại diện khách hàng trong các vụ việc tranh chấp trong và ngoài tố tụng.",
+            zh: "河内法律大学法学学士，越南社会科学学院法学硕士。拥有15年企业法务、投资及土地领域咨询经验，擅长代理客户处理诉讼及非诉讼争议案件。",
           },
           portrait: "/images/lawyers/tran-thi-hang.jpg",
         },
         {
           id: "ht",
           name: "Hoàng Thương Hà",
-          zhName: "黄商河",
+          zhName: "黄恩河",
           role: {
-            vi: "Luật sư Việt Nam · 10+ năm kinh nghiệm",
-            zh: "越南律师｜十余年法律经验",
+            vi: "Luật sư Việt Nam · CCHN số 19011/TP/LS-CCHN",
+            zh: "越南律师 · 执业证号 19011/TP/LS-CCHN",
           },
           bio: {
-            vi: "Luật sư Việt Nam. Tư vấn đầu tư, M&A và tuân thủ pháp luật.",
-            zh: "越南执业律师，擅长投资并购与企业合规。",
+            vi: "Cử nhân Luật, Đại học Luật Hà Nội; Thạc sĩ Luật học, Học viện Khoa học xã hội. Có 15 năm kinh nghiệm trong lĩnh vực pháp lý doanh nghiệp, đầu tư, đất đai và giải quyết tranh chấp có yếu tố nước ngoài.",
+            zh: "河内法律大学法学学士，越南社会科学学院法学硕士。拥有15年企业法务、投资、土地及涉外争议解决实务经验。",
           },
           portrait: "/images/lawyers/hoang-thuong-ha.jpeg",
         },
@@ -466,10 +592,10 @@ export const TEAM_SECTION = {
             zh: "部长",
           },
           bio: {
-            vi: "Phụ trách liên hệ với Bộ Công an, Bộ Nội vụ, Bộ Tài chính, Bộ Khoa học và Công nghệ, Bộ Nông nghiệp và Môi trường, Bộ Giáo dục và Đào tạo, và Bộ Y tế.",
-            zh: "负责主要部委：公安部、内务部、财政部、科学技术部、农业与环境部、教育部、卫生部。",
+            vi: "Cử nhân Đại học Dược Hà Nội. Phụ trách liên hệ với Bộ Công an, Bộ Nội vụ, Bộ Tài chính, Bộ Khoa học và Công nghệ, Bộ Nông nghiệp và Môi trường, Bộ Giáo dục và Đào tạo, và Bộ Y tế.",
+            zh: "河内药科大学学士。负责主要部委：公安部、内务部、财政部、科学技术部、农业与环境部、教育部、卫生部。",
           },
-          portrait: "/images/lawyers/duong-huyen.jpeg",
+          portrait: "/images/lawyers/duong-huyen.jpg",
         },
         {
           id: "tm",
@@ -483,7 +609,7 @@ export const TEAM_SECTION = {
             vi: "Tiến sĩ Kinh tế tại Đại học Kinh tế và Thương mại Đối ngoại ở Bắc Kinh. Thành thạo tiếng Việt, tiếng Trung và tiếng Anh. Phụ trách liên hệ với Bộ Công Thương, Bộ Xây dựng và Ngân hàng Nhà nước Việt Nam.",
             zh: "经济学博士；精通中、越、英三国语言，北京对外经济贸易大学博士。负责主要部委：工贸部、建设部、越南国家银行。",
           },
-          portrait: "/images/lawyers/tran-tra-my.jpeg",
+          portrait: "/images/lawyers/tran-tra-my.jpg",
         },
       ],
     },

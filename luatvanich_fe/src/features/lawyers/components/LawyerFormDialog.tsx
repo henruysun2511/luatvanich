@@ -74,6 +74,7 @@ export function LawyerFormDialog({
   const [barAssociation, setBarAssociation] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [mobilePhone, setMobilePhone] = useState<string>("");
+  const [officePhone, setOfficePhone] = useState<string>("");
   const [wechatId, setWechatId] = useState<string>("");
   const [practiceStartDate, setPracticeStartDate] = useState<string>("");
   const [displayOrder, setDisplayOrder] = useState<number>(0);
@@ -153,6 +154,7 @@ export function LawyerFormDialog({
       setBarAssociation(lawyerToEdit.barAssociation || "");
       setEmail(lawyerToEdit.email || "");
       setMobilePhone(lawyerToEdit.mobilePhone || "");
+      setOfficePhone(lawyerToEdit.officePhone || "");
       setWechatId(lawyerToEdit.wechatId || "");
       setPracticeStartDate(lawyerToEdit.practiceStartDate || "");
       setDisplayOrder(lawyerToEdit.displayOrder || 0);
@@ -223,6 +225,7 @@ export function LawyerFormDialog({
       setBarAssociation("");
       setEmail("");
       setMobilePhone("");
+      setOfficePhone("");
       setWechatId("");
       setPracticeStartDate("");
       setDisplayOrder(0);
@@ -330,6 +333,7 @@ export function LawyerFormDialog({
       barAssociation: barAssociation.trim() || null,
       email: email.trim() || null,
       mobilePhone: mobilePhone.trim() || null,
+      officePhone: officePhone.trim() || null,
       wechatId: wechatId.trim() || null,
       wechatQrUrl: wechatQrUrl?.trim() || null,
       practiceStartDate: practiceStartDate || null,
@@ -813,6 +817,18 @@ export function LawyerFormDialog({
                     placeholder="VD: 0901234567"
                     value={mobilePhone}
                     onChange={(e) => setMobilePhone(e.target.value)}
+                    className="mt-1 text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
+                    SĐT văn phòng (máy bàn)
+                  </label>
+                  <Input
+                    placeholder="VD: 0771-2854880"
+                    value={officePhone}
+                    onChange={(e) => setOfficePhone(e.target.value)}
                     className="mt-1 text-xs"
                   />
                 </div>

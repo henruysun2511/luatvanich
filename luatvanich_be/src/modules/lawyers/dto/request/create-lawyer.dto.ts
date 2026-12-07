@@ -90,6 +90,12 @@ export class CreateLawyerDto {
   @MaxLength(50)
   mobilePhone?: string;
 
+  @ApiPropertyOptional({ example: '0771-2854880' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(50)
+  officePhone?: string;
+
   @ApiPropertyOptional({ example: 'lawyer_wechat_id' })
   @IsString()
   @IsOptional()

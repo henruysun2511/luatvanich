@@ -72,6 +72,7 @@ export interface LawyerItem {
   barAssociation?: string | null;
   email?: string | null;
   mobilePhone?: string | null;
+  officePhone?: string | null;
   wechatId?: string | null;
   wechatQrUrl?: string | null;
   practiceStartDate?: string | null;
@@ -115,6 +116,7 @@ export interface LawyerDetailPublicItem extends LawyerPublicItem {
   barAssociation?: string;
   email?: string;
   mobilePhone?: string;
+  officePhone?: string;
   wechatId?: string;
   wechatQrUrl?: string;
   metaTitle?: string;
@@ -196,6 +198,7 @@ export interface CreateLawyerInput {
   barAssociation?: string | null;
   email?: string | null;
   mobilePhone?: string | null;
+  officePhone?: string | null;
   wechatId?: string | null;
   wechatQrUrl?: string | null;
   practiceStartDate?: string | null;

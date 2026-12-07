@@ -619,7 +619,7 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
                         ? `${item.yearStart} – ${item.title}`
                         : item.title}
                     </b>
-                    <span className="text-[15px] text-vanich-mute leading-relaxed block">
+                    <span className="text-[15px] text-vanich-mute leading-relaxed block whitespace-pre-line">
                       {item.description || notAvailableText}
                     </span>
                   </li>
@@ -658,18 +658,48 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
                     </span>
                   </li>
                 )}
-                {educationAndCerts.map((item, idx) => (
-                  <li
-                    key={item.id || idx}
-                    className="flex items-start gap-3 text-base text-vanich-ink-soft pt-2 border-t border-vanich-line"
-                  >
-                    <span className="w-2 h-2 bg-vanich-red rotate-45 shrink-0 mt-2" />
-                    <span>
-                      {item.title}
-                      {item.institution ? ` (${item.institution})` : ""}
-                    </span>
-                  </li>
-                ))}
+                {educationAndCerts.map((item, idx) => {
+                  const kindLabel =
+                    item.kind === "education"
+                      ? isZh
+                        ? "学历"
+                        : "Học vấn"
+                      : item.kind === "certificate"
+                        ? isZh
+                          ? "资质"
+                          : "Chuyên môn"
+                        : item.kind === "award"
+                          ? isZh
+                            ? "荣誉"
+                            : "Danh hiệu"
+                          : isZh
+                            ? "社会职务"
+                            : "Chức vụ XH";
+                  return (
+                    <li
+                      key={item.id || idx}
+                      className="flex items-start gap-3 text-base text-vanich-ink-soft pt-2.5 border-t border-vanich-line"
+                    >
+                      <span className="w-2 h-2 bg-vanich-red rotate-45 shrink-0 mt-2" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <span className="inline-block text-[10px] font-sans font-semibold uppercase tracking-wider px-1.5 py-0.5 bg-vanich-paper-warm border border-vanich-gold/40 text-vanich-navy shrink-0">
+                            {kindLabel}
+                          </span>
+                          <span className="font-medium text-vanich-navy">
+                            {item.title}
+                            {item.institution ? ` (${item.institution})` : ""}
+                          </span>
+                        </div>
+                        {item.description && (
+                          <p className="text-sm text-vanich-mute leading-relaxed mt-1 mb-0 whitespace-pre-line">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <p className="text-sm text-vanich-mute italic">{notAvailableText}</p>
@@ -744,9 +774,16 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
                     <small className="font-sans font-semibold text-[11px] tracking-[1.5px] uppercase text-vanich-red">
                       {art.institution || (isZh ? "法评" : "Pháp lý")}
                     </small>
-                    <b className="font-royal font-bold text-lg sm:text-xl text-vanich-navy group-hover:text-vanich-red transition-colors">
-                      {art.title}
-                    </b>
+                    <div className="min-w-0">
+                      <b className="block font-royal font-bold text-lg sm:text-xl text-vanich-navy group-hover:text-vanich-red transition-colors">
+                        {art.title}
+                      </b>
+                      {art.description && (
+                        <p className="text-sm text-vanich-mute mt-1 mb-0 leading-relaxed whitespace-pre-line">
+                          {art.description}
+                        </p>
+                      )}
+                    </div>
                     <time className="text-xs text-vanich-mute text-right font-sans">
                       {art.yearStart ? `${art.yearStart}` : "2026"}
                     </time>
@@ -888,6 +925,17 @@ export function LawyerDetailView({ lang, slug }: LawyerDetailViewProps) {
                 {lawyer.mobilePhone || "0900 123 456"}
               </a>
             </p>
+            {lawyer.officePhone && (
+              <p className="m-0 flex items-center gap-2">
+                <span className="text-vanich-red">☎</span>
+                <a
+                  href={`tel:${lawyer.officePhone.replace(/\s+/g, "")}`}
+                  className="hover:text-vanich-red"
+                >
+                  {isZh ? `办公电话: ${lawyer.officePhone}` : `SĐT văn phòng: ${lawyer.officePhone}`}
+                </a>
+              </p>
+            )}
             <p className="m-0 flex items-center gap-2">
               <span className="text-vanich-red">✉</span>
               <a

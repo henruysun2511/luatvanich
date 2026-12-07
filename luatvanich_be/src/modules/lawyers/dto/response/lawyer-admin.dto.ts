@@ -46,6 +46,7 @@ export class LawyerAdminDto {
   @ApiPropertyOptional() barAssociation?: string;
   @ApiPropertyOptional() email?: string;
   @ApiPropertyOptional() mobilePhone?: string;
+  @ApiPropertyOptional() officePhone?: string;
   @ApiPropertyOptional() wechatId?: string;
   @ApiPropertyOptional() wechatQrUrl?: string;
   @ApiPropertyOptional() practiceStartDate?: string;

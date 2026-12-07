@@ -991,6 +991,171 @@ export function SiteHomeTab() {
             isHanzi
             addButtonLabel="Thêm đoạn ZH"
           />
+
+          <div className="pt-2 border-t border-amber-200/70">
+            <label className="text-[11px] font-semibold text-slate-600">
+              Slug trang hồ sơ chi tiết (nút Xem hồ sơ chi tiết)
+            </label>
+            <input
+              type="text"
+              value={settings.home_team?.leader?.profileSlug || "ling-chen"}
+              onChange={(e) => updatePath("home_team", "leader.profileSlug", e.target.value)}
+              className="mt-1 w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded bg-white font-mono"
+            />
+          </div>
+
+          <ArrayListEditor<{ label: { vi: string; zh: string }; value: { vi: string; zh: string } }>
+            label="Thông tin nhanh dưới chân dung (Văn phòng, Email, SĐT, Học vấn...)"
+            items={settings.home_team?.leader?.quickInfo || []}
+            onChange={(next) => updatePath("home_team", "leader.quickInfo", next)}
+            addButtonLabel="Thêm dòng thông tin"
+            createNewItem={() => ({
+              label: { vi: "Nhãn", zh: "标签" },
+              value: { vi: "Nội dung", zh: "内容" },
+            })}
+            getItemTitle={(item) => `${item.label?.vi || "Thông tin"}: ${item.value?.vi || ""}`}
+            renderItem={(item, _idx, updateItem) => (
+              <div className="space-y-2">
+                <BilingualInput
+                  label="Nhãn mục"
+                  value={item.label}
+                  onChange={(v) => updateItem({ ...item, label: v })}
+                />
+                <BilingualInput
+                  label="Giá trị"
+                  value={item.value}
+                  onChange={(v) => updateItem({ ...item, value: v })}
+                />
+              </div>
+            )}
+          />
+
+          <ArrayListEditor<{ vi: string; zh: string }>
+            label="Lĩnh vực chuyên môn trọng tâm (4 pills)"
+            items={settings.home_team?.leader?.fields || []}
+            onChange={(next) => updatePath("home_team", "leader.fields", next)}
+            addButtonLabel="Thêm lĩnh vực"
+            createNewItem={() => ({ vi: "", zh: "" })}
+            getItemTitle={(item) => item.vi || item.zh || "(Trống)"}
+            renderItem={(item, _idx, updateItem) => (
+              <BilingualInput
+                label="Tên lĩnh vực"
+                value={item}
+                onChange={(v) => updateItem(v)}
+              />
+            )}
+          />
+
+          <ArrayListEditor<{ year: string; text: { vi: string; zh: string } }>
+            label="Danh hiệu cá nhân (Ling Chen)"
+            items={settings.home_team?.leader?.honors || []}
+            onChange={(next) => updatePath("home_team", "leader.honors", next)}
+            addButtonLabel="Thêm danh hiệu"
+            createNewItem={() => ({
+              year: "2024",
+              text: { vi: "", zh: "" },
+            })}
+            getItemTitle={(item) => `[${item.year}] ${item.text?.vi || item.text?.zh || "(Trống)"}`}
+            renderItem={(item, _idx, updateItem) => (
+              <div className="space-y-2">
+                <div>
+                  <label className="text-[11px] font-semibold text-slate-600">Năm / Ký hiệu</label>
+                  <input
+                    type="text"
+                    value={item.year}
+                    onChange={(e) => updateItem({ ...item, year: e.target.value })}
+                    className="mt-1 w-full text-xs px-2 py-1.5 border border-slate-200 rounded bg-white"
+                  />
+                </div>
+                <BilingualInput
+                  label="Nội dung danh hiệu"
+                  value={item.text}
+                  onChange={(v) => updateItem({ ...item, text: v })}
+                />
+              </div>
+            )}
+          />
+
+          <ArrayListEditor<{ vi: string; zh: string }>
+            label="Chức vụ xã hội (Ling Chen)"
+            items={settings.home_team?.leader?.socialFunctions || []}
+            onChange={(next) => updatePath("home_team", "leader.socialFunctions", next)}
+            addButtonLabel="Thêm chức vụ xã hội"
+            createNewItem={() => ({ vi: "", zh: "" })}
+            getItemTitle={(item) => item.vi || item.zh || "(Trống)"}
+            renderItem={(item, _idx, updateItem) => (
+              <BilingualInput
+                label="Chức vụ"
+                value={item}
+                onChange={(v) => updateItem(v)}
+              />
+            )}
+          />
+
+          <ArrayListEditor<{
+            num: string;
+            tag: { vi: string; zh: string };
+            title: { vi: string; zh: string };
+            summary: { vi: string; zh: string };
+            items: { vi: string; zh: string }[];
+          }>
+            label="3 trụ cột Hồ sơ Kinh nghiệm Thực chiến (Tầng 2)"
+            items={settings.home_team?.leader?.experiencePillars || []}
+            onChange={(next) => updatePath("home_team", "leader.experiencePillars", next)}
+            addButtonLabel="Thêm trụ cột kinh nghiệm"
+            createNewItem={() => ({
+              num: "04",
+              tag: { vi: "Nhãn", zh: "标签" },
+              title: { vi: "Tiêu đề trụ cột", zh: "板块标题" },
+              summary: { vi: "Tóm tắt...", zh: "摘要..." },
+              items: [{ vi: "Chi tiết...", zh: "详情..." }],
+            })}
+            getItemTitle={(p) => `[${p.num}] ${p.title?.vi || "Trụ cột"}`}
+            renderItem={(pillar, _idx, updatePillar) => (
+              <div className="space-y-2.5">
+                <div>
+                  <label className="text-[11px] font-semibold text-slate-600">Số thứ tự (01, 02, 03)</label>
+                  <input
+                    type="text"
+                    value={pillar.num}
+                    onChange={(e) => updatePillar({ ...pillar, num: e.target.value })}
+                    className="mt-1 w-full text-xs px-2 py-1.5 border border-slate-200 rounded bg-white"
+                  />
+                </div>
+                <BilingualInput
+                  label="Nhãn nhỏ góc phải"
+                  value={pillar.tag}
+                  onChange={(v) => updatePillar({ ...pillar, tag: v })}
+                />
+                <BilingualInput
+                  label="Tiêu đề trụ cột"
+                  value={pillar.title}
+                  onChange={(v) => updatePillar({ ...pillar, title: v })}
+                />
+                <BilingualTextarea
+                  label="Tóm tắt ngắn"
+                  value={pillar.summary}
+                  onChange={(v) => updatePillar({ ...pillar, summary: v })}
+                  rows={2}
+                />
+                <ArrayListEditor<{ vi: string; zh: string }>
+                  label="Các gạch đầu dòng chi tiết"
+                  items={pillar.items || []}
+                  onChange={(nextItems) => updatePillar({ ...pillar, items: nextItems })}
+                  addButtonLabel="Thêm gạch đầu dòng"
+                  createNewItem={() => ({ vi: "", zh: "" })}
+                  getItemTitle={(it) => it.vi || it.zh || "(Trống)"}
+                  renderItem={(it, _iIdx, updateIt) => (
+                    <BilingualInput
+                      label="Nội dung"
+                      value={it}
+                      onChange={(v) => updateIt(v)}
+                    />
+                  )}
+                />
+              </div>
+            )}
+          />
         </div>
 
         {/* Các nhóm luật sư */}

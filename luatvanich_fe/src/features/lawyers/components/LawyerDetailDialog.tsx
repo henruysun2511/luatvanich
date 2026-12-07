@@ -167,6 +167,12 @@ export function LawyerDetailDialog({
                         <span>{lawyer.mobilePhone}</span>
                       </div>
                     )}
+                    {lawyer.officePhone && (
+                      <div className="flex items-center gap-1.5 text-muted-foreground font-mono">
+                        <Phone className="size-3.5 text-muted-foreground shrink-0" />
+                        <span>VP: {lawyer.officePhone}</span>
+                      </div>
+                    )}
                     {lawyer.wechatId && (
                       <div className="flex items-center gap-1.5 text-emerald-600 font-mono">
                         <span className="font-bold">WeChat:</span>

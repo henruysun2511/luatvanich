@@ -29,6 +29,7 @@ export class LawyerDetailPublicDto extends LawyerPublicDto {
   @ApiPropertyOptional() barAssociation?: string;
   @ApiPropertyOptional() email?: string;
   @ApiPropertyOptional() mobilePhone?: string;
+  @ApiPropertyOptional() officePhone?: string;
   @ApiPropertyOptional() wechatId?: string;
   @ApiPropertyOptional() wechatQrUrl?: string;
   @ApiPropertyOptional() metaTitle?: string;

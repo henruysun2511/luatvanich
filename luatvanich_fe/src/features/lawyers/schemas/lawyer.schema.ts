@@ -42,6 +42,7 @@ export const lawyerFormSchema = z.object({
   barAssociation: z.string().max(255).optional().nullable().or(z.literal("")),
   email: z.string().email("Email không hợp lệ").optional().nullable().or(z.literal("")),
   mobilePhone: z.string().max(50).optional().nullable().or(z.literal("")),
+  officePhone: z.string().max(50).optional().nullable().or(z.literal("")),
   wechatId: z.string().max(100).optional().nullable().or(z.literal("")),
   wechatQrUrl: z.string().max(500).optional().nullable().or(z.literal("")),
   practiceStartDate: z.string().optional().nullable().or(z.literal("")),
