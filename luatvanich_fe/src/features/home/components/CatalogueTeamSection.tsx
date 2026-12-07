@@ -1,16 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { useSiteSetting, useSiteLang } from "@/features/site-settings";
+import { scrollToAnchor } from "@/lib/utils";
 
 export function CatalogueTeamSection() {
-  const [activeGroup, setActiveGroup] = useState(0);
   const { isZh } = useSiteLang();
   const TEAM_SECTION = useSiteSetting("home_team");
 
-  const safeGroupIdx = Math.min(activeGroup, Math.max((TEAM_SECTION.groups?.length || 1) - 1, 0));
-  const currentGroup = TEAM_SECTION.groups[safeGroupIdx] || { labelVi: "", labelZh: "", gridClass: "tg", members: [] };
   const leaderParagraphs = isZh
     ? TEAM_SECTION.leader.paragraphsZh
     : TEAM_SECTION.leader.paragraphsVi;
@@ -19,7 +16,6 @@ export function CatalogueTeamSection() {
     <section
       className="sec bg-vanich-paper-warm"
       id="doingu"
-      style={{ paddingBottom: 0 }}
     >
       <div className="w">
         <ScrollReveal className="hd" style={{ marginBottom: "170px" }}>
@@ -67,41 +63,53 @@ export function CatalogueTeamSection() {
         </ScrollReveal>
       </div>
 
-      {/* Tabbed team grid */}
-      <div className="w" style={{ paddingTop: "80px", paddingBottom: "110px" }}>
-        <ScrollReveal className="seg" role="tablist">
-          {TEAM_SECTION.groups.map((g, idx) => (
-            <button
-              key={idx}
-              role="tab"
-              aria-selected={activeGroup === idx}
-              onClick={() => setActiveGroup(idx)}
-            >
-              {isZh ? g.labelZh : g.labelVi}
-              <b>{isZh ? g.labelVi : g.labelZh}</b>
-            </button>
-          ))}
-        </ScrollReveal>
+      <div className="w team-navigation">
+        <nav className="team-group-nav" aria-label={isZh ? "团队分类" : "Các nhóm trong đội ngũ"}>
+          <ul>
+            {TEAM_SECTION.groups.map((group, index) => {
+              const headingId = `team-group-${index}`;
+              return (
+                <li key={headingId}>
+                  <a href={`#${headingId}`} onClick={(event) => scrollToAnchor(event, headingId)}>
+                    <strong>{isZh ? group.labelZh : group.labelVi}</strong>
+                    <span lang={isZh ? "vi" : "zh-CN"}>{isZh ? group.labelVi : group.labelZh}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
 
-        <ScrollReveal delay={0.1} id="tgrid">
-          <div className={currentGroup.gridClass}>
-            {currentGroup.members.map((p) => (
-              <article key={p.id} className="pc">
-                <div className="ph">
-                  <img src={p.portrait} alt={p.name} />
-                  <div>
-                    <b>{isZh && p.zhName ? p.zhName : p.name}</b>
-                    <em>{isZh ? p.name : p.zhName}</em>
-                  </div>
-                </div>
-                <div className="bd">
-                  <small>{isZh ? p.role.zh : p.role.vi}</small>
-                  <p>{isZh ? p.bio.zh : p.bio.vi}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </ScrollReveal>
+      <div className="w team-groups" id="tgrid">
+        {TEAM_SECTION.groups.map((group, index) => {
+          const headingId = `team-group-${index}`;
+          return (
+            <section key={headingId} aria-labelledby={headingId}>
+              <div className="team-group-heading">
+                <h3 id={headingId}>{isZh ? group.labelZh : group.labelVi}</h3>
+                <span lang={isZh ? "vi" : "zh-CN"}>{isZh ? group.labelVi : group.labelZh}</span>
+              </div>
+              <div className={group.gridClass}>
+                {group.members.map((member) => (
+                  <article key={member.id} className="pc">
+                    <div className="ph">
+                      <img src={member.portrait} alt="" loading="lazy" />
+                      <div>
+                        <h4>{isZh && member.zhName ? member.zhName : member.name}</h4>
+                        <em>{isZh && member.zhName ? member.name : member.zhName}</em>
+                      </div>
+                    </div>
+                    <div className="bd">
+                      <small>{isZh ? member.role.zh : member.role.vi}</small>
+                      <p>{isZh ? member.bio.zh : member.bio.vi}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </div>
     </section>
   );

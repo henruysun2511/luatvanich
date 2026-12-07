@@ -449,6 +449,78 @@
 /* ==========================================================================
    Section 03: Đội ngũ (Team)
    ========================================================================== */
+#doingu .team-navigation {
+  padding-top: clamp(36px, 6vw, 64px);
+}
+#doingu .team-group-nav {
+  max-width: 380px;
+  border: 1px solid var(--navy);
+  background: #fff;
+}
+#doingu .team-group-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#doingu .team-group-nav li + li {
+  border-top: 1px solid var(--line);
+}
+#doingu .team-group-nav a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 12px 16px;
+  color: var(--navy);
+  font-size: 14px;
+}
+#doingu .team-group-nav a span {
+  color: rgb(var(--vanich-gold-dark-rgb));
+}
+#doingu .team-group-nav a:is(:hover, :focus-visible) {
+  background: var(--navy);
+  color: #fff;
+}
+#doingu .team-group-nav a:is(:hover, :focus-visible) span {
+  color: var(--gold2);
+}
+#doingu .team-group-nav a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+#doingu .team-groups {
+  display: grid;
+  gap: clamp(36px, 6vw, 72px);
+  padding-top: clamp(24px, 4vw, 40px);
+}
+#doingu .team-group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+#doingu .team-group-heading h3 {
+  margin: 0;
+  scroll-margin-top: 100px;
+  color: var(--navy);
+  font: 700 clamp(28px, 4vw, 42px)/1.15 var(--d);
+}
+#doingu .team-group-heading span {
+  color: var(--red);
+  font: 600 14px/1.4 var(--c);
+}
+#doingu .pc .ph h4 {
+  margin: 0;
+  font: 700 28px/1.05 var(--d);
+}
+@media (max-width: 620px) {
+  #doingu .team-groups .tg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .lcp {
   position: relative;
   display: grid;
