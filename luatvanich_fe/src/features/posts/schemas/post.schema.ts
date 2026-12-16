@@ -61,7 +61,7 @@ export const postFormSchema = z.object({
     .string()
     .trim()
     .max(500, "URL ảnh bìa tối đa 500 ký tự")
-    .refine((value) => /^https?:\/\//i.test(value) && URL.canParse(value), "URL ảnh bìa không hợp lệ")
+    .refine((value) => /^https?:\/\//i.test(value) && (() => { try { const url = new URL(value); return !url.username && !url.password && !url.hash; } catch { return false; } })(), "URL ảnh bìa không hợp lệ")
     .optional()
     .nullable()
     .or(z.literal("")),

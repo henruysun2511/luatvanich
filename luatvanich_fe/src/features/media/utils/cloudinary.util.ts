@@ -6,9 +6,20 @@
  * -> "luatvanich/offices/abc"
  */
 export function extractCloudinaryKey(url?: string | null): string | null {
-  if (!url || typeof url !== "string" || !url.includes("cloudinary.com")) {
-    return null;
-  }
+  if (!url || typeof url !== "string") return null;
+  // S3/MinIO keys are relative to the configured public bucket URL, including extension.
+  try {
+    const parsed = new URL(url);
+    const base = process.env.NEXT_PUBLIC_S3_PUBLIC_URL;
+    if (base) {
+      const root = new URL(base);
+      const prefix = root.pathname.replace(/\/$/, "") + "/";
+      if (parsed.origin === root.origin && parsed.pathname.startsWith(prefix)) {
+        return decodeURIComponent(parsed.pathname.slice(prefix.length)) || null;
+      }
+    }
+    if (parsed.hostname !== "res.cloudinary.com") return null;
+  } catch { return null; }
 
   try {
     const parts = url.split("/upload/");

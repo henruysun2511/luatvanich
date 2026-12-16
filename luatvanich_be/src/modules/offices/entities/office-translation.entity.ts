@@ -27,12 +27,12 @@ export class OfficeTranslation {
   address: string;
 
   /** Giờ làm việc (VD: Thứ 2 - Thứ 6: 8:00 - 17:30 / 周一至周五...) */
-  @Column({ name: 'working_hours', nullable: true, length: 255 })
-  workingHours?: string;
+  @Column({ name: 'working_hours', type: 'varchar', nullable: true, length: 255 })
+  workingHours?: string | null;
 
   /** Mô tả tóm tắt văn phòng */
   @Column({ type: 'text', nullable: true })
-  description?: string;
+  description?: string | null;
 
   /** Đã hoàn thiện bản dịch chưa */
   @Column({ name: 'is_complete', default: false })

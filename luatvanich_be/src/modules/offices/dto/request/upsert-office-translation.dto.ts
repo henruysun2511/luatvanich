@@ -23,12 +23,12 @@ export class UpsertOfficeTranslationDto {
   @IsOptional()
   @IsString()
   @MaxLength(255)
-  workingHours?: string;
+  workingHours?: string | null;
 
   @ApiPropertyOptional({ example: 'Trụ sở chính kết nối dịch vụ pháp lý xuyên biên giới Việt - Trung.' })
   @IsOptional()
   @IsString()
-  description?: string;
+  description?: string | null;
 
   @ApiPropertyOptional({ example: true, default: false })
   @IsOptional()
