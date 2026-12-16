@@ -21,6 +21,7 @@ export const postTranslationSchema = z.object({
     .trim()
     .max(5000, "Tóm tắt tối đa 5000 ký tự")
     .optional()
+    .nullable()
     .or(z.literal("")),
   contentHtml: z
     .string()
@@ -33,12 +34,14 @@ export const postTranslationSchema = z.object({
     .trim()
     .max(70, "Tiêu đề SEO tối đa 70 ký tự")
     .optional()
+    .nullable()
     .or(z.literal("")),
   metaDescription: z
     .string()
     .trim()
     .max(160, "Mô tả SEO tối đa 160 ký tự")
     .optional()
+    .nullable()
     .or(z.literal("")),
   isComplete: z.boolean().default(false),
 });
