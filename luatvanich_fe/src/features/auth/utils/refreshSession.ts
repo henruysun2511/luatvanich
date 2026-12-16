@@ -31,8 +31,12 @@ let inflightRefresh: Promise<string> | null = null;
  */
 export function refreshSession(): Promise<string> {
   if (!inflightRefresh) {
-    inflightRefresh = authService
-      .refresh()
+    // Serialize refresh across tabs when the Web Locks API is available.
+    const refresh = () => authService.refresh();
+    const request = typeof navigator !== "undefined" && navigator.locks
+      ? navigator.locks.request("luatvanich-admin-refresh", refresh)
+      : refresh();
+    inflightRefresh = request
       .then((data) => {
         if (!data?.accessToken) {
           throw new LawFirmApiError("Không tìm thấy phiên làm việc hợp lệ.", 401);

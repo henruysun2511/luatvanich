@@ -33,6 +33,7 @@ export const configureAuth = (handlers: AuthHandlers) => {
 };
 
 const defaultBaseUrl =
+  (typeof window === "undefined" ? process.env.API_INTERNAL_URL : undefined) ||
   process.env.NEXT_PUBLIC_API_URL ||
   (typeof window === "undefined"
     ? `http://localhost:${process.env.PORT || 4000}/api/v1`
