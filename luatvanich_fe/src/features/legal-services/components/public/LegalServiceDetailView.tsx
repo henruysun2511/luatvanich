@@ -11,6 +11,7 @@ import type { LawyerPublicItem } from "@/features/lawyers/types/lawyers.types";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DetailPageSkeleton } from "@/components/ui/loading-skeleton";
 import { SERVICES_PAGE } from "@/constants/services.constants";
+import { useSiteSetting } from "@/features/site-settings/context/SiteSettingsContext";
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -133,6 +134,8 @@ interface LegalServiceDetailViewProps {
 
 export function LegalServiceDetailView({ lang, slug }: LegalServiceDetailViewProps) {
   const isZh = lang === "zh-CN";
+  const { contact } = useSiteSetting("site_info");
+  const hotline = contact.hanoiHotlines[1] ?? contact.hanoiHotlines[0];
   const [activeNav, setActiveNav] = useState<string>("tongquan");
 
   // Data fetching
@@ -862,18 +865,23 @@ export function LegalServiceDetailView({ lang, slug }: LegalServiceDetailViewPro
             </p>
           </div>
           <div className="flex gap-3.5 flex-wrap">
-            <a
-              href="tel:0338875783"
-              className="inline-flex items-center gap-2.5 bg-gradient-to-b from-vanich-gold-light to-vanich-gold text-vanich-navy font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-7 py-4 hover:brightness-105 transition-all"
-            >
-              {isZh ? "致电 033 8875783" : "Gọi 033 8875783"}
-            </a>
-            <a
-              href="mailto:lienhe@vanichlaw.vn"
-              className="inline-flex items-center gap-2.5 bg-transparent text-white font-sans font-semibold text-[13px] tracking-[1.3px] uppercase px-7 py-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.4)] hover:bg-white/10 transition-all"
-            >
-              {isZh ? "发送邮件" : "Gửi email"}
-            </a>
+            {hotline && (
+              <a
+                href={hotline.href}
+                className="inline-flex items-center gap-2.5 bg-gradient-to-b from-vanich-gold-light to-vanich-gold text-vanich-navy font-sans font-semibold text-sm leading-5 tracking-normal normal-case px-7 py-4 hover:brightness-105 transition-all"
+              >
+                {`${isZh ? "致电" : "Gọi"} ${hotline.label}`}
+              </a>
+            )}
+            {contact.email && (
+              <a
+                href={`mailto:${contact.email}`}
+                aria-label={`${isZh ? "发送邮件至" : "Gửi email tới"} ${contact.email}`}
+                className="inline-flex max-w-full items-center gap-2.5 bg-transparent text-white font-sans font-semibold text-sm leading-5 tracking-normal normal-case px-7 py-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.4)] hover:bg-white/10 transition-all"
+              >
+                <span className="break-all">{contact.email}</span>
+              </a>
+            )}
           </div>
         </div>
       </section>

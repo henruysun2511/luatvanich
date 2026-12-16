@@ -3,17 +3,21 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Mail, Phone } from "lucide-react";
 import { POSTS_PAGE } from "@/constants/posts.constants";
+import { useSiteSetting } from "@/features/site-settings/context/SiteSettingsContext";
 
 interface PostsHeroSectionProps {
   lang: string;
 }
 
 export function PostsHeroSection({ lang }: PostsHeroSectionProps) {
-  const isZh = lang === "zh-CN";
+  const isZh = lang === "zh-CN" || lang === "zh";
   const router = useRouter();
   const [query, setQuery] = useState("");
   const { hero } = POSTS_PAGE;
+  const { contact } = useSiteSetting("site_info");
+  const hotline = contact.hanoiHotlines[1] ?? contact.hanoiHotlines[0];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,6 +73,29 @@ export function PostsHeroSection({ lang }: PostsHeroSectionProps) {
             {isZh ? hero.description.zh : hero.description.vi}
           </p>
 
+          <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6 text-sm sm:text-base font-sans text-vanich-gold-light">
+            {hotline && (
+              <a
+                href={hotline.href}
+                aria-label={`${isZh ? "致电" : "Gọi"} ${hotline.label}`}
+                className="inline-flex min-h-11 items-center gap-2 rounded-sm hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vanich-gold-light"
+              >
+                <Phone className="size-4 shrink-0" aria-hidden="true" />
+                <span>{hotline.label}</span>
+              </a>
+            )}
+            {contact.email && (
+              <a
+                href={`mailto:${contact.email}`}
+                aria-label={`${isZh ? "发送邮件至" : "Gửi email tới"} ${contact.email}`}
+                className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vanich-gold-light"
+              >
+                <Mail className="size-4 shrink-0" aria-hidden="true" />
+                <span className="break-all">{contact.email}</span>
+              </a>
+            )}
+          </div>
+
           {/* Ô tìm kiếm bài viết (.sr) */}
           <form className="flex max-w-[560px] mt-[30px]" role="search" onSubmit={handleSearchSubmit}>
             <input
@@ -78,7 +105,7 @@ export function PostsHeroSection({ lang }: PostsHeroSectionProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={isZh ? hero.searchPlaceholder.zh : hero.searchPlaceholder.vi}
               aria-label={isZh ? hero.searchPlaceholder.zh : hero.searchPlaceholder.vi}
-              className="flex-1 px-5 py-4 border-0 text-[15px] font-sans bg-white text-vanich-ink placeholder-vanich-mute-ice-dim focus:outline-none"
+              className="min-w-0 flex-1 px-5 py-4 border-0 text-[15px] font-sans bg-white text-vanich-ink placeholder-vanich-mute-ice-dim focus:outline-none"
             />
             <button
               type="submit"

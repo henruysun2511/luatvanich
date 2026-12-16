@@ -846,7 +846,7 @@ export const SERVICES_SECTION = {
       "Vụ việc hình sự xuyên biên giới",
       "Thủ tục đầu tư ra nước ngoài (ODI)",
       "Đăng ký doanh nghiệp tại Việt Nam",
-      "Thuê địa điểm hoạt động",
+      "Làm visa, công văn nhập cảnh, thẻ tạm trú, Giấy phép lao động,…",
       "Thủ tục đăng ký kinh doanh",
       "Rà soát hồ sơ hằng năm",
       "Mở tài khoản ngân hàng và tài khoản điện tử",

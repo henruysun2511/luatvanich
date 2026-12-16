@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
   LOGIN_PATH,
-  DASHBOARD_PATH,
   SESSION_INDICATOR_COOKIE,
   isAuthPath,
 } from "@/features/auth/constants/auth.constants";
@@ -10,13 +9,9 @@ export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const hasSession = request.cookies.has(SESSION_INDICATOR_COOKIE);
 
-  // Nếu người dùng ĐÃ có session cookie mà cố truy cập /admin/login:
-  // Tự động chuyển hướng ngay vào Dashboard (/admin)
+  // Cookie chỉ đánh dấu phiên, không chứng minh phiên còn hợp lệ.
+  // Để GuestOnly xác minh phiên trước khi chuyển hướng vào Dashboard.
   if (isAuthPath(pathname)) {
-    if (hasSession) {
-      const redirectUrl = new URL(DASHBOARD_PATH, request.url);
-      return NextResponse.redirect(redirectUrl);
-    }
     return NextResponse.next();
   }
 

@@ -64,7 +64,7 @@ export const SERVICES_PAGE = {
         vi: "Phản hồi trong 24 giờ làm việc · Báo phí trước khi nhận vụ việc",
         zh: "工作日24小时内回复 · 接案前先报价",
       } as BilingualText,
-      callAction: { vi: "Gọi 033 8875783", zh: "致电 033 8875783" } as BilingualText,
+      callAction: { vi: "Gọi 0375042370", zh: "致电 0375042370" } as BilingualText,
       emailAction: { vi: "Gửi email", zh: "发送邮件" } as BilingualText,
     },
     placeholderSteps: [
