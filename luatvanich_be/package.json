@@ -15,7 +15,8 @@
     "migration:run": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d ormconfig.ts",
     "migration:revert": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d ormconfig.ts",
     "seed": "ts-node -r tsconfig-paths/register src/database/seeds/index.ts",
-    "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js"
+    "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js",
+    "test": "node --test -r ts-node/register tests/*.test.cjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1175.0",
