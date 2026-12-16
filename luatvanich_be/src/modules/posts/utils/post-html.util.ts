@@ -57,6 +57,7 @@ export function sanitizePostHtml(html: string): string {
     allowedSchemesByTag: { img: ['http', 'https'] },
     allowedIframeHostnames: ['www.youtube.com', 'www.youtube-nocookie.com'],
     allowIframeRelativeUrls: false,
+    exclusiveFilter: (frame) => frame.tag === 'iframe' && !/^https:\/\/(www\.youtube\.com|www\.youtube-nocookie\.com)\/embed\/[A-Za-z0-9_-]+(?:[?#]|$)/.test(frame.attribs.src || ''),
     allowProtocolRelative: false,
     nestingLimit: 40,
   });
@@ -67,7 +68,7 @@ export function hasPostContent(html: string): boolean {
   return (
     !!DomUtils.textContent(document).trim() ||
     DomUtils.findAll(
-      (element: AnyNode) => DomUtils.isTag(element) && element.name === 'img' && !!element.attribs?.src,
+      (element: AnyNode) => DomUtils.isTag(element) && (element.name === 'img' || element.name === 'iframe') && !!element.attribs?.src,
       document.children,
     ).length > 0
   );

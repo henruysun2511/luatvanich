@@ -402,6 +402,10 @@ export function PostEditorForm({
       return;
     }
 
+    if (publishNow && !translations.some((t) => t.isComplete)) {
+      toast.error("Cần ít nhất một bản dịch hoàn thiện trước khi xuất bản");
+      return;
+    }
     if (savingRef.current) return;
     savingRef.current = true;
     try {
