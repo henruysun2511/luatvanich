@@ -14,6 +14,7 @@ export const postTranslationSchema = z.object({
     .string()
     .trim()
     .max(320, "Slug tối đa 320 ký tự")
+    .regex(/^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u, "Slug chỉ gồm chữ, số và dấu gạch nối")
     .optional()
     .or(z.literal("")),
   summary: z
@@ -26,6 +27,7 @@ export const postTranslationSchema = z.object({
   contentHtml: z
     .string()
     .trim()
+    .max(250000, "Nội dung HTML tối đa 250000 ký tự")
     .optional()
     .or(z.literal("")),
   contentBlocks: z.array(z.any()).optional().nullable(),
@@ -59,6 +61,7 @@ export const postFormSchema = z.object({
     .string()
     .trim()
     .max(500, "URL ảnh bìa tối đa 500 ký tự")
+    .refine((value) => /^https?:\/\//i.test(value) && URL.canParse(value), "URL ảnh bìa không hợp lệ")
     .optional()
     .nullable()
     .or(z.literal("")),

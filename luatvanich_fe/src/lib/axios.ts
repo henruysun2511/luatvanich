@@ -61,7 +61,7 @@ apiClient.interceptors.request.use((reqConfig) => {
   return reqConfig;
 });
 
-const toApiError = (err: AxiosError<{ message?: string; details?: unknown }>) => {
+const toApiError = (err: AxiosError<{ message?: string; details?: unknown; errors?: unknown }>) => {
   const code = err.response?.status;
   let messageText = err.response?.data?.message;
 
@@ -75,12 +75,12 @@ const toApiError = (err: AxiosError<{ message?: string; details?: unknown }>) =>
     }
   }
 
-  return new LawFirmApiError(messageText, code, err.response?.data?.details);
+  return new LawFirmApiError(messageText, code, err.response?.data?.errors ?? err.response?.data?.details);
 };
 
 apiClient.interceptors.response.use(
   (res) => res,
-  async (err: AxiosError<{ message?: string; details?: unknown }>) => {
+  async (err: AxiosError<{ message?: string; details?: unknown; errors?: unknown }>) => {
     if (axios.isCancel(err)) {
       return Promise.reject(err);
     }
@@ -117,6 +117,10 @@ export function extractErrorMessage(
   err: unknown,
   fallback = "Đã xảy ra lỗi, vui lòng thử lại.",
 ): string {
+  if (err instanceof LawFirmApiError && Array.isArray(err.validationDetails)) {
+    const errors = err.validationDetails.filter((item): item is string => typeof item === "string");
+    if (errors.length) return errors.join("; ");
+  }
   if (err instanceof Error && err.message) {
     return err.message;
   }

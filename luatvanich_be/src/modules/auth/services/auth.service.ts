@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { createHash, randomInt } from 'crypto';
+import { createHash, randomInt, randomUUID } from 'crypto';
 import { UserRepository } from '../../users/repositories/user.repository';
 import { RefreshTokenRepository } from '../repositories/refresh-token.repository';
 import { PasswordResetOtpRepository } from '../repositories/password-reset-otp.repository';
@@ -74,29 +74,14 @@ export class AuthService {
     const tokenHash = this.hashToken(rawToken);
     const stored = await this.refreshTokenRepo.findByTokenHash(tokenHash);
 
-    if (!stored || stored.expiresAt < new Date()) {
+    if (!stored || !stored.user?.isActive || stored.expiresAt < new Date()) {
       throw new RefreshTokenExpiredException('Phiên đăng nhập đã hết hạn');
     }
 
-    // Grace period: Nếu token vừa bị thu hồi trong vòng 30 giây (do F5 nhanh, React StrictMode hoặc request đồng thời)
-    if (stored.isRevoked) {
-      const gracePeriodMs = 30 * 1000;
-      const revokedRecently =
-        stored.updatedAt && (Date.now() - new Date(stored.updatedAt).getTime() < gracePeriodMs);
-      if (revokedRecently) {
-        const { accessToken, refreshToken } = await this.generateTokenPair(stored.user);
-        return {
-          accessToken,
-          refreshToken,
-          user: this.formatUserResponse(stored.user),
-        };
-      }
+    // Consume exactly once, including under concurrent refresh requests.
+    if (stored.isRevoked || !(await this.refreshTokenRepo.consume(tokenHash))) {
       throw new RefreshTokenExpiredException('Phiên đăng nhập không hợp lệ');
     }
-
-    // Xoay vòng token: thu hồi token cũ, cấp token mới
-    stored.isRevoked = true;
-    await this.refreshTokenRepo.save(stored);
 
     const { accessToken, refreshToken } = await this.generateTokenPair(stored.user);
     return {
@@ -330,11 +315,12 @@ export class AuthService {
 
     // Refresh token: random + lưu hash
     const rawRefresh = this.jwtService.sign(
-      { sub: user.id, type: 'refresh' },
+      { sub: user.id, type: 'refresh', jti: randomUUID() },
       { expiresIn: AppConfig.JWT_REFRESH_EXPIRES, secret: AppConfig.JWT_SECRET + '_refresh' },
     );
     const tokenHash = this.hashToken(rawRefresh);
-    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7d
+    const decoded = this.jwtService.decode(rawRefresh) as { exp: number };
+    const expiresAt = new Date(decoded.exp * 1000);
 
     await this.refreshTokenRepo.saveToken(user.id, tokenHash, expiresAt, userAgent, ipAddress);
 

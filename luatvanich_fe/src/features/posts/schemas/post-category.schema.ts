@@ -21,6 +21,7 @@ export const postCategoryTranslationSchema = z.object({
     .trim()
     .max(500, "Mô tả tối đa 500 ký tự")
     .optional()
+    .nullable()
     .or(z.literal("")),
 });
 

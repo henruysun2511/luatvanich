@@ -162,6 +162,8 @@ export function PostEditorForm({
 }: PostEditorFormProps) {
   const router = useRouter();
   const isEdit = Boolean(postIdToEdit);
+  const savedPostIdRef = useRef<string | null>(postIdToEdit ?? null);
+  const savingRef = useRef(false);
 
   const [langTab, setLangTab] = useState<LangCode>("vi");
   const [leftTab, setLeftTab] = useState<"general" | "content" | "links">("general");
@@ -396,31 +398,23 @@ export function PostEditorForm({
     const parsed = postFormSchema.safeParse(payload);
     if (!parsed.success) {
       const firstErr = parsed.error.errors[0];
-      toast.error(firstErr?.message || "Dữ liệu chưa hợp lệ");
+      toast.error(firstErr ? `${firstErr.path.join(".")}: ${firstErr.message}` : "Dữ liệu chưa hợp lệ");
       return;
     }
 
+    if (savingRef.current) return;
+    savingRef.current = true;
     try {
-      let savedId = postIdToEdit || "";
-      if (isEdit && postIdToEdit) {
-        const res = await updateMutation.mutateAsync({ id: postIdToEdit, payload });
+      let savedId = savedPostIdRef.current || "";
+      if (savedId) {
+        const res = await updateMutation.mutateAsync({ id: savedId, payload });
         savedId = res.id;
       } else {
         const res = await createMutation.mutateAsync(payload);
         savedId = res.id;
       }
 
-      if (publishNow && savedId) {
-        const scheduledDate = publishAt ? new Date(publishAt) : null;
-        const isFutureSchedule =
-          scheduledDate && Number.isFinite(scheduledDate.getTime()) && scheduledDate > new Date();
-        await updateStatusMutation.mutateAsync({
-          id: savedId,
-          payload: isFutureSchedule
-            ? { status: "scheduled", publishAt: scheduledDate.toISOString() }
-            : { status: "published" },
-        });
-      }
+      savedPostIdRef.current = savedId;
 
       // Xóa các ảnh Cloudinary đã bị gỡ khỏi bài viết hoặc upload rồi bỏ
       const currentKeys = new Set<string>([
@@ -438,11 +432,26 @@ export function PostEditorForm({
       uploadedContentKeysRef.current.clear();
       initialContentKeysRef.current = currentKeys;
 
-      coverController.commit();
+      await coverController.commit();
+
+      if (publishNow && savedId) {
+        const scheduledDate = publishAt ? new Date(publishAt) : null;
+        const isFutureSchedule =
+          scheduledDate && Number.isFinite(scheduledDate.getTime()) && scheduledDate > new Date();
+        await updateStatusMutation.mutateAsync({
+          id: savedId,
+          payload: isFutureSchedule
+            ? { status: "scheduled", publishAt: scheduledDate.toISOString() }
+            : { status: "published" },
+        });
+      }
+
       if (onSuccess) onSuccess();
       else router.push("/admin/posts");
     } catch {
       // Handled by mutation onError toast
+    } finally {
+      savingRef.current = false;
     }
   };
 

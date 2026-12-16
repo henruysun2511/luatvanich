@@ -24,7 +24,7 @@ import { PostTranslationRepository } from '../repositories/post-translation.repo
 import { PostRepository } from '../repositories/post.repository';
 import { TagRepository } from '../repositories/tag.repository';
 import { TagsService } from './tags.service';
-import { compilePostBlocksToHtml, hasPostContent, sanitizePostHtml, toPostContent } from '../utils/post-html.util';
+import { compilePostBlocksToHtml, hasPostContent, isPostContentBlock, sanitizePostBlocks, sanitizePostHtml, toPostContent } from '../utils/post-html.util';
 import { validatePostThumbnail } from '../utils/post-thumbnail.util';
 
 @Injectable()
@@ -237,9 +237,13 @@ export class PostsService {
         slug = generated || id;
       }
       if (slug === 'latest') throw new PostSlugAlreadyExistsException(slug);
+      if (input.contentBlocks && (input.contentBlocks.length > 500 || !input.contentBlocks.every(isPostContentBlock))) {
+        throw new PostPublicationException('Cấu trúc block nội dung không hợp lệ');
+      }
+      const blocks = input.contentBlocks !== undefined ? sanitizePostBlocks(input.contentBlocks) : sanitizePostBlocks(current?.contentBlocks);
       const rawHtml =
-        input.contentBlocks && input.contentBlocks.length > 0
-          ? compilePostBlocksToHtml(input.contentBlocks)
+        blocks && blocks.length > 0
+          ? compilePostBlocksToHtml(blocks)
           : (input.contentHtml ?? '');
       const contentHtml = sanitizePostHtml(rawHtml);
       if (!hasPostContent(contentHtml)) {
@@ -253,7 +257,7 @@ export class PostsService {
           postId: id,
           slug,
           contentHtml,
-          contentBlocks: input.contentBlocks ?? current?.contentBlocks ?? null,
+          contentBlocks: blocks,
           readingTimeMinutes,
           updatedAt: new Date(),
         },

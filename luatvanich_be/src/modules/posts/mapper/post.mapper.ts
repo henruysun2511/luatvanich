@@ -6,7 +6,7 @@ import { PostAdminDto } from '../dto/response/post-admin.dto';
 import { PostDetailPublicDto } from '../dto/response/post-detail-public.dto';
 import { PostPublicDto } from '../dto/response/post-public.dto';
 import { Post } from '../entities/post.entity';
-import { toPostContent } from '../utils/post-html.util';
+import { sanitizePostBlocks, sanitizePostHtml, toPostContent } from '../utils/post-html.util';
 import { selectTranslation } from './localized-translation';
 import { PostCategoryMapper } from './post-category.mapper';
 import { TagMapper } from './tag.mapper';
@@ -62,7 +62,7 @@ export class PostMapper {
       ...this.toPublicResponse(post, lang),
       ...parsedContent,
       readingTimeMinutes: translation?.readingTimeMinutes || parsedContent.readingTimeMinutes,
-      contentBlocks: translation?.contentBlocks ?? null,
+      contentBlocks: sanitizePostBlocks(translation?.contentBlocks),
       metaTitle: translation?.metaTitle ?? null,
       metaDescription: translation?.metaDescription ?? null,
       category: this.categories.toPublicResponse(post.category, lang),
@@ -103,8 +103,8 @@ export class PostMapper {
         title: translation.title,
         slug: translation.slug,
         summary: translation.summary ?? null,
-        contentHtml: translation.contentHtml,
-        contentBlocks: translation.contentBlocks ?? null,
+        contentHtml: sanitizePostHtml(translation.contentHtml),
+        contentBlocks: sanitizePostBlocks(translation.contentBlocks),
         readingTimeMinutes: translation.readingTimeMinutes ?? null,
         metaTitle: translation.metaTitle ?? null,
         metaDescription: translation.metaDescription ?? null,
