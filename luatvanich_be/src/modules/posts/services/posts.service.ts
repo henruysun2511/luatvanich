@@ -1,3 +1,5 @@
+import { DataSource } from 'typeorm';
+import { inTransaction } from '../../../common/utils/transaction.util';
 import { Injectable, Logger } from '@nestjs/common';
 import { LangCode } from '../../../common/enums/lang.enum';
 import { PaginatedResponse } from '../../../common/response/api-response';
@@ -32,6 +34,7 @@ export class PostsService {
   private readonly logger = new Logger(PostsService.name);
 
   constructor(
+    private readonly dataSource: DataSource,
     private readonly posts: PostRepository,
     private readonly categories: PostCategoryRepository,
     private readonly tags: TagRepository,
@@ -116,6 +119,10 @@ export class PostsService {
   }
 
   async create(dto: CreatePostDto) {
+    return inTransaction(this.dataSource, () => this.createInternal(dto));
+  }
+
+  private async createInternal(dto: CreatePostDto) {
     if (dto.thumbnailUrl) validatePostThumbnail(dto.thumbnailUrl);
     const { translations, tags, tagIds, serviceIds, ...fields } = dto;
     await this.validateReferences(fields.categoryId, fields.authorLawyerId);
@@ -127,6 +134,10 @@ export class PostsService {
   }
 
   async update(id: string, dto: UpdatePostDto) {
+    return inTransaction(this.dataSource, () => this.updateInternal(id, dto));
+  }
+
+  private async updateInternal(id: string, dto: UpdatePostDto) {
     const post = await this.posts.findById(id);
     if (!post) throw new PostNotFoundException(id);
 
@@ -149,6 +160,10 @@ export class PostsService {
   }
 
   async updateStatus(id: string, dto: UpdatePostStatusDto) {
+    return inTransaction(this.dataSource, () => this.updateStatusInternal(id, dto));
+  }
+
+  private async updateStatusInternal(id: string, dto: UpdatePostStatusDto) {
     const post = await this.posts.findById(id);
     if (!post) throw new PostNotFoundException(id);
 

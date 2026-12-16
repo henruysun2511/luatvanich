@@ -1,3 +1,5 @@
+import { DataSource } from 'typeorm';
+import { inTransaction } from '../../../common/utils/transaction.util';
 import { Injectable } from '@nestjs/common';
 import { OfficeRepository } from '../repositories/office.repository';
 import { OfficeTranslationRepository } from '../repositories/office-translation.repository';
@@ -17,6 +19,7 @@ import { LangCode } from '../../../common/enums/lang.enum';
 @Injectable()
 export class OfficesService {
   constructor(
+    private readonly dataSource: DataSource,
     private readonly officeRepo: OfficeRepository,
     private readonly translationRepo: OfficeTranslationRepository,
     private readonly mapper: OfficeMapper,
@@ -34,11 +37,12 @@ export class OfficesService {
    * Public: Lấy chi tiết một văn phòng theo ID hoặc Code
    */
   async getPublicDetail(idOrCode: string, lang: LangCode): Promise<OfficePublicDto> {
-    let office = await this.officeRepo.findById(idOrCode);
+    let office = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(idOrCode)
+      ? await this.officeRepo.findById(idOrCode) : null;
     if (!office) {
       office = await this.officeRepo.findByCode(idOrCode);
     }
-    if (!office) {
+    if (!office || office.status !== 'published') {
       throw new OfficeNotFoundException(idOrCode);
     }
     return this.mapper.toPublicResponse(office, lang);
@@ -72,6 +76,10 @@ export class OfficesService {
    * Admin: Tạo mới văn phòng
    */
   async create(dto: CreateOfficeDto): Promise<OfficeAdminDto> {
+    return inTransaction(this.dataSource, () => this.createInternal(dto));
+  }
+
+  private async createInternal(dto: CreateOfficeDto): Promise<OfficeAdminDto> {
     // 1. Kiểm tra mã văn phòng code đã tồn tại chưa
     const existing = await this.officeRepo.findByCode(dto.code);
     if (existing) {
@@ -119,6 +127,10 @@ export class OfficesService {
    * Admin: Cập nhật thông tin văn phòng
    */
   async update(id: string, dto: UpdateOfficeDto): Promise<OfficeAdminDto> {
+    return inTransaction(this.dataSource, () => this.updateInternal(id, dto));
+  }
+
+  private async updateInternal(id: string, dto: UpdateOfficeDto): Promise<OfficeAdminDto> {
     const office = await this.officeRepo.findById(id);
     if (!office) {
       throw new OfficeNotFoundException(id);
@@ -171,6 +183,10 @@ export class OfficesService {
    * Admin: Kéo thả đổi thứ tự
    */
   async reorder(dto: ReorderOfficeDto): Promise<void> {
+    return inTransaction(this.dataSource, () => this.reorderInternal(dto));
+  }
+
+  private async reorderInternal(dto: ReorderOfficeDto): Promise<void> {
     for (let index = 0; index < dto.ids.length; index++) {
       await this.officeRepo.updateOrder(dto.ids[index], index + 1);
     }
