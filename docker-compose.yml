@@ -48,24 +48,6 @@ services:
     networks:
       - luatvanich_net
 
-  # ── 3. Dịch vụ lưu trữ Object Storage MinIO (S3 Tự Lưu Trữ) ─────────────
-  minio:
-    profiles: ["s3"]
-    image: ${MINIO_IMAGE:-minio/minio:RELEASE.2025-04-22T22-12-26Z}
-    container_name: luatvanich_minio
-    restart: unless-stopped
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-}
-      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-}
-    ports:
-      - "127.0.0.1:9000:9000"   # S3 API cho Backend kết nối
-      - "127.0.0.1:9001:9001"   # Giao diện Web Console quản lý file
-    volumes:
-      - minio_data:/data
-    networks:
-      - luatvanich_net
-
   # ── 3. Backend API (NestJS) ──────────────────────────────────────────────
   api:
     build:
@@ -86,14 +68,6 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
       STORAGE_DRIVER: cloudinary
-      S3_ENDPOINT: http://minio:9000
-      S3_REGION: us-east-1
-      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
-      S3_SECRET_KEY: ${S3_SECRET_KEY:-}
-      S3_BUCKET_PUBLIC: luatvanich-public
-      S3_BUCKET_PRIVATE: luatvanich-private
-      S3_FORCE_PATH_STYLE: "true"
-      S3_PUBLIC_URL: ${S3_PUBLIC_URL:-http://localhost:9000/luatvanich-public}
       MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
       MAIL_PORT: ${MAIL_PORT:-587}
       MAIL_USER: ${MAIL_USER:-}
@@ -115,7 +89,6 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000/api/v1}
-        NEXT_PUBLIC_S3_PUBLIC_URL: ${S3_PUBLIC_URL:-http://localhost:9000/luatvanich-public}
     container_name: luatvanich_web
     restart: unless-stopped
     environment:
@@ -133,8 +106,6 @@ services:
 volumes:
   pgdata:
     name: luatvanich_pgdata
-  minio_data:
-    name: luatvanich_minio_data
 
 networks:
   luatvanich_net:

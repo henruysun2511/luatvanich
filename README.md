@@ -11,14 +11,14 @@ luatvanich/
 ├── luatvanich_docs/     # Toàn bộ tài liệu đặc tả yêu cầu, API, DB & giao diện
 ├── luatvanich_fe/       # Frontend Website & Page Builder (Next.js 15 + Tailwind CSS)
 ├── luatvanich_be/       # Backend REST API (NestJS + TypeORM + PostgreSQL)
-└── docker-compose.yml   # Khởi chạy toàn bộ hệ thống (PostgreSQL, Backend, Frontend; ?nh tr?n Cloudinary)
+└── docker-compose.yml   # Khởi chạy PostgreSQL, backend, frontend; ảnh lưu trên Cloudinary
 ```
 
 ---
 
 ## 🐳 Khởi chạy Bằng Docker (Khuyến nghị cho Triển khai / Production)
 
-Toàn bộ hệ thống (Database, Lưu trữ S3 MinIO, Backend, Frontend) có thể khởi chạy chỉ với 1 lệnh:
+Tạo `.env` ở thư mục gốc từ `.env.example`, đặt `DB_PASS` và `JWT_SECRET`. Tạo `luatvanich_be/.env` từ mẫu trong thư mục backend và điền thông tin Cloudinary. Sau đó khởi chạy hệ thống:
 
 ```bash
 docker compose up -d --build
@@ -29,19 +29,15 @@ docker compose up -d --build
 |---|---|---|---|
 | **Frontend Web** | `luatvanich_web` | `3000` | Giao diện công khai & Admin CMS (`http://localhost:3000`) |
 | **Backend API** | `luatvanich_api` | `4000` | REST API (`http://localhost:4000/api/v1`) & Swagger (`/api/docs`) |
-| **MinIO API** | `luatvanich_minio` | `9000` | Cổng S3 Object Storage API cho upload/download |
-| **MinIO Console** | `luatvanich_minio` | `9001` | Giao diện quản trị MinIO Web Dashboard (`http://localhost:9001`) |
 | **PostgreSQL** | `luatvanich_postgres` | `5433` | Cơ sở dữ liệu chính |
 
-> **Thông tin đăng nhập MinIO Console mặc định**:
-> - Tài khoản: `admin_minio`
-> - Mật khẩu: `Password@2026!`
+PostgreSQL lưu dữ liệu trong volume `luatvanich_pgdata`. Không dùng `docker compose down -v` nếu muốn giữ dữ liệu.
 
 ---
 
 ## 🚀 Khởi chạy Thủ công (Môi trường Lập trình Local)
 
-### 1. Khởi chạy MinIO & PostgreSQL qua Docker
+### 1. Khởi chạy PostgreSQL qua Docker
 Nếu lập trình trên máy tính và chạy code trực tiếp bằng `npm run dev`:
 ```bash
 docker compose up -d postgres
