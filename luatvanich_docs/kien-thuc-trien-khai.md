@@ -123,9 +123,9 @@ Neon, PostgreSQL local và PostgreSQL VPS hiện là các bản riêng. Khi chuy
 
 **CI — Continuous Integration** tự động kiểm tra thay đổi: cài dependency, chạy test, kiểm tra kiểu và build. **CD — Continuous Delivery/Deployment** chuẩn bị hoặc đưa phiên bản đã kiểm tra lên môi trường chạy; cách kích hoạt và bước kiểm tra tùy hệ thống.
 
-Workflow của dự án được thiết kế để sau CI build hai Docker image. Với push lên `main`, workflow có bước publish image lên GitHub Container Registry (GHCR) với tag là commit SHA; pull request chỉ build. Tại thời điểm kiểm tra, workflow đã được push nhưng kết quả publish của lần chạy mới nhất chưa được xác nhận. Cấu hình **tự deploy VPS chưa hoàn tất**.
+Workflow của dự án được thiết kế để sau CI build hai Docker image. Với push lên `main`, workflow có bước publish image lên GitHub Container Registry (GHCR) với tag là commit SHA; pull request chỉ build. Job deploy dùng SSH key giới hạn để VPS tải đúng cặp image, kiểm tra website/API và thử khôi phục image trước đó nếu có lỗi. Kiểm tra tab Actions để xác nhận kết quả thực tế của từng lần chạy.
 
-Khi triển khai bằng GHCR, chọn cặp image backend/frontend từ cùng commit đã build thành công. Tag theo commit giúp biết VPS đang chạy phiên bản nào và chọn phiên bản cũ để rollback. Rollback image không tự đảo ngược migration database; thay đổi schema cần kế hoạch riêng. Nếu package private, VPS cần quyền đọc và đăng nhập registry.
+Khi triển khai bằng GHCR, chọn cặp image backend/frontend từ cùng commit đã build thành công. Tag theo commit giúp biết VPS đang chạy phiên bản nào và chọn phiên bản cũ để rollback. Rollback image không tự đảo ngược migration database; thay đổi schema cần kế hoạch riêng. Pipeline không tự đồng bộ Compose hoặc Nginx; các thay đổi hạ tầng cần được đưa lên VPS riêng. Token đọc GHCR của workflow được truyền qua SSH và chỉ dùng tạm trong lúc kéo image.
 
 ## 13. Vận hành VPS 2 GB RAM
 

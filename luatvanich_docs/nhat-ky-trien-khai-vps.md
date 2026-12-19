@@ -9,7 +9,7 @@ Tài liệu ghi lại các thao tác đến ngày 19/12/2026 và hướng dẫn 
 - Tên miền dự kiến `vanichlawhanoi.vn` **chưa mua và chưa trỏ DNS**. Bản chạy thử đã mở tại `https://103.109.187.180` bằng chứng chỉ Let's Encrypt cấp cho IP.
 - Thư mục chạy thử trên VPS: `/opt/luatvanich`. Website có thể truy cập công khai, nhưng vẫn dùng dữ liệu thử và chưa hoàn tất các kiểm tra trước khi vận hành chính thức.
 - PostgreSQL trên VPS chứa bản sao database local, không tự đồng bộ với Neon. Bản sao này không phải bản cuối cùng để đưa vào hoạt động chính thức.
-- Frontend/backend ban đầu dùng image build tại máy local và chuyển trực tiếp sang VPS. Sau đó frontend được vá bằng image `luatvanich-web:configfix` trên VPS để bổ sung `next.config.ts`; `.env` VPS đặt `WEB_IMAGE` trỏ tới image này. Dockerfile đã được sửa để các image build sau chứa file cấu hình. Workflow build/publish image đã được push; lần chạy mới nhất đang chờ/xử lý tại thời điểm kiểm tra, chưa xác nhận publish thành công. Chưa có tự động deploy lên VPS.
+- Frontend/backend ban đầu dùng image build tại máy local và chuyển trực tiếp sang VPS. Sau đó frontend được vá bằng image `luatvanich-web:configfix` trên VPS để bổ sung `next.config.ts`; `.env` VPS chọn image này cho đến khi deploy image mới. Workflow build/publish và deploy tự động đang được thiết lập; kiểm tra GitHub Actions và tình trạng VPS để biết kết quả của lần chạy mới nhất.
 - Cloudinary trên bản thử dùng cùng tài khoản hiện có. Thay hoặc xóa ảnh có thể ảnh hưởng tài nguyên đang được sử dụng. SMTP chưa được cấu hình cho VPS; chưa kiểm thử đầy đủ đăng nhập, upload ảnh và form.
 
 ## 2. Kiến trúc
@@ -278,7 +278,8 @@ Workflow `.github/workflows/ci.yml` trong workspace được cấu hình:
 1. Push hoặc pull request: cài dependency, test và build frontend/backend.
 2. Sau khi các kiểm tra thành công: build Docker image cho API và web.
 3. Chỉ với push lên `main`: publish lên GHCR, tag theo SHA đầy đủ của commit.
-4. Pull request và chạy thủ công: build image nhưng không publish.
+4. Pull request và chạy thủ công: build image nhưng không publish hoặc deploy.
+5. Sau khi hai image của push `main` được publish thành công, job deploy dùng SSH key giới hạn để VPS tải đúng cặp image. VPS kiểm tra commit còn là HEAD của `main`, cập nhật API và web, sau đó kiểm tra website và API qua HTTPS. Nếu khởi động hoặc kiểm tra thất bại, script khôi phục cấu hình image trước đó và thử chạy lại.
 
 Tên image dự kiến:
 
@@ -287,7 +288,7 @@ ghcr.io/henruysun2511/luatvanich-api:<commit-sha>
 ghcr.io/henruysun2511/luatvanich-web:<commit-sha>
 ```
 
-Workflow đã qua `actionlint`; các Dockerfile đã build local. Cấu hình CI mới đã được push; lần chạy cho commit `13e89a2` đang chờ/xử lý tại thời điểm kiểm tra, nên chưa xác nhận GHCR publish thành công. Kiểm tra tab Actions để xem kết quả mới nhất. Khi dùng image từ GHCR, đặt `API_IMAGE` và `WEB_IMAGE` trong `.env` VPS cùng trỏ đến một commit có cả hai image được build thành công; nếu package private, VPS cần được cấp quyền và đăng nhập registry. Khi đó có thể dùng:
+Workflow đã qua `actionlint`; các Dockerfile đã build local. Khi dùng image từ GHCR, `API_IMAGE` và `WEB_IMAGE` trong `.env` VPS phải cùng trỏ đến một commit có cả hai image được build thành công. Job deploy cấp token đọc GHCR tạm thời cho VPS qua kết nối SSH; thông tin đăng nhập registry chỉ được lưu tạm trong quá trình kéo image. Khi cập nhật thủ công với package private, người vận hành cần xác thực registry trước:
 
 ```bash
 cd /opt/luatvanich
@@ -295,7 +296,9 @@ docker compose -f docker-compose.yml -f docker-compose.ip-https.yml pull api web
 docker compose -f docker-compose.yml -f docker-compose.ip-https.yml up -d --no-build api web nginx
 ```
 
-Đây là lệnh cập nhật thủ công; **tự động deploy khi push chưa được cấu hình**. Cần thiết kế cơ chế deploy, kiểm tra thành công và rollback trước khi bật.
+SSH key dùng bởi Actions được giới hạn chỉ chạy `/opt/luatvanich/deploy/deploy_release.py`; host key đã xác minh và private key được lưu trong GitHub Actions secrets. Script deploy được cài riêng trên VPS: khi sửa script trong repository phải cập nhật bản trên VPS bằng SSH quản trị trước khi dựa vào thay đổi đó. Kiểm tra kết quả thực tế trong tab Actions; cấu hình repo, GitHub secrets, quyền đọc GHCR và script trên VPS đều cần hoạt động.
+
+Pipeline chỉ cập nhật image API và web; không tự sao chép Compose/Nginx, chạy migration hay khôi phục database. Rollback image không thể tự hoàn tác thay đổi schema. Với thay đổi database hoặc hạ tầng, cần kế hoạch và thao tác riêng. Hai kiểm tra HTTP là kiểm tra cơ bản, không thay thế kiểm thử toàn bộ nghiệp vụ.
 
 ## 9. Việc còn lại trước khi vận hành chính thức
 
@@ -305,4 +308,4 @@ docker compose -f docker-compose.yml -f docker-compose.ip-https.yml up -d --no-b
 4. Hoàn thiện chạy migration production; image backend hiện tại không có công cụ chạy migration TypeScript trong runtime. Sao lưu trước khi thay đổi schema.
 5. Chuyển bản dữ liệu Neon mới nhất theo kế hoạch dừng ghi và kiểm thử. Cấu hình SMTP và backup ngoài VPS.
 6. Kiểm thử đăng nhập, phân quyền, nội dung song ngữ, upload ảnh, form, email, backup/khôi phục và khởi động lại dịch vụ. Đo tải trên gói 2 GB RAM; kết quả RAM lúc nhàn rỗi không bảo đảm khả năng chịu tải.
-7. Rà soát các cảnh báo dependency do `npm audit` báo khi build. Chốt workflow CI/CD, publish image và thiết lập deploy an toàn.
+7. Rà soát các cảnh báo dependency do `npm audit` báo khi build; theo dõi CI/CD, dung lượng image và kiểm tra kế hoạch rollback định kỳ.
