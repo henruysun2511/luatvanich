@@ -11,7 +11,7 @@ luatvanich/
 ├── luatvanich_docs/     # Toàn bộ tài liệu đặc tả yêu cầu, API, DB & giao diện
 ├── luatvanich_fe/       # Frontend Website & Page Builder (Next.js 15 + Tailwind CSS)
 ├── luatvanich_be/       # Backend REST API (NestJS + TypeORM + PostgreSQL)
-└── docker-compose.yml   # Khởi chạy toàn bộ hệ thống (PostgreSQL, MinIO S3, Backend, Frontend)
+└── docker-compose.yml   # Khởi chạy toàn bộ hệ thống (PostgreSQL, Backend, Frontend; ?nh tr?n Cloudinary)
 ```
 
 ---
@@ -31,7 +31,7 @@ docker compose up -d --build
 | **Backend API** | `luatvanich_api` | `4000` | REST API (`http://localhost:4000/api/v1`) & Swagger (`/api/docs`) |
 | **MinIO API** | `luatvanich_minio` | `9000` | Cổng S3 Object Storage API cho upload/download |
 | **MinIO Console** | `luatvanich_minio` | `9001` | Giao diện quản trị MinIO Web Dashboard (`http://localhost:9001`) |
-| **PostgreSQL** | `luatvanich_postgres` | `5432` | Cơ sở dữ liệu chính |
+| **PostgreSQL** | `luatvanich_postgres` | `5433` | Cơ sở dữ liệu chính |
 
 > **Thông tin đăng nhập MinIO Console mặc định**:
 > - Tài khoản: `admin_minio`
@@ -44,11 +44,11 @@ docker compose up -d --build
 ### 1. Khởi chạy MinIO & PostgreSQL qua Docker
 Nếu lập trình trên máy tính và chạy code trực tiếp bằng `npm run dev`:
 ```bash
-docker compose up -d minio postgres
+docker compose up -d postgres
 ```
 
 ### 2. Backend API (`luatvanich_be`)
-- **Công nghệ**: NestJS 10, TypeORM, PostgreSQL, MinIO/AWS S3 SDK, Swagger, JWT Auth, Winston
+- **Công nghệ**: NestJS 10, TypeORM, PostgreSQL, Cloudinary, Swagger, JWT Auth, Winston
 - **Cổng**: `4000`
 
 ```bash

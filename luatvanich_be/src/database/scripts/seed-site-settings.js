@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const ts = require('typescript');
 const { Pool } = require('pg');
+require('dotenv').config({ path: path.resolve(__dirname, '../../../.env') });
 
 function loadTsModule(filePath) {
   let content = fs.readFileSync(filePath, 'utf8');
@@ -27,15 +28,19 @@ function loadTsModule(filePath) {
   return m.exports;
 }
 
-const DATABASE_URL = 'postgresql://neondb_owner:npg_eqcBEYvh8N3J@ep-curly-rain-b3n293tb-pooler.c-4.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require';
+// const DATABASE_URL = 'postgresql://neondb_owner:npg_eqcBEYvh8N3J@ep-curly-rain-b3n293tb-pooler.c-4.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require';
 
 async function main() {
   const pool = new Pool({
-    connectionString: DATABASE_URL,
-    ssl: { rejectUnauthorized: false }
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT || 5432),
+    database: process.env.DB_NAME || 'luatvanich',
+    user: process.env.DB_USER || 'postgres',
+    password: process.env.DB_PASS || 'postgres',
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false
   });
 
-  console.log('Connecting to Neon DB...');
+  console.log('Connecting to configured PostgreSQL database...');
   const client = await pool.connect();
 
   try {

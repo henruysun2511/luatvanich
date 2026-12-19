@@ -3,19 +3,20 @@ version: '3.8'
 services:
   # ── 1. Cơ sở dữ liệu PostgreSQL ──────────────────────────────────────────
   postgres:
-    image: postgres:15-alpine
+    image: postgres:18-alpine
     container_name: luatvanich_postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NAME:-luatvanich}
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASS:-postgres}
+      PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -24,7 +25,7 @@ services:
 
   # ── 2. Tự động Backup PostgreSQL (hằng ngày, nén .sql.gz) ────────────────
   postgres_backup:
-    image: prodrigestivill/postgres-backup-local:15-alpine
+    image: prodrigestivill/postgres-backup-local:18-alpine
     container_name: luatvanich_postgres_backup
     restart: unless-stopped
     depends_on:
@@ -49,6 +50,7 @@ services:
 
   # ── 3. Dịch vụ lưu trữ Object Storage MinIO (S3 Tự Lưu Trữ) ─────────────
   minio:
+    profiles: ["s3"]
     image: minio/minio:latest
     container_name: luatvanich_minio
     restart: unless-stopped
@@ -70,6 +72,8 @@ services:
       context: ./luatvanich_be
       dockerfile: Dockerfile
     container_name: luatvanich_api
+    env_file:
+      - ./luatvanich_be/.env
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -81,10 +85,7 @@ services:
       DB_PASS: ${DB_PASS:-postgres}
       JWT_SECRET: ${JWT_SECRET:-luatvanich-production-secret-key-change-me-32chars}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
-      STORAGE_DRIVER: ${STORAGE_DRIVER:-s3}
-      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
-      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
-      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      STORAGE_DRIVER: cloudinary
       S3_ENDPOINT: http://minio:9000
       S3_REGION: us-east-1
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-admin_minio}
@@ -104,8 +105,6 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-      minio:
-        condition: service_started
     networks:
       - luatvanich_net
 
