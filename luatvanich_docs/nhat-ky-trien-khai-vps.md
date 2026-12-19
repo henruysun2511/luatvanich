@@ -9,7 +9,7 @@ Tài liệu ghi lại các thao tác đến ngày 19/12/2026 và hướng dẫn 
 - Tên miền dự kiến `vanichlawhanoi.vn` **chưa mua và chưa trỏ DNS**. Bản chạy thử đã mở tại `https://103.109.187.180` bằng chứng chỉ Let's Encrypt cấp cho IP.
 - Thư mục chạy thử trên VPS: `/opt/luatvanich`. Website có thể truy cập công khai, nhưng vẫn dùng dữ liệu thử và chưa hoàn tất các kiểm tra trước khi vận hành chính thức.
 - PostgreSQL trên VPS chứa bản sao database local, không tự đồng bộ với Neon. Bản sao này không phải bản cuối cùng để đưa vào hoạt động chính thức.
-- Frontend/backend ban đầu dùng image build tại máy local và chuyển trực tiếp sang VPS. Sau đó frontend được vá bằng image `luatvanich-web:configfix` trên VPS để bổ sung `next.config.ts`; `.env` VPS chọn image này cho đến khi deploy image mới. Workflow build/publish và deploy tự động đang được thiết lập; kiểm tra GitHub Actions và tình trạng VPS để biết kết quả của lần chạy mới nhất.
+- Frontend/backend ban đầu dùng image build tại máy local; frontend sau đó được vá bằng `luatvanich-web:configfix` để bổ sung `next.config.ts`. CI/CD đã triển khai thành công cặp image GHCR của commit `e37ab27` lên VPS. Kiểm tra GitHub Actions và tình trạng VPS để biết phiên bản mới nhất.
 - Cloudinary trên bản thử dùng cùng tài khoản hiện có. Thay hoặc xóa ảnh có thể ảnh hưởng tài nguyên đang được sử dụng. SMTP chưa được cấu hình cho VPS; chưa kiểm thử đầy đủ đăng nhập, upload ảnh và form.
 
 ## 2. Kiến trúc
@@ -152,7 +152,7 @@ docker compose -f docker-compose.yml -f docker-compose.ip-https.yml logs --tail=
 
 Các image `luatvanich-api:latest` và `luatvanich-web:latest` của lần chạy thử được build trên máy local bằng Docker Compose, chuyển qua SSH bằng `docker image save` → gzip → `docker load` trên VPS. Bản này không được lấy từ GHCR. VPS hiện chỉ có các file cấu hình cần chạy và hai thư mục build context; không giả định toàn bộ mã nguồn hoặc Dockerfile đã được sao chép lên VPS. Do đó không dùng `--build` trên VPS theo cấu hình hiện tại.
 
-Image frontend ban đầu thiếu `next.config.ts` ở runtime nên Next.js từ chối URL ảnh với HTTP 400. Đã sửa Dockerfile và tạo image vá `luatvanich-web:configfix` trên VPS từ image cũ cùng file cấu hình; `.env` VPS chọn image vá. Cả ba ảnh bìa bài viết hiện có và một ảnh Cloudinary mẫu qua `/_next/image` đều trả HTTP 200 sau khi sửa. Ba URL ảnh bìa đang có trong database VPS là URL Unsplash, không phải Cloudinary; dữ liệu VPS là bản sao tại thời điểm khôi phục. Khi triển khai image CI mới đã chứa bản sửa, cập nhật `WEB_IMAGE` sang tag của image mới.
+Image frontend ban đầu thiếu `next.config.ts` ở runtime nên Next.js từ chối URL ảnh với HTTP 400. Đã sửa Dockerfile, tạo image vá `luatvanich-web:configfix` và sau đó deploy image GHCR của commit `e37ab27` có chứa bản sửa. Cả ba ảnh bìa bài viết hiện có và một ảnh Cloudinary mẫu qua `/_next/image` đều trả HTTP 200 sau khi sửa. Ba URL ảnh bìa đang có trong database VPS là URL Unsplash, không phải Cloudinary; dữ liệu VPS là bản sao tại thời điểm khôi phục.
 
 Các thao tác đã dùng để chuẩn bị thư mục và chuyển file cấu hình từ PowerShell tại gốc repository (chỉ áp dụng khi đã xác nhận thư mục đích là môi trường cần triển khai):
 
@@ -271,6 +271,43 @@ docker compose logs --tail=50 postgres_backup
 
 Đã tạo backup thủ công trên VPS. Trước đó đã khôi phục thử backup local vào một database kiểm thử riêng và đối chiếu 35 bảng cùng số bản ghi; database kiểm thử được dọn sau đó. **Chưa cấu hình backup ngoài VPS**; cần chọn nơi lưu, thiết lập sao chép và kiểm tra khôi phục định kỳ. Không dùng `docker compose down -v` nếu cần giữ volume dữ liệu.
 
+### 7.3. Migration production
+
+Backend có `src/database/migration-cli.ts`, được build thành `dist/src/database/migration-cli.js` trong image API. Lệnh `status` đọc lịch sử và liệt kê migration; `run` chỉ chạy thủ công, sử dụng advisory lock PostgreSQL và transaction cho các migration. CI/CD không chạy migration tự động.
+
+**Kết quả kiểm tra VPS ngày 19/12/2026:** có 34 bảng nghiệp vụ, bảng `migrations` có 0 bản ghi, và 11 migration trong image được liệt kê là pending. Đây không chứng minh chúng chưa được áp dụng bằng cách khác. Một số migration tạo hoặc xóa bảng và sửa dữ liệu, vì vậy chạy lại hoặc tự đánh dấu tất cả là đã áp dụng đều không an toàn. Công cụ chặn `run` khi có bảng nhưng lịch sử rỗng; chưa thay đổi schema hay ghi baseline trên VPS.
+
+Đã thử công cụ với migration mẫu: xem trạng thái, chạy lần đầu, chạy lại và chặn schema có sẵn nhưng lịch sử rỗng đều thành công. Bản build cuối cũng được thử trong các database tạm riêng trên PostgreSQL VPS; các database tạm đã được xóa sau kiểm thử, database ứng dụng không chạy migration. Trên VPS, image hỗ trợ tạm `luatvanich-api:migration-cli-e37ab27` được tạo từ image API commit `e37ab27` cùng CLI đã build để **kiểm tra trạng thái**, không thay thế API đang chạy:
+
+```bash
+cd /opt/luatvanich
+API_IMAGE=luatvanich-api:migration-cli-e37ab27 docker compose -f docker-compose.yml -f docker-compose.ip-https.yml run --rm -T --no-deps api node dist/src/database/migration-cli.js status
+```
+
+Sau khi push và deploy image API mới có CLI, có thể bỏ `API_IMAGE=...` để xem trạng thái của image đang cấu hình. Image hỗ trợ tạm chỉ gắn với bản `e37ab27`; không dùng nó để quyết định migration cho phiên bản khác.
+
+Trước khi chạy migration thật: xác định database nguồn, dừng ghi trong thời gian bảo trì, backup và thử khôi phục; so sánh schema **và các thay đổi dữ liệu** với từng migration, thiết kế và duyệt baseline trên bản sao. Chỉ sau khi giải quyết lịch sử và kiểm thử an toàn, chạy lệnh sau bằng image API đúng phiên bản. `flock` dùng chung khóa với deploy tự động, nhưng không tự dừng các request ghi; cần bảo trì riêng:
+
+```bash
+cd /opt/luatvanich
+flock -w 30 /run/lock/luatvanich-deploy.lock docker compose -f docker-compose.yml -f docker-compose.ip-https.yml run --rm -T --no-deps api node dist/src/database/migration-cli.js run
+```
+
+Không chạy lệnh `run` hoặc fake/baseline để vượt qua cảnh báo hiện tại. Không giả định chuỗi migration cũ có thể khởi tạo một database hoàn toàn mới; cần kiểm thử và chuẩn bị migration nền riêng nếu muốn hỗ trợ trường hợp đó.
+
+### 7.4. Giám sát ghi journal
+
+`luatvanich-monitor.timer` chạy khoảng mỗi 5 phút trên VPS. `deploy/monitor_vps.py` kiểm tra RAM khả dụng dưới 15%, ổ `/` sử dụng từ 85%, backup mới nhất quá 36 giờ hoặc không tồn tại, trạng thái container, HTTPS website/API, chứng chỉ còn dưới 48 giờ và timer gia hạn. Khi có cảnh báo, service trả mã lỗi và ghi `WARNING` vào journal; kết quả bình thường cũng được ghi lại.
+
+```bash
+systemctl status luatvanich-monitor.timer --no-pager
+systemctl list-timers luatvanich-monitor.timer
+systemctl start luatvanich-monitor.service
+journalctl -u luatvanich-monitor.service --since '24 hours ago' --no-pager
+```
+
+Đã cài timer và chạy thử thành công trên VPS. **Chưa có gửi Telegram/email, cảnh báo ngoài VPS hay cảnh báo nếu cả VPS ngừng hoạt động.** Kiểm tra tuổi backup chỉ xác nhận file tồn tại và thời gian cập nhật, không xác nhận nội dung khôi phục được. Các URL và đường dẫn chứng chỉ hiện gắn với IP; phải cập nhật kiểm thử và timer khi đổi sang tên miền.
+
 ## 8. CI và image registry
 
 Workflow `.github/workflows/ci.yml` trong workspace được cấu hình:
@@ -290,13 +327,15 @@ ghcr.io/henruysun2511/luatvanich-web:<commit-sha>
 
 Workflow đã qua `actionlint`; các Dockerfile đã build local. Khi dùng image từ GHCR, `API_IMAGE` và `WEB_IMAGE` trong `.env` VPS phải cùng trỏ đến một commit có cả hai image được build thành công. Job deploy cấp token đọc GHCR tạm thời cho VPS qua kết nối SSH; thông tin đăng nhập registry chỉ được lưu tạm trong quá trình kéo image. Khi cập nhật thủ công với package private, người vận hành cần xác thực registry trước:
 
+Lần kiểm thử deploy tự động cho commit `e37ab27` đã hoàn tất thành công: VPS chạy cả hai image GHCR cùng SHA và website/API trả HTTP 200. Lần trước đó bị từ chối do kiểm tra định dạng token; script đã được sửa và cập nhật trên VPS. Một lần build frontend gặp lỗi tải Google Fonts, sau khi chạy lại thì thành công. [Xem kết quả Actions](https://github.com/henruysun2511/luatvanich/actions/runs/50485932486).
+
 ```bash
 cd /opt/luatvanich
 docker compose -f docker-compose.yml -f docker-compose.ip-https.yml pull api web
 docker compose -f docker-compose.yml -f docker-compose.ip-https.yml up -d --no-build api web nginx
 ```
 
-SSH key dùng bởi Actions được giới hạn chỉ chạy `/opt/luatvanich/deploy/deploy_release.py`; host key đã xác minh và private key được lưu trong GitHub Actions secrets. Script deploy được cài riêng trên VPS: khi sửa script trong repository phải cập nhật bản trên VPS bằng SSH quản trị trước khi dựa vào thay đổi đó. Kiểm tra kết quả thực tế trong tab Actions; cấu hình repo, GitHub secrets, quyền đọc GHCR và script trên VPS đều cần hoạt động.
+SSH key dùng bởi Actions được giới hạn chỉ chạy `/opt/luatvanich/deploy/deploy_release.py`; host key đã xác minh. GitHub Actions secrets `VPS_DEPLOY_PRIVATE_KEY` và `VPS_KNOWN_HOSTS` chứa thông tin kết nối; không ghi giá trị của chúng vào tài liệu. Key quản trị trên máy Windows là key riêng, khác key deploy. Script deploy được cài riêng trên VPS: khi sửa script trong repository phải cập nhật bản trên VPS bằng SSH quản trị trước khi dựa vào thay đổi đó. Kiểm tra kết quả thực tế trong tab Actions; cấu hình repo, GitHub secrets, quyền đọc GHCR và script trên VPS đều cần hoạt động.
 
 Pipeline chỉ cập nhật image API và web; không tự sao chép Compose/Nginx, chạy migration hay khôi phục database. Rollback image không thể tự hoàn tác thay đổi schema. Với thay đổi database hoặc hạ tầng, cần kế hoạch và thao tác riêng. Hai kiểm tra HTTP là kiểm tra cơ bản, không thay thế kiểm thử toàn bộ nghiệp vụ.
 
@@ -305,7 +344,7 @@ Pipeline chỉ cập nhật image API và web; không tự sao chép Compose/Ngi
 1. Mua tên miền, xác nhận địa chỉ IP công khai và trỏ DNS về đúng VPS.
 2. Chuyển HTTPS và reverse proxy từ IP sang tên miền, kiểm tra chứng chỉ tự gia hạn. Cập nhật `FRONTEND_URL`, `CORS_ORIGINS`, cookie và các URL liên quan; không mở giao diện quản trị bằng HTTP công khai.
 3. Xem lại firewall và cách Docker publish cổng; xác nhận SSH, HTTP và HTTPS theo nhu cầu, không mở PostgreSQL/API trực tiếp ra Internet.
-4. Hoàn thiện chạy migration production; image backend hiện tại không có công cụ chạy migration TypeScript trong runtime. Sao lưu trước khi thay đổi schema.
+4. Đối chiếu schema/dữ liệu với lịch sử migration rỗng, thống nhất baseline và thử trên bản sao trước khi chạy migration production.
 5. Chuyển bản dữ liệu Neon mới nhất theo kế hoạch dừng ghi và kiểm thử. Cấu hình SMTP và backup ngoài VPS.
 6. Kiểm thử đăng nhập, phân quyền, nội dung song ngữ, upload ảnh, form, email, backup/khôi phục và khởi động lại dịch vụ. Đo tải trên gói 2 GB RAM; kết quả RAM lúc nhàn rỗi không bảo đảm khả năng chịu tải.
-7. Rà soát các cảnh báo dependency do `npm audit` báo khi build; theo dõi CI/CD, dung lượng image và kiểm tra kế hoạch rollback định kỳ.
+7. Chọn kênh nhận cảnh báo và giám sát ngoài VPS; rà soát các cảnh báo dependency do `npm audit` báo khi build; theo dõi CI/CD, dung lượng image và kiểm tra kế hoạch rollback định kỳ.

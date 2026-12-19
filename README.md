@@ -16,7 +16,7 @@ luatvanich/
 
 ---
 
-## 🐳 Khởi chạy Bằng Docker (Khuyến nghị cho Triển khai / Production)
+## 🐳 Khởi chạy local bằng Docker
 
 Tạo `.env` ở thư mục gốc từ `.env.example`, đặt `DB_PASS` và `JWT_SECRET`. Tạo `luatvanich_be/.env` từ mẫu trong thư mục backend và điền thông tin Cloudinary. Sau đó khởi chạy hệ thống:
 
@@ -34,16 +34,24 @@ docker compose up -d --build
 
 PostgreSQL lưu dữ liệu trong volume `luatvanich_pgdata`. Không dùng `docker compose down -v` nếu muốn giữ dữ liệu.
 
-Nginx hiện chỉ mở HTTP trên máy local. Trên VPS, đặt `HTTP_BIND_ADDRESS=0.0.0.0` và `HTTP_PORT=80`, cấu hình tên miền và HTTPS trước khi đưa vào sử dụng chính thức; cập nhật `FRONTEND_URL` và `CORS_ORIGINS` theo tên miền HTTPS. API trong trình duyệt dùng đường dẫn cùng origin `/api/v1`.
+Compose cơ sở mở Nginx qua HTTP trên máy local. Trên VPS hiện tại phải dùng thêm `docker-compose.ip-https.yml` để mở các cổng 80/443 và nạp cấu hình HTTPS cho IP. API trong trình duyệt dùng đường dẫn cùng origin `/api/v1`.
 Swagger tại `/api/docs` chỉ được bật khi backend chạy ở chế độ development hoặc staging.
 
 VPS hiện có cấu hình HTTPS thử nghiệm cho IP trong `docker-compose.ip-https.yml`; xem [nhật ký triển khai](luatvanich_docs/nhat-ky-trien-khai-vps.md) trước khi thay đổi hoặc khởi động lại các service. Cấu hình này dùng chứng chỉ ngắn hạn và phải duy trì gia hạn tự động.
 
-### Build image bằng GitHub Actions
+### CI/CD bằng GitHub Actions
 
 CI kiểm tra và build Docker image cho mỗi lần push hoặc tạo pull request. Khi push lên `main` và các bước kiểm tra thành công, workflow xuất bản hai image lên GitHub Container Registry với tag là SHA đầy đủ của commit: `ghcr.io/<owner>/<repo>-api:<sha>` và `ghcr.io/<owner>/<repo>-web:<sha>`. Pull request chỉ build, không xuất bản image. Image frontend được build với API cùng origin `/api/v1`.
 
-Khi có VPS, cấu hình `API_IMAGE` và `WEB_IMAGE` trong `.env` cùng trỏ đến một commit đã build thành công, đăng nhập GHCR nếu package là private, rồi dùng `docker compose pull api web` và `docker compose up -d --no-build`. Phần HTTPS và tự động deploy vẫn cần cấu hình khi có VPS và tên miền.
+Sau khi hai image được xuất bản thành công từ push lên `main`, job deploy kết nối VPS bằng SSH key giới hạn, kéo đúng cặp image theo SHA và kiểm tra website/API. Nếu cập nhật hoặc kiểm tra thất bại, script sẽ **thử** khôi phục image trước đó. Lần deploy tự động commit `e37ab27` đã thành công. Xem trạng thái từng lần chạy tại [GitHub Actions](https://github.com/henruysun2511/luatvanich/actions).
+
+Pipeline chỉ cập nhật image frontend/backend; không tự đồng bộ Compose, Nginx, script deploy hoặc chạy migration. Các thay đổi đó cần quy trình riêng. Xem [nhật ký triển khai](luatvanich_docs/nhat-ky-trien-khai-vps.md) và [kiến thức triển khai](luatvanich_docs/kien-thuc-trien-khai.md).
+
+### Migration và giám sát VPS
+
+Backend có công cụ migration chạy bằng JavaScript đã build; việc chạy migration production vẫn là thao tác thủ công sau khi backup và kiểm tra schema. Database VPS hiện có bảng nghiệp vụ nhưng lịch sử migration rỗng: **không chạy migration hoặc đánh dấu baseline tự động** trước khi đối chiếu và duyệt phương án. Xem quy trình trong [nhật ký triển khai](luatvanich_docs/nhat-ky-trien-khai-vps.md#73-migration-production).
+
+VPS đã có timer kiểm tra RAM, ổ đĩa, container, website/API, tuổi backup và chứng chỉ; kết quả được ghi vào systemd journal. Hiện **chưa gửi thông báo ra ngoài**, nên cần kiểm tra log chủ động cho đến khi cấu hình kênh cảnh báo.
 
 ### Sao lưu PostgreSQL
 

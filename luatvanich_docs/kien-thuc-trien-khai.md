@@ -107,11 +107,13 @@ Với Next.js, các biến `NEXT_PUBLIC_*` được đưa vào mã trình duyệ
 
 Next.js có endpoint `/_next/image` để lấy và tối ưu ảnh. Danh sách nguồn ảnh được phép nằm trong `next.config.ts`. Image frontend đầu tiên build được ứng dụng nhưng thiếu file này ở runtime; Next.js trả HTTP 400 với URL ảnh từ bên ngoài.
 
-Dockerfile đã được sửa để chép file cấu hình vào image chạy. VPS đang dùng image vá `luatvanich-web:configfix`. Sau khi sửa, ba ảnh bìa bài viết hiện có và một ảnh Cloudinary mẫu đã trả HTTP 200 qua endpoint tối ưu ảnh. Ba URL ảnh bìa của dữ liệu VPS hiện trỏ tới Unsplash; muốn dùng ảnh Cloudinary cho các bài đó cần cập nhật dữ liệu bài viết tương ứng.
+Dockerfile đã được sửa để chép file cấu hình vào image chạy. VPS ban đầu dùng image vá `luatvanich-web:configfix`, sau đó đã chuyển sang image GHCR của commit `e37ab27` có chứa bản sửa. Sau khi sửa, ba ảnh bìa bài viết hiện có và một ảnh Cloudinary mẫu đã trả HTTP 200 qua endpoint tối ưu ảnh. Ba URL ảnh bìa của dữ liệu VPS tại thời điểm kiểm tra trỏ tới Unsplash; muốn dùng ảnh Cloudinary cho các bài đó cần cập nhật dữ liệu bài viết tương ứng.
 
 ## 11. Database, migration, volume và backup
 
-**PostgreSQL** lưu dữ liệu như bài viết, tài khoản và URL ảnh. **Migration** là bước thay đổi schema có kiểm soát giữa các phiên bản ứng dụng. Image backend hiện tại chưa có đầy đủ công cụ TypeScript để chạy lệnh migration production; cần hoàn thiện quy trình này trước khi tự động deploy thay đổi schema.
+**PostgreSQL** lưu dữ liệu như bài viết, tài khoản và URL ảnh. **Migration** là bước thay đổi schema có kiểm soát giữa các phiên bản ứng dụng. Công cụ production của dự án chạy migration JavaScript đã build từ image backend, theo yêu cầu thủ công; CI/CD không tự chạy migration.
+
+Database VPS có các bảng nghiệp vụ nhưng bảng lịch sử migration rỗng. Không thể kết luận các migration cũ đã chạy chỉ từ việc bảng tồn tại: một số migration sửa dữ liệu hoặc xóa bảng. Công cụ sẽ chặn chạy trong trường hợp này; cần đối chiếu schema và dữ liệu, thống nhất baseline, backup và thử trên bản sao trước. Việc chạy migration hoặc fake/baseline trên VPS **chưa được thực hiện**.
 
 **Volume** `luatvanich_pgdata` giữ dữ liệu PostgreSQL ngoài vòng đời container; tạo lại container không đồng nghĩa xóa volume. Volume không phải backup độc lập: nếu VPS hoặc ổ đĩa mất, volume trên cùng VPS cũng có thể mất. [Tài liệu Docker về volume](https://docs.docker.com/engine/storage/volumes/).
 
@@ -123,7 +125,7 @@ Neon, PostgreSQL local và PostgreSQL VPS hiện là các bản riêng. Khi chuy
 
 **CI — Continuous Integration** tự động kiểm tra thay đổi: cài dependency, chạy test, kiểm tra kiểu và build. **CD — Continuous Delivery/Deployment** chuẩn bị hoặc đưa phiên bản đã kiểm tra lên môi trường chạy; cách kích hoạt và bước kiểm tra tùy hệ thống.
 
-Workflow của dự án được thiết kế để sau CI build hai Docker image. Với push lên `main`, workflow có bước publish image lên GitHub Container Registry (GHCR) với tag là commit SHA; pull request chỉ build. Job deploy dùng SSH key giới hạn để VPS tải đúng cặp image, kiểm tra website/API và thử khôi phục image trước đó nếu có lỗi. Kiểm tra tab Actions để xác nhận kết quả thực tế của từng lần chạy.
+Workflow của dự án sau CI sẽ build hai Docker image. Với push lên `main`, workflow publish image lên GitHub Container Registry (GHCR) với tag là commit SHA; pull request chỉ build. Job deploy dùng SSH key giới hạn để VPS tải đúng cặp image, kiểm tra website/API và thử khôi phục image trước đó nếu có lỗi. Lần deploy tự động của commit `e37ab27` đã thành công; kiểm tra tab Actions để xác nhận kết quả của các lần chạy sau.
 
 Khi triển khai bằng GHCR, chọn cặp image backend/frontend từ cùng commit đã build thành công. Tag theo commit giúp biết VPS đang chạy phiên bản nào và chọn phiên bản cũ để rollback. Rollback image không tự đảo ngược migration database; thay đổi schema cần kế hoạch riêng. Pipeline không tự đồng bộ Compose hoặc Nginx; các thay đổi hạ tầng cần được đưa lên VPS riêng. Token đọc GHCR của workflow được truyền qua SSH và chỉ dùng tạm trong lúc kéo image.
 
@@ -141,7 +143,9 @@ docker ps
 systemctl list-timers luatvanich-cert-renew.timer
 ```
 
-Build image trên GitHub Actions rồi tải image về VPS có thể giảm tải trong lúc deploy, nhưng chỉ áp dụng sau khi pipeline và quyền GHCR đã được xác nhận hoạt động. Cần theo dõi bộ nhớ, dung lượng, log, backup và chứng chỉ; thêm swap có thể hỗ trợ khi thiếu RAM tạm thời nhưng không thay thế RAM thật.
+Build image trên GitHub Actions rồi tải image về VPS giúp tránh chạy bước build ứng dụng trên VPS; pipeline và quyền GHCR đã hoạt động ở lần deploy `e37ab27`. Cần theo dõi bộ nhớ, dung lượng, log, backup và chứng chỉ; thêm swap có thể hỗ trợ khi thiếu RAM tạm thời nhưng không thay thế RAM thật.
+
+Timer `luatvanich-monitor.timer` hiện kiểm tra định kỳ và ghi journal. Bộ kiểm tra dùng `MemAvailable` thay vì chỉ `MemFree`, vì bộ nhớ dùng làm cache có thể được giải phóng khi cần; đồng thời kiểm tra ổ đĩa, tuổi file backup, container, HTTPS và chứng chỉ. Ghi log không đồng nghĩa đã có thông báo: hiện chưa cấu hình Telegram/email hoặc giám sát bên ngoài, và việc kiểm tra tuổi file không chứng minh backup khôi phục được.
 
 ## 14. Thuật ngữ thường gặp
 

@@ -1,0 +1,9 @@
+[Unit]
+Description=Check Luat Van Ich VPS and write results to journal
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/luatvanich/deploy/monitor_vps.py
+TimeoutStartSec=120

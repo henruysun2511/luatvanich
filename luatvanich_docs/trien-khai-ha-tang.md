@@ -1,5 +1,7 @@
 # Hạ tầng và hướng dẫn triển khai – Website công ty luật
 
+> **Tài liệu thiết kế tham khảo:** Nội dung bên dưới mô tả một phương án hạ tầng ban đầu và có các ví dụ Prisma, đường dẫn và workflow không khớp hoàn toàn với hệ thống hiện tại. Để vận hành VPS đang chạy, ưu tiên [nhật ký triển khai thực tế](nhat-ky-trien-khai-vps.md), [kiến thức triển khai](kien-thuc-trien-khai.md) và các file cấu hình trong repository. Không chạy nguyên các lệnh bên dưới trước khi đối chiếu môi trường.
+
 > Phạm vi: một website (Next.js) + API (NestJS) + PostgreSQL, chạy trên **một VPS** bằng Docker Compose, đặt sau Cloudflare.
 > Đối tượng đọc: người triển khai và người vận hành sau bàn giao. Ngày lập: 10/11/2026 · Phiên bản 1.0
 
