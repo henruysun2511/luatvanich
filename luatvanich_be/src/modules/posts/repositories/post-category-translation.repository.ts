@@ -1,3 +1,4 @@
+import { transactionalRepository } from '../../../common/utils/transaction.util';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { QueryFailedError, Repository } from 'typeorm';
@@ -10,14 +11,14 @@ export class PostCategoryTranslationRepository {
   constructor(@InjectRepository(PostCategoryTranslation) private readonly repo: Repository<PostCategoryTranslation>) {}
 
   find(categoryId: string, languageCode: LangCode): Promise<PostCategoryTranslation | null> {
-    return this.repo.findOneBy({ categoryId, languageCode });
+    return transactionalRepository(this.repo).findOneBy({ categoryId, languageCode });
   }
 
   async save(
     fields: Partial<PostCategoryTranslation> & { categoryId: string; languageCode: LangCode; slug: string },
   ): Promise<PostCategoryTranslation> {
     try {
-      return await this.repo.save(this.repo.create(fields));
+      return await transactionalRepository(this.repo).save(transactionalRepository(this.repo).create(fields));
     } catch (error) {
       if (error instanceof QueryFailedError && (error as any).driverError?.code === '23505') {
         throw new PostSlugAlreadyExistsException(fields.slug);

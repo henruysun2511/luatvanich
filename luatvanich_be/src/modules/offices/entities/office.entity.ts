@@ -15,40 +15,40 @@ export class Office extends BaseEntity {
   code: string;
 
   /** Số điện thoại hotline / máy bàn */
-  @Column({ nullable: true, length: 50 })
-  phone?: string;
+  @Column({ type: 'varchar', nullable: true, length: 50 })
+  phone?: string | null;
 
   /** Số fax văn phòng */
-  @Column({ nullable: true, length: 50 })
-  fax?: string;
+  @Column({ type: 'varchar', nullable: true, length: 50 })
+  fax?: string | null;
 
   /** Email liên hệ của văn phòng */
-  @Column({ nullable: true, length: 255 })
-  email?: string;
+  @Column({ type: 'varchar', nullable: true, length: 255 })
+  email?: string | null;
 
   /** WeChat ID của văn phòng */
-  @Column({ name: 'wechat_id', nullable: true, length: 100 })
-  wechatId?: string;
+  @Column({ name: 'wechat_id', type: 'varchar', nullable: true, length: 100 })
+  wechatId?: string | null;
 
   /** Link ảnh mã QR WeChat văn phòng */
-  @Column({ name: 'wechat_qr_url', nullable: true, length: 500 })
-  wechatQrUrl?: string;
+  @Column({ name: 'wechat_qr_url', type: 'varchar', nullable: true, length: 500 })
+  wechatQrUrl?: string | null;
 
   /** URL ảnh đại diện tòa nhà / văn phòng (Cloudinary) */
-  @Column({ name: 'image_url', nullable: true, length: 500 })
-  imageUrl?: string;
+  @Column({ name: 'image_url', type: 'varchar', nullable: true, length: 500 })
+  imageUrl?: string | null;
 
   /** Tọa độ GPS: Vĩ độ */
   @Column({ type: 'numeric', precision: 10, scale: 7, nullable: true })
-  latitude?: number;
+  latitude?: number | null;
 
   /** Tọa độ GPS: Kinh độ */
   @Column({ type: 'numeric', precision: 10, scale: 7, nullable: true })
-  longitude?: number;
+  longitude?: number | null;
 
   /** Iframe embed bản đồ (Google Maps / Baidu Maps) */
   @Column({ name: 'map_embed_url', type: 'text', nullable: true })
-  mapEmbedUrl?: string;
+  mapEmbedUrl?: string | null;
 
   /** Đánh dấu là Trụ sở chính */
   @Column({ name: 'is_headquarters', default: false })

@@ -70,22 +70,22 @@ export interface UpsertOfficeTranslationInput {
   languageCode: 'vi' | 'zh-CN';
   name: string;
   address: string;
-  workingHours?: string;
-  description?: string;
+  workingHours?: string | null;
+  description?: string | null;
   isComplete?: boolean;
 }
 
 export interface CreateOfficeInput {
   code: string;
-  phone?: string;
-  fax?: string;
-  email?: string;
-  wechatId?: string;
-  wechatQrUrl?: string;
-  imageUrl?: string;
-  latitude?: number;
-  longitude?: number;
-  mapEmbedUrl?: string;
+  phone?: string | null;
+  fax?: string | null;
+  email?: string | null;
+  wechatId?: string | null;
+  wechatQrUrl?: string | null;
+  imageUrl?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  mapEmbedUrl?: string | null;
   isHeadquarters?: boolean;
   displayOrder?: number;
   status?: OfficeStatus;

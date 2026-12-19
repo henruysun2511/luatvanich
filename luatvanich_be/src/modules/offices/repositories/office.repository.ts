@@ -1,3 +1,4 @@
+import { transactionalRepository } from '../../../common/utils/transaction.util';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -14,26 +15,26 @@ export class OfficeRepository {
   ) {}
 
   create(data: Partial<Office>): Office {
-    return this.repo.create(data);
+    return transactionalRepository(this.repo).create(data);
   }
 
   async save(entity: Office): Promise<Office> {
-    return this.repo.save(entity);
+    return transactionalRepository(this.repo).save(entity);
   }
 
   async findById(id: string): Promise<Office | null> {
-    return this.repo.findOne({ where: { id }, relations: ['translations'] });
+    return transactionalRepository(this.repo).findOne({ where: { id }, relations: ['translations'] });
   }
 
   async findByCode(code: string): Promise<Office | null> {
-    return this.repo.findOne({ where: { code }, relations: ['translations'] });
+    return transactionalRepository(this.repo).findOne({ where: { code }, relations: ['translations'] });
   }
 
   /**
    * Danh sách văn phòng công khai: status = published, sắp xếp ưu tiên headquarters, sau đó displayOrder
    */
   async findPublishedPublic(): Promise<Office[]> {
-    return this.repo
+    return transactionalRepository(this.repo)
       .createQueryBuilder('o')
       .leftJoinAndSelect('o.translations', 't')
       .where('o.status = :status', { status: ContentStatus.PUBLISHED })
@@ -48,7 +49,7 @@ export class OfficeRepository {
    */
   async findPaginatedAdmin(query: OfficeQueryDto): Promise<[Office[], number]> {
     const { limit, skip } = normalizePagination(query);
-    const qb = this.repo.createQueryBuilder('o').leftJoinAndSelect('o.translations', 't');
+    const qb = transactionalRepository(this.repo).createQueryBuilder('o').leftJoinAndSelect('o.translations', 't');
 
     if (query.status) {
       qb.andWhere('o.status = :status', { status: query.status });
@@ -75,10 +76,10 @@ export class OfficeRepository {
   }
 
   async updateOrder(id: string, displayOrder: number): Promise<void> {
-    await this.repo.update(id, { displayOrder });
+    await transactionalRepository(this.repo).update(id, { displayOrder });
   }
 
   async softDelete(id: string): Promise<void> {
-    await this.repo.softDelete(id);
+    await transactionalRepository(this.repo).softDelete(id);
   }
 }

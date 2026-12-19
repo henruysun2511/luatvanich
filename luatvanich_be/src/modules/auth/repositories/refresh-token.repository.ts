@@ -42,6 +42,11 @@ export class RefreshTokenRepository {
     });
   }
 
+  async consume(tokenHash: string): Promise<boolean> {
+    const result = await this.repo.update({ tokenHash, isRevoked: false }, { isRevoked: true });
+    return result.affected === 1;
+  }
+
   async revokeToken(tokenHash: string): Promise<void> {
     await this.repo.update({ tokenHash }, { isRevoked: true });
   }

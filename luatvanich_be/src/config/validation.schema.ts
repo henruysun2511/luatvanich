@@ -46,6 +46,17 @@ const schema = Joi.object({
 
 export function validateEnv() {
   const { error } = schema.validate(process.env, { allowUnknown: true, abortEarly: false });
+  if (process.env.NODE_ENV === 'production') {
+    if (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'luatvanich-production-secret-key-change-me-32chars') {
+      throw new Error('JWT_SECRET production must be unique and explicitly configured');
+    }
+    if (!process.env.DB_PASS || process.env.DB_PASS === 'postgres') {
+      throw new Error('DB_PASS production must be explicitly configured');
+    }
+    if (process.env.STORAGE_DRIVER === 's3' && (!process.env.S3_ACCESS_KEY || !process.env.S3_SECRET_KEY || process.env.S3_SECRET_KEY === 'Password@2026!')) {
+      throw new Error('S3 production credentials must be explicitly configured');
+    }
+  }
   if (error) {
     throw new Error(
       `Biến môi trường không hợp lệ:\n${error.details.map((d) => `  • ${d.message}`).join('\n')}`,

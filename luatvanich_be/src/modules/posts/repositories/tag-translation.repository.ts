@@ -1,3 +1,4 @@
+import { transactionalRepository } from '../../../common/utils/transaction.util';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { QueryFailedError, Repository } from 'typeorm';
@@ -10,11 +11,11 @@ export class TagTranslationRepository {
   constructor(@InjectRepository(TagTranslation) private readonly repo: Repository<TagTranslation>) {}
 
   find(tagId: string, languageCode: LangCode): Promise<TagTranslation | null> {
-    return this.repo.findOneBy({ tagId, languageCode });
+    return transactionalRepository(this.repo).findOneBy({ tagId, languageCode });
   }
 
   async findByNameOrSlug(name: string, slug: string): Promise<TagTranslation | null> {
-    return this.repo
+    return transactionalRepository(this.repo)
       .createQueryBuilder('trans')
       .where('LOWER(trans.name) = LOWER(:name)', { name: name.trim() })
       .orWhere('trans.slug = :slug', { slug })
@@ -25,7 +26,7 @@ export class TagTranslationRepository {
     fields: Partial<TagTranslation> & { tagId: string; languageCode: LangCode; slug: string },
   ): Promise<TagTranslation> {
     try {
-      return await this.repo.save(this.repo.create(fields));
+      return await transactionalRepository(this.repo).save(transactionalRepository(this.repo).create(fields));
     } catch (error) {
       if (error instanceof QueryFailedError && (error as any).driverError?.code === '23505') {
         throw new PostSlugAlreadyExistsException(fields.slug);

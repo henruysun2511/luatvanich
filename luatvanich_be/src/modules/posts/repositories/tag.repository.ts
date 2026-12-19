@@ -1,3 +1,4 @@
+import { transactionalRepository } from '../../../common/utils/transaction.util';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
@@ -10,19 +11,19 @@ export class TagRepository {
   constructor(@InjectRepository(Tag) private readonly repo: Repository<Tag>) {}
 
   create(fields: Partial<Tag>): Tag {
-    return this.repo.create(fields);
+    return transactionalRepository(this.repo).create(fields);
   }
 
   save(fields: Tag | Partial<Tag>): Promise<Tag> {
-    return this.repo.save(fields);
+    return transactionalRepository(this.repo).save(fields);
   }
 
   findById(id: string): Promise<Tag | null> {
-    return this.repo.findOne({ where: { id }, relations: { translations: true } });
+    return transactionalRepository(this.repo).findOne({ where: { id }, relations: { translations: true } });
   }
 
   findIdsForLink(ids: string[]): Promise<Tag[]> {
-    return this.repo.find({
+    return transactionalRepository(this.repo).find({
       select: { id: true },
       where: { id: In(ids) },
       order: { id: 'ASC' },
@@ -30,7 +31,7 @@ export class TagRepository {
   }
 
   findPublicList(lang: LangCode): Promise<Tag[]> {
-    return this.repo
+    return transactionalRepository(this.repo)
       .createQueryBuilder('tag')
       .leftJoinAndSelect('tag.translations', 'translation')
       .where(
@@ -48,7 +49,7 @@ export class TagRepository {
   }
 
   async findBySlug(slug: string, lang: LangCode): Promise<Tag | null> {
-    return this.repo
+    return transactionalRepository(this.repo)
       .createQueryBuilder('tag')
       .leftJoinAndSelect('tag.translations', 'translation')
       .innerJoin('tag.translations', 'match', 'match.slug = :slug', { slug })

@@ -1,3 +1,4 @@
+import { transactionalRepository } from '../../../common/utils/transaction.util';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -12,11 +13,11 @@ export class OfficeTranslationRepository {
   ) {}
 
   async findByOfficeAndLang(officeId: string, lang: LangCode): Promise<OfficeTranslation | null> {
-    return this.repo.findOne({ where: { officeId, languageCode: lang } });
+    return transactionalRepository(this.repo).findOne({ where: { officeId, languageCode: lang } });
   }
 
   async findAllByOffice(officeId: string): Promise<OfficeTranslation[]> {
-    return this.repo.find({ where: { officeId } });
+    return transactionalRepository(this.repo).find({ where: { officeId } });
   }
 
   async upsert(data: Partial<OfficeTranslation>): Promise<OfficeTranslation> {
@@ -24,12 +25,12 @@ export class OfficeTranslationRepository {
     if (existing) {
       Object.assign(existing, data);
       existing.updatedAt = new Date();
-      return this.repo.save(existing);
+      return transactionalRepository(this.repo).save(existing);
     }
-    return this.repo.save(this.repo.create(data));
+    return transactionalRepository(this.repo).save(transactionalRepository(this.repo).create(data));
   }
 
   async delete(officeId: string, lang: LangCode): Promise<void> {
-    await this.repo.delete({ officeId, languageCode: lang });
+    await transactionalRepository(this.repo).delete({ officeId, languageCode: lang });
   }
 }

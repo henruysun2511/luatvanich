@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -48,6 +48,9 @@ export function PostFormDialog({
   categories,
 }: PostFormDialogProps) {
   const isEdit = Boolean(postIdToEdit);
+  const savedIdRef = useRef<string | null>(null);
+  const savingRef = useRef(false);
+  useEffect(() => { if (!open) savedIdRef.current = null; }, [open]);
   const [activeTab, setActiveTab] = useState<"vi" | "zh">("vi");
 
   // Fetch chi tiết bài viết khi edit
@@ -281,13 +284,18 @@ export function PostFormDialog({
       translations,
     };
 
-    let targetPostId = postIdToEdit;
-    if (isEdit && postIdToEdit) {
-      await updateMutation.mutateAsync({ id: postIdToEdit, payload: inputData });
+    if (savingRef.current) return;
+    savingRef.current = true;
+    try {
+    let targetPostId = postIdToEdit || savedIdRef.current;
+    if (targetPostId) {
+      await updateMutation.mutateAsync({ id: targetPostId, payload: inputData });
     } else {
       const created = await createMutation.mutateAsync(inputData);
       targetPostId = created.id;
     }
+    savedIdRef.current = targetPostId || null;
+    await thumbnailController.commit();
 
     // Cập nhật trạng thái xuất bản & lên lịch nếu có thay đổi
     if (targetPostId) {
@@ -307,8 +315,10 @@ export function PostFormDialog({
     }
 
     // Hoàn tất vòng đời media
-    thumbnailController.commit();
     onOpenChange(false);
+    } catch {
+      // Mutation hooks show API errors; retain the saved ID for retry.
+    } finally { savingRef.current = false; }
   };
 
   const isPending =

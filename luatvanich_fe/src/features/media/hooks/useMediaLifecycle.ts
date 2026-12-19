@@ -51,7 +51,7 @@ export function useMediaLifecycle({
       // Nếu trước đó trong phiên này ĐÃ có ảnh tạm -> xóa ngay ảnh tạm trước đó
       if (transientKeys.current.size > 0) {
         for (const oldKey of transientKeys.current) {
-          void deleteMutation.mutateAsync(oldKey);
+          void deleteMutation.mutateAsync(oldKey).catch(() => {});
         }
         transientKeys.current.clear();
       }
@@ -77,7 +77,7 @@ export function useMediaLifecycle({
     // Xóa toàn bộ ảnh tạm vừa upload trong phiên này
     if (transientKeys.current.size > 0) {
       for (const key of transientKeys.current) {
-        void deleteMutation.mutateAsync(key);
+        void deleteMutation.mutateAsync(key).catch(() => {});
       }
       transientKeys.current.clear();
     }
@@ -99,7 +99,7 @@ export function useMediaLifecycle({
 
     // Xóa ảnh cũ ban đầu (nếu có đánh dấu thay đổi)
     if (oldKeyPendingDelete.current) {
-      void deleteMutation.mutateAsync(oldKeyPendingDelete.current);
+      void deleteMutation.mutateAsync(oldKeyPendingDelete.current).catch(() => {});
       oldKeyPendingDelete.current = null;
     }
   }, [deleteMutation]);
@@ -110,7 +110,7 @@ export function useMediaLifecycle({
   const rollback = useCallback(async (): Promise<void> => {
     if (transientKeys.current.size > 0) {
       for (const key of transientKeys.current) {
-        void deleteMutation.mutateAsync(key);
+        void deleteMutation.mutateAsync(key).catch(() => {});
       }
       transientKeys.current.clear();
     }

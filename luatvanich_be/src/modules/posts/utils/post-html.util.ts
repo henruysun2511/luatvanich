@@ -44,9 +44,10 @@ export function compilePostBlocksToHtml(blocks: PostContentBlock[]): string {
 
 export function sanitizePostHtml(html: string): string {
   return sanitizeHtml(html, {
-    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'figure', 'figcaption', 'caption', 'mark'],
+    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'figure', 'figcaption', 'caption', 'mark', 'iframe'],
     allowedAttributes: {
       a: ['href', 'title'],
+      iframe: ['src', 'width', 'height', 'allowfullscreen', 'title', 'loading'],
       img: ['src', 'alt', 'title', 'width', 'height'],
       th: ['scope', 'colspan', 'rowspan'],
       td: ['colspan', 'rowspan'],
@@ -54,6 +55,9 @@ export function sanitizePostHtml(html: string): string {
     allowedSchemes: ['http', 'https', 'mailto', 'tel'],
     allowedSchemesAppliedToAttributes: ['href', 'src'],
     allowedSchemesByTag: { img: ['http', 'https'] },
+    allowedIframeHostnames: ['www.youtube.com', 'www.youtube-nocookie.com'],
+    allowIframeRelativeUrls: false,
+    exclusiveFilter: (frame) => frame.tag === 'iframe' && !/^https:\/\/(www\.youtube\.com|www\.youtube-nocookie\.com)\/embed\/[A-Za-z0-9_-]+(?:[?#]|$)/.test(frame.attribs.src || ''),
     allowProtocolRelative: false,
     nestingLimit: 40,
   });
@@ -64,7 +68,7 @@ export function hasPostContent(html: string): boolean {
   return (
     !!DomUtils.textContent(document).trim() ||
     DomUtils.findAll(
-      (element: AnyNode) => DomUtils.isTag(element) && element.name === 'img' && !!element.attribs?.src,
+      (element: AnyNode) => DomUtils.isTag(element) && (element.name === 'img' || element.name === 'iframe') && !!element.attribs?.src,
       document.children,
     ).length > 0
   );
@@ -115,4 +119,40 @@ export function toPostContent(html: string, lang: LangCode) {
     tableOfContents,
     readingTimeMinutes: Math.max(1, Math.ceil(hanCount / 400 + wordCount / 200)),
   };
+}
+
+/** Runtime validation for the JSONB block union; TS types alone cannot validate requests. */
+export function isPostContentBlock(value: unknown): value is PostContentBlock {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const b = value as Record<string, unknown>;
+  const str = (x: unknown): x is string => typeof x === 'string' && x.length <= 250000;
+  const strs = (x: unknown): x is string[] => Array.isArray(x) && x.length <= 500 && x.every(str);
+  const optional = (x: unknown) => x === undefined || str(x);
+  const bilingual = (x: unknown) => {
+    if (!x || typeof x !== 'object') return false;
+    const v = x as Record<string, unknown>;
+    return str(v.no) && str(v.title) && str(v.text);
+  };
+  switch (b.type) {
+    case 'heading': case 'paragraph': case 'pullquote': return str(b.text);
+    case 'richtext': return str(b.html);
+    case 'image': return str(b.url) && (!b.url || /^https?:\/\//i.test(b.url)) && optional(b.caption);
+    case 'checklist': return strs(b.items);
+    case 'callout': return (b.variant === 'legal' || b.variant === 'disclaimer') && str(b.title) && str(b.text);
+    case 'bilingual': return bilingual(b.vi) && bilingual(b.zh) && optional(b.flag);
+    case 'table': return strs(b.columns) && Array.isArray(b.rows) && b.rows.length <= 500 && b.rows.every(strs);
+    case 'steps': return Array.isArray(b.items) && b.items.length <= 500 && b.items.every((x: unknown) => {
+      if (!x || typeof x !== 'object') return false;
+      const v = x as Record<string, unknown>;
+      return str(v.title) && str(v.desc);
+    });
+    default: return false;
+  }
+}
+
+export function sanitizePostBlocks(blocks?: PostContentBlock[] | null): PostContentBlock[] | null {
+  if (!Array.isArray(blocks)) return null;
+  return blocks.filter(isPostContentBlock).map((b) =>
+    b.type === 'richtext' ? { type: 'richtext', html: sanitizePostHtml(b.html) } : b,
+  );
 }

@@ -14,6 +14,7 @@ export const postCategoryTranslationSchema = z.object({
     .string()
     .trim()
     .max(120, "Slug tối đa 120 ký tự")
+    .regex(/^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u, "Slug chỉ gồm chữ, số và dấu gạch nối")
     .optional()
     .or(z.literal("")),
   description: z
@@ -21,6 +22,7 @@ export const postCategoryTranslationSchema = z.object({
     .trim()
     .max(500, "Mô tả tối đa 500 ký tự")
     .optional()
+    .nullable()
     .or(z.literal("")),
 });
 

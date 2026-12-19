@@ -1,3 +1,4 @@
+import { transactionalRepository } from '../../../common/utils/transaction.util';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { IsNull, Repository } from 'typeorm';
@@ -12,19 +13,19 @@ export class PostCategoryRepository {
   constructor(@InjectRepository(PostCategory) private readonly repo: Repository<PostCategory>) {}
 
   create(fields: Partial<PostCategory>): PostCategory {
-    return this.repo.create(fields);
+    return transactionalRepository(this.repo).create(fields);
   }
 
   save(fields: PostCategory | Partial<PostCategory>): Promise<PostCategory> {
-    return this.repo.save(fields);
+    return transactionalRepository(this.repo).save(fields);
   }
 
   findById(id: string): Promise<PostCategory | null> {
-    return this.repo.findOne({ where: { id }, relations: { translations: true } });
+    return transactionalRepository(this.repo).findOne({ where: { id }, relations: { translations: true } });
   }
 
   findPublicTree(section?: PostSection): Promise<PostCategory[]> {
-    return this.repo.find({
+    return transactionalRepository(this.repo).find({
       where: { section },
       relations: { translations: true },
       order: { displayOrder: 'ASC', id: 'ASC' },
@@ -33,7 +34,7 @@ export class PostCategoryRepository {
 
   findAdminList(filters: PostCategoryQueryDto): Promise<[PostCategory[], number]> {
     const { skip, limit } = normalizePagination(filters);
-    const query = this.repo.createQueryBuilder('category').leftJoinAndSelect('category.translations', 'translation');
+    const query = transactionalRepository(this.repo).createQueryBuilder('category').leftJoinAndSelect('category.translations', 'translation');
     if (filters.section) query.andWhere('category.section = :section', { section: filters.section });
     const search = filters.q?.trim();
     if (search) {
@@ -53,14 +54,14 @@ export class PostCategoryRepository {
   }
 
   countChildren(parentId: string): Promise<number> {
-    return this.repo.countBy({ parentId });
+    return transactionalRepository(this.repo).countBy({ parentId });
   }
 
   updateOrder(id: string, displayOrder: number) {
-    return this.repo.update({ id, deletedAt: IsNull() }, { displayOrder });
+    return transactionalRepository(this.repo).update({ id, deletedAt: IsNull() }, { displayOrder });
   }
 
   softDelete(id: string) {
-    return this.repo.softDelete(id);
+    return transactionalRepository(this.repo).softDelete(id);
   }
 }

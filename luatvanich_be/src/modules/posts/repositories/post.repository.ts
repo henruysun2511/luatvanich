@@ -1,3 +1,4 @@
+import { transactionalRepository } from '../../../common/utils/transaction.util';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { LessThanOrEqual, Repository, SelectQueryBuilder } from 'typeorm';
@@ -19,15 +20,15 @@ export class PostRepository {
   ) {}
 
   create(fields: Partial<Post>): Post {
-    return this.repo.create(fields);
+    return transactionalRepository(this.repo).create(fields);
   }
 
   save(entity: Post | Partial<Post>): Promise<Post> {
-    return this.repo.save(entity);
+    return transactionalRepository(this.repo).save(entity);
   }
 
   findById(id: string): Promise<Post | null> {
-    return this.repo.findOne({
+    return transactionalRepository(this.repo).findOne({
       where: { id },
       relations: {
         translations: true,
@@ -39,7 +40,7 @@ export class PostRepository {
   }
 
   countByCategory(categoryId: string, publishedOnly = false): Promise<number> {
-    return this.repo.count({
+    return transactionalRepository(this.repo).count({
       where: {
         categoryId,
         ...(publishedOnly ? { status: PostStatus.PUBLISHED } : {}),
@@ -48,21 +49,21 @@ export class PostRepository {
   }
 
   async setTags(postId: string, tagIds: string[]): Promise<void> {
-    await this.postTagRepo.delete({ postId });
+    await transactionalRepository(this.postTagRepo).delete({ postId });
     if (tagIds.length) {
-      await this.postTagRepo.insert(tagIds.map((tagId) => ({ postId, tagId })));
+      await transactionalRepository(this.postTagRepo).insert(tagIds.map((tagId) => ({ postId, tagId })));
     }
   }
 
   async setServices(postId: string, serviceIds: string[]): Promise<void> {
-    await this.postServiceRepo.delete({ postId });
+    await transactionalRepository(this.postServiceRepo).delete({ postId });
     if (serviceIds.length) {
-      await this.postServiceRepo.insert(serviceIds.map((serviceId) => ({ postId, serviceId })));
+      await transactionalRepository(this.postServiceRepo).insert(serviceIds.map((serviceId) => ({ postId, serviceId })));
     }
   }
 
   private listQuery(): SelectQueryBuilder<Post> {
-    return this.repo
+    return transactionalRepository(this.repo)
       .createQueryBuilder('post')
       .leftJoin('post.translations', 'translation')
       .addSelect([
@@ -180,7 +181,7 @@ export class PostRepository {
   }
 
   async findPublicBySlug(slug: string, lang: LangCode): Promise<Post | null> {
-    const query = this.repo
+    const query = transactionalRepository(this.repo)
       .createQueryBuilder('post')
       .innerJoin('post.category', 'category')
       .innerJoin('post.translations', 'match', 'match.slug = :slug', { slug })
@@ -193,7 +194,7 @@ export class PostRepository {
   }
 
   findPublicDetail(id: string): Promise<Post | null> {
-    return this.repo.findOne({
+    return transactionalRepository(this.repo).findOne({
       where: { id, status: PostStatus.PUBLISHED },
       relationLoadStrategy: 'query',
       relations: {
@@ -252,7 +253,7 @@ export class PostRepository {
   }
 
   async countViews(id: string): Promise<number | undefined> {
-    const result = await this.repo
+    const result = await transactionalRepository(this.repo)
       .createQueryBuilder()
       .update(Post)
       .set({ viewsCount: () => '"views_count" + 1', updatedAt: () => '"updated_at"' })
@@ -264,7 +265,7 @@ export class PostRepository {
   }
 
   publishDue(now: Date) {
-    return this.repo
+    return transactionalRepository(this.repo)
       .createQueryBuilder()
       .update(Post)
       .set({ status: PostStatus.PUBLISHED })
@@ -274,6 +275,6 @@ export class PostRepository {
   }
 
   softDelete(id: string) {
-    return this.repo.softDelete(id);
+    return transactionalRepository(this.repo).softDelete(id);
   }
 }
