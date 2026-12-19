@@ -9,7 +9,7 @@ Tài liệu ghi lại các thao tác đến ngày 19/12/2026 và hướng dẫn 
 - Tên miền dự kiến `vanichlawhanoi.vn` **chưa mua và chưa trỏ DNS**. Bản chạy thử đã mở tại `https://103.109.187.180` bằng chứng chỉ Let's Encrypt cấp cho IP.
 - Thư mục chạy thử trên VPS: `/opt/luatvanich`. Website có thể truy cập công khai, nhưng vẫn dùng dữ liệu thử và chưa hoàn tất các kiểm tra trước khi vận hành chính thức.
 - PostgreSQL trên VPS chứa bản sao database local, không tự đồng bộ với Neon. Bản sao này không phải bản cuối cùng để đưa vào hoạt động chính thức.
-- Frontend/backend ban đầu dùng image build tại máy local và chuyển trực tiếp sang VPS. Sau đó frontend được vá bằng image `luatvanich-web:configfix` trên VPS để bổ sung `next.config.ts`; `.env` VPS đặt `WEB_IMAGE` trỏ tới image này. Dockerfile trong workspace đã được sửa để các image build sau chứa file cấu hình. CI build/publish image đã chuẩn bị trong workspace, **chưa được commit hoặc push**, nên chưa được kiểm chứng trên GitHub Actions. Chưa có tự động deploy lên VPS.
+- Frontend/backend ban đầu dùng image build tại máy local và chuyển trực tiếp sang VPS. Sau đó frontend được vá bằng image `luatvanich-web:configfix` trên VPS để bổ sung `next.config.ts`; `.env` VPS đặt `WEB_IMAGE` trỏ tới image này. Dockerfile đã được sửa để các image build sau chứa file cấu hình. Workflow build/publish image đã được push; lần chạy mới nhất đang chờ/xử lý tại thời điểm kiểm tra, chưa xác nhận publish thành công. Chưa có tự động deploy lên VPS.
 - Cloudinary trên bản thử dùng cùng tài khoản hiện có. Thay hoặc xóa ảnh có thể ảnh hưởng tài nguyên đang được sử dụng. SMTP chưa được cấu hình cho VPS; chưa kiểm thử đầy đủ đăng nhập, upload ảnh và form.
 
 ## 2. Kiến trúc
@@ -152,7 +152,7 @@ docker compose -f docker-compose.yml -f docker-compose.ip-https.yml logs --tail=
 
 Các image `luatvanich-api:latest` và `luatvanich-web:latest` của lần chạy thử được build trên máy local bằng Docker Compose, chuyển qua SSH bằng `docker image save` → gzip → `docker load` trên VPS. Bản này không được lấy từ GHCR. VPS hiện chỉ có các file cấu hình cần chạy và hai thư mục build context; không giả định toàn bộ mã nguồn hoặc Dockerfile đã được sao chép lên VPS. Do đó không dùng `--build` trên VPS theo cấu hình hiện tại.
 
-Image frontend ban đầu thiếu `next.config.ts` ở runtime nên Next.js từ chối URL ảnh với HTTP 400. Đã sửa Dockerfile và tạo image vá `luatvanich-web:configfix` trên VPS từ image cũ cùng file cấu hình; `.env` VPS chọn image vá. Ảnh bài viết và một ảnh Cloudinary qua `/_next/image` đều trả HTTP 200 sau khi sửa. Khi triển khai image CI mới đã chứa bản sửa, cập nhật `WEB_IMAGE` sang tag của image mới.
+Image frontend ban đầu thiếu `next.config.ts` ở runtime nên Next.js từ chối URL ảnh với HTTP 400. Đã sửa Dockerfile và tạo image vá `luatvanich-web:configfix` trên VPS từ image cũ cùng file cấu hình; `.env` VPS chọn image vá. Cả ba ảnh bìa bài viết hiện có và một ảnh Cloudinary mẫu qua `/_next/image` đều trả HTTP 200 sau khi sửa. Ba URL ảnh bìa đang có trong database VPS là URL Unsplash, không phải Cloudinary; dữ liệu VPS là bản sao tại thời điểm khôi phục. Khi triển khai image CI mới đã chứa bản sửa, cập nhật `WEB_IMAGE` sang tag của image mới.
 
 Các thao tác đã dùng để chuẩn bị thư mục và chuyển file cấu hình từ PowerShell tại gốc repository (chỉ áp dụng khi đã xác nhận thư mục đích là môi trường cần triển khai):
 
@@ -287,7 +287,7 @@ ghcr.io/henruysun2511/luatvanich-api:<commit-sha>
 ghcr.io/henruysun2511/luatvanich-web:<commit-sha>
 ```
 
-Workflow đã qua `actionlint`; các Dockerfile đã build local. Cấu hình CI mới chưa được push và chưa xác nhận GHCR publish thành công. Khi dùng image từ GHCR, đặt `API_IMAGE` và `WEB_IMAGE` trong `.env` VPS cùng trỏ đến một commit có cả hai image được build thành công; nếu package private, VPS cần được cấp quyền và đăng nhập registry. Khi đó có thể dùng:
+Workflow đã qua `actionlint`; các Dockerfile đã build local. Cấu hình CI mới đã được push; lần chạy cho commit `13e89a2` đang chờ/xử lý tại thời điểm kiểm tra, nên chưa xác nhận GHCR publish thành công. Kiểm tra tab Actions để xem kết quả mới nhất. Khi dùng image từ GHCR, đặt `API_IMAGE` và `WEB_IMAGE` trong `.env` VPS cùng trỏ đến một commit có cả hai image được build thành công; nếu package private, VPS cần được cấp quyền và đăng nhập registry. Khi đó có thể dùng:
 
 ```bash
 cd /opt/luatvanich
