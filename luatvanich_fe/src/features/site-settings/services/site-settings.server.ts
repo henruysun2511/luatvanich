@@ -2,6 +2,7 @@ import { DEFAULT_SITE_SETTINGS, SiteSettingsState } from "../types/site-settings
 import { resolveSiteSettings } from "../utils/fallback.util";
 
 const SERVER_API_BASE_URL =
+  process.env.API_INTERNAL_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
   `http://localhost:${process.env.PORT || 4000}/api/v1`;
 

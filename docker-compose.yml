@@ -50,6 +50,7 @@ services:
 
   # ── 3. Backend API (NestJS) ──────────────────────────────────────────────
   api:
+    image: ${API_IMAGE:-luatvanich-api}
     build:
       context: ./luatvanich_be
       dockerfile: Dockerfile
@@ -66,16 +67,14 @@ services:
       DB_USER: ${DB_USER:-postgres}
       DB_PASS: ${DB_PASS:?Set DB_PASS in .env}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
       STORAGE_DRIVER: cloudinary
       MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
       MAIL_PORT: ${MAIL_PORT:-587}
       MAIL_USER: ${MAIL_USER:-}
       MAIL_PASS: ${MAIL_PASS:-}
       MAIL_FROM: ${MAIL_FROM:-no-reply@luatvanich.vn}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,https://guangxi-gold.vercel.app}
-    ports:
-      - "4000:4000"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
     depends_on:
       postgres:
         condition: service_healthy
@@ -84,21 +83,35 @@ services:
 
   # ── 4. Frontend Web (Next.js) ────────────────────────────────────────────
   web:
+    image: ${WEB_IMAGE:-luatvanich-web}
     build:
       context: ./luatvanich_fe
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000/api/v1}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api/v1}
     container_name: luatvanich_web
     restart: unless-stopped
     environment:
       NODE_ENV: production
       PORT: 3000
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000/api/v1}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api/v1}
       API_INTERNAL_URL: http://api:4000/api/v1
-    ports:
-      - "3000:3000"
     depends_on:
+      - api
+    networks:
+      - luatvanich_net
+
+  # ── 5. Reverse proxy (HTTP local; HTTPS được cấu hình khi có tên miền) ──
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: luatvanich_nginx
+    restart: unless-stopped
+    ports:
+      - "${HTTP_BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web
       - api
     networks:
       - luatvanich_net

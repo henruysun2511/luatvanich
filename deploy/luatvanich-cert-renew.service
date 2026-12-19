@@ -1,0 +1,9 @@
+[Unit]
+Description=Renew Luat Van Ich IP TLS certificate
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/luatvanich/deploy/renew-ip-certificate.sh
