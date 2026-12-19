@@ -26,7 +26,7 @@ def parse_request(raw):
     sha, token = request.get('sha'), request.get('token')
     if not isinstance(sha, str) or not re.fullmatch(r'[0-9a-f]{40}', sha):
         raise ValueError('Invalid commit SHA')
-    if not isinstance(token, str) or not re.fullmatch(r'[A-Za-z0-9_]{20,512}', token):
+    if not isinstance(token, str) or not 20 <= len(token) <= 4096 or not token.isprintable():
         raise ValueError('Invalid registry token')
     return sha, token
 

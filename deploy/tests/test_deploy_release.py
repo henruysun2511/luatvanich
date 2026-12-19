@@ -16,6 +16,11 @@ class DeploySafetyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             release.parse_request(b'{"sha":"invalid","token":"12345678901234567890"}')
 
+    def test_registry_token_accepts_printable_characters(self):
+        import json
+        payload = json.dumps({'sha': 'a' * 40, 'token': 'token-with.symbols_123456789'}).encode()
+        self.assertEqual(release.parse_request(payload)[1], 'token-with.symbols_123456789')
+
     def test_update_images_preserves_other_configuration(self):
         result = release.update_images('DB_PASS=secret\nWEB_IMAGE=old\n', 'api:new', 'web:new')
         self.assertEqual(result, 'DB_PASS=secret\nAPI_IMAGE=api:new\nWEB_IMAGE=web:new\n')
