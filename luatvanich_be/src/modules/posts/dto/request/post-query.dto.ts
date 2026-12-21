@@ -6,12 +6,14 @@ import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, IsUUID, Max, MaxLength,
 import { PostSection } from '../../enums/post-section.enum';
 import { PostStatus } from '../../enums/post-status.enum';
 
-export class PostQueryDto extends BaseQueryDto {
+abstract class PostSectionQueryDto extends BaseQueryDto {
   @ApiPropertyOptional({ description: 'Phân vùng nội dung', example: 'news', enum: PostSection })
   @ValidateIf((_, value) => value !== undefined)
   @IsEnum(PostSection, { message: 'Phân vùng phải là news, handbook hoặc knowledge_base' })
   section?: PostSection;
+}
 
+export class PostQueryDto extends PostSectionQueryDto {
   @ApiPropertyOptional({ description: 'Slug chuyên mục', example: 'dau-tu' })
   @ValidateIf((_, value) => value !== undefined)
   @IsString({ message: 'Slug chuyên mục phải là chuỗi' })
@@ -40,7 +42,7 @@ export class PostQueryDto extends BaseQueryDto {
   lang?: LangCode;
 }
 
-export class AdminPostQueryDto extends BaseQueryDto {
+export class AdminPostQueryDto extends PostSectionQueryDto {
   @ApiPropertyOptional({ description: 'Trạng thái bài viết', example: 'draft', enum: PostStatus })
   @IsOptional()
   @IsEnum(PostStatus, { message: 'Trạng thái bài viết không hợp lệ' })

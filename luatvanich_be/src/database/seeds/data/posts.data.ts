@@ -49,6 +49,26 @@ export interface PostSeedItem {
 
 export const CATEGORIES_SEED_DATA: CategorySeedItem[] = [
   {
+    code: 'news-events',
+    section: PostSection.NEWS,
+    displayOrder: 0,
+    hanziBadge: '闻',
+    translations: [
+      {
+        languageCode: LangCode.VI,
+        name: 'Tin tức & Sự kiện',
+        slug: 'tin-tuc-su-kien',
+        description: 'Thông báo, hội thảo và hoạt động hợp tác của Hãng luật Vạn Ích.',
+      },
+      {
+        languageCode: LangCode.ZH_CN,
+        name: '新闻与活动',
+        slug: 'news-events',
+        description: '万益律师事务所的公告、研讨会及合作动态。',
+      },
+    ],
+  },
+  {
     code: 'fdi-guide',
     section: PostSection.HANDBOOK,
     displayOrder: 1,

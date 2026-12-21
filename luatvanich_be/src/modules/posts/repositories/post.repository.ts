@@ -234,6 +234,9 @@ export class PostRepository {
     const { skip, limit } = normalizePagination(filters);
     const query = this.listQuery();
     if (filters.status) query.andWhere('post.status = :status', { status: filters.status });
+    if (filters.section) {
+      query.innerJoin('post.category', 'category', 'category.section = :section', { section: filters.section });
+    }
     if (filters.categoryId) query.andWhere('post.categoryId = :categoryId', { categoryId: filters.categoryId });
     if (filters.authorLawyerId) query.andWhere('post.authorLawyerId = :authorLawyerId', { authorLawyerId: filters.authorLawyerId });
     if (filters.isFeatured !== undefined) query.andWhere('post.isFeatured = :isFeatured', { isFeatured: filters.isFeatured });
