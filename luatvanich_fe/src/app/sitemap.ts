@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seo = await getPublicSeoServer();
   const robotsCfg = seo.configs.robots;
-  const siteUrl = (seo.configs.global.siteUrl || "https://luatvanich.vn").replace(
+  const siteUrl = (seo.configs.global.siteUrl || "https://vanichlawhanoi.vn").replace(
     /\/$/,
     "",
   );

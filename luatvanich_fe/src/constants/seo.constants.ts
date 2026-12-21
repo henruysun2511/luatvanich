@@ -99,7 +99,7 @@ export const SEO_PAGE_LABELS: Record<
 };
 
 export const DEFAULT_SEO_GLOBAL: SeoGlobalConfig = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://luatvanich.vn",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://vanichlawhanoi.vn",
   siteName: {
     vi: "Luật Vạn Ích (Hà Nội)",
     zh: "广西万益（河内）律师事务所",

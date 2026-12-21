@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const seo = await getPublicSeoServer();
   const robotsCfg = seo.configs.robots;
-  const siteUrl = (seo.configs.global.siteUrl || "https://luatvanich.vn").replace(
+  const siteUrl = (seo.configs.global.siteUrl || "https://vanichlawhanoi.vn").replace(
     /\/$/,
     "",
   );

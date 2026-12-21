@@ -16,6 +16,7 @@ ROOT = Path('/opt/luatvanich')
 REPOSITORY = 'https://github.com/henruysun2511/luatvanich.git'
 IMAGE_PREFIX = 'ghcr.io/henruysun2511/luatvanich'
 PUBLIC_URL = 'https://103.109.187.180'
+DOMAIN_URL = 'https://vanichlawhanoi.vn'
 COMPOSE = ['docker', 'compose', '-f', 'docker-compose.yml', '-f', 'docker-compose.ip-https.yml']
 
 
@@ -71,8 +72,16 @@ def healthy():
                 with urllib.request.urlopen(PUBLIC_URL + path, timeout=8) as response:
                     if response.status != 200:
                         raise ValueError('Unexpected HTTP status')
+                domain_check = subprocess.run(
+                    ['curl', '--noproxy', '*', '--resolve', 'vanichlawhanoi.vn:443:127.0.0.1',
+                     '--silent', '--show-error', '--max-time', '8', '--output', '/dev/null',
+                     '--write-out', '%{http_code}', DOMAIN_URL + path],
+                    capture_output=True, text=True, timeout=10,
+                )
+                if domain_check.returncode or domain_check.stdout.strip() != '200':
+                    raise ValueError('Domain HTTPS health check failed')
             return True
-        except (OSError, ValueError, urllib.error.URLError):
+        except (OSError, ValueError, urllib.error.URLError, subprocess.TimeoutExpired):
             time.sleep(3)
     return False
 

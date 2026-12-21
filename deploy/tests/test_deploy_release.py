@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 
 SPEC = importlib.util.spec_from_file_location('deploy_release', Path(__file__).resolve().parents[1] / 'deploy_release.py')
@@ -30,6 +30,16 @@ class DeploySafetyTests(unittest.TestCase):
                 patch.object(release.subprocess, 'run') as run:
             release.deploy('a' * 40, 'token_for_testing_only_123')
             run.assert_not_called()
+
+    def test_health_check_verifies_domain_with_tls_and_local_resolution(self):
+        response = MagicMock()
+        response.__enter__.return_value.status = 200
+        with patch.object(release.urllib.request, 'urlopen', return_value=response), \
+                patch.object(release.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, stdout='200')) as run:
+            self.assertTrue(release.healthy())
+        self.assertEqual(run.call_count, 2)
+        for call in run.call_args_list:
+            self.assertIn('vanichlawhanoi.vn:443:127.0.0.1', call.args[0])
 
     def test_failed_start_restores_previous_configuration(self):
         with tempfile.TemporaryDirectory() as folder:

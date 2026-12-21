@@ -3,7 +3,7 @@ import { SEO_PAGE_LABELS, type SeoPageKey, type SeoState } from "@/constants";
 import { getPublicSeoServer } from "../services/seo.server";
 
 function normalizeBaseUrl(siteUrl: string): string {
-  const trimmed = (siteUrl || "https://luatvanich.vn").trim().replace(/\/$/, "");
+  const trimmed = (siteUrl || "https://vanichlawhanoi.vn").trim().replace(/\/$/, "");
   return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 

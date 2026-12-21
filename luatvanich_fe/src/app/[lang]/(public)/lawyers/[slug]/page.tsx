@@ -48,7 +48,7 @@ export default async function LawyerDetailPage({ params }: Props) {
   ]);
 
   const isZh = lang === "zh-CN" || lang === "zh";
-  const baseUrl = (seo.configs.global.siteUrl || "https://luatvanich.vn").replace(/\/$/, "");
+  const baseUrl = (seo.configs.global.siteUrl || "https://vanichlawhanoi.vn").replace(/\/$/, "");
   const pageUrl = `${baseUrl}/${lang}/lawyers/${slug}`;
   const worksForName = isZh
     ? seo.configs.global.siteName.zh

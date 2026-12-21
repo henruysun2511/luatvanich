@@ -24,6 +24,11 @@ export const postCategoriesService = {
     return res.data.data;
   },
 
+  getAdminCategory: async (id: string): Promise<PostCategoryItem> => {
+    const res = await apiClient.get<{ data: PostCategoryItem }>(`${CATEGORIES_ADMIN_URL}/${id}`);
+    return res.data.data;
+  },
+
   /** Public/Admin: Lấy cây chuyên mục theo phân vùng */
   getPublicCategoriesTree: async (
     section?: PostSection,

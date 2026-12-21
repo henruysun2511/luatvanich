@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   FileText,
+  FolderTree,
   Briefcase,
   Users,
   MessageSquareText,
@@ -41,6 +42,7 @@ const navGroups: NavGroup[] = [
       { href: "/admin", title: "Tổng quan", icon: LayoutDashboard, exact: true },
       { href: "/admin/consultations", title: "Yêu cầu tư vấn", icon: MessageSquareText },
       { href: "/admin/posts", title: "Cẩm nang & Bài viết", icon: FileText },
+      { href: "/admin/post-categories", title: "Chuyên mục bài viết", icon: FolderTree },
     ],
   },
   {

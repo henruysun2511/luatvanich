@@ -27,7 +27,7 @@ export async function generateMetadata({
   const g = seo.configs.global;
   const siteUrl = /^https?:\/\//i.test(g.siteUrl)
     ? g.siteUrl
-    : `https://${g.siteUrl || "luatvanich.vn"}`;
+    : `https://${g.siteUrl || "vanichlawhanoi.vn"}`;
 
   const otherVerification: Record<string, string> = {};
   if (g.verification?.bing) otherVerification["msvalidate.01"] = g.verification.bing;
@@ -55,7 +55,7 @@ export default async function PublicWebLayout({ children }: Props) {
 
   const schemaCfg = seoState.configs.schema;
   const globalCfg = seoState.configs.global;
-  const baseUrl = (globalCfg.siteUrl || "https://luatvanich.vn").replace(/\/$/, "");
+  const baseUrl = (globalCfg.siteUrl || "https://vanichlawhanoi.vn").replace(/\/$/, "");
 
   const jsonLd = schemaCfg.enabled
     ? {

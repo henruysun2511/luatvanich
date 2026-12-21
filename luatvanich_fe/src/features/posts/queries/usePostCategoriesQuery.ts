@@ -49,6 +49,8 @@ export const useCreatePostCategory = () => {
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: postCategoriesKeys.lists() });
       queryClient.invalidateQueries({ queryKey: postCategoriesKeys.trees() });
+      queryClient.invalidateQueries({ queryKey: ["posts", "public-categories"] });
+      queryClient.invalidateQueries({ queryKey: ["postCategories", "detail"] });
       const viName = data.translations.find((t) => t.languageCode === "vi")?.name || "Chuyên mục";
       toast.success("Tạo chuyên mục thành công!", {
         description: `Chuyên mục "${viName}" đã được tạo.`,
@@ -72,6 +74,8 @@ export const useUpdatePostCategory = () => {
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: postCategoriesKeys.lists() });
       queryClient.invalidateQueries({ queryKey: postCategoriesKeys.trees() });
+      queryClient.invalidateQueries({ queryKey: ["posts", "public-categories"] });
+      queryClient.invalidateQueries({ queryKey: ["postCategories", "detail"] });
       const viName = data.translations.find((t) => t.languageCode === "vi")?.name || "Chuyên mục";
       toast.success("Cập nhật chuyên mục thành công!", {
         description: `Chuyên mục "${viName}" đã được cập nhật.`,
@@ -94,6 +98,8 @@ export const useReorderPostCategories = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: postCategoriesKeys.lists() });
       queryClient.invalidateQueries({ queryKey: postCategoriesKeys.trees() });
+      queryClient.invalidateQueries({ queryKey: ["posts", "public-categories"] });
+      queryClient.invalidateQueries({ queryKey: ["postCategories", "detail"] });
       toast.success("Đổi thứ tự chuyên mục thành công!");
     },
     onError: (err) => {
@@ -113,6 +119,8 @@ export const useDeletePostCategory = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: postCategoriesKeys.lists() });
       queryClient.invalidateQueries({ queryKey: postCategoriesKeys.trees() });
+      queryClient.invalidateQueries({ queryKey: ["posts", "public-categories"] });
+      queryClient.invalidateQueries({ queryKey: ["postCategories", "detail"] });
       toast.success("Xóa chuyên mục thành công!");
     },
     onError: (err) => {

@@ -2,6 +2,9 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import { postCategoriesService } from "../services/post-categories.service";
+import { useAdminPostCategories } from "../queries/usePostCategoriesQuery";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -157,7 +160,7 @@ function createEmptyBlock(type: PostContentBlock["type"]): PostContentBlock {
 
 export function PostEditorForm({
   postIdToEdit,
-  categories,
+  categories: initialCategories,
   onSuccess,
 }: PostEditorFormProps) {
   const router = useRouter();
@@ -177,6 +180,22 @@ export function PostEditorForm({
 
   // Shared metadata
   const [categoryId, setCategoryId] = useState<string>("");
+  const [categorySearch, setCategorySearch] = useState("");
+  const [categoryPage, setCategoryPage] = useState(1);
+  const [debouncedCategorySearch, setDebouncedCategorySearch] = useState("");
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedCategorySearch(categorySearch), 250);
+    return () => clearTimeout(timer);
+  }, [categorySearch]);
+  const [categoryPickerOpen, setCategoryPickerOpen] = useState(false);
+  const { data: categoryResults, isFetching: categoriesLoading, isError: categoriesError } = useAdminPostCategories({ page: categoryPage, limit: 20, q: debouncedCategorySearch.trim() || undefined });
+  const { data: loadedCategory } = useQuery({
+    queryKey: ["postCategories", "detail", categoryId],
+    queryFn: () => postCategoriesService.getAdminCategory(categoryId),
+    enabled: Boolean(categoryId),
+  });
+  const categories = [...initialCategories, ...(loadedCategory ? [loadedCategory] : []), ...(categoryResults?.items || [])];
+
   const [authorLawyerId, setAuthorLawyerId] = useState<string>("none");
   const [thumbnailUrl, setThumbnailUrl] = useState<string>("");
   const [isFeatured, setIsFeatured] = useState<boolean>(false);
@@ -649,24 +668,28 @@ export function PostEditorForm({
                     <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1">
                       Chuyên mục
                     </label>
-                    <Select value={categoryId} onValueChange={setCategoryId}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Chọn chuyên mục" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {categories.map((cat) => {
-                          const name =
-                            cat.translations.find((t) => t.languageCode === "vi")?.name ||
-                            "Chưa đặt tên";
-                          return (
-                            <SelectItem key={cat.id} value={cat.id}>
-                              {cat.hanziBadge ? `${cat.hanziBadge} · ` : ""}
-                              {name}
-                            </SelectItem>
-                          );
-                        })}
-                      </SelectContent>
-                    </Select>
+                    <div className="relative">
+                      <Button type="button" variant="outline" className="w-full justify-between" aria-expanded={categoryPickerOpen} onClick={() => setCategoryPickerOpen(!categoryPickerOpen)}>
+                        {categories.find((item) => item.id === categoryId)?.translations.find((t) => t.languageCode === "vi")?.name || "Chọn chuyên mục"}
+                      </Button>
+                      {categoryPickerOpen && <div className="absolute z-50 mt-1 w-full border bg-popover p-2 shadow-md">
+                        <Input autoFocus placeholder="Tìm chuyên mục..." value={categorySearch} onChange={(e) => { setCategorySearch(e.target.value); setCategoryPage(1); }} />
+                        <div className="max-h-52 overflow-y-auto mt-1">
+                          {categoriesLoading && <p className="p-2 text-sm">Đang tải...</p>}
+                          {categoriesError && <p className="p-2 text-sm text-destructive">Không thể tải chuyên mục.</p>}
+                          {!categoriesLoading && !categoriesError && !categoryResults?.items.length && <p className="p-2 text-sm">Không tìm thấy chuyên mục.</p>}
+                          {!categoriesError && categoryResults?.items.map((cat) => <button type="button" key={cat.id} className="block w-full text-left p-2 text-sm hover:bg-muted" onClick={() => { setCategoryId(cat.id); setCategoryPickerOpen(false); }}>
+                            {cat.translations.find((t) => t.languageCode === "vi")?.name || cat.translations[0]?.name || "Chưa đặt tên"}
+                          </button>)}
+                        </div>
+                        <div className="flex items-center justify-between mt-2 text-xs">
+                          <button type="button" disabled={categoryPage <= 1} onClick={() => setCategoryPage(categoryPage - 1)}>Trước</button>
+                          <span>Trang {categoryPage}</span>
+                          <button type="button" disabled={categoryPage * 20 >= (categoryResults?.total || 0)} onClick={() => setCategoryPage(categoryPage + 1)}>Sau</button>
+                        </div>
+                        <Link className="block mt-2 text-xs underline" href="/admin/post-categories" target="_blank">Quản lý chuyên mục</Link>
+                      </div>}
+                    </div>
                   </div>
 
                   <div>

@@ -31,7 +31,7 @@ const notoSerifSC = Noto_Serif_SC({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://luatvanich.vn"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://vanichlawhanoi.vn"),
   title: {
     default: "Luật Vạn Ích (Hà Nội) | 广西万益（河内）律师事务所",
     template: "%s | Luật Vạn Ích",

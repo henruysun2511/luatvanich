@@ -43,7 +43,7 @@ export function SeoSerpPreview({
     "Mô tả trang hiển thị trên kết quả tìm kiếm Google và mạng xã hội.";
   const activeSiteName = isZh ? siteNameZh : siteNameVi;
 
-  const cleanBase = (siteUrl || "https://luatvanich.vn").replace(/\/$/, "");
+  const cleanBase = (siteUrl || "https://vanichlawhanoi.vn").replace(/\/$/, "");
   const displayUrl = `${cleanBase}/${isZh ? "zh-CN" : "vi"}${pathSuffix}`;
 
   const titleStatus = getLengthStatus(activeTitle.length, 30, 60);

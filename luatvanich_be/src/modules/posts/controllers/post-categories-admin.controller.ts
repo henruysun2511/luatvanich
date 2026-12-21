@@ -23,6 +23,12 @@ export class PostCategoriesAdminController {
     return ApiResponse.success(await this.service.findAllAdmin(query), 'Lấy danh sách chuyên mục thành công');
   }
 
+  @Get(':id')
+  @RequirePermission(PERMISSIONS.POSTS_READ)
+  async findOne(@Param('id', ParseUUIDPipe) id: string) {
+    return ApiResponse.success(await this.service.findByIdAdmin(id), 'Lấy chuyên mục thành công');
+  }
+
   @Post()
   @RequirePermission(PERMISSIONS.POSTS_MANAGE)
   @SwaggerDoc({ summary: 'Tạo chuyên mục', responseType: PostCategoryAdminDto, bodyType: CreatePostCategoryDto, status: 201, bearerAuth: true })

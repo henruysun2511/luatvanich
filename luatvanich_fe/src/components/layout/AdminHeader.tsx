@@ -32,7 +32,7 @@ export function AdminHeader() {
   };
 
   return (
-    <header className="relative h-16 bg-white border-b border-vanich-line px-6 flex items-center justify-between z-30 shadow-[0_1px_0_rgba(201,162,74,0.35)]">
+    <header className="relative h-16 bg-white border-b border-vanich-line px-6 flex items-center justify-between z-40 shadow-[0_1px_0_rgba(201,162,74,0.35)]">
       {/* Dải gradient đỉnh hoàng gia 4px đồng bộ Header trang chủ */}
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-vanich-red-deep via-vanich-red to-vanich-gold" />
 

@@ -107,7 +107,7 @@ function SeoSettingsEditorInner() {
   const robotsCfg = draft.configs.robots;
 
   const generatedRobotsPreview = useMemo(() => {
-    const base = (globalCfg.siteUrl || "https://luatvanich.vn").replace(/\/$/, "");
+    const base = (globalCfg.siteUrl || "https://vanichlawhanoi.vn").replace(/\/$/, "");
     if (!robotsCfg.allowIndexing) {
       return `User-agent: *\nDisallow: /`;
     }
@@ -330,7 +330,7 @@ function SeoSettingsEditorInner() {
                 type="text"
                 value={globalCfg.siteUrl}
                 onChange={(e) => updateGlobal({ siteUrl: e.target.value })}
-                placeholder="https://luatvanich.vn"
+                placeholder="https://vanichlawhanoi.vn"
                 className="mt-1 w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded bg-white"
               />
             </div>

@@ -9,7 +9,11 @@ import urllib.error
 import urllib.request
 
 PUBLIC_URL = 'https://103.109.187.180'
-CERTIFICATE = Path('/opt/luatvanich/certbot/conf/live/luatvanich-ip/fullchain.pem')
+DOMAIN_URL = 'https://vanichlawhanoi.vn'
+CERTIFICATES = {
+    'ip': Path('/opt/luatvanich/certbot/conf/live/luatvanich-ip/fullchain.pem'),
+    'domain': Path('/opt/luatvanich/certbot/conf/live/luatvanich-domain/fullchain.pem'),
+}
 BACKUP = Path('/opt/luatvanich/backups/postgres/last/luatvanich-latest.sql.gz')
 SERVICES = ('luatvanich_postgres', 'luatvanich_postgres_backup', 'luatvanich_api', 'luatvanich_web', 'luatvanich_nginx')
 
@@ -51,17 +55,18 @@ def collect():
             warnings.append(f'Latest backup is older than 36h: {age:.1f}h')
     except OSError:
         warnings.append('Latest local backup is missing or inaccessible')
-    try:
-        certificate = subprocess.run(
-            ['openssl', 'x509', '-checkend', str(48 * 3600), '-noout', '-in', str(CERTIFICATE)],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
-        )
-        if certificate.returncode:
-            warnings.append('TLS certificate is invalid, inaccessible, or expires within 48h')
-        else:
-            details.append('certificate_valid_over_48h=yes')
-    except (OSError, subprocess.TimeoutExpired):
-        warnings.append('Could not check TLS certificate expiration')
+    for name, path in CERTIFICATES.items():
+        try:
+            certificate = subprocess.run(
+                ['openssl', 'x509', '-checkend', str(48 * 3600), '-noout', '-in', str(path)],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
+            )
+            if certificate.returncode:
+                warnings.append(f'{name} TLS certificate is invalid, inaccessible, or expires within 48h')
+            else:
+                details.append(f'{name}_certificate_valid_over_48h=yes')
+        except (OSError, subprocess.TimeoutExpired):
+            warnings.append(f'Could not check {name} TLS certificate expiration')
     try:
         timer = subprocess.run(
             ['systemctl', 'is-active', '--quiet', 'luatvanich-cert-renew.timer'], timeout=10,
@@ -88,6 +93,17 @@ def collect():
                     warnings.append(f'HTTPS {path} returned HTTP {response.status}')
         except (OSError, ValueError, urllib.error.URLError) as error:
             warnings.append(f'HTTPS {path} failed: {type(error).__name__}')
+        try:
+            result = subprocess.run(
+                ['curl', '--noproxy', '*', '--resolve', 'vanichlawhanoi.vn:443:127.0.0.1',
+                 '--silent', '--show-error', '--max-time', '8', '--output', '/dev/null',
+                 '--write-out', '%{http_code}', DOMAIN_URL + path],
+                capture_output=True, text=True, timeout=10,
+            )
+            if result.returncode or result.stdout.strip() != '200':
+                warnings.append(f'Domain HTTPS {path} failed')
+        except (OSError, subprocess.TimeoutExpired):
+            warnings.append(f'Could not check domain HTTPS {path}')
     return details, warnings
 
 
