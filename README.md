@@ -34,16 +34,16 @@ docker compose up -d --build
 
 PostgreSQL lưu dữ liệu trong volume `luatvanich_pgdata`. Không dùng `docker compose down -v` nếu muốn giữ dữ liệu.
 
-Compose cơ sở mở Nginx qua HTTP trên máy local. Trên VPS hiện tại phải dùng thêm `docker-compose.ip-https.yml` để mở các cổng 80/443 và nạp cấu hình HTTPS cho IP. API trong trình duyệt dùng đường dẫn cùng origin `/api/v1`.
+Compose cơ sở mở Nginx qua HTTP trên máy local. Trên VPS hiện tại phải dùng thêm `docker-compose.ip-https.yml` để mở các cổng 80/443 và nạp cấu hình HTTPS cho tên miền và IP. API trong trình duyệt dùng đường dẫn cùng origin `/api/v1`.
 Swagger tại `/api/docs` chỉ được bật khi backend chạy ở chế độ development hoặc staging.
 
-VPS hiện có cấu hình HTTPS thử nghiệm cho IP trong `docker-compose.ip-https.yml`; xem [nhật ký triển khai](luatvanich_docs/nhat-ky-trien-khai-vps.md) trước khi thay đổi hoặc khởi động lại các service. Cấu hình này dùng chứng chỉ ngắn hạn và phải duy trì gia hạn tự động.
+Website hiện chạy tại [https://vanichlawhanoi.vn](https://vanichlawhanoi.vn); `www.vanichlawhanoi.vn` chuyển hướng về tên miền chính. IP vẫn có chứng chỉ riêng trong giai đoạn chuyển đổi. Phải duy trì timer gia hạn cả hai chứng chỉ; xem [nhật ký triển khai](luatvanich_docs/nhat-ky-trien-khai-vps.md) trước khi thay đổi hoặc khởi động lại service.
 
 ### CI/CD bằng GitHub Actions
 
 CI kiểm tra và build Docker image cho mỗi lần push hoặc tạo pull request. Khi push lên `main` và các bước kiểm tra thành công, workflow xuất bản hai image lên GitHub Container Registry với tag là SHA đầy đủ của commit: `ghcr.io/<owner>/<repo>-api:<sha>` và `ghcr.io/<owner>/<repo>-web:<sha>`. Pull request chỉ build, không xuất bản image. Image frontend được build với API cùng origin `/api/v1`.
 
-Sau khi hai image được xuất bản thành công từ push lên `main`, job deploy kết nối VPS bằng SSH key giới hạn, kéo đúng cặp image theo SHA và kiểm tra website/API. Nếu cập nhật hoặc kiểm tra thất bại, script sẽ **thử** khôi phục image trước đó. Lần deploy tự động commit `e37ab27` đã thành công. Xem trạng thái từng lần chạy tại [GitHub Actions](https://github.com/henruysun2511/luatvanich/actions).
+Sau khi hai image được xuất bản thành công từ push lên `main`, job deploy kết nối VPS bằng SSH key giới hạn, kéo đúng cặp image theo SHA và kiểm tra website/API. Nếu cập nhật hoặc kiểm tra thất bại, script sẽ **thử** khôi phục image trước đó. Xem trạng thái từng lần chạy tại [GitHub Actions](https://github.com/henruysun2511/luatvanich/actions).
 
 Pipeline chỉ cập nhật image frontend/backend; không tự đồng bộ Compose, Nginx, script deploy hoặc chạy migration. Các thay đổi đó cần quy trình riêng. Xem [nhật ký triển khai](luatvanich_docs/nhat-ky-trien-khai-vps.md) và [kiến thức triển khai](luatvanich_docs/kien-thuc-trien-khai.md).
 

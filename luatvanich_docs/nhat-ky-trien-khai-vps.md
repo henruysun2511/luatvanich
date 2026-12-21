@@ -1,21 +1,21 @@
 # Nhật ký triển khai VPS — Luật Vạn Ích
 
-Tài liệu ghi lại các thao tác đến ngày 19/12/2026 và hướng dẫn vận hành lại. Mật khẩu, JWT, Cloudinary secret và nội dung khóa SSH riêng không được ghi trong tài liệu này.
+Tài liệu ghi lại các thao tác đến ngày 21/12/2026 và hướng dẫn vận hành lại. Mật khẩu, JWT, Cloudinary secret và nội dung khóa SSH riêng không được ghi trong tài liệu này.
 
 ## 1. Trạng thái hiện tại
 
 - VPS VinaHost: Ubuntu 24.04 LTS, khoảng 2 GB RAM, 40 GB ổ đĩa, tài khoản quản trị `root`.
 - IP đã kiểm tra trong console VPS và dùng để kết nối: `103.109.187.180`, cổng SSH `22`. IP `103.9.78.168` được cung cấp ban đầu không kết nối được; cần xác nhận lại thông tin IP trên trang nhà cung cấp nếu có thay đổi.
-- Tên miền dự kiến `vanichlawhanoi.vn` **chưa mua và chưa trỏ DNS**. Bản chạy thử đã mở tại `https://103.109.187.180` bằng chứng chỉ Let's Encrypt cấp cho IP.
+- Tên miền `vanichlawhanoi.vn` đã trỏ về VPS và được cấp chứng chỉ HTTPS cùng `www.vanichlawhanoi.vn`. Website sử dụng `https://vanichlawhanoi.vn`; `www` chuyển hướng về tên miền chính. IP cũ vẫn có HTTPS riêng trong giai đoạn chuyển đổi.
 - Thư mục chạy thử trên VPS: `/opt/luatvanich`. Website có thể truy cập công khai, nhưng vẫn dùng dữ liệu thử và chưa hoàn tất các kiểm tra trước khi vận hành chính thức.
 - PostgreSQL trên VPS chứa bản sao database local, không tự đồng bộ với Neon. Bản sao này không phải bản cuối cùng để đưa vào hoạt động chính thức.
-- Frontend/backend ban đầu dùng image build tại máy local; frontend sau đó được vá bằng `luatvanich-web:configfix` để bổ sung `next.config.ts`. CI/CD đã triển khai thành công cặp image GHCR của commit `e37ab27` lên VPS. Kiểm tra GitHub Actions và tình trạng VPS để biết phiên bản mới nhất.
+- CI/CD đã triển khai thành công frontend và backend từ commit `7342972` qua [GitHub Actions](https://github.com/henruysun2511/luatvanich/actions/runs/50734155555). Sau deploy, canonical, Open Graph và sitemap đã được kiểm tra với tên miền mới; xem GitHub Actions và container thực tế để xác định phiên bản đang chạy về sau.
 - Cloudinary trên bản thử dùng cùng tài khoản hiện có. Thay hoặc xóa ảnh có thể ảnh hưởng tài nguyên đang được sử dụng. SMTP chưa được cấu hình cho VPS; chưa kiểm thử đầy đủ đăng nhập, upload ảnh và form.
 
 ## 2. Kiến trúc
 
 ```text
-Internet → HTTPS 103.109.187.180:443 → Nginx
+Internet → HTTPS vanichlawhanoi.vn:443 → Nginx
                                        ├── /api/ → NestJS :4000 → PostgreSQL :5432
                                        │                         → Cloudinary
                                        └── /     → Next.js :3000
@@ -80,7 +80,7 @@ Chạy trên Windows và giữ cửa sổ PowerShell này mở:
 ssh -N -L 127.0.0.1:18080:127.0.0.1:8080 -i "$env:USERPROFILE\.ssh\luatvanich_vps_ed25519" -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes root@103.109.187.180
 ```
 
-Đường hầm từng được dùng cho bản kiểm thử nội bộ. Sau khi bật HTTPS, Nginx chuyển yêu cầu HTTP sang `https://103.109.187.180`; không cần đường hầm để mở website. Cổng `18080` ở máy Windows phải còn trống nếu vẫn dùng đường hầm cho mục đích quản trị.
+Đường hầm từng được dùng cho bản kiểm thử nội bộ. Sau khi bật HTTPS công khai, không cần đường hầm để mở website. Cổng `18080` ở máy Windows phải còn trống nếu vẫn dùng đường hầm cho mục đích quản trị; HTTP qua cổng này có thể được Nginx chuyển hướng sang địa chỉ công khai.
 
 ## 4. Cài Docker trên VPS
 
@@ -117,7 +117,7 @@ Các file liên quan trong repository:
 
 - `docker-compose.yml`: PostgreSQL 18, backup, API, web và Nginx.
 - `nginx/default.conf`: chuyển `/api/` sang API và các đường dẫn còn lại sang web; cho phép request tối đa 12 MB.
-- `docker-compose.ip-https.yml` và `nginx/https-ip.conf`: cấu hình công khai HTTPS cho IP hiện tại; phải dùng cùng file Compose cơ sở trên VPS.
+- `docker-compose.ip-https.yml`, `nginx/https-ip.conf` và `nginx/https-domain.conf`: cấu hình HTTPS cho tên miền và IP cũ; phải dùng file override cùng file Compose cơ sở trên VPS.
 - `deploy/renew-ip-certificate.sh` và các file systemd trong `deploy/`: kiểm tra gia hạn chứng chỉ và reload Nginx.
 - `luatvanich_be/Dockerfile` và `luatvanich_fe/Dockerfile`: build và chạy bằng Node.js 22.
 - `.env.example`: mẫu biến dùng bởi Compose; `luatvanich_be/.env.example`: mẫu cấu hình backend.
@@ -226,9 +226,31 @@ curl -I https://103.109.187.180/api/v1/seo/public
 
 Trang và API đã trả HTTP 200, kiểm tra TLS thành công và HTTP chuyển hướng 301 sang HTTPS. Đây chỉ là kiểm tra truy cập, chưa chứng minh các luồng đăng nhập và lưu dữ liệu hoạt động đầy đủ. Swagger `/api/docs` bị tắt khi backend chạy `NODE_ENV=production`.
 
-### Chứng chỉ IP và gia hạn
+### Chứng chỉ tên miền, IP và gia hạn
 
-Let's Encrypt đã cấp chứng chỉ cho IP bằng Certbot `v5.9.0`, xác thực HTTP-01 qua webroot. Chứng chỉ IP có hiệu lực khoảng 6 ngày; timer `luatvanich-cert-renew.timer` kiểm tra hai lần mỗi ngày, chạy `deploy/renew-ip-certificate.sh` và reload Nginx. Đã thử `certbot renew --dry-run` thành công và chạy service gia hạn thành công. Tài khoản ACME được đăng ký không có email nên chưa có thông báo hết hạn; cần bổ sung giám sát và cảnh báo.
+DNS tại thời điểm chuyển đổi: bản ghi A của `@` và `www` trỏ tới `103.109.187.180`. Một số bộ nhớ đệm DNS còn trả IP cũ `125.212.217.204`, vì vậy cần kiểm tra lại từ các mạng khác nhau sau khi DNS lan truyền. Nginx chuyển `www` về tên miền chính và chuyển HTTP sang HTTPS.
+
+Let's Encrypt đã cấp chứng chỉ cho IP và chứng chỉ riêng cho `vanichlawhanoi.vn` cùng `www.vanichlawhanoi.vn` bằng Certbot `v5.9.0`, xác thực HTTP-01 qua webroot. Chứng chỉ tên miền được cấp ngày 21/12/2026 có hạn đến 21/03/2027; chứng chỉ IP có hiệu lực khoảng 6 ngày. Timer `luatvanich-cert-renew.timer` kiểm tra hai lần mỗi ngày, chạy `deploy/renew-ip-certificate.sh` cho cả hai chứng chỉ và reload Nginx. Đã thử gia hạn mô phỏng chứng chỉ tên miền và chạy service gia hạn thành công. Tài khoản ACME được đăng ký không có email nên chưa có thông báo hết hạn; cần bổ sung giám sát và cảnh báo.
+
+Khi chuyển tên miền, cấu hình VPS đã được cập nhật để `FRONTEND_URL` dùng `https://vanichlawhanoi.vn`, `CORS_ORIGINS` cho phép các origin cần thiết, Nginx nạp thêm `nginx/https-domain.conf`, và API/Nginx được tạo lại. Script deploy và giám sát đã được cập nhật trên VPS để kiểm tra cả tên miền và IP. PostgreSQL không bị thay đổi trong bước này. Frontend đã được build lại với URL tên miền cho SEO; canonical, Open Graph và sitemap đã được kiểm tra sau deploy.
+
+Kiểm tra DNS, phản hồi website và chuyển hướng từ máy cá nhân (PowerShell trên Windows):
+
+```powershell
+Resolve-DnsName vanichlawhanoi.vn -Type A
+Resolve-DnsName www.vanichlawhanoi.vn -Type A
+curl.exe -I https://vanichlawhanoi.vn/vi
+curl.exe -I https://www.vanichlawhanoi.vn/vi
+```
+
+Nếu DNS tại máy đang còn cache IP cũ, có thể kiểm tra riêng VPS và chứng chỉ mà không đổi DNS hệ thống:
+
+```powershell
+curl.exe --resolve vanichlawhanoi.vn:443:103.109.187.180 -I https://vanichlawhanoi.vn/vi
+curl.exe --resolve www.vanichlawhanoi.vn:443:103.109.187.180 -I https://www.vanichlawhanoi.vn/vi
+```
+
+Lệnh `--resolve` chỉ kiểm tra kết nối tới IP được chỉ định, không chứng minh DNS công khai đã cập nhật ở mọi nơi. Truy cập website và API thành công cũng chưa thay thế kiểm thử đăng nhập, form, upload và các luồng nghiệp vụ.
 
 ```bash
 systemctl status luatvanich-cert-renew.timer --no-pager
@@ -237,7 +259,7 @@ systemctl status luatvanich-cert-renew.service --no-pager
 journalctl -u luatvanich-cert-renew.service --since '7 days ago' --no-pager
 ```
 
-File trong `/opt/luatvanich/certbot/conf` chứa khóa riêng TLS, không được đưa lên Git hay chia sẻ. Thay IP hoặc chuyển sang tên miền cần cấp chứng chỉ mới và đổi cấu hình; override hiện gắn cụ thể với IP `103.109.187.180`. Xem [hướng dẫn chứng chỉ IP của Let's Encrypt](https://letsencrypt.org/2026/03/11/shorter-certs-certbot.html).
+File trong `/opt/luatvanich/certbot/conf` chứa khóa riêng TLS, không được đưa lên Git hay chia sẻ. Khi thay IP hoặc tên miền phải cập nhật chứng chỉ, Nginx, URL ứng dụng và kiểm tra gia hạn. Xem [hướng dẫn chứng chỉ IP của Let's Encrypt](https://letsencrypt.org/2026/03/11/shorter-certs-certbot.html).
 
 ## 7. Database và backup
 
@@ -306,7 +328,7 @@ systemctl start luatvanich-monitor.service
 journalctl -u luatvanich-monitor.service --since '24 hours ago' --no-pager
 ```
 
-Đã cài timer và chạy thử thành công trên VPS. **Chưa có gửi Telegram/email, cảnh báo ngoài VPS hay cảnh báo nếu cả VPS ngừng hoạt động.** Kiểm tra tuổi backup chỉ xác nhận file tồn tại và thời gian cập nhật, không xác nhận nội dung khôi phục được. Các URL và đường dẫn chứng chỉ hiện gắn với IP; phải cập nhật kiểm thử và timer khi đổi sang tên miền.
+Đã cài timer và chạy thử thành công trên VPS; bản cập nhật kiểm tra cả chứng chỉ IP và tên miền, cùng website/API trên tên miền qua loopback có SNI. Kiểm tra loopback không xác nhận DNS công khai đã lan truyền. **Chưa có gửi Telegram/email, cảnh báo ngoài VPS hay cảnh báo nếu cả VPS ngừng hoạt động.** Kiểm tra tuổi backup chỉ xác nhận file tồn tại và thời gian cập nhật, không xác nhận nội dung khôi phục được.
 
 ## 8. CI và image registry
 
@@ -341,8 +363,8 @@ Pipeline chỉ cập nhật image API và web; không tự sao chép Compose/Ngi
 
 ## 9. Việc còn lại trước khi vận hành chính thức
 
-1. Mua tên miền, xác nhận địa chỉ IP công khai và trỏ DNS về đúng VPS.
-2. Chuyển HTTPS và reverse proxy từ IP sang tên miền, kiểm tra chứng chỉ tự gia hạn. Cập nhật `FRONTEND_URL`, `CORS_ORIGINS`, cookie và các URL liên quan; không mở giao diện quản trị bằng HTTP công khai.
+1. Theo dõi DNS lan truyền và xác nhận tên miền chính cùng `www` từ các mạng khác nhau; kiểm tra thêm cookie và các luồng đăng nhập trên tên miền mới.
+2. Duy trì gia hạn HTTPS cho cả IP lẫn tên miền trong giai đoạn chuyển đổi và cấu hình cảnh báo nếu gia hạn thất bại.
 3. Xem lại firewall và cách Docker publish cổng; xác nhận SSH, HTTP và HTTPS theo nhu cầu, không mở PostgreSQL/API trực tiếp ra Internet.
 4. Đối chiếu schema/dữ liệu với lịch sử migration rỗng, thống nhất baseline và thử trên bản sao trước khi chạy migration production.
 5. Chuyển bản dữ liệu Neon mới nhất theo kế hoạch dừng ghi và kiểm thử. Cấu hình SMTP và backup ngoài VPS.
