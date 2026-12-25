@@ -6,7 +6,7 @@ const SERVER_API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   `http://localhost:${process.env.PORT || 4000}/api/v1`;
 
-function apiUrl(path: string): string {
+export function apiUrl(path: string): string {
   return `${SERVER_API_BASE_URL.replace(/\/$/, "")}${path}`;
 }
 

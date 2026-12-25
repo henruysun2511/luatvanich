@@ -12,6 +12,7 @@ export interface BuildMetadataOptions {
   pageKey?: SeoPageKey;
   /** Đường dẫn tương đối sau /{lang} (VD: "" cho Home, "/about", "/posts/abc") */
   pathSuffix?: string;
+  languagePaths?: Partial<Record<"vi" | "zh-CN", string>>;
   /** Override cho trang chi tiết (bài viết, luật sư, dịch vụ) */
   override?: {
     title?: string;
@@ -32,6 +33,7 @@ export async function buildPageMetadata({
   lang,
   pageKey,
   pathSuffix,
+  languagePaths,
   override,
   seoState,
 }: BuildMetadataOptions): Promise<Metadata> {
@@ -50,10 +52,14 @@ export async function buildPageMetadata({
         : "";
 
   const normalizedLang = isZh ? "zh-CN" : "vi";
-  const viUrl = `${baseUrl}/vi${resolvedSuffix}`;
-  const zhUrl = `${baseUrl}/zh-CN${resolvedSuffix}`;
+  const paths = languagePaths ?? { vi: resolvedSuffix, "zh-CN": resolvedSuffix };
+  const languages: Record<string, string> = {};
+  for (const [locale, suffix] of Object.entries(paths)) {
+    languages[locale] = `${baseUrl}/${locale}${suffix}`;
+  }
+  if (languages.vi) languages["x-default"] = languages.vi;
   const canonical =
-    pageCfg?.canonicalUrl && pageCfg.canonicalUrl.trim()
+    pathSuffix === undefined && pageCfg?.canonicalUrl?.trim()
       ? pageCfg.canonicalUrl.trim()
       : `${baseUrl}/${normalizedLang}${resolvedSuffix}`;
 
@@ -112,11 +118,7 @@ export async function buildPageMetadata({
     keywords: finalKeywords,
     alternates: {
       canonical,
-      languages: {
-        vi: viUrl,
-        "zh-CN": zhUrl,
-        "x-default": viUrl,
-      },
+      languages,
     },
     robots: {
       index: allowIndex,
